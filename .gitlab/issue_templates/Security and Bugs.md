@@ -28,16 +28,16 @@
 <!-- Is the issue a minor or major one, maybe even blocking the process? -->
 
 
-## Criticality
+## Severity
 
-<!-- Please add a criticality according to the Scala critical / high / medium / low -->
+<!-- Please add a severity level according to the Scala critical / high / medium / low -->
 
-<!-- critical = Confidential messages, issues with critical or blocking problems, errors in the content of the Protocol -->
-<!-- high     = Message with an urgent priority, important time-critical notice or impairment of the workflow -->
-<!-- medium   = Standard priority issues, concerning indication or problem -->
-<!-- low      = Messages about layout errors and spelling errors, no effect on workflow, functionality or data -->
+<!-- critical = Exploitation of the finding compromises the application, the system or the voting process severly. The exploitation is straightforward to set up. -->
+<!-- high     = Exploitation of the finding could potentially compromise the application, the system or the voting process. The exploitation is hard to set up. -->
+<!-- medium   = The exploitation of the finding provides limited non-critical access. The exploitation of the finding requires the attacker to have privileges, to social engineer or reside in a local network. The exploitation is very difficult to set up. -->
+<!-- low      = Exploitation of the finding has a very little impact on the application, the system or the voting process. Findings that have no direct impact for the application, system or voting process also fall into this category. (e.g. typos in the GitLab Markdowns) -->
 
-<!-- If the criticality is critical, the "confidential" -checkbox below must be checked! -->
+<!-- If the severity is high or critical, the "confidential"-checkbox below must be checked! -->
 
 
 ## Possible Solution

@@ -1,71 +1,92 @@
-# How to Report
+# Types of reports
 
-If you have any questions or require help, please do not hesitate to contact us with the options below!
+We value every feedback you may have to the e-voting system.
+The following sections provide you informations on how to report findings, ask questions and jointly develop ideas, solve problems and work together towards the future.
 
-Reports are analysed in detail by our specialists and help us to improve the e-voting system. We make it our business to check and respond to every finding quickly.
+We discern three types of contributions.
 
-Please comply with our [Code of Conduct](https://gitlab.com/swisspost-evoting-int/documentation/-/blob/master/CONTRIBUTING.md). For confirmed critical vulnerabilities, we welcome the submission of a CVE and support the person submitting the report. There is no remuneration for reports.
+1. Security issues and bugs (here in after Findings)
+2. Improvements and feature requests (here in after Improvements)
+3. Questions
 
-## Introduction
+Before you contribute, we ask you to read and comply with our [Code of Conduct](CONTRIBUTING.md).  
+  
+## Findings (Security issues and bugs)  
 
-The following information provides an overview on the options for reporting findings or asking questions to jointly develop ideas, solve problems and plan the work ahead.
+The scope for findings is every published artefact of this GitLab project.
 
-Common use cases include:
+### How to report findings
 
-- Discussing the implementation of a new idea
-- Tracking tasks and work status
-- Accepting feature proposals, questions, support requests, or bug reports
-- Elaborating on new code implementations
+- If you decide to contribute, you can leverage GitLab to contribute, by creating a [new issue](../issues/new?issue%5Bassignee_id%5D=&issue%5Bmilestone_id%5D=), and selecting the **`Security and Bug`** template from the dropdown.
+- If you feel uncomfortable using GitLab, you can also leverage this [online form](https://post.ch/en/evoting-community/contributions) to submit a finding.
 
-## Reporting
+### Content of findings
 
-There are two possible means of sending us a report: 
-- <a href="https://gitlab.com/swisspost-evoting-int/documentation/-/issues/new?issue%5Bassignee_id%5D=&issue%5Bmilestone_id%5D=" title="New issue"><img src="https://img.shields.io/badge/GitLab-lightblue?style=for-the-badgeand"></a><br>
-For the quickest answers and feedback, we recommend that you use the implemented Gitlab issues if you have any questions or need help from a specialist.<br>
-Please write your enquiry in the issue section and set the matching labels as described below. <br> 
+Reports on any findings should be filed using the provided templates as mentioned above.
+We expect a finding to include:
 
-- <a href="https://transparenz-evoting.post.ch/de/cve-programm/so-melde-ich-meine-befunde" title="New issue"><img src="https://img.shields.io/badge/Online%20form-lightblue?style=for-the-badgeand"></a><br>
-Another way to submit your issue is with an online form, please fill out all the sections of the form as precise as you can and set your estimated criticallity-level.
+- a basic description of the issue
+- a classification of the findings severity (see below)
+- a list of affected code, document and their precise location in the GitLab repository
+- a reproduction guide for the issue
+- accompanying evidence (e.g. screenshots, videos, proof of concept code, dumps, etc.) if possible
+- contact information for clarifications (recommended)
 
-You are free to set a report as confidential with a checkbox below each report-option if you only want to share your findings with the Swiss Post.<br> **However, if the criticality-level is set to critical, the "confidential" -checkbox below must be checked!**
+### Severity of findings
 
-## Report findings on GitLab
+Please use this scheme to assess the severity of your findings, when you report via GitLab and the online form.  
 
-### Templates
+- **Critical**  
+  Exploitation of the finding compromises the application, the system or the voting process severely.  
+  The exploitation is straightforward to set up.  
 
-On Gitlab, the use of description templates makes the process of reporting findings much easier. Users that create a new issue can select a description template to help them communicate with other contributors effectively.
+- **High**  
+  Exploitation of the finding could potentially compromise the application, the system or the voting process.  
+  The exploitation is hard to set up.  
 
-<img src=".gitlab/media/newissue.PNG"  width="952" height="630">
+- **Medium**  
+  The exploitation of the finding provides limited non-critical access.  
+  The exploitation of the finding requires the attacker to have privileges, to social engineer or reside in a local network.  
+  The exploitation is very difficult to set up.  
 
-To do so, please click on the drop-down Option and **choose a template** that is best suited for your issue.
+- **Low**  
+  Exploitation of the finding has a very little impact on the application, the system or the voting process.  
+  Findings that have no direct impact on the application, system or voting process also fall into this category. (e.g. typos in the GitLab Markdowns)  
 
-<img src=".gitlab/media/support_issue.PNG"  width="540" height="249">
+> **Important**  
+In the event of critical and high severity findings, we ask you to give us up to 90 days to analyse your report, before publication. As soon as our analysis is complete, we will give the green light for publication.  
 
-- For security and bug-related issues, we advise you to choose the **Security and Bugs** template
-- For improvements or feature requests, please choose the **Improvements** template
-- If you have any questions, please use the **Questions** template with matching labels
+### Bug Bounty Programme – Announcement
 
-After you have chosen a matching template, you will see the description and examples of what to write in which section of the template.
+In the second half of 2021 we will be starting a public bug bounty programme, [subscribe here](https://post.ch/en/evoting-community/contributions) to get notified when it goes live.  
 
-<img src=".gitlab/media/newissueloaded.PNG"  width="786" height="451">
+## Improvements
 
-#### Setting Labels
+### How to report improvements
 
-As the number of issues, merge requests and epics grows in Gitlab, it becomes more and more challenging to keep track of these items. This is where labels come in. They help to organize and tag your work so that you can track and find the work items you are interested in.
+Contribute an improvement on GitLab by creating a [new issue](../issues/new?issue%5Bassignee_id%5D=&issue%5Bmilestone_id%5D=), and selecting the **`Improvements and feature requests`** template from the dropdown.  
 
-Every issue can be assigned any number of labels. The labels are managed in the drop-down section underneath the issue description, where you can assign or unassign labels as needed.
+## Questions
 
-To assign a label:
+### How to report questions
 
-1. Click on the **Labels** section of the new issue.
-2. In the **Select label** list, search for labels by typing their names. You can search multiple times to add more labels.
+Contribute a question on GitLab by creating a [new issue](../issues/new?issue%5Bassignee_id%5D=&issue%5Bmilestone_id%5D=), and selecting the **`Questions`** template from the dropdown.  
 
-<img src=".gitlab/media/support_labels.PNG"  width="340" height="345">
+## Anonymity and confidentiallity of reports
+
+On GitLab you have the choice to work under a nickname and not disclose your personal information.  
+
+With regards to the confidentiality of your contribution, you are free to set a report as confidential with a checkbox below each report-option, so that your finding is only shared with the Swiss Post.  
+
+> **Remember**
+If the severity of the finding is high or critical, the confidential checkbox **must be checked** according to the [coordinated vulnerability disclosure](CONTRIBUTING.md#coordinated-vulnerability-disclosure-policy).  
 
 ## Additional information & support
 
-If you have any other unanswered questions or just want to find out more about Gitlab, please visit<br>
-<a href="https://docs.gitlab.com/ee/user/project/issues/" title="GitLab Docs"><img src="https://img.shields.io/badge/GitLab_Docs-lightblue?style=for-the-badgeand"></a> 
+If you have any other unanswered questions or just want to find out more about how to contribute on GitLab, please visit
+[GitLab Docs](https://docs.gitlab.com/ee/user/project/issues/)  
 
-If you want more information on the e-voting system, please visit<br>
-<a href="https://transparenz-evoting.post.ch/de/kontext-zu-e-voting" title="Additional informations"><img src="https://img.shields.io/badge/Swiss%20Post’s%20evoting%20system-yellow?style=for-the-badgeand"></a> 
+Find answers to frequently asked questions about the community programme, definition of terms and more on our
+[community website](https://evoting-community.post.ch/en/help-and-contact/faq).  
+
+If you have additional questions or require help, please do not hesitate to [contact us](https://evoting-community.post.ch/en/help-and-contact/support#contact). Our specialists will be pleased to answer your questions regarding cryptography, security, documentation, the Code of Conduct or any other subject relating to Swiss Post’s e-voting system.

@@ -1,0 +1,88 @@
+#!groovy
+
+replicationConfig = [
+        [
+                sourceBranch: 'publication',
+                targetBranch: 'master',
+                remoteURL   : 'https://gitlab.com/pusht-to-gitlab-prototype/documentation.git'
+        ],
+        [
+                sourceBranch: 'pre-publication',
+                targetBranch: 'master',
+                remoteURL   : 'https://gitlab.com/swisspost-evoting-int/documentation.git'
+        ],
+]
+
+pipeline {
+    agent {
+        label 'apps-slaves-evoting'
+    }
+
+    options {
+        disableConcurrentBuilds()
+        ansiColor('xterm')
+        timestamps()
+    }
+
+    environment {
+        https_proxy = 'outappl.pnet.ch:3128'
+        http_proxy = 'outappl.pnet.ch:3128'
+        no_proxy = '.pnet.ch'
+        proxyHost = 'outappl.pnet.ch'
+        proxyPort = '3128'
+    }
+
+    stages {
+        stage('remove replication jenkins file') {
+            when {
+                beforeAgent true;
+                expression { replicationConfig.any { it.sourceBranch == env.BRANCH_NAME } }
+            }
+            steps {
+                sh '''
+                   git filter-branch --force --prune-empty --index-filter \
+                   "git rm --cached --ignore-unmatch JenkinsfileReplicationGitlab" \
+                   HEAD
+                   '''
+            }
+        }
+
+        stage('replicate gitit to gitlab') {
+            when {
+                beforeAgent true;
+                expression { replicationConfig.any { it.sourceBranch == env.BRANCH_NAME } }
+            }
+            steps {
+                withCredentials([usernamePassword(
+                        credentialsId: 'GITLAB_CRED_ID',
+                        usernameVariable: 'USERNAME',
+                        passwordVariable: 'TOKEN')]) {
+                    replicateRepositories()
+                }
+            }
+        }
+    }
+}
+
+void replicateRepositories() {
+    checkCredentials()
+    replicationConfig
+            .findAll { it.sourceBranch == env.BRANCH_NAME }
+            .each { replicateRepository(it) }
+}
+
+void checkCredentials() {
+    if(!("${USERNAME}" ==~ /^[\w-.]+$/)) error("Username for git lab contains forbidden charts")
+    if(!("${TOKEN}" ==~ /^[\w-.]+$/)) error("Token for git lab contains forbidden charts")
+}
+
+void replicateRepository(LinkedHashMap<String, String> replicationConfig) {
+    String url = replicationConfig.remoteURL.replaceFirst(
+            "^https://gitlab.com", "https://${USERNAME}:${TOKEN}@gitlab.com")
+
+    stage("${replicationConfig.sourceBranch} to ${replicationConfig.targetBranch}") {
+        sh "git remote add gitlab ${url}"
+        sh "git push -f gitlab HEAD:refs/heads/${replicationConfig.targetBranch}"
+        sh "git remote remove gitlab"
+    }
+}
