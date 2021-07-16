@@ -1,0 +1,8 @@
+#!groovy
+@Library(['pipeline-library@master', 'evoting-pipeline@master']) _
+
+def PROJECT_NAME = 'documentation'
+def SCM_URL = "https://gitit.post.ch/scm/evotingtools/documentation.git"
+def SCM_URL_ANONYMIZED = "https://gitit.post.ch/scm/evoting-anonymized/documentation.git"
+
+pipelineAnonymizeDevelop(PROJECT_NAME, SCM_URL, SCM_URL_ANONYMIZED)

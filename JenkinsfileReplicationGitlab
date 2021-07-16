@@ -1,14 +1,23 @@
 #!groovy
-
 replicationConfig = [
         [
-                sourceBranch: 'publication',
+                sourceBranch: 'publication-master',
                 targetBranch: 'master',
-                remoteURL   : 'https://gitlab.com/pusht-to-gitlab-prototype/documentation.git'
+                remoteURL   : 'https://gitlab.com/swisspost-evoting/documentation.git'
         ],
         [
-                sourceBranch: 'pre-publication',
+                sourceBranch: 'publication-develop',
+                targetBranch: 'develop',
+                remoteURL   : 'https://gitlab.com/swisspost-evoting/documentation.git'
+        ],
+        [
+                sourceBranch: 'pre-publication-master',
                 targetBranch: 'master',
+                remoteURL   : 'https://gitlab.com/swisspost-evoting-int/documentation.git'
+        ],
+        [
+                sourceBranch: 'pre-publication-develop',
+                targetBranch: 'develop',
                 remoteURL   : 'https://gitlab.com/swisspost-evoting-int/documentation.git'
         ],
 ]
