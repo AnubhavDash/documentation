@@ -24,4 +24,6 @@ replicationConfig = [
         ],
 ]
 
+///test
+
 pipelineReplication(replicationConfig, "JenkinsfileReplicationGitlab")

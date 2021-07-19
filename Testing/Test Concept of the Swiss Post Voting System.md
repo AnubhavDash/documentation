@@ -1,9 +1,5 @@
 # Test concept of the Swiss Post voting system
 
-## Table of contents
-
-[[_TOC_]]
-
 ## Introduction
 
 This document describes the test concept for the e-voting service. The test concept shows the test procedure and defines the cooperation and the responsibilities of all persons involved in the test process. It contains the requirements for the tests, the necessary test environment (including the tools used and their application guidelines), and the test stages to be carried out (including acceptance criteria). It also defines which type of test is to be used at which test level, under which conditions and in which system environment. The test concept also ensures conformity with the Ordinance of the Federal Chancellery (FC) on Electronic Voting (VEleS).

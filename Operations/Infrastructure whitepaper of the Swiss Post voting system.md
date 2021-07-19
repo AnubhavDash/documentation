@@ -4,11 +4,6 @@
 
 The infrastructure whitepaper describes the e-voting infrastructure with all implemented security aspects. This includes information on the data centers, the structure and use of the infrastructure and databases. The various security measures are also described.
 
-## Table of contents
-
-[[_TOC_]]
-
-
 ### Overview of the e-voting service
 
 The e-voting service enables eligible voters ("Voters") to participate electronically in votes and elections. The vote is cast via the web browser on a computer, smartphone or tablet. The various parties and software components shown on the schematic diagram below enable the voting to take place.

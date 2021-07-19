@@ -1,9 +1,5 @@
 # Software development process for the Swiss Post voting system
 
-## Table of contents
-
-[[_TOC_]]
-
 ## Introduction
 
 This document describes the software development process. Among other things, it provides information on the agile approach and the tools used, shows the quality aspects of software development and gives an overview of software specification for mathematical algorithms.
