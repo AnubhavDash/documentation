@@ -1,8 +1,65 @@
 #!groovy
 @Library(['pipeline-library@master', 'evoting-pipeline@master']) _
 
-def PROJECT_NAME = 'documentation'
-def SCM_URL = "https://gitit.post.ch/scm/evotingtools/documentation.git"
-def SCM_URL_ANONYMIZED = "https://gitit.post.ch/scm/evoting-anonymized/documentation.git"
+def regularRepositoryUrl = "https://gitit.post.ch/scm/evotingtools/documentation.git"
+def anonymizedRepositoryUrl = "https://gitit.post.ch/scm/evoting-anonymized/documentation.git"
 
-pipelineAnonymizeDevelop(PROJECT_NAME, SCM_URL, SCM_URL_ANONYMIZED)
+/*
+ * Based on and adapted from https://gitit.post.ch/projects/EVOTINGTOOLS/repos/evoting-pipeline/browse/vars/pipelineAnonymizeDevelop.groovy
+ */
+pipeline {
+
+    agent {
+        label 'apps-slaves-evoting'
+    }
+
+    options {
+        disableConcurrentBuilds()
+        buildDiscarder(logRotator(numToKeepStr: '10'))
+        ansiColor('xterm')
+        timestamps()
+    }
+
+    stages {
+        stage('Prepare') {
+            steps {
+                step([$class: 'StashNotifier'])
+
+                echo "Print parameters"
+                echo "  regularRepositoryUrl:    ${regularRepositoryUrl}"
+                echo "  anonymizedRepositoryUrl: ${anonymizedRepositoryUrl}"
+
+                cleanWs()
+                clone(
+                        branch: 'develop',
+                        url: regularRepositoryUrl,
+                        credentialsId: "s-cicd-evoting")
+            }
+        }
+
+        stage('Anonymize') {
+            steps {
+                anonymization(
+                        gitAnonymousUserName: "SwissPost-Bot",
+                        gitAnonymousUserEmail: "evotingspoc@poste.ch",
+                        fileToRemove: getFilesBlacklist(),
+                        rewriteMessageCommand: "head -n 1")
+            }
+        }
+
+        stage('Push') {
+            steps {
+                forcePush(
+                        branch: "pre-publication-develop",
+                        url: anonymizedRepositoryUrl,
+                        credentialsId: "s-cicd-evoting")
+            }
+        }
+    }
+
+    post {
+        always {
+            step([$class: 'StashNotifier'])
+        }
+    }
+}
