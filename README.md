@@ -1,56 +1,48 @@
-# Swiss Post e-voting system
+# E-voting documentation
 
-![Swisspost Logo](.gitlab/media/swisspostlogo.png)
+>**General information**
+>
+>As part of the [**e-voting community programme**](https://evoting-community.post.ch/en), Swiss Post is disclosing its new e-voting system.
+>
+>Get an overview [**about**](ABOUT.md) Swiss Post's new e-voting system disclosure and all the related projects.
+>Before you contribute please read [**how to submit**](REPORTING.md) and acknowledge our [**code of conduct**](CONTRIBUTING.md).  
+>
+>Note: A [**Bug Bounty programme**](https://yeswehack.com), with attractive rewards, is in place.
+  
+This project contains all the relevant documents needed to understand how the source code works and performs certain operations.
 
-As part of the e-voting community programme, Swiss Post is disclosing the source code, specifications and documentation of its e-voting system. The aims are to make access to the system as simple as possible for independent experts and to improve the system on a continual basis. Disclosure facilitates an in-depth examination and dialogue between specialists and with the Swiss Post e-voting team. Swiss Post is gradually developing the system based on confirmed findings. Disclosure therefore serves to enhance the security of the e-voting system.
+Swiss Post's e-voting system draws on the [VEleS (Federal Chancellery Ordinance on Electronic Voting)](https://www.bk.admin.ch/bk/en/home/politische-rechte/e-voting/versuchsbedingungen.html) and is based on the following components.
+The various components are published in several GitLab projects, [please read the About](ABOUT.md) to get an overview.
 
-All information on the community programme is available on our [community website.](https://evoting-community.post.ch/en)
+![Overview](.gitlab/media/Overview.png)
 
-## Staged approach
+**Proprietary**: The source code is subject to a proprietary licence of Swiss Post Ltd.  
 
-The e-voting system is being disclosed in stages. Swiss Post will publish further elements of the system at a later point. Information to support the disclosure process can be found on the community website. All technical data and documents are published here on GitLab, in addition to all the contributions gathered from the community.
+**Open Source**: The source code is subject to an Apache 2.0 licence.
 
-The [Code of Conduct](CONTRIBUTING.md) is important to us. It allows us to move forward together.
+## Folders and their content
 
-## E-voting system
+If you are looking for a specific document, we shortly describe what you can find in the folders of this project.
 
-An overview of the systems and documents involved in the e-voting project.  
-
-You can find a description of the components and a link to their location on GitLab in the [overview page](Product/Overview.md) or by clicking on the image.
-
-[![Overview](.gitlab/media/Overview.png)](Product/Overview.md "Redirect to Overviewpage")
-
-## How can i contribute?
-
-Before you contribute, we ask you to read and comply with our [Code of Conduct](CONTRIBUTING.md).
-
-We value every feedback you may have on the e-voting system.  
-
-We assist people who submit reports in the process of receiving CVE attributions.  
-
-**[Find out more about how to submit reports and how to contribute](REPORTING.md)**
-
-## How do we disclose vulnerabilities and contributions?
-
-You will find all published contributions here on GitLab under [Issues](https://gitlab.com/groups/swisspost-evoting/-/issues)
-
-In order to ensure the stability and security of the e-voting system, we have opted for a [coordinated vulnerability disclosure (CVD)](./CONTRIBUTING.md#coordinated-vulnerability-disclosure-policy).
-
-This means:
-
-- As a general rule, anyone is entitled to publish their findings.
-- In the event of critical and high severity findings, we ask you to give us up to 90 days to analyse your report before publication. As soon as our analysis is complete, we will give the green light for publication. For this reason, we ask you to report critical and high severity issues with a confidentiality flag.
-- For our part, we will regularly publish findings in a transparent manner on our community website. The person who reports a finding will be acknowledged but can also opt to stay anonymous.
+|Folder         | Content       | Description           |
+|:--------------|:--------------|:----------------------|
+| [Operations](Operations) |<ul><li>Infrastructure whitepaper</li></ul><ul><li>ModSec & security tuning</li></ul><ul><li>SDM-hardening-guidlines process</li></ul>|In this folder, you find documents describing the e-voting infrastructure and processes, as well as manuals on how to operate the e-voting system.|
+| [Product](Product)       |<ul><li>Software development process</li></ul><ul><li>Electoral model</li></ul>|In this folder, you find documents related to the product e-voting like the software development process.|
+| [Protocol](Protocol)     |<ul><li>Cryptographic protocol</li></ul>|<ul><li>This scientific document describes the Swiss Post e-voting system in mathematical form. It demonstrates that the cryptographic elements protect voting secrecy and guarantee individual and universal verifiability.</li></ul><ul><li>The Cryptographic analysis (Computational Proof of Complete Verifiability and Privacy) is intended to describe the security aims and trust assumptions of the e-voting system. Based on this, compliance with these aims and assumptions is demonstrated using mathematical methods. This formal demonstration is a key element of modern cryptography. The analysis is filed under [«Part IV» of the cryptographic protocol.](Protocol/Swiss_Post_Voting_Protocol_Computational_proof.pdf)</li></ul>|
+| [Reports](Reports)       |<ul><li>Evoting-Auditability-August-2021</li></ul>|The Auditability report present the result of the latest review done and the ranking obtained.|
+| [Symbolic-models](Symbolic-models)       |<ul><li>Symbolic proofs</li></ul>|Disclosure of our symbolic models and proofs for the e-voting system.|
+| [System](System)         |<ul><li>System specification</li></ul><ul><li>Architecture documentation</li></ul>|In this folder, you find documents related to the definition of the e-voting system: system specification and architecture documentation.|
+| [Testing](Testing)       |<ul><li>Test concept</li></ul>|Disclosure of our testing policies and procedures.|
 
 ## FAQ
 
-You can find answers to frequently asked questions about the community programme, definitions of terms and more in the FAQ section of our [community website](https://evoting-community.post.ch/en/help-and-contact/faq).
-
-If you have additional questions or require help, please do not hesitate to [contact us](https://evoting-community.post.ch/en/help-and-contact/support#contact).
-Our specialists will be pleased to answer your questions on cryptography, security, documentation, the Code of Conduct or any other subject relating to Swiss Post’s e-voting system.
+Answers to frequently asked questions on the community programme and definition of terms can be found in the [FAQ](https://evoting-community.post.ch/en/help-and-contact/faq) section of the community website.
 
 ## Changelog
 
 Please consult our [changelog](CHANGELOG.md) for a summary of all notable changes made to the project.
 
-![[Made with love by swisspost](https://evoting-community.post.ch/en)](https://img.shields.io/badge/Made%20with%20❤%20by-swisspost-FFCC00?style=for-the-badge)
+## Support & contact
+
+If you have any questions or require help, please do not hesitate to [contact](https://evoting-community.post.ch/en/help-and-contact/support#contact) us.
+Our specialists will be pleased to answer your questions regarding cryptography, security, documentation, the Code of Conduct or any other subject relating to Swiss Post’s e-voting system.

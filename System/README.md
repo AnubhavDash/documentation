@@ -1,10 +1,10 @@
-# Architecture of the Swiss Post Voting System
+# [Architecture of the Swiss Post Voting System](SwissPost_Voting_System_architecture_document.pdf)
 
 ## What is the content of this document?
 
 Architecture documentation of the e-voting system based on the arc42 architecture documentation style. In case this is unfamiliar the arc42 site provides a concise overview and examples which are worth taking a moment to review.
 
-# Specification of the Swiss Post Voting System
+# [Specification of the Swiss Post Voting System](System_Specification.pdf)
 
 ## What is the content of this document?
 

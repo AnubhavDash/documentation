@@ -1,4 +1,4 @@
-# Accompanying documentation for the *Protocol of the Swiss Post Voting System - Computational Proof of Complete Verifiability and Privacy*
+# Accompanying documentation for the [Protocol of the Swiss Post Voting System](Swiss_Post_Voting_Protocol_Computational_proof.pdf) - Computational Proof of Complete Verifiability and Privacy
 
 ## What is the content of this document?
 

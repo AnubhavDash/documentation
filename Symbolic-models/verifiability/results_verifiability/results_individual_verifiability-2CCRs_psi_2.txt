@@ -1,0 +1,1025 @@
+Process 0 (that is, the initial process):
+{1}out(c, (pube(ELSk1),pube(ELSk2)));
+{2}let ELpk: public_ekey = mergepk(pube(ELSk1),pube(ELSk2)) in
+{3}out(c, ELpk);
+{4}out(c, pube(setupSecretKey));
+{5}out(c, (pube(kCCR1),pube(kCCR2)));
+{6}out(c, ServData(ELpk));
+(
+    {7}!
+    {8}new id: agent_id;
+    {9}out(c, id);
+    {10}out(c, AliceData(id))
+) | (
+    {11}out(c, deltaId(honest(idA)))
+) | (
+    {12}let Ch1_1: channel = Ch1 in
+    {13}let InitData: bitstring = AliceData(honest(idA)) in
+    {14}let J1: num = ja1 in
+    {15}let J2: num = ja2 in
+    {16}if (J2 = J1) then
+        0
+    else
+        {17}let (id_Alice: agent_id,VCid: agent_id,SVKid: password,BCKid: bitstring,VCCid: bitstring,CCid1: bitstring,CCid2: bitstring) = GetAliceData(InitData,J1,J2) in
+        {18}out(AliceSCChannel, id_Alice);
+        {19}out(Ch1_1, (mAC1,VCid,SVKid,J1,J2));
+        {20}in(Ch1_1, (=mCA1,(CC_Received1: bitstring,CC_Received2: bitstring)));
+        {21}if (((CC_Received1 = CCid1) || (CC_Received2 = CCid1)) && ((CC_Received1 = CCid2) || (CC_Received2 = CCid2))) then
+        {22}out(Ch1_1, (mAC2,BCKid));
+        {23}in(Ch1_1, (=mCA2,=VCCid));
+        {24}event HappyUser(InitData,J1,J2)
+) | (
+    {25}out(c, ske(deltaId(honest(idA))))
+) | (
+    {26}!
+    {27}let SC_CCRChannel_1: channel = SC_CCRChannel in
+    {28}let J1_1: num = ja1 in
+    {29}let J2_1: num = ja2 in
+    {30}let J3: num = ja3 in
+    {31}let J4: num = ja4 in
+    {32}out(c, pubs(ABsk));
+    {33}new r: bitstring;
+    {34}new r': bitstring;
+    {35}new R2: bitstring;
+    {36}in(UserChannel, id_Voter: agent_id);
+    {37}let VCId: agent_id = deltaId(id_Voter) in
+    {38}out(SC_CCRChannel_1, (VCIdTag,VCId));
+    {39}let svk: password = deltaPassword(VCId) in
+    {40}let kVCId: private_ekey = ske(VCId) in
+    {41}out(c, pube(kVCId));
+    {42}let (r1: num,r2: num,r3: num,r4: num) = (rand(r,v(J1_1)),rand(r,v(J2_1)),rand(r,v(J3)),rand(r,v(J4))) in
+    {43}let hpCC1: bitstring = H1(pCC(kVCId,v(J1_1))) in
+    {44}let hpCC2: bitstring = H1(pCC(kVCId,v(J2_1))) in
+    {45}let hpCC3: bitstring = H1(pCC(kVCId,v(J3))) in
+    {46}let hpCC4: bitstring = H1(pCC(kVCId,v(J4))) in
+    {47}let Pk: public_ekey = pube(setupSecretKey) in
+    {48}let Pk_1: public_ekey = pube(setupSecretKey) in
+    {49}let Pk_2: public_ekey = pube(setupSecretKey) in
+    {50}let Pk_3: public_ekey = pube(setupSecretKey) in
+    {51}let ctxtvID: bitstring = ((Enc_c1(r1),Enc_c2(Pk,hpCC1,r1)),(Enc_c1(r2),Enc_c2(Pk_1,hpCC2,r2)),(Enc_c1(r3),Enc_c2(Pk_2,hpCC3,r3)),(Enc_c1(r4),Enc_c2(Pk_3,hpCC4,r4))) in
+    {52}let BCKId: bitstring = bck(id_Voter) in
+    {53}let R: num = rand2num(r',id_Voter) in
+    {54}let Pk_4: public_ekey = pube(setupSecretKey) in
+    {55}let M: bitstring = H1(tild(kVCId,BCKId)) in
+    {56}let ctxtbId: bitstring = (Enc_c1(R),Enc_c2(Pk_4,M,R)) in
+    {57}let lpCC1: bitstring = H1((VCId,hpCC1)) in
+    {58}let lpCC2: bitstring = H1((VCId,hpCC2)) in
+    {59}let lpCC3: bitstring = H1((VCId,hpCC3)) in
+    {60}let lpCC4: bitstring = H1((VCId,hpCC4)) in
+    {61}out(c, (EncVotingOptions,ctxtvID));
+    {62}out(c, (EncBCK,ctxtbId));
+    {63}out(c, sign(ABsk,(lpCC1,lpCC2,lpCC3,lpCC4)));
+    {64}let ctxtvIDExpo1: bitstring = tild(deltaKeyAgent(kCCR1,VCId),ctxtvID) in
+    {65}out(c, ctxtvIDExpo1);
+    {66}in(c, (=ExpoVotingOptions,=CCRId2,ctxtvIDExpo2: bitstring));
+    {67}let ctxtpcId: bitstring = mergeExpo(ctxtvIDExpo1,ctxtvIDExpo2) in
+    {68}let tildctxbID_1: bitstring = tild(deltaKeyAgent(kCCR1',VCId),ctxtbId) in
+    {69}out(c, tildctxbID_1);
+    {70}in(c, (=ExpoBCK,=CCRId2,tildctxbID_2: bitstring));
+    {71}let ctxbckId: bitstring = mergeExpo(tildctxbID_1,tildctxbID_2) in
+    {72}let pCId: bitstring = DecPCC(setupSecretKey,ctxtpcId) in
+    {73}let (pCId1: bitstring,pCId2: bitstring,pCId3: bitstring,pCId4: bitstring) = pCId in
+    {74}let (lCCId1: symmetric_ekey,lCCId2: symmetric_ekey,lCCId3: symmetric_ekey,lCCId4: symmetric_ekey) = (delta(H1((VCId,pCId1))),delta(H1((VCId,pCId2))),delta(H1((VCId,pCId3))),delta(H1((VCId,pCId4)))) in
+    {75}let CCMtable: bitstring = (CCM_table(Enc_s(lCCId1,CC(VCId,v(J1_1)))),CCM_table(Enc_s(lCCId2,CC(VCId,v(J2_1)))),CCM_table(Enc_s(lCCId3,CC(VCId,v(J3)))),CCM_table(Enc_s(lCCId4,CC(VCId,v(J4))))) in
+    {76}let CMId: bitstring = DecPCCOneHash(setupSecretKey,ctxbckId) in
+    {77}let lvCCId: symmetric_ekey = delta(H1((VCId,CMId))) in
+    {78}let vCCId: bitstring = VCC(VCId) in
+    {79}let VCMtable: bitstring = VCM_table(Enc_s(lvCCId,(vCCId,VCC(VCId)))) in
+    {80}let CCkeys: bitstring = (H1(H1((VCId,pCId1))),H1(H1((VCId,pCId2))),H1(H1((VCId,pCId3))),H1(H1((VCId,pCId4)))) in
+    {81}let VCCkey: bitstring = H1(H1((VCId,CMId))) in
+    {82}out(c, (KeyMapping,(CCkeys,VCCkey)));
+    {83}out(c, (ElementMapping,(CCMtable,VCMtable)));
+    {84}event SetupComponentCompleted(VCId)
+) | (
+    {85}!
+    {86}let i: num = CCRId1 in
+    {87}let k: private_ekey = kCCR1 in
+    {88}let k': private_ekey = kCCR1' in
+    {89}let SC_CCRChannel_2: channel = SC_CCRChannel in
+    {90}let ABpk: public_skey = pubs(ABsk) in
+    {91}in(SC_CCRChannel_2, (=VCIdTag,vcid: agent_id));
+    {92}let kId: private_ekey = deltaKeyAgent(k,vcid) in
+    {93}out(c, pube(kId));
+    {94}let kId': private_ekey = deltaKeyAgent(k',vcid) in
+    {95}out(c, pube(kId'));
+    {96}let ELpk_1: public_ekey = mergepk(pube(ELSk1),pube(ELSk2)) in
+    {97}in(c, lpCCinit: bitstring);
+    {98}let (LpCC1: bitstring,LpCC2: bitstring,LpCC3: bitstring,LpCC4: bitstring) = checkSign(ABpk,lpCCinit) in
+    {99}in(c, B: bitstring);
+    {100}let (E1: bitstring,E2: bitstring,KVCId: public_ekey,P: bitstring) = B in
+    {101}let v_1: bitstring = B in
+    {102}let v_2: bool = (not-caught-fail(v_1) && success?(1-proj-4-tuple(v_1))) in
+    {103}let xP: bitstring = (if v_2 then 4-proj-4-tuple(v_1) else caught-fail) in
+    {104}let xKVCId: public_ekey = (if v_2 then 3-proj-4-tuple(v_1) else caught-fail) in
+    {105}let xE2: bitstring = (if v_2 then 2-proj-4-tuple(v_1) else caught-fail) in
+    {106}let xE1: bitstring = (if v_2 then 1-proj-4-tuple(v_1) else caught-fail) in
+    {107}let Ok1: bool = (if v_2 then catch-fail(VerifP(ELpk_1,xKVCId,vcid,xE1,xE2,xP)) else caught-fail) in
+    {108}let v_3: bool = not-caught-fail(Ok1) in
+    {109}if ((if v_2 then (if v_3 then true else fail-any) else fail-any) = true) then
+    {110}let (pCC1: bitstring,pCC2: bitstring) = E2 in
+    {111}let (hpCC1_1: bitstring,hpCC2_1: bitstring) = (H1(pCC1),H1(pCC2)) in
+    {112}let (lpCC1_1: bitstring,lpCC2_1: bitstring) = (H1((vcid,hpCC1_1)),H1((vcid,hpCC2_1))) in
+    {113}if (((lpCC1_1 = LpCC1) || ((lpCC1_1 = LpCC2) || ((lpCC1_1 = LpCC3) || (lpCC1_1 = LpCC4)))) && ((lpCC2_1 = LpCC1) || ((lpCC2_1 = LpCC2) || ((lpCC2_1 = LpCC3) || (lpCC2_1 = LpCC4))))) then
+    {114}event InsertBBCCR(vcid,B);
+    {115}out(c, (E2ExpoTag,i,(tild(kId,H1(pCC1)),tild(kId,H1(pCC2)))));
+    {116}in(c, (=CMTag,pCM: bitstring));
+    {117}event BallotConfirmationProcessed(vcid,B);
+    {118}out(c, tild(kId',H1(pCM)))
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}out(c, (pube(ELSk1),pube(ELSk2)));
+{2}let ELpk: public_ekey = mergepk(pube(ELSk1),pube(ELSk2)) in
+{3}out(c, ELpk);
+{4}out(c, pube(setupSecretKey));
+{5}out(c, (pube(kCCR1),pube(kCCR2)));
+{6}out(c, ServData(ELpk));
+(
+    {7}!
+    {8}new id: agent_id;
+    {9}out(c, id);
+    {10}out(c, AliceData(id))
+) | (
+    {11}out(c, deltaId(honest(idA)))
+) | (
+    {15}let J2: num = ja2 in
+    {14}let J1: num = ja1 in
+    {16}if (J2 = J1) then
+        0
+    else
+        {13}let InitData: bitstring = AliceData(honest(idA)) in
+        {17}let (id_Alice: agent_id,VCid: agent_id,SVKid: password,BCKid: bitstring,VCCid: bitstring,CCid1: bitstring,CCid2: bitstring) = GetAliceData(InitData,J1,J2) in
+        {18}out(AliceSCChannel, id_Alice);
+        {12}let Ch1_1: channel = Ch1 in
+        {19}out(Ch1_1, (mAC1,VCid,SVKid,J1,J2));
+        {20}in(Ch1_1, (=mCA1,(CC_Received1: bitstring,CC_Received2: bitstring)));
+        {21}if (((CC_Received1 = CCid1) || (CC_Received2 = CCid1)) && ((CC_Received1 = CCid2) || (CC_Received2 = CCid2))) then
+        {22}out(Ch1_1, (mAC2,BCKid));
+        {23}in(Ch1_1, (=mCA2,=VCCid));
+        {24}event HappyUser(InitData,J1,J2)
+) | (
+    {25}out(c, ske(deltaId(honest(idA))))
+) | (
+    {26}!
+    {32}out(c, pubs(ABsk));
+    {33}new r: bitstring;
+    {34}new r': bitstring;
+    {35}new R2: bitstring;
+    {36}in(UserChannel, id_Voter: agent_id);
+    {37}let VCId: agent_id = deltaId(id_Voter) in
+    {27}let SC_CCRChannel_1: channel = SC_CCRChannel in
+    {38}out(SC_CCRChannel_1, (VCIdTag,VCId));
+    {40}let kVCId: private_ekey = ske(VCId) in
+    {41}out(c, pube(kVCId));
+    {31}let J4: num = ja4 in
+    {30}let J3: num = ja3 in
+    {29}let J2_1: num = ja2 in
+    {28}let J1_1: num = ja1 in
+    {42}let (r1: num,r2: num,r3: num,r4: num) = (rand(r,v(J1_1)),rand(r,v(J2_1)),rand(r,v(J3)),rand(r,v(J4))) in
+    {50}let Pk_3: public_ekey = pube(setupSecretKey) in
+    {49}let Pk_2: public_ekey = pube(setupSecretKey) in
+    {48}let Pk_1: public_ekey = pube(setupSecretKey) in
+    {47}let Pk: public_ekey = pube(setupSecretKey) in
+    {46}let hpCC4: bitstring = H1(pCC(kVCId,v(J4))) in
+    {45}let hpCC3: bitstring = H1(pCC(kVCId,v(J3))) in
+    {44}let hpCC2: bitstring = H1(pCC(kVCId,v(J2_1))) in
+    {43}let hpCC1: bitstring = H1(pCC(kVCId,v(J1_1))) in
+    {51}let ctxtvID: bitstring = ((Enc_c1(r1),Enc_c2(Pk,hpCC1,r1)),(Enc_c1(r2),Enc_c2(Pk_1,hpCC2,r2)),(Enc_c1(r3),Enc_c2(Pk_2,hpCC3,r3)),(Enc_c1(r4),Enc_c2(Pk_3,hpCC4,r4))) in
+    {61}out(c, (EncVotingOptions,ctxtvID));
+    {52}let BCKId: bitstring = bck(id_Voter) in
+    {55}let M: bitstring = H1(tild(kVCId,BCKId)) in
+    {54}let Pk_4: public_ekey = pube(setupSecretKey) in
+    {53}let R: num = rand2num(r',id_Voter) in
+    {56}let ctxtbId: bitstring = (Enc_c1(R),Enc_c2(Pk_4,M,R)) in
+    {62}out(c, (EncBCK,ctxtbId));
+    {60}let lpCC4: bitstring = H1((VCId,hpCC4)) in
+    {59}let lpCC3: bitstring = H1((VCId,hpCC3)) in
+    {58}let lpCC2: bitstring = H1((VCId,hpCC2)) in
+    {57}let lpCC1: bitstring = H1((VCId,hpCC1)) in
+    {63}out(c, sign(ABsk,(lpCC1,lpCC2,lpCC3,lpCC4)));
+    {64}let ctxtvIDExpo1: bitstring = tild(deltaKeyAgent(kCCR1,VCId),ctxtvID) in
+    {65}out(c, ctxtvIDExpo1);
+    {66}in(c, (=ExpoVotingOptions,=CCRId2,ctxtvIDExpo2: bitstring));
+    {68}let tildctxbID_1: bitstring = tild(deltaKeyAgent(kCCR1',VCId),ctxtbId) in
+    {69}out(c, tildctxbID_1);
+    {70}in(c, (=ExpoBCK,=CCRId2,tildctxbID_2: bitstring));
+    {67}let ctxtpcId: bitstring = mergeExpo(ctxtvIDExpo1,ctxtvIDExpo2) in
+    {72}let pCId: bitstring = DecPCC(setupSecretKey,ctxtpcId) in
+    {73}let (pCId1: bitstring,pCId2: bitstring,pCId3: bitstring,pCId4: bitstring) = pCId in
+    {74}let (lCCId1: symmetric_ekey,lCCId2: symmetric_ekey,lCCId3: symmetric_ekey,lCCId4: symmetric_ekey) = (delta(H1((VCId,pCId1))),delta(H1((VCId,pCId2))),delta(H1((VCId,pCId3))),delta(H1((VCId,pCId4)))) in
+    {71}let ctxbckId: bitstring = mergeExpo(tildctxbID_1,tildctxbID_2) in
+    {76}let CMId: bitstring = DecPCCOneHash(setupSecretKey,ctxbckId) in
+    {81}let VCCkey: bitstring = H1(H1((VCId,CMId))) in
+    {80}let CCkeys: bitstring = (H1(H1((VCId,pCId1))),H1(H1((VCId,pCId2))),H1(H1((VCId,pCId3))),H1(H1((VCId,pCId4)))) in
+    {82}out(c, (KeyMapping,(CCkeys,VCCkey)));
+    {78}let vCCId: bitstring = VCC(VCId) in
+    {77}let lvCCId: symmetric_ekey = delta(H1((VCId,CMId))) in
+    {79}let VCMtable: bitstring = VCM_table(Enc_s(lvCCId,(vCCId,VCC(VCId)))) in
+    {75}let CCMtable: bitstring = (CCM_table(Enc_s(lCCId1,CC(VCId,v(J1_1)))),CCM_table(Enc_s(lCCId2,CC(VCId,v(J2_1)))),CCM_table(Enc_s(lCCId3,CC(VCId,v(J3)))),CCM_table(Enc_s(lCCId4,CC(VCId,v(J4))))) in
+    {83}out(c, (ElementMapping,(CCMtable,VCMtable)));
+    {84}event SetupComponentCompleted(VCId)
+) | (
+    {85}!
+    {89}let SC_CCRChannel_2: channel = SC_CCRChannel in
+    {91}in(SC_CCRChannel_2, (=VCIdTag,vcid: agent_id));
+    {87}let k: private_ekey = kCCR1 in
+    {92}let kId: private_ekey = deltaKeyAgent(k,vcid) in
+    {93}out(c, pube(kId));
+    {88}let k': private_ekey = kCCR1' in
+    {94}let kId': private_ekey = deltaKeyAgent(k',vcid) in
+    {95}out(c, pube(kId'));
+    {97}in(c, lpCCinit: bitstring);
+    {90}let ABpk: public_skey = pubs(ABsk) in
+    {98}let (LpCC1: bitstring,LpCC2: bitstring,LpCC3: bitstring,LpCC4: bitstring) = checkSign(ABpk,lpCCinit) in
+    {99}in(c, B: bitstring);
+    {100}let (E1: bitstring,E2: bitstring,KVCId: public_ekey,P: bitstring) = B in
+    {101}let v_1: bitstring = B in
+    {102}let v_2: bool = (not-caught-fail(v_1) && success?(1-proj-4-tuple(v_1))) in
+    {103}let xP: bitstring = (if v_2 then 4-proj-4-tuple(v_1) else caught-fail) in
+    {104}let xKVCId: public_ekey = (if v_2 then 3-proj-4-tuple(v_1) else caught-fail) in
+    {105}let xE2: bitstring = (if v_2 then 2-proj-4-tuple(v_1) else caught-fail) in
+    {106}let xE1: bitstring = (if v_2 then 1-proj-4-tuple(v_1) else caught-fail) in
+    {96}let ELpk_1: public_ekey = mergepk(pube(ELSk1),pube(ELSk2)) in
+    {107}let Ok1: bool = (if v_2 then catch-fail(VerifP(ELpk_1,xKVCId,vcid,xE1,xE2,xP)) else caught-fail) in
+    {108}let v_3: bool = not-caught-fail(Ok1) in
+    {109}if ((if v_2 then (if v_3 then true else fail-any) else fail-any) = true) then
+    {110}let (pCC1: bitstring,pCC2: bitstring) = E2 in
+    {111}let (hpCC1_1: bitstring,hpCC2_1: bitstring) = (H1(pCC1),H1(pCC2)) in
+    {112}let (lpCC1_1: bitstring,lpCC2_1: bitstring) = (H1((vcid,hpCC1_1)),H1((vcid,hpCC2_1))) in
+    {113}if (((lpCC1_1 = LpCC1) || ((lpCC1_1 = LpCC2) || ((lpCC1_1 = LpCC3) || (lpCC1_1 = LpCC4)))) && ((lpCC2_1 = LpCC1) || ((lpCC2_1 = LpCC2) || ((lpCC2_1 = LpCC3) || (lpCC2_1 = LpCC4))))) then
+    {114}event InsertBBCCR(vcid,B);
+    {86}let i: num = CCRId1 in
+    {115}out(c, (E2ExpoTag,i,(tild(kId,H1(pCC1)),tild(kId,H1(pCC2)))));
+    {116}in(c, (=CMTag,pCM: bitstring));
+    {117}event BallotConfirmationProcessed(vcid,B);
+    {118}out(c, tild(kId',H1(pCM)))
+)
+
+-- Restriction event(InsertBBCCR(vcid_1,B1)) && event(InsertBBCCR(vcid_1,B2)) ==> B1 = B2 in process 1.
+-- Query not event(SetupComponentCompleted(vcid_1)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 189 rules (88 with conclusion selected). Queue: 86 rules.
+400 rules inserted. Base: 332 rules (100 with conclusion selected). Queue: 94 rules.
+600 rules inserted. Base: 427 rules (102 with conclusion selected). Queue: 180 rules.
+800 rules inserted. Base: 544 rules (113 with conclusion selected). Queue: 272 rules.
+1000 rules inserted. Base: 551 rules (115 with conclusion selected). Queue: 203 rules.
+1200 rules inserted. Base: 620 rules (120 with conclusion selected). Queue: 141 rules.
+1400 rules inserted. Base: 652 rules (121 with conclusion selected). Queue: 101 rules.
+1600 rules inserted. Base: 680 rules (121 with conclusion selected). Queue: 88 rules.
+1800 rules inserted. Base: 703 rules (129 with conclusion selected). Queue: 81 rules.
+2000 rules inserted. Base: 673 rules (138 with conclusion selected). Queue: 82 rules.
+2200 rules inserted. Base: 743 rules (176 with conclusion selected). Queue: 66 rules.
+Starting query not event(SetupComponentCompleted(vcid_1))
+goal reachable: attacker(id_Voter_1) -> end(SetupComponentCompleted(deltaId(id_Voter_1)))
+
+Derivation:
+Abbreviations:
+r'_1 = r'[!1 = @sid]
+r_1 = r[!1 = @sid]
+
+1. We assume as hypothesis that
+attacker(id_Voter_1).
+
+2. The message id_Voter_1 that the attacker may have by 1 may be received at input {36}.
+So the message tild(deltaKeyAgent(kCCR1[],deltaId(id_Voter_1)),((Enc_c1(rand(r_1,v(ja1[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja1[]))),rand(r_1,v(ja1[])))),(Enc_c1(rand(r_1,v(ja2[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja2[]))),rand(r_1,v(ja2[])))),(Enc_c1(rand(r_1,v(ja3[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja3[]))),rand(r_1,v(ja3[])))),(Enc_c1(rand(r_1,v(ja4[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja4[]))),rand(r_1,v(ja4[])))))) may be sent to the attacker at output {65}.
+attacker(tild(deltaKeyAgent(kCCR1[],deltaId(id_Voter_1)),((Enc_c1(rand(r_1,v(ja1[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja1[]))),rand(r_1,v(ja1[])))),(Enc_c1(rand(r_1,v(ja2[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja2[]))),rand(r_1,v(ja2[])))),(Enc_c1(rand(r_1,v(ja3[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja3[]))),rand(r_1,v(ja3[])))),(Enc_c1(rand(r_1,v(ja4[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja4[]))),rand(r_1,v(ja4[]))))))).
+
+3. The attacker initially knows CCRId2[].
+attacker(CCRId2[]).
+
+4. The attacker initially knows ExpoVotingOptions[].
+attacker(ExpoVotingOptions[]).
+
+5. By 4, the attacker may know ExpoVotingOptions[].
+By 3, the attacker may know CCRId2[].
+By 2, the attacker may know tild(deltaKeyAgent(kCCR1[],deltaId(id_Voter_1)),((Enc_c1(rand(r_1,v(ja1[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja1[]))),rand(r_1,v(ja1[])))),(Enc_c1(rand(r_1,v(ja2[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja2[]))),rand(r_1,v(ja2[])))),(Enc_c1(rand(r_1,v(ja3[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja3[]))),rand(r_1,v(ja3[])))),(Enc_c1(rand(r_1,v(ja4[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja4[]))),rand(r_1,v(ja4[])))))).
+Using the function 3-tuple the attacker may obtain (ExpoVotingOptions[],CCRId2[],tild(deltaKeyAgent(kCCR1[],deltaId(id_Voter_1)),((Enc_c1(rand(r_1,v(ja1[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja1[]))),rand(r_1,v(ja1[])))),(Enc_c1(rand(r_1,v(ja2[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja2[]))),rand(r_1,v(ja2[])))),(Enc_c1(rand(r_1,v(ja3[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja3[]))),rand(r_1,v(ja3[])))),(Enc_c1(rand(r_1,v(ja4[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja4[]))),rand(r_1,v(ja4[]))))))).
+attacker((ExpoVotingOptions[],CCRId2[],tild(deltaKeyAgent(kCCR1[],deltaId(id_Voter_1)),((Enc_c1(rand(r_1,v(ja1[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja1[]))),rand(r_1,v(ja1[])))),(Enc_c1(rand(r_1,v(ja2[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja2[]))),rand(r_1,v(ja2[])))),(Enc_c1(rand(r_1,v(ja3[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja3[]))),rand(r_1,v(ja3[])))),(Enc_c1(rand(r_1,v(ja4[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja4[]))),rand(r_1,v(ja4[])))))))).
+
+6. The attacker has some term ctxtvIDExpo2_1.
+attacker(ctxtvIDExpo2_1).
+
+7. By 4, the attacker may know ExpoVotingOptions[].
+By 3, the attacker may know CCRId2[].
+By 6, the attacker may know ctxtvIDExpo2_1.
+Using the function 3-tuple the attacker may obtain (ExpoVotingOptions[],CCRId2[],ctxtvIDExpo2_1).
+attacker((ExpoVotingOptions[],CCRId2[],ctxtvIDExpo2_1)).
+
+8. The message id_Voter_1 that the attacker may have by 1 may be received at input {36}.
+The message (ExpoVotingOptions[],CCRId2[],ctxtvIDExpo2_1) that the attacker may have by 7 may be received at input {66}.
+So the message tild(deltaKeyAgent(kCCR1'[],deltaId(id_Voter_1)),(Enc_c1(rand2num(r'_1,id_Voter_1)),Enc_c2(pube(setupSecretKey[]),H1(tild(ske(deltaId(id_Voter_1)),bck(id_Voter_1))),rand2num(r'_1,id_Voter_1)))) may be sent to the attacker at output {69}.
+attacker(tild(deltaKeyAgent(kCCR1'[],deltaId(id_Voter_1)),(Enc_c1(rand2num(r'_1,id_Voter_1)),Enc_c2(pube(setupSecretKey[]),H1(tild(ske(deltaId(id_Voter_1)),bck(id_Voter_1))),rand2num(r'_1,id_Voter_1))))).
+
+9. The attacker initially knows ExpoBCK[].
+attacker(ExpoBCK[]).
+
+10. By 9, the attacker may know ExpoBCK[].
+By 3, the attacker may know CCRId2[].
+By 8, the attacker may know tild(deltaKeyAgent(kCCR1'[],deltaId(id_Voter_1)),(Enc_c1(rand2num(r'_1,id_Voter_1)),Enc_c2(pube(setupSecretKey[]),H1(tild(ske(deltaId(id_Voter_1)),bck(id_Voter_1))),rand2num(r'_1,id_Voter_1)))).
+Using the function 3-tuple the attacker may obtain (ExpoBCK[],CCRId2[],tild(deltaKeyAgent(kCCR1'[],deltaId(id_Voter_1)),(Enc_c1(rand2num(r'_1,id_Voter_1)),Enc_c2(pube(setupSecretKey[]),H1(tild(ske(deltaId(id_Voter_1)),bck(id_Voter_1))),rand2num(r'_1,id_Voter_1))))).
+attacker((ExpoBCK[],CCRId2[],tild(deltaKeyAgent(kCCR1'[],deltaId(id_Voter_1)),(Enc_c1(rand2num(r'_1,id_Voter_1)),Enc_c2(pube(setupSecretKey[]),H1(tild(ske(deltaId(id_Voter_1)),bck(id_Voter_1))),rand2num(r'_1,id_Voter_1)))))).
+
+11. The message id_Voter_1 that the attacker may have by 1 may be received at input {36}.
+The message (ExpoVotingOptions[],CCRId2[],tild(deltaKeyAgent(kCCR1[],deltaId(id_Voter_1)),((Enc_c1(rand(r_1,v(ja1[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja1[]))),rand(r_1,v(ja1[])))),(Enc_c1(rand(r_1,v(ja2[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja2[]))),rand(r_1,v(ja2[])))),(Enc_c1(rand(r_1,v(ja3[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja3[]))),rand(r_1,v(ja3[])))),(Enc_c1(rand(r_1,v(ja4[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja4[]))),rand(r_1,v(ja4[]))))))) that the attacker may have by 5 may be received at input {66}.
+The message (ExpoBCK[],CCRId2[],tild(deltaKeyAgent(kCCR1'[],deltaId(id_Voter_1)),(Enc_c1(rand2num(r'_1,id_Voter_1)),Enc_c2(pube(setupSecretKey[]),H1(tild(ske(deltaId(id_Voter_1)),bck(id_Voter_1))),rand2num(r'_1,id_Voter_1))))) that the attacker may have by 10 may be received at input {70}.
+So event SetupComponentCompleted(deltaId(id_Voter_1)) may be executed at {84}.
+end(SetupComponentCompleted(deltaId(id_Voter_1))).
+
+12. By 11, end(SetupComponentCompleted(deltaId(id_Voter_1))).
+The goal is reached, represented in the following fact:
+end(SetupComponentCompleted(deltaId(id_Voter_1))).
+
+
+Unified ctxtvIDExpo2_1 with tild(deltaKeyAgent(kCCR1[],deltaId(id_Voter_1)),((Enc_c1(rand(r[!1 = @sid],v(ja1[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja1[]))),rand(r[!1 = @sid],v(ja1[])))),(Enc_c1(rand(r[!1 = @sid],v(ja2[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja2[]))),rand(r[!1 = @sid],v(ja2[])))),(Enc_c1(rand(r[!1 = @sid],v(ja3[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja3[]))),rand(r[!1 = @sid],v(ja3[])))),(Enc_c1(rand(r[!1 = @sid],v(ja4[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(id_Voter_1)),v(ja4[]))),rand(r[!1 = @sid],v(ja4[]))))))
+Iterating unifyDerivation.
+Fixpoint reached: nothing more to unify.
+The clause after unifyDerivation is
+attacker(id_Voter_1) -> end(SetupComponentCompleted(deltaId(id_Voter_1)))
+This clause still contradicts the query.
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+out(c, (~M,~M_1)) with ~M = pube(ELSk1), ~M_1 = pube(ELSk2) at {1}
+
+out(c, ~M_2) with ~M_2 = mergepk(pube(ELSk1),pube(ELSk2)) at {3}
+
+out(c, ~M_3) with ~M_3 = pube(setupSecretKey) at {4}
+
+out(c, (~M_4,~M_5)) with ~M_4 = pube(kCCR1), ~M_5 = pube(kCCR2) at {5}
+
+out(c, ~M_6) with ~M_6 = ServData(mergepk(pube(ELSk1),pube(ELSk2))) at {6}
+
+out(c, ~M_7) with ~M_7 = pubs(ABsk) at {32} in copy a
+
+new r: bitstring creating r_1 at {33} in copy a
+
+new r': bitstring creating r'_1 at {34} in copy a
+
+new R2: bitstring creating R2_1 at {35} in copy a
+
+out(c, ~M_8) with ~M_8 = ske(deltaId(honest(idA))) at {25}
+
+out(AliceSCChannel, ~M_9) with ~M_9 = honest(idA) at {18}
+
+out(Ch1, (~M_10,~M_11,~M_12,~M_13,~M_14)) with ~M_10 = mAC1, ~M_11 = deltaId(honest(idA)), ~M_12 = deltaPassword(honest(idA)), ~M_13 = ja1, ~M_14 = ja2 at {19}
+
+out(c, ~M_15) with ~M_15 = deltaId(honest(idA)) at {11}
+
+in(UserChannel, a_1) at {36} in copy a
+
+out(SC_CCRChannel, (~M_16,~M_17)) with ~M_16 = VCIdTag, ~M_17 = deltaId(a_1) at {38} in copy a
+
+out(c, ~M_18) with ~M_18 = pube(ske(deltaId(a_1))) at {41} in copy a
+
+out(c, (~M_19,((~M_20,~M_21),(~M_22,~M_23),(~M_24,~M_25),(~M_26,~M_27)))) with ~M_19 = EncVotingOptions, ~M_20 = Enc_c1(rand(r_1,v(ja1))), ~M_21 = Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(a_1)),v(ja1))),rand(r_1,v(ja1))), ~M_22 = Enc_c1(rand(r_1,v(ja2))), ~M_23 = Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(a_1)),v(ja2))),rand(r_1,v(ja2))), ~M_24 = Enc_c1(rand(r_1,v(ja3))), ~M_25 = Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(a_1)),v(ja3))),rand(r_1,v(ja3))), ~M_26 = Enc_c1(rand(r_1,v(ja4))), ~M_27 = Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(a_1)),v(ja4))),rand(r_1,v(ja4))) at {61} in copy a
+
+out(c, (~M_28,(~M_29,~M_30))) with ~M_28 = EncBCK, ~M_29 = Enc_c1(rand2num(r'_1,a_1)), ~M_30 = Enc_c2(pube(setupSecretKey),H1(tild(ske(deltaId(a_1)),bck(a_1))),rand2num(r'_1,a_1)) at {62} in copy a
+
+out(c, ~M_31) with ~M_31 = sign(ABsk,(H1((deltaId(a_1),H1(pCC(ske(deltaId(a_1)),v(ja1))))),H1((deltaId(a_1),H1(pCC(ske(deltaId(a_1)),v(ja2))))),H1((deltaId(a_1),H1(pCC(ske(deltaId(a_1)),v(ja3))))),H1((deltaId(a_1),H1(pCC(ske(deltaId(a_1)),v(ja4))))))) at {63} in copy a
+
+out(c, ~M_32) with ~M_32 = tild(deltaKeyAgent(kCCR1,deltaId(a_1)),((Enc_c1(rand(r_1,v(ja1))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(a_1)),v(ja1))),rand(r_1,v(ja1)))),(Enc_c1(rand(r_1,v(ja2))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(a_1)),v(ja2))),rand(r_1,v(ja2)))),(Enc_c1(rand(r_1,v(ja3))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(a_1)),v(ja3))),rand(r_1,v(ja3)))),(Enc_c1(rand(r_1,v(ja4))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(a_1)),v(ja4))),rand(r_1,v(ja4)))))) at {65} in copy a
+
+in(c, (ExpoVotingOptions,CCRId2,~M_32)) with ~M_32 = tild(deltaKeyAgent(kCCR1,deltaId(a_1)),((Enc_c1(rand(r_1,v(ja1))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(a_1)),v(ja1))),rand(r_1,v(ja1)))),(Enc_c1(rand(r_1,v(ja2))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(a_1)),v(ja2))),rand(r_1,v(ja2)))),(Enc_c1(rand(r_1,v(ja3))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(a_1)),v(ja3))),rand(r_1,v(ja3)))),(Enc_c1(rand(r_1,v(ja4))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(a_1)),v(ja4))),rand(r_1,v(ja4)))))) at {66} in copy a
+
+out(c, ~M_33) with ~M_33 = tild(deltaKeyAgent(kCCR1',deltaId(a_1)),(Enc_c1(rand2num(r'_1,a_1)),Enc_c2(pube(setupSecretKey),H1(tild(ske(deltaId(a_1)),bck(a_1))),rand2num(r'_1,a_1)))) at {69} in copy a
+
+in(c, (ExpoBCK,CCRId2,~M_33)) with ~M_33 = tild(deltaKeyAgent(kCCR1',deltaId(a_1)),(Enc_c1(rand2num(r'_1,a_1)),Enc_c2(pube(setupSecretKey),H1(tild(ske(deltaId(a_1)),bck(a_1))),rand2num(r'_1,a_1)))) at {70} in copy a
+
+out(c, (~M_34,((~M_35,~M_36,~M_37,~M_38),~M_39))) with ~M_34 = KeyMapping, ~M_35 = H1(H1((deltaId(a_1),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(a_1)),H1(pCC(ske(deltaId(a_1)),v(ja1)))),tild(deltaKeyAgent(kCCR1,deltaId(a_1)),H1(pCC(ske(deltaId(a_1)),v(ja1)))))))), ~M_36 = H1(H1((deltaId(a_1),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(a_1)),H1(pCC(ske(deltaId(a_1)),v(ja2)))),tild(deltaKeyAgent(kCCR1,deltaId(a_1)),H1(pCC(ske(deltaId(a_1)),v(ja2)))))))), ~M_37 = H1(H1((deltaId(a_1),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(a_1)),H1(pCC(ske(deltaId(a_1)),v(ja3)))),tild(deltaKeyAgent(kCCR1,deltaId(a_1)),H1(pCC(ske(deltaId(a_1)),v(ja3)))))))), ~M_38 = H1(H1((deltaId(a_1),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(a_1)),H1(pCC(ske(deltaId(a_1)),v(ja4)))),tild(deltaKeyAgent(kCCR1,deltaId(a_1)),H1(pCC(ske(deltaId(a_1)),v(ja4)))))))), ~M_39 = H1(H1((deltaId(a_1),mergeExpo(tild(deltaKeyAgent(kCCR1',deltaId(a_1)),H1(tild(ske(deltaId(a_1)),bck(a_1)))),tild(deltaKeyAgent(kCCR1',deltaId(a_1)),H1(tild(ske(deltaId(a_1)),bck(a_1)))))))) at {82} in copy a
+
+out(c, (~M_40,((~M_41,~M_42,~M_43,~M_44),~M_45))) with ~M_40 = ElementMapping, ~M_41 = CCM_table(Enc_s(delta(H1((deltaId(a_1),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(a_1)),H1(pCC(ske(deltaId(a_1)),v(ja1)))),tild(deltaKeyAgent(kCCR1,deltaId(a_1)),H1(pCC(ske(deltaId(a_1)),v(ja1)))))))),CC(deltaId(a_1),v(ja1)))), ~M_42 = CCM_table(Enc_s(delta(H1((deltaId(a_1),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(a_1)),H1(pCC(ske(deltaId(a_1)),v(ja2)))),tild(deltaKeyAgent(kCCR1,deltaId(a_1)),H1(pCC(ske(deltaId(a_1)),v(ja2)))))))),CC(deltaId(a_1),v(ja2)))), ~M_43 = CCM_table(Enc_s(delta(H1((deltaId(a_1),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(a_1)),H1(pCC(ske(deltaId(a_1)),v(ja3)))),tild(deltaKeyAgent(kCCR1,deltaId(a_1)),H1(pCC(ske(deltaId(a_1)),v(ja3)))))))),CC(deltaId(a_1),v(ja3)))), ~M_44 = CCM_table(Enc_s(delta(H1((deltaId(a_1),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(a_1)),H1(pCC(ske(deltaId(a_1)),v(ja4)))),tild(deltaKeyAgent(kCCR1,deltaId(a_1)),H1(pCC(ske(deltaId(a_1)),v(ja4)))))))),CC(deltaId(a_1),v(ja4)))), ~M_45 = VCM_table(Enc_s(delta(H1((deltaId(a_1),mergeExpo(tild(deltaKeyAgent(kCCR1',deltaId(a_1)),H1(tild(ske(deltaId(a_1)),bck(a_1)))),tild(deltaKeyAgent(kCCR1',deltaId(a_1)),H1(tild(ske(deltaId(a_1)),bck(a_1)))))))),(VCC(deltaId(a_1)),VCC(deltaId(a_1))))) at {83} in copy a
+
+event SetupComponentCompleted(deltaId(a_1)) at {84} in copy a (goal)
+
+The event SetupComponentCompleted(deltaId(a_1)) is executed at {84} in copy a.
+A trace has been found.
+RESULT not event(SetupComponentCompleted(vcid_1)) is false.
+-- Query not event(HappyUser(AliceData(id_alice),ja1[],ja2[])) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 190 rules (88 with conclusion selected). Queue: 85 rules.
+400 rules inserted. Base: 335 rules (100 with conclusion selected). Queue: 97 rules.
+600 rules inserted. Base: 429 rules (102 with conclusion selected). Queue: 178 rules.
+800 rules inserted. Base: 544 rules (112 with conclusion selected). Queue: 272 rules.
+1000 rules inserted. Base: 552 rules (114 with conclusion selected). Queue: 203 rules.
+1200 rules inserted. Base: 618 rules (119 with conclusion selected). Queue: 138 rules.
+1400 rules inserted. Base: 652 rules (120 with conclusion selected). Queue: 101 rules.
+1600 rules inserted. Base: 680 rules (120 with conclusion selected). Queue: 88 rules.
+1800 rules inserted. Base: 703 rules (128 with conclusion selected). Queue: 81 rules.
+2000 rules inserted. Base: 673 rules (137 with conclusion selected). Queue: 81 rules.
+2200 rules inserted. Base: 744 rules (176 with conclusion selected). Queue: 66 rules.
+Starting query not event(HappyUser(AliceData(id_alice),ja1[],ja2[]))
+goal reachable: begin(InsertBBCCR(deltaId(honest(idA[])),((Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),pube(ske(deltaId(honest(idA[])))),ZKP(mergepk(pube(ELSk1[]),pube(ELSk2[])),pube(ske(deltaId(honest(idA[])))),(Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),R_1,ske(deltaId(honest(idA[]))))))) && attacker(R_1) -> end(HappyUser(AliceData(honest(idA[])),ja1[],ja2[]))
+
+Derivation:
+Abbreviations:
+r'_1 = r'[!1 = @sid]
+r_1 = r[!1 = @sid]
+r'_2 = r'[!1 = @sid_1]
+r_2 = r[!1 = @sid_1]
+
+1. The message honest(idA[]) may be sent to the attacker at output {18}.
+attacker(honest(idA[])).
+
+2. The message honest(idA[]) that the attacker may have by 1 may be received at input {36}.
+So the message tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),((Enc_c1(rand(r_2,v(ja1[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),rand(r_2,v(ja1[])))),(Enc_c1(rand(r_2,v(ja2[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))),rand(r_2,v(ja2[])))),(Enc_c1(rand(r_2,v(ja3[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[]))),rand(r_2,v(ja3[])))),(Enc_c1(rand(r_2,v(ja4[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))),rand(r_2,v(ja4[])))))) may be sent to the attacker at output {65}.
+attacker(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),((Enc_c1(rand(r_2,v(ja1[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),rand(r_2,v(ja1[])))),(Enc_c1(rand(r_2,v(ja2[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))),rand(r_2,v(ja2[])))),(Enc_c1(rand(r_2,v(ja3[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[]))),rand(r_2,v(ja3[])))),(Enc_c1(rand(r_2,v(ja4[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))),rand(r_2,v(ja4[]))))))).
+
+3. The attacker initially knows CCRId2[].
+attacker(CCRId2[]).
+
+4. The attacker initially knows ExpoVotingOptions[].
+attacker(ExpoVotingOptions[]).
+
+5. By 4, the attacker may know ExpoVotingOptions[].
+By 3, the attacker may know CCRId2[].
+By 2, the attacker may know tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),((Enc_c1(rand(r_2,v(ja1[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),rand(r_2,v(ja1[])))),(Enc_c1(rand(r_2,v(ja2[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))),rand(r_2,v(ja2[])))),(Enc_c1(rand(r_2,v(ja3[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[]))),rand(r_2,v(ja3[])))),(Enc_c1(rand(r_2,v(ja4[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))),rand(r_2,v(ja4[])))))).
+Using the function 3-tuple the attacker may obtain (ExpoVotingOptions[],CCRId2[],tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),((Enc_c1(rand(r_2,v(ja1[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),rand(r_2,v(ja1[])))),(Enc_c1(rand(r_2,v(ja2[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))),rand(r_2,v(ja2[])))),(Enc_c1(rand(r_2,v(ja3[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[]))),rand(r_2,v(ja3[])))),(Enc_c1(rand(r_2,v(ja4[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))),rand(r_2,v(ja4[]))))))).
+attacker((ExpoVotingOptions[],CCRId2[],tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),((Enc_c1(rand(r_2,v(ja1[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),rand(r_2,v(ja1[])))),(Enc_c1(rand(r_2,v(ja2[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))),rand(r_2,v(ja2[])))),(Enc_c1(rand(r_2,v(ja3[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[]))),rand(r_2,v(ja3[])))),(Enc_c1(rand(r_2,v(ja4[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))),rand(r_2,v(ja4[])))))))).
+
+6. The attacker has some term ctxtvIDExpo2_1.
+attacker(ctxtvIDExpo2_1).
+
+7. By 4, the attacker may know ExpoVotingOptions[].
+By 3, the attacker may know CCRId2[].
+By 6, the attacker may know ctxtvIDExpo2_1.
+Using the function 3-tuple the attacker may obtain (ExpoVotingOptions[],CCRId2[],ctxtvIDExpo2_1).
+attacker((ExpoVotingOptions[],CCRId2[],ctxtvIDExpo2_1)).
+
+8. The message honest(idA[]) that the attacker may have by 1 may be received at input {36}.
+The message (ExpoVotingOptions[],CCRId2[],ctxtvIDExpo2_1) that the attacker may have by 7 may be received at input {66}.
+So the message tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),(Enc_c1(rand2num(r'_2,honest(idA[]))),Enc_c2(pube(setupSecretKey[]),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))),rand2num(r'_2,honest(idA[]))))) may be sent to the attacker at output {69}.
+attacker(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),(Enc_c1(rand2num(r'_2,honest(idA[]))),Enc_c2(pube(setupSecretKey[]),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))),rand2num(r'_2,honest(idA[])))))).
+
+9. The attacker initially knows ExpoBCK[].
+attacker(ExpoBCK[]).
+
+10. By 9, the attacker may know ExpoBCK[].
+By 3, the attacker may know CCRId2[].
+By 8, the attacker may know tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),(Enc_c1(rand2num(r'_2,honest(idA[]))),Enc_c2(pube(setupSecretKey[]),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))),rand2num(r'_2,honest(idA[]))))).
+Using the function 3-tuple the attacker may obtain (ExpoBCK[],CCRId2[],tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),(Enc_c1(rand2num(r'_2,honest(idA[]))),Enc_c2(pube(setupSecretKey[]),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))),rand2num(r'_2,honest(idA[])))))).
+attacker((ExpoBCK[],CCRId2[],tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),(Enc_c1(rand2num(r'_2,honest(idA[]))),Enc_c2(pube(setupSecretKey[]),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))),rand2num(r'_2,honest(idA[]))))))).
+
+11. The message honest(idA[]) that the attacker may have by 1 may be received at input {36}.
+The message (ExpoVotingOptions[],CCRId2[],tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),((Enc_c1(rand(r_2,v(ja1[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),rand(r_2,v(ja1[])))),(Enc_c1(rand(r_2,v(ja2[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))),rand(r_2,v(ja2[])))),(Enc_c1(rand(r_2,v(ja3[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[]))),rand(r_2,v(ja3[])))),(Enc_c1(rand(r_2,v(ja4[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))),rand(r_2,v(ja4[]))))))) that the attacker may have by 5 may be received at input {66}.
+The message (ExpoBCK[],CCRId2[],tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),(Enc_c1(rand2num(r'_2,honest(idA[]))),Enc_c2(pube(setupSecretKey[]),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))),rand2num(r'_2,honest(idA[])))))) that the attacker may have by 10 may be received at input {70}.
+So the message (ElementMapping[],((CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),CC(deltaId(honest(idA[])),v(ja1[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),CC(deltaId(honest(idA[])),v(ja2[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))))))),CC(deltaId(honest(idA[])),v(ja3[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))))))),CC(deltaId(honest(idA[])),v(ja4[]))))),VCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))))),(VCC(deltaId(honest(idA[]))),VCC(deltaId(honest(idA[])))))))) may be sent to the attacker at output {83}.
+attacker((ElementMapping[],((CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),CC(deltaId(honest(idA[])),v(ja1[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),CC(deltaId(honest(idA[])),v(ja2[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))))))),CC(deltaId(honest(idA[])),v(ja3[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))))))),CC(deltaId(honest(idA[])),v(ja4[]))))),VCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))))),(VCC(deltaId(honest(idA[]))),VCC(deltaId(honest(idA[]))))))))).
+
+12. By 11, the attacker may know (ElementMapping[],((CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),CC(deltaId(honest(idA[])),v(ja1[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),CC(deltaId(honest(idA[])),v(ja2[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))))))),CC(deltaId(honest(idA[])),v(ja3[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))))))),CC(deltaId(honest(idA[])),v(ja4[]))))),VCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))))),(VCC(deltaId(honest(idA[]))),VCC(deltaId(honest(idA[])))))))).
+Using the function 2-proj-2-tuple the attacker may obtain ((CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),CC(deltaId(honest(idA[])),v(ja1[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),CC(deltaId(honest(idA[])),v(ja2[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))))))),CC(deltaId(honest(idA[])),v(ja3[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))))))),CC(deltaId(honest(idA[])),v(ja4[]))))),VCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))))),(VCC(deltaId(honest(idA[]))),VCC(deltaId(honest(idA[]))))))).
+attacker(((CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),CC(deltaId(honest(idA[])),v(ja1[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),CC(deltaId(honest(idA[])),v(ja2[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))))))),CC(deltaId(honest(idA[])),v(ja3[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))))))),CC(deltaId(honest(idA[])),v(ja4[]))))),VCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))))),(VCC(deltaId(honest(idA[]))),VCC(deltaId(honest(idA[])))))))).
+
+13. By 12, the attacker may know ((CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),CC(deltaId(honest(idA[])),v(ja1[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),CC(deltaId(honest(idA[])),v(ja2[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))))))),CC(deltaId(honest(idA[])),v(ja3[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))))))),CC(deltaId(honest(idA[])),v(ja4[]))))),VCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))))),(VCC(deltaId(honest(idA[]))),VCC(deltaId(honest(idA[]))))))).
+Using the function 1-proj-2-tuple the attacker may obtain (CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),CC(deltaId(honest(idA[])),v(ja1[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),CC(deltaId(honest(idA[])),v(ja2[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))))))),CC(deltaId(honest(idA[])),v(ja3[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))))))),CC(deltaId(honest(idA[])),v(ja4[]))))).
+attacker((CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),CC(deltaId(honest(idA[])),v(ja1[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),CC(deltaId(honest(idA[])),v(ja2[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))))))),CC(deltaId(honest(idA[])),v(ja3[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))))))),CC(deltaId(honest(idA[])),v(ja4[])))))).
+
+14. By 13, the attacker may know (CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),CC(deltaId(honest(idA[])),v(ja1[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),CC(deltaId(honest(idA[])),v(ja2[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))))))),CC(deltaId(honest(idA[])),v(ja3[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))))))),CC(deltaId(honest(idA[])),v(ja4[]))))).
+Using the function 1-proj-4-tuple the attacker may obtain CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),CC(deltaId(honest(idA[])),v(ja1[])))).
+attacker(CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),CC(deltaId(honest(idA[])),v(ja1[]))))).
+
+15. The message honest(idA[]) that the attacker may have by 1 may be received at input {36}.
+So the message tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),((Enc_c1(rand(r_1,v(ja1[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),rand(r_1,v(ja1[])))),(Enc_c1(rand(r_1,v(ja2[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))),rand(r_1,v(ja2[])))),(Enc_c1(rand(r_1,v(ja3[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[]))),rand(r_1,v(ja3[])))),(Enc_c1(rand(r_1,v(ja4[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))),rand(r_1,v(ja4[])))))) may be sent to the attacker at output {65}.
+attacker(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),((Enc_c1(rand(r_1,v(ja1[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),rand(r_1,v(ja1[])))),(Enc_c1(rand(r_1,v(ja2[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))),rand(r_1,v(ja2[])))),(Enc_c1(rand(r_1,v(ja3[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[]))),rand(r_1,v(ja3[])))),(Enc_c1(rand(r_1,v(ja4[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))),rand(r_1,v(ja4[]))))))).
+
+16. By 4, the attacker may know ExpoVotingOptions[].
+By 3, the attacker may know CCRId2[].
+By 15, the attacker may know tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),((Enc_c1(rand(r_1,v(ja1[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),rand(r_1,v(ja1[])))),(Enc_c1(rand(r_1,v(ja2[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))),rand(r_1,v(ja2[])))),(Enc_c1(rand(r_1,v(ja3[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[]))),rand(r_1,v(ja3[])))),(Enc_c1(rand(r_1,v(ja4[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))),rand(r_1,v(ja4[])))))).
+Using the function 3-tuple the attacker may obtain (ExpoVotingOptions[],CCRId2[],tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),((Enc_c1(rand(r_1,v(ja1[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),rand(r_1,v(ja1[])))),(Enc_c1(rand(r_1,v(ja2[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))),rand(r_1,v(ja2[])))),(Enc_c1(rand(r_1,v(ja3[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[]))),rand(r_1,v(ja3[])))),(Enc_c1(rand(r_1,v(ja4[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))),rand(r_1,v(ja4[]))))))).
+attacker((ExpoVotingOptions[],CCRId2[],tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),((Enc_c1(rand(r_1,v(ja1[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),rand(r_1,v(ja1[])))),(Enc_c1(rand(r_1,v(ja2[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))),rand(r_1,v(ja2[])))),(Enc_c1(rand(r_1,v(ja3[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[]))),rand(r_1,v(ja3[])))),(Enc_c1(rand(r_1,v(ja4[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))),rand(r_1,v(ja4[])))))))).
+
+17. The attacker has some term ctxtvIDExpo2_2.
+attacker(ctxtvIDExpo2_2).
+
+18. By 4, the attacker may know ExpoVotingOptions[].
+By 3, the attacker may know CCRId2[].
+By 17, the attacker may know ctxtvIDExpo2_2.
+Using the function 3-tuple the attacker may obtain (ExpoVotingOptions[],CCRId2[],ctxtvIDExpo2_2).
+attacker((ExpoVotingOptions[],CCRId2[],ctxtvIDExpo2_2)).
+
+19. The message honest(idA[]) that the attacker may have by 1 may be received at input {36}.
+The message (ExpoVotingOptions[],CCRId2[],ctxtvIDExpo2_2) that the attacker may have by 18 may be received at input {66}.
+So the message tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),(Enc_c1(rand2num(r'_1,honest(idA[]))),Enc_c2(pube(setupSecretKey[]),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))),rand2num(r'_1,honest(idA[]))))) may be sent to the attacker at output {69}.
+attacker(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),(Enc_c1(rand2num(r'_1,honest(idA[]))),Enc_c2(pube(setupSecretKey[]),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))),rand2num(r'_1,honest(idA[])))))).
+
+20. By 9, the attacker may know ExpoBCK[].
+By 3, the attacker may know CCRId2[].
+By 19, the attacker may know tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),(Enc_c1(rand2num(r'_1,honest(idA[]))),Enc_c2(pube(setupSecretKey[]),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))),rand2num(r'_1,honest(idA[]))))).
+Using the function 3-tuple the attacker may obtain (ExpoBCK[],CCRId2[],tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),(Enc_c1(rand2num(r'_1,honest(idA[]))),Enc_c2(pube(setupSecretKey[]),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))),rand2num(r'_1,honest(idA[])))))).
+attacker((ExpoBCK[],CCRId2[],tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),(Enc_c1(rand2num(r'_1,honest(idA[]))),Enc_c2(pube(setupSecretKey[]),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))),rand2num(r'_1,honest(idA[]))))))).
+
+21. The message honest(idA[]) that the attacker may have by 1 may be received at input {36}.
+The message (ExpoVotingOptions[],CCRId2[],tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),((Enc_c1(rand(r_1,v(ja1[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),rand(r_1,v(ja1[])))),(Enc_c1(rand(r_1,v(ja2[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))),rand(r_1,v(ja2[])))),(Enc_c1(rand(r_1,v(ja3[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[]))),rand(r_1,v(ja3[])))),(Enc_c1(rand(r_1,v(ja4[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))),rand(r_1,v(ja4[]))))))) that the attacker may have by 16 may be received at input {66}.
+The message (ExpoBCK[],CCRId2[],tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),(Enc_c1(rand2num(r'_1,honest(idA[]))),Enc_c2(pube(setupSecretKey[]),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))),rand2num(r'_1,honest(idA[])))))) that the attacker may have by 20 may be received at input {70}.
+So the message (KeyMapping[],((H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))))))) may be sent to the attacker at output {82}.
+attacker((KeyMapping[],((H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))))))))))).
+
+22. By 21, the attacker may know (KeyMapping[],((H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))))))).
+Using the function 2-proj-2-tuple the attacker may obtain ((H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))))))))).
+attacker(((H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))))))).
+
+23. By 22, the attacker may know ((H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))))))))).
+Using the function 1-proj-2-tuple the attacker may obtain (H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))))))))).
+attacker((H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))))))))).
+
+24. By 23, the attacker may know (H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))))))))).
+Using the function 1-proj-4-tuple the attacker may obtain H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))).
+attacker(H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))))))))).
+
+25. By 24, the attacker may know H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))).
+By 14, the attacker may know CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),CC(deltaId(honest(idA[])),v(ja1[])))).
+Using the function readCC the attacker may obtain Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),CC(deltaId(honest(idA[])),v(ja1[]))).
+attacker(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),CC(deltaId(honest(idA[])),v(ja1[])))).
+
+26. The message deltaId(honest(idA[])) may be sent to the attacker at output {11}.
+attacker(deltaId(honest(idA[]))).
+
+27. The attacker initially knows VCIdTag[].
+attacker(VCIdTag[]).
+
+28. By 27, the attacker may know VCIdTag[].
+By 26, the attacker may know deltaId(honest(idA[])).
+Using the function 2-tuple the attacker may obtain (VCIdTag[],deltaId(honest(idA[]))).
+attacker((VCIdTag[],deltaId(honest(idA[])))).
+
+29. The message honest(idA[]) that the attacker may have by 1 may be received at input {36}.
+So the message sign(ABsk[],(H1((deltaId(honest(idA[])),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))))),H1((deltaId(honest(idA[])),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))))),H1((deltaId(honest(idA[])),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[]))))),H1((deltaId(honest(idA[])),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))))))) may be sent to the attacker at output {63}.
+attacker(sign(ABsk[],(H1((deltaId(honest(idA[])),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))))),H1((deltaId(honest(idA[])),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))))),H1((deltaId(honest(idA[])),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[]))))),H1((deltaId(honest(idA[])),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))))))).
+
+30. The message ske(deltaId(honest(idA[]))) may be sent to the attacker at output {25}.
+attacker(ske(deltaId(honest(idA[])))).
+
+31. We assume as hypothesis that
+attacker(R_1).
+
+32. The attacker initially knows ja1[].
+attacker(ja1[]).
+
+33. By 32, the attacker may know ja1[].
+Using the function v the attacker may obtain v(ja1[]).
+attacker(v(ja1[])).
+
+34. By 30, the attacker may know ske(deltaId(honest(idA[]))).
+By 33, the attacker may know v(ja1[]).
+Using the function pCC the attacker may obtain pCC(ske(deltaId(honest(idA[]))),v(ja1[])).
+attacker(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))).
+
+35. The attacker initially knows ja2[].
+attacker(ja2[]).
+
+36. By 35, the attacker may know ja2[].
+Using the function v the attacker may obtain v(ja2[]).
+attacker(v(ja2[])).
+
+37. By 30, the attacker may know ske(deltaId(honest(idA[]))).
+By 36, the attacker may know v(ja2[]).
+Using the function pCC the attacker may obtain pCC(ske(deltaId(honest(idA[]))),v(ja2[])).
+attacker(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))).
+
+38. By 37, the attacker may know pCC(ske(deltaId(honest(idA[]))),v(ja2[])).
+By 34, the attacker may know pCC(ske(deltaId(honest(idA[]))),v(ja1[])).
+Using the function 2-tuple the attacker may obtain (pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))).
+attacker((pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[])))).
+
+39. By 36, the attacker may know v(ja2[]).
+By 33, the attacker may know v(ja1[]).
+Using the function 2-tuple the attacker may obtain (v(ja2[]),v(ja1[])).
+attacker((v(ja2[]),v(ja1[]))).
+
+40. The attacker initially knows ELSk2[].
+attacker(ELSk2[]).
+
+41. By 40, the attacker may know ELSk2[].
+Using the function pube the attacker may obtain pube(ELSk2[]).
+attacker(pube(ELSk2[])).
+
+42. The attacker initially knows ELSk1[].
+attacker(ELSk1[]).
+
+43. By 42, the attacker may know ELSk1[].
+Using the function pube the attacker may obtain pube(ELSk1[]).
+attacker(pube(ELSk1[])).
+
+44. By 43, the attacker may know pube(ELSk1[]).
+By 41, the attacker may know pube(ELSk2[]).
+Using the function mergepk the attacker may obtain mergepk(pube(ELSk1[]),pube(ELSk2[])).
+attacker(mergepk(pube(ELSk1[]),pube(ELSk2[]))).
+
+45. By 44, the attacker may know mergepk(pube(ELSk1[]),pube(ELSk2[])).
+By 39, the attacker may know (v(ja2[]),v(ja1[])).
+By 31, the attacker may know R_1.
+Using the function Enc_c2 the attacker may obtain Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1).
+attacker(Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)).
+
+46. By 31, the attacker may know R_1.
+Using the function Enc_c1 the attacker may obtain Enc_c1(R_1).
+attacker(Enc_c1(R_1)).
+
+47. By 46, the attacker may know Enc_c1(R_1).
+By 45, the attacker may know Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1).
+Using the function 2-tuple the attacker may obtain (Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)).
+attacker((Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1))).
+
+48. The message honest(idA[]) that the attacker may have by 1 may be received at input {36}.
+So the message pube(ske(deltaId(honest(idA[])))) may be sent to the attacker at output {41}.
+attacker(pube(ske(deltaId(honest(idA[]))))).
+
+49. By 44, the attacker may know mergepk(pube(ELSk1[]),pube(ELSk2[])).
+By 48, the attacker may know pube(ske(deltaId(honest(idA[])))).
+By 47, the attacker may know (Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)).
+By 38, the attacker may know (pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))).
+By 31, the attacker may know R_1.
+By 30, the attacker may know ske(deltaId(honest(idA[]))).
+Using the function ZKP the attacker may obtain ZKP(mergepk(pube(ELSk1[]),pube(ELSk2[])),pube(ske(deltaId(honest(idA[])))),(Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),R_1,ske(deltaId(honest(idA[])))).
+attacker(ZKP(mergepk(pube(ELSk1[]),pube(ELSk2[])),pube(ske(deltaId(honest(idA[])))),(Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),R_1,ske(deltaId(honest(idA[]))))).
+
+50. By 47, the attacker may know (Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)).
+By 38, the attacker may know (pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))).
+By 48, the attacker may know pube(ske(deltaId(honest(idA[])))).
+By 49, the attacker may know ZKP(mergepk(pube(ELSk1[]),pube(ELSk2[])),pube(ske(deltaId(honest(idA[])))),(Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),R_1,ske(deltaId(honest(idA[])))).
+Using the function 4-tuple the attacker may obtain ((Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),pube(ske(deltaId(honest(idA[])))),ZKP(mergepk(pube(ELSk1[]),pube(ELSk2[])),pube(ske(deltaId(honest(idA[])))),(Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),R_1,ske(deltaId(honest(idA[]))))).
+attacker(((Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),pube(ske(deltaId(honest(idA[])))),ZKP(mergepk(pube(ELSk1[]),pube(ELSk2[])),pube(ske(deltaId(honest(idA[])))),(Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),R_1,ske(deltaId(honest(idA[])))))).
+
+51. The message (VCIdTag[],deltaId(honest(idA[]))) that the attacker may have by 28 may be received at input {91}.
+The message sign(ABsk[],(H1((deltaId(honest(idA[])),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))))),H1((deltaId(honest(idA[])),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))))),H1((deltaId(honest(idA[])),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[]))))),H1((deltaId(honest(idA[])),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))))))) that the attacker may have by 29 may be received at input {97}.
+The message ((Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),pube(ske(deltaId(honest(idA[])))),ZKP(mergepk(pube(ELSk1[]),pube(ELSk2[])),pube(ske(deltaId(honest(idA[])))),(Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),R_1,ske(deltaId(honest(idA[]))))) that the attacker may have by 50 may be received at input {99}.
+The event InsertBBCCR(deltaId(honest(idA[])),((Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),pube(ske(deltaId(honest(idA[])))),ZKP(mergepk(pube(ELSk1[]),pube(ELSk2[])),pube(ske(deltaId(honest(idA[])))),(Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),R_1,ske(deltaId(honest(idA[])))))) may be executed at {114}.
+We have ja1[] ≠ ja2[].
+So the message (E2ExpoTag[],CCRId1[],(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))) may be sent to the attacker at output {115}.
+attacker((E2ExpoTag[],CCRId1[],(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))))))).
+
+52. By 51, the attacker may know (E2ExpoTag[],CCRId1[],(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))).
+Using the function 3-proj-3-tuple the attacker may obtain (tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))))).
+attacker((tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))).
+
+53. By 52, the attacker may know (tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))))).
+Using the function 2-proj-2-tuple the attacker may obtain tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))).
+attacker(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))))).
+
+54. By 53, the attacker may know tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))).
+By 53, the attacker may know tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))).
+Using the function mergeExpo the attacker may obtain mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))))).
+attacker(mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))).
+
+55. By 26, the attacker may know deltaId(honest(idA[])).
+By 54, the attacker may know mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))))).
+Using the function 2-tuple the attacker may obtain (deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))).
+attacker((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))))))).
+
+56. By 55, the attacker may know (deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))).
+Using the function H1 the attacker may obtain H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))))))).
+attacker(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))).
+
+57. By 56, the attacker may know H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))))))).
+Using the function delta the attacker may obtain delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))).
+attacker(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))))))))).
+
+58. By 57, the attacker may know delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))).
+By 25, the attacker may know Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),CC(deltaId(honest(idA[])),v(ja1[]))).
+Using the function Dec_s the attacker may obtain CC(deltaId(honest(idA[])),v(ja1[])).
+attacker(CC(deltaId(honest(idA[])),v(ja1[]))).
+
+59. By 13, the attacker may know (CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),CC(deltaId(honest(idA[])),v(ja1[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),CC(deltaId(honest(idA[])),v(ja2[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))))))),CC(deltaId(honest(idA[])),v(ja3[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))))))),CC(deltaId(honest(idA[])),v(ja4[]))))).
+Using the function 2-proj-4-tuple the attacker may obtain CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),CC(deltaId(honest(idA[])),v(ja2[])))).
+attacker(CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),CC(deltaId(honest(idA[])),v(ja2[]))))).
+
+60. By 23, the attacker may know (H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))))))))).
+Using the function 2-proj-4-tuple the attacker may obtain H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))).
+attacker(H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))))))))).
+
+61. By 60, the attacker may know H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))).
+By 59, the attacker may know CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),CC(deltaId(honest(idA[])),v(ja2[])))).
+Using the function readCC the attacker may obtain Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),CC(deltaId(honest(idA[])),v(ja2[]))).
+attacker(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),CC(deltaId(honest(idA[])),v(ja2[])))).
+
+62. By 52, the attacker may know (tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))))).
+Using the function 1-proj-2-tuple the attacker may obtain tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))).
+attacker(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))))).
+
+63. By 62, the attacker may know tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))).
+By 62, the attacker may know tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))).
+Using the function mergeExpo the attacker may obtain mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))))).
+attacker(mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))).
+
+64. By 26, the attacker may know deltaId(honest(idA[])).
+By 63, the attacker may know mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))))).
+Using the function 2-tuple the attacker may obtain (deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))).
+attacker((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))))))).
+
+65. By 64, the attacker may know (deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))).
+Using the function H1 the attacker may obtain H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))))))).
+attacker(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))).
+
+66. By 65, the attacker may know H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))))))).
+Using the function delta the attacker may obtain delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))).
+attacker(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))))))))).
+
+67. By 66, the attacker may know delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))).
+By 61, the attacker may know Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),CC(deltaId(honest(idA[])),v(ja2[]))).
+Using the function Dec_s the attacker may obtain CC(deltaId(honest(idA[])),v(ja2[])).
+attacker(CC(deltaId(honest(idA[])),v(ja2[]))).
+
+68. By 67, the attacker may know CC(deltaId(honest(idA[])),v(ja2[])).
+By 58, the attacker may know CC(deltaId(honest(idA[])),v(ja1[])).
+Using the function 2-tuple the attacker may obtain (CC(deltaId(honest(idA[])),v(ja2[])),CC(deltaId(honest(idA[])),v(ja1[]))).
+attacker((CC(deltaId(honest(idA[])),v(ja2[])),CC(deltaId(honest(idA[])),v(ja1[])))).
+
+69. The attacker initially knows mCA1[].
+attacker(mCA1[]).
+
+70. By 69, the attacker may know mCA1[].
+By 68, the attacker may know (CC(deltaId(honest(idA[])),v(ja2[])),CC(deltaId(honest(idA[])),v(ja1[]))).
+Using the function 2-tuple the attacker may obtain (mCA1[],(CC(deltaId(honest(idA[])),v(ja2[])),CC(deltaId(honest(idA[])),v(ja1[])))).
+attacker((mCA1[],(CC(deltaId(honest(idA[])),v(ja2[])),CC(deltaId(honest(idA[])),v(ja1[]))))).
+
+71. By 12, the attacker may know ((CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),CC(deltaId(honest(idA[])),v(ja1[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),CC(deltaId(honest(idA[])),v(ja2[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))))))),CC(deltaId(honest(idA[])),v(ja3[])))),CCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))))))),CC(deltaId(honest(idA[])),v(ja4[]))))),VCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))))),(VCC(deltaId(honest(idA[]))),VCC(deltaId(honest(idA[]))))))).
+Using the function 2-proj-2-tuple the attacker may obtain VCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))))),(VCC(deltaId(honest(idA[]))),VCC(deltaId(honest(idA[])))))).
+attacker(VCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))))),(VCC(deltaId(honest(idA[]))),VCC(deltaId(honest(idA[]))))))).
+
+72. By 22, the attacker may know ((H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[])))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[])))),tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))))))))),H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))))))))).
+Using the function 2-proj-2-tuple the attacker may obtain H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))))).
+attacker(H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))))))))).
+
+73. By 72, the attacker may know H1(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))))).
+By 71, the attacker may know VCM_table(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))))),(VCC(deltaId(honest(idA[]))),VCC(deltaId(honest(idA[])))))).
+Using the function readVCC the attacker may obtain Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))))),(VCC(deltaId(honest(idA[]))),VCC(deltaId(honest(idA[]))))).
+attacker(Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))))),(VCC(deltaId(honest(idA[]))),VCC(deltaId(honest(idA[])))))).
+
+74. The message (mCA1[],(CC(deltaId(honest(idA[])),v(ja2[])),CC(deltaId(honest(idA[])),v(ja1[])))) that the attacker may have by 70 may be received at input {20}.
+So the message (mAC2[],bck(honest(idA[]))) may be sent to the attacker at output {22}.
+attacker((mAC2[],bck(honest(idA[])))).
+
+75. By 74, the attacker may know (mAC2[],bck(honest(idA[]))).
+Using the function 2-proj-2-tuple the attacker may obtain bck(honest(idA[])).
+attacker(bck(honest(idA[]))).
+
+76. By 30, the attacker may know ske(deltaId(honest(idA[]))).
+By 75, the attacker may know bck(honest(idA[])).
+Using the function tild the attacker may obtain tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))).
+attacker(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))).
+
+77. The attacker initially knows CMTag[].
+attacker(CMTag[]).
+
+78. By 77, the attacker may know CMTag[].
+By 76, the attacker may know tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))).
+Using the function 2-tuple the attacker may obtain (CMTag[],tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))).
+attacker((CMTag[],tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))).
+
+79. The message (VCIdTag[],deltaId(honest(idA[]))) that the attacker may have by 28 may be received at input {91}.
+The message sign(ABsk[],(H1((deltaId(honest(idA[])),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))))),H1((deltaId(honest(idA[])),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))))),H1((deltaId(honest(idA[])),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[]))))),H1((deltaId(honest(idA[])),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))))))) that the attacker may have by 29 may be received at input {97}.
+The message ((Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),pube(ske(deltaId(honest(idA[])))),ZKP(mergepk(pube(ELSk1[]),pube(ELSk2[])),pube(ske(deltaId(honest(idA[])))),(Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),R_1,ske(deltaId(honest(idA[]))))) that the attacker may have by 50 may be received at input {99}.
+The event InsertBBCCR(deltaId(honest(idA[])),((Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),pube(ske(deltaId(honest(idA[])))),ZKP(mergepk(pube(ELSk1[]),pube(ELSk2[])),pube(ske(deltaId(honest(idA[])))),(Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),R_1,ske(deltaId(honest(idA[])))))) may be executed at {114}.
+The message (CMTag[],tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))) that the attacker may have by 78 may be received at input {116}.
+We have ja1[] ≠ ja2[].
+So the message tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))) may be sent to the attacker at output {118}.
+attacker(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))))).
+
+80. By 79, the attacker may know tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))).
+By 79, the attacker may know tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))).
+Using the function mergeExpo the attacker may obtain mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))))).
+attacker(mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))).
+
+81. By 26, the attacker may know deltaId(honest(idA[])).
+By 80, the attacker may know mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))))).
+Using the function 2-tuple the attacker may obtain (deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))).
+attacker((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))))))).
+
+82. By 81, the attacker may know (deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))).
+Using the function H1 the attacker may obtain H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))))))).
+attacker(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))))).
+
+83. By 82, the attacker may know H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))))))).
+Using the function delta the attacker may obtain delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))))).
+attacker(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[])))))))))).
+
+84. By 83, the attacker may know delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))))).
+By 73, the attacker may know Enc_s(delta(H1((deltaId(honest(idA[])),mergeExpo(tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))),tild(deltaKeyAgent(kCCR1'[],deltaId(honest(idA[]))),H1(tild(ske(deltaId(honest(idA[]))),bck(honest(idA[]))))))))),(VCC(deltaId(honest(idA[]))),VCC(deltaId(honest(idA[]))))).
+Using the function Dec_s the attacker may obtain (VCC(deltaId(honest(idA[]))),VCC(deltaId(honest(idA[])))).
+attacker((VCC(deltaId(honest(idA[]))),VCC(deltaId(honest(idA[]))))).
+
+85. By 84, the attacker may know (VCC(deltaId(honest(idA[]))),VCC(deltaId(honest(idA[])))).
+Using the function 1-proj-2-tuple the attacker may obtain VCC(deltaId(honest(idA[]))).
+attacker(VCC(deltaId(honest(idA[])))).
+
+86. The attacker initially knows mCA2[].
+attacker(mCA2[]).
+
+87. By 86, the attacker may know mCA2[].
+By 85, the attacker may know VCC(deltaId(honest(idA[]))).
+Using the function 2-tuple the attacker may obtain (mCA2[],VCC(deltaId(honest(idA[])))).
+attacker((mCA2[],VCC(deltaId(honest(idA[]))))).
+
+88. The message (mCA1[],(CC(deltaId(honest(idA[])),v(ja2[])),CC(deltaId(honest(idA[])),v(ja1[])))) that the attacker may have by 70 may be received at input {20}.
+The message (mCA2[],VCC(deltaId(honest(idA[])))) that the attacker may have by 87 may be received at input {23}.
+So event HappyUser(AliceData(honest(idA[])),ja1[],ja2[]) may be executed at {24}.
+end(HappyUser(AliceData(honest(idA[])),ja1[],ja2[])).
+
+89. By 88, end(HappyUser(AliceData(honest(idA[])),ja1[],ja2[])).
+The goal is reached, represented in the following fact:
+end(HappyUser(AliceData(honest(idA[])),ja1[],ja2[])).
+
+
+Unified ctxtvIDExpo2_2 with tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),((Enc_c1(rand(r[!1 = @sid],v(ja1[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),rand(r[!1 = @sid],v(ja1[])))),(Enc_c1(rand(r[!1 = @sid],v(ja2[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))),rand(r[!1 = @sid],v(ja2[])))),(Enc_c1(rand(r[!1 = @sid],v(ja3[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[]))),rand(r[!1 = @sid],v(ja3[])))),(Enc_c1(rand(r[!1 = @sid],v(ja4[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))),rand(r[!1 = @sid],v(ja4[]))))))
+Unified ctxtvIDExpo2_1 with tild(deltaKeyAgent(kCCR1[],deltaId(honest(idA[]))),((Enc_c1(rand(r[!1 = @sid_1],v(ja1[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),rand(r[!1 = @sid_1],v(ja1[])))),(Enc_c1(rand(r[!1 = @sid_1],v(ja2[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja2[]))),rand(r[!1 = @sid_1],v(ja2[])))),(Enc_c1(rand(r[!1 = @sid_1],v(ja3[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja3[]))),rand(r[!1 = @sid_1],v(ja3[])))),(Enc_c1(rand(r[!1 = @sid_1],v(ja4[]))),Enc_c2(pube(setupSecretKey[]),H1(pCC(ske(deltaId(honest(idA[]))),v(ja4[]))),rand(r[!1 = @sid_1],v(ja4[]))))))
+Iterating unifyDerivation.
+Fixpoint reached: nothing more to unify.
+The clause after unifyDerivation is
+attacker(R_1) && begin(InsertBBCCR(deltaId(honest(idA[])),((Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),pube(ske(deltaId(honest(idA[])))),ZKP(mergepk(pube(ELSk1[]),pube(ELSk2[])),pube(ske(deltaId(honest(idA[])))),(Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),R_1,ske(deltaId(honest(idA[]))))))) -> end(HappyUser(AliceData(honest(idA[])),ja1[],ja2[]))
+This clause still contradicts the query.
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+out(c, (~M,~M_1)) with ~M = pube(ELSk1), ~M_1 = pube(ELSk2) at {1}
+
+out(c, ~M_2) with ~M_2 = mergepk(pube(ELSk1),pube(ELSk2)) at {3}
+
+out(c, ~M_3) with ~M_3 = pube(setupSecretKey) at {4}
+
+out(c, (~M_4,~M_5)) with ~M_4 = pube(kCCR1), ~M_5 = pube(kCCR2) at {5}
+
+out(c, ~M_6) with ~M_6 = ServData(mergepk(pube(ELSk1),pube(ELSk2))) at {6}
+
+out(c, ~M_7) with ~M_7 = pubs(ABsk) at {32} in copy a
+
+new r: bitstring creating r_1 at {33} in copy a
+
+new r': bitstring creating r'_1 at {34} in copy a
+
+new R2: bitstring creating R2_1 at {35} in copy a
+
+out(c, ~M_8) with ~M_8 = pubs(ABsk) at {32} in copy a_1
+
+new r: bitstring creating r_2 at {33} in copy a_1
+
+new r': bitstring creating r'_2 at {34} in copy a_1
+
+new R2: bitstring creating R2_2 at {35} in copy a_1
+
+out(c, ~M_9) with ~M_9 = pubs(ABsk) at {32} in copy a_2
+
+new r: bitstring creating r_3 at {33} in copy a_2
+
+new r': bitstring creating r'_3 at {34} in copy a_2
+
+new R2: bitstring creating R2_3 at {35} in copy a_2
+
+out(c, ~M_10) with ~M_10 = pubs(ABsk) at {32} in copy a_3
+
+new r: bitstring creating r_4 at {33} in copy a_3
+
+new r': bitstring creating r'_4 at {34} in copy a_3
+
+new R2: bitstring creating R2_4 at {35} in copy a_3
+
+out(c, ~M_11) with ~M_11 = ske(deltaId(honest(idA))) at {25}
+
+out(AliceSCChannel, ~M_12) with ~M_12 = honest(idA) at {18}
+
+out(Ch1, (~M_13,~M_14,~M_15,~M_16,~M_17)) with ~M_13 = mAC1, ~M_14 = deltaId(honest(idA)), ~M_15 = deltaPassword(honest(idA)), ~M_16 = ja1, ~M_17 = ja2 at {19}
+
+out(c, ~M_18) with ~M_18 = deltaId(honest(idA)) at {11}
+
+in(UserChannel, ~M_12) with ~M_12 = honest(idA) at {36} in copy a_3
+
+out(SC_CCRChannel, (~M_19,~M_20)) with ~M_19 = VCIdTag, ~M_20 = deltaId(honest(idA)) at {38} in copy a_3
+
+out(c, ~M_21) with ~M_21 = pube(ske(deltaId(honest(idA)))) at {41} in copy a_3
+
+out(c, (~M_22,((~M_23,~M_24),(~M_25,~M_26),(~M_27,~M_28),(~M_29,~M_30)))) with ~M_22 = EncVotingOptions, ~M_23 = Enc_c1(rand(r_4,v(ja1))), ~M_24 = Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja1))),rand(r_4,v(ja1))), ~M_25 = Enc_c1(rand(r_4,v(ja2))), ~M_26 = Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja2))),rand(r_4,v(ja2))), ~M_27 = Enc_c1(rand(r_4,v(ja3))), ~M_28 = Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja3))),rand(r_4,v(ja3))), ~M_29 = Enc_c1(rand(r_4,v(ja4))), ~M_30 = Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja4))),rand(r_4,v(ja4))) at {61} in copy a_3
+
+out(c, (~M_31,(~M_32,~M_33))) with ~M_31 = EncBCK, ~M_32 = Enc_c1(rand2num(r'_4,honest(idA))), ~M_33 = Enc_c2(pube(setupSecretKey),H1(tild(ske(deltaId(honest(idA))),bck(honest(idA)))),rand2num(r'_4,honest(idA))) at {62} in copy a_3
+
+out(c, ~M_34) with ~M_34 = sign(ABsk,(H1((deltaId(honest(idA)),H1(pCC(ske(deltaId(honest(idA))),v(ja1))))),H1((deltaId(honest(idA)),H1(pCC(ske(deltaId(honest(idA))),v(ja2))))),H1((deltaId(honest(idA)),H1(pCC(ske(deltaId(honest(idA))),v(ja3))))),H1((deltaId(honest(idA)),H1(pCC(ske(deltaId(honest(idA))),v(ja4))))))) at {63} in copy a_3
+
+out(c, ~M_35) with ~M_35 = tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),((Enc_c1(rand(r_4,v(ja1))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja1))),rand(r_4,v(ja1)))),(Enc_c1(rand(r_4,v(ja2))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja2))),rand(r_4,v(ja2)))),(Enc_c1(rand(r_4,v(ja3))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja3))),rand(r_4,v(ja3)))),(Enc_c1(rand(r_4,v(ja4))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja4))),rand(r_4,v(ja4)))))) at {65} in copy a_3
+
+in(UserChannel, ~M_12) with ~M_12 = honest(idA) at {36} in copy a_2
+
+out(SC_CCRChannel, (~M_36,~M_37)) with ~M_36 = VCIdTag, ~M_37 = deltaId(honest(idA)) at {38} in copy a_2
+
+out(c, ~M_38) with ~M_38 = pube(ske(deltaId(honest(idA)))) at {41} in copy a_2
+
+out(c, (~M_39,((~M_40,~M_41),(~M_42,~M_43),(~M_44,~M_45),(~M_46,~M_47)))) with ~M_39 = EncVotingOptions, ~M_40 = Enc_c1(rand(r_3,v(ja1))), ~M_41 = Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja1))),rand(r_3,v(ja1))), ~M_42 = Enc_c1(rand(r_3,v(ja2))), ~M_43 = Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja2))),rand(r_3,v(ja2))), ~M_44 = Enc_c1(rand(r_3,v(ja3))), ~M_45 = Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja3))),rand(r_3,v(ja3))), ~M_46 = Enc_c1(rand(r_3,v(ja4))), ~M_47 = Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja4))),rand(r_3,v(ja4))) at {61} in copy a_2
+
+out(c, (~M_48,(~M_49,~M_50))) with ~M_48 = EncBCK, ~M_49 = Enc_c1(rand2num(r'_3,honest(idA))), ~M_50 = Enc_c2(pube(setupSecretKey),H1(tild(ske(deltaId(honest(idA))),bck(honest(idA)))),rand2num(r'_3,honest(idA))) at {62} in copy a_2
+
+out(c, ~M_51) with ~M_51 = sign(ABsk,(H1((deltaId(honest(idA)),H1(pCC(ske(deltaId(honest(idA))),v(ja1))))),H1((deltaId(honest(idA)),H1(pCC(ske(deltaId(honest(idA))),v(ja2))))),H1((deltaId(honest(idA)),H1(pCC(ske(deltaId(honest(idA))),v(ja3))))),H1((deltaId(honest(idA)),H1(pCC(ske(deltaId(honest(idA))),v(ja4))))))) at {63} in copy a_2
+
+out(c, ~M_52) with ~M_52 = tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),((Enc_c1(rand(r_3,v(ja1))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja1))),rand(r_3,v(ja1)))),(Enc_c1(rand(r_3,v(ja2))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja2))),rand(r_3,v(ja2)))),(Enc_c1(rand(r_3,v(ja3))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja3))),rand(r_3,v(ja3)))),(Enc_c1(rand(r_3,v(ja4))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja4))),rand(r_3,v(ja4)))))) at {65} in copy a_2
+
+in(UserChannel, ~M_12) with ~M_12 = honest(idA) at {36} in copy a_1
+
+out(SC_CCRChannel, (~M_53,~M_54)) with ~M_53 = VCIdTag, ~M_54 = deltaId(honest(idA)) at {38} in copy a_1
+
+out(c, ~M_55) with ~M_55 = pube(ske(deltaId(honest(idA)))) at {41} in copy a_1
+
+out(c, (~M_56,((~M_57,~M_58),(~M_59,~M_60),(~M_61,~M_62),(~M_63,~M_64)))) with ~M_56 = EncVotingOptions, ~M_57 = Enc_c1(rand(r_2,v(ja1))), ~M_58 = Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja1))),rand(r_2,v(ja1))), ~M_59 = Enc_c1(rand(r_2,v(ja2))), ~M_60 = Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja2))),rand(r_2,v(ja2))), ~M_61 = Enc_c1(rand(r_2,v(ja3))), ~M_62 = Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja3))),rand(r_2,v(ja3))), ~M_63 = Enc_c1(rand(r_2,v(ja4))), ~M_64 = Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja4))),rand(r_2,v(ja4))) at {61} in copy a_1
+
+out(c, (~M_65,(~M_66,~M_67))) with ~M_65 = EncBCK, ~M_66 = Enc_c1(rand2num(r'_2,honest(idA))), ~M_67 = Enc_c2(pube(setupSecretKey),H1(tild(ske(deltaId(honest(idA))),bck(honest(idA)))),rand2num(r'_2,honest(idA))) at {62} in copy a_1
+
+out(c, ~M_68) with ~M_68 = sign(ABsk,(H1((deltaId(honest(idA)),H1(pCC(ske(deltaId(honest(idA))),v(ja1))))),H1((deltaId(honest(idA)),H1(pCC(ske(deltaId(honest(idA))),v(ja2))))),H1((deltaId(honest(idA)),H1(pCC(ske(deltaId(honest(idA))),v(ja3))))),H1((deltaId(honest(idA)),H1(pCC(ske(deltaId(honest(idA))),v(ja4))))))) at {63} in copy a_1
+
+out(c, ~M_69) with ~M_69 = tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),((Enc_c1(rand(r_2,v(ja1))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja1))),rand(r_2,v(ja1)))),(Enc_c1(rand(r_2,v(ja2))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja2))),rand(r_2,v(ja2)))),(Enc_c1(rand(r_2,v(ja3))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja3))),rand(r_2,v(ja3)))),(Enc_c1(rand(r_2,v(ja4))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja4))),rand(r_2,v(ja4)))))) at {65} in copy a_1
+
+in(c, (ExpoVotingOptions,CCRId2,~M_69)) with ~M_69 = tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),((Enc_c1(rand(r_2,v(ja1))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja1))),rand(r_2,v(ja1)))),(Enc_c1(rand(r_2,v(ja2))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja2))),rand(r_2,v(ja2)))),(Enc_c1(rand(r_2,v(ja3))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja3))),rand(r_2,v(ja3)))),(Enc_c1(rand(r_2,v(ja4))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja4))),rand(r_2,v(ja4)))))) at {66} in copy a_1
+
+out(c, ~M_70) with ~M_70 = tild(deltaKeyAgent(kCCR1',deltaId(honest(idA))),(Enc_c1(rand2num(r'_2,honest(idA))),Enc_c2(pube(setupSecretKey),H1(tild(ske(deltaId(honest(idA))),bck(honest(idA)))),rand2num(r'_2,honest(idA))))) at {69} in copy a_1
+
+in(c, (ExpoBCK,CCRId2,~M_70)) with ~M_70 = tild(deltaKeyAgent(kCCR1',deltaId(honest(idA))),(Enc_c1(rand2num(r'_2,honest(idA))),Enc_c2(pube(setupSecretKey),H1(tild(ske(deltaId(honest(idA))),bck(honest(idA)))),rand2num(r'_2,honest(idA))))) at {70} in copy a_1
+
+out(c, (~M_71,((~M_72,~M_73,~M_74,~M_75),~M_76))) with ~M_71 = KeyMapping, ~M_72 = H1(H1((deltaId(honest(idA)),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja1)))),tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja1)))))))), ~M_73 = H1(H1((deltaId(honest(idA)),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja2)))),tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja2)))))))), ~M_74 = H1(H1((deltaId(honest(idA)),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja3)))),tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja3)))))))), ~M_75 = H1(H1((deltaId(honest(idA)),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja4)))),tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja4)))))))), ~M_76 = H1(H1((deltaId(honest(idA)),mergeExpo(tild(deltaKeyAgent(kCCR1',deltaId(honest(idA))),H1(tild(ske(deltaId(honest(idA))),bck(honest(idA))))),tild(deltaKeyAgent(kCCR1',deltaId(honest(idA))),H1(tild(ske(deltaId(honest(idA))),bck(honest(idA))))))))) at {82} in copy a_1
+
+out(c, (~M_77,((~M_78,~M_79,~M_80,~M_81),~M_82))) with ~M_77 = ElementMapping, ~M_78 = CCM_table(Enc_s(delta(H1((deltaId(honest(idA)),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja1)))),tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja1)))))))),CC(deltaId(honest(idA)),v(ja1)))), ~M_79 = CCM_table(Enc_s(delta(H1((deltaId(honest(idA)),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja2)))),tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja2)))))))),CC(deltaId(honest(idA)),v(ja2)))), ~M_80 = CCM_table(Enc_s(delta(H1((deltaId(honest(idA)),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja3)))),tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja3)))))))),CC(deltaId(honest(idA)),v(ja3)))), ~M_81 = CCM_table(Enc_s(delta(H1((deltaId(honest(idA)),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja4)))),tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja4)))))))),CC(deltaId(honest(idA)),v(ja4)))), ~M_82 = VCM_table(Enc_s(delta(H1((deltaId(honest(idA)),mergeExpo(tild(deltaKeyAgent(kCCR1',deltaId(honest(idA))),H1(tild(ske(deltaId(honest(idA))),bck(honest(idA))))),tild(deltaKeyAgent(kCCR1',deltaId(honest(idA))),H1(tild(ske(deltaId(honest(idA))),bck(honest(idA))))))))),(VCC(deltaId(honest(idA))),VCC(deltaId(honest(idA)))))) at {83} in copy a_1
+
+event SetupComponentCompleted(deltaId(honest(idA))) at {84} in copy a_1
+
+in(UserChannel, ~M_12) with ~M_12 = honest(idA) at {36} in copy a
+
+out(SC_CCRChannel, (~M_83,~M_84)) with ~M_83 = VCIdTag, ~M_84 = deltaId(honest(idA)) at {38} in copy a
+
+out(c, ~M_85) with ~M_85 = pube(ske(deltaId(honest(idA)))) at {41} in copy a
+
+out(c, (~M_86,((~M_87,~M_88),(~M_89,~M_90),(~M_91,~M_92),(~M_93,~M_94)))) with ~M_86 = EncVotingOptions, ~M_87 = Enc_c1(rand(r_1,v(ja1))), ~M_88 = Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja1))),rand(r_1,v(ja1))), ~M_89 = Enc_c1(rand(r_1,v(ja2))), ~M_90 = Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja2))),rand(r_1,v(ja2))), ~M_91 = Enc_c1(rand(r_1,v(ja3))), ~M_92 = Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja3))),rand(r_1,v(ja3))), ~M_93 = Enc_c1(rand(r_1,v(ja4))), ~M_94 = Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja4))),rand(r_1,v(ja4))) at {61} in copy a
+
+out(c, (~M_95,(~M_96,~M_97))) with ~M_95 = EncBCK, ~M_96 = Enc_c1(rand2num(r'_1,honest(idA))), ~M_97 = Enc_c2(pube(setupSecretKey),H1(tild(ske(deltaId(honest(idA))),bck(honest(idA)))),rand2num(r'_1,honest(idA))) at {62} in copy a
+
+out(c, ~M_98) with ~M_98 = sign(ABsk,(H1((deltaId(honest(idA)),H1(pCC(ske(deltaId(honest(idA))),v(ja1))))),H1((deltaId(honest(idA)),H1(pCC(ske(deltaId(honest(idA))),v(ja2))))),H1((deltaId(honest(idA)),H1(pCC(ske(deltaId(honest(idA))),v(ja3))))),H1((deltaId(honest(idA)),H1(pCC(ske(deltaId(honest(idA))),v(ja4))))))) at {63} in copy a
+
+out(c, ~M_99) with ~M_99 = tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),((Enc_c1(rand(r_1,v(ja1))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja1))),rand(r_1,v(ja1)))),(Enc_c1(rand(r_1,v(ja2))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja2))),rand(r_1,v(ja2)))),(Enc_c1(rand(r_1,v(ja3))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja3))),rand(r_1,v(ja3)))),(Enc_c1(rand(r_1,v(ja4))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja4))),rand(r_1,v(ja4)))))) at {65} in copy a
+
+in(c, (ExpoVotingOptions,CCRId2,~M_99)) with ~M_99 = tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),((Enc_c1(rand(r_1,v(ja1))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja1))),rand(r_1,v(ja1)))),(Enc_c1(rand(r_1,v(ja2))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja2))),rand(r_1,v(ja2)))),(Enc_c1(rand(r_1,v(ja3))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja3))),rand(r_1,v(ja3)))),(Enc_c1(rand(r_1,v(ja4))),Enc_c2(pube(setupSecretKey),H1(pCC(ske(deltaId(honest(idA))),v(ja4))),rand(r_1,v(ja4)))))) at {66} in copy a
+
+out(c, ~M_100) with ~M_100 = tild(deltaKeyAgent(kCCR1',deltaId(honest(idA))),(Enc_c1(rand2num(r'_1,honest(idA))),Enc_c2(pube(setupSecretKey),H1(tild(ske(deltaId(honest(idA))),bck(honest(idA)))),rand2num(r'_1,honest(idA))))) at {69} in copy a
+
+in(c, (ExpoBCK,CCRId2,~M_100)) with ~M_100 = tild(deltaKeyAgent(kCCR1',deltaId(honest(idA))),(Enc_c1(rand2num(r'_1,honest(idA))),Enc_c2(pube(setupSecretKey),H1(tild(ske(deltaId(honest(idA))),bck(honest(idA)))),rand2num(r'_1,honest(idA))))) at {70} in copy a
+
+out(c, (~M_101,((~M_102,~M_103,~M_104,~M_105),~M_106))) with ~M_101 = KeyMapping, ~M_102 = H1(H1((deltaId(honest(idA)),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja1)))),tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja1)))))))), ~M_103 = H1(H1((deltaId(honest(idA)),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja2)))),tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja2)))))))), ~M_104 = H1(H1((deltaId(honest(idA)),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja3)))),tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja3)))))))), ~M_105 = H1(H1((deltaId(honest(idA)),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja4)))),tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja4)))))))), ~M_106 = H1(H1((deltaId(honest(idA)),mergeExpo(tild(deltaKeyAgent(kCCR1',deltaId(honest(idA))),H1(tild(ske(deltaId(honest(idA))),bck(honest(idA))))),tild(deltaKeyAgent(kCCR1',deltaId(honest(idA))),H1(tild(ske(deltaId(honest(idA))),bck(honest(idA))))))))) at {82} in copy a
+
+out(c, (~M_107,((~M_108,~M_109,~M_110,~M_111),~M_112))) with ~M_107 = ElementMapping, ~M_108 = CCM_table(Enc_s(delta(H1((deltaId(honest(idA)),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja1)))),tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja1)))))))),CC(deltaId(honest(idA)),v(ja1)))), ~M_109 = CCM_table(Enc_s(delta(H1((deltaId(honest(idA)),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja2)))),tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja2)))))))),CC(deltaId(honest(idA)),v(ja2)))), ~M_110 = CCM_table(Enc_s(delta(H1((deltaId(honest(idA)),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja3)))),tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja3)))))))),CC(deltaId(honest(idA)),v(ja3)))), ~M_111 = CCM_table(Enc_s(delta(H1((deltaId(honest(idA)),mergeExpo(tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja4)))),tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja4)))))))),CC(deltaId(honest(idA)),v(ja4)))), ~M_112 = VCM_table(Enc_s(delta(H1((deltaId(honest(idA)),mergeExpo(tild(deltaKeyAgent(kCCR1',deltaId(honest(idA))),H1(tild(ske(deltaId(honest(idA))),bck(honest(idA))))),tild(deltaKeyAgent(kCCR1',deltaId(honest(idA))),H1(tild(ske(deltaId(honest(idA))),bck(honest(idA))))))))),(VCC(deltaId(honest(idA))),VCC(deltaId(honest(idA)))))) at {83} in copy a
+
+event SetupComponentCompleted(deltaId(honest(idA))) at {84} in copy a
+
+in(SC_CCRChannel, (VCIdTag,~M_14)) with ~M_14 = deltaId(honest(idA)) at {91} in copy a_4
+
+out(c, ~M_113) with ~M_113 = pube(deltaKeyAgent(kCCR1,deltaId(honest(idA)))) at {93} in copy a_4
+
+out(c, ~M_114) with ~M_114 = pube(deltaKeyAgent(kCCR1',deltaId(honest(idA)))) at {95} in copy a_4
+
+in(c, ~M_34) with ~M_34 = sign(ABsk,(H1((deltaId(honest(idA)),H1(pCC(ske(deltaId(honest(idA))),v(ja1))))),H1((deltaId(honest(idA)),H1(pCC(ske(deltaId(honest(idA))),v(ja2))))),H1((deltaId(honest(idA)),H1(pCC(ske(deltaId(honest(idA))),v(ja3))))),H1((deltaId(honest(idA)),H1(pCC(ske(deltaId(honest(idA))),v(ja4))))))) at {97} in copy a_4
+
+in(c, ((Enc_c1(a_5),Enc_c2(mergepk(pube(ELSk1),pube(ELSk2)),(v(ja2),v(ja1)),a_5)),(pCC(~M_11,v(ja2)),pCC(~M_11,v(ja1))),~M_21,ZKP(mergepk(pube(ELSk1),pube(ELSk2)),~M_21,(Enc_c1(a_5),Enc_c2(mergepk(pube(ELSk1),pube(ELSk2)),(v(ja2),v(ja1)),a_5)),(pCC(~M_11,v(ja2)),pCC(~M_11,v(ja1))),a_5,~M_11))) with pCC(~M_11,v(ja2)) = pCC(ske(deltaId(honest(idA))),v(ja2)), pCC(~M_11,v(ja1)) = pCC(ske(deltaId(honest(idA))),v(ja1)), ~M_21 = pube(ske(deltaId(honest(idA)))), ZKP(mergepk(pube(ELSk1),pube(ELSk2)),~M_21,(Enc_c1(a_5),Enc_c2(mergepk(pube(ELSk1),pube(ELSk2)),(v(ja2),v(ja1)),a_5)),(pCC(~M_11,v(ja2)),pCC(~M_11,v(ja1))),a_5,~M_11) = ZKP(mergepk(pube(ELSk1),pube(ELSk2)),pube(ske(deltaId(honest(idA)))),(Enc_c1(a_5),Enc_c2(mergepk(pube(ELSk1),pube(ELSk2)),(v(ja2),v(ja1)),a_5)),(pCC(ske(deltaId(honest(idA))),v(ja2)),pCC(ske(deltaId(honest(idA))),v(ja1))),a_5,ske(deltaId(honest(idA)))) at {99} in copy a_4
+
+event InsertBBCCR(deltaId(honest(idA)),((Enc_c1(a_5),Enc_c2(mergepk(pube(ELSk1),pube(ELSk2)),(v(ja2),v(ja1)),a_5)),(pCC(ske(deltaId(honest(idA))),v(ja2)),pCC(ske(deltaId(honest(idA))),v(ja1))),pube(ske(deltaId(honest(idA)))),ZKP(mergepk(pube(ELSk1),pube(ELSk2)),pube(ske(deltaId(honest(idA)))),(Enc_c1(a_5),Enc_c2(mergepk(pube(ELSk1),pube(ELSk2)),(v(ja2),v(ja1)),a_5)),(pCC(ske(deltaId(honest(idA))),v(ja2)),pCC(ske(deltaId(honest(idA))),v(ja1))),a_5,ske(deltaId(honest(idA)))))) at {114} in copy a_4
+
+out(c, (~M_115,~M_116,(~M_117,~M_118))) with ~M_115 = E2ExpoTag, ~M_116 = CCRId1, ~M_117 = tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja2)))), ~M_118 = tild(deltaKeyAgent(kCCR1,deltaId(honest(idA))),H1(pCC(ske(deltaId(honest(idA))),v(ja1)))) at {115} in copy a_4
+
+in(Ch1, (mCA1,(Dec_s(delta(H1((~M_14,mergeExpo(~M_117,~M_117)))),readCC(~M_73,~M_79)),Dec_s(delta(H1((~M_14,mergeExpo(~M_118,~M_118)))),readCC(~M_72,~M_78))))) with Dec_s(delta(H1((~M_14,mergeExpo(~M_117,~M_117)))),readCC(~M_73,~M_79)) = CC(deltaId(honest(idA)),v(ja2)), Dec_s(delta(H1((~M_14,mergeExpo(~M_118,~M_118)))),readCC(~M_72,~M_78)) = CC(deltaId(honest(idA)),v(ja1)) at {20}
+
+out(Ch1, (~M_119,~M_120)) with ~M_119 = mAC2, ~M_120 = bck(honest(idA)) at {22}
+
+in(c, (CMTag,tild(~M_11,~M_120))) with tild(~M_11,~M_120) = tild(ske(deltaId(honest(idA))),bck(honest(idA))) at {116} in copy a_4
+
+event BallotConfirmationProcessed(deltaId(honest(idA)),((Enc_c1(a_5),Enc_c2(mergepk(pube(ELSk1),pube(ELSk2)),(v(ja2),v(ja1)),a_5)),(pCC(ske(deltaId(honest(idA))),v(ja2)),pCC(ske(deltaId(honest(idA))),v(ja1))),pube(ske(deltaId(honest(idA)))),ZKP(mergepk(pube(ELSk1),pube(ELSk2)),pube(ske(deltaId(honest(idA)))),(Enc_c1(a_5),Enc_c2(mergepk(pube(ELSk1),pube(ELSk2)),(v(ja2),v(ja1)),a_5)),(pCC(ske(deltaId(honest(idA))),v(ja2)),pCC(ske(deltaId(honest(idA))),v(ja1))),a_5,ske(deltaId(honest(idA)))))) at {117} in copy a_4
+
+out(c, ~M_121) with ~M_121 = tild(deltaKeyAgent(kCCR1',deltaId(honest(idA))),H1(tild(ske(deltaId(honest(idA))),bck(honest(idA))))) at {118} in copy a_4
+
+in(Ch1, (mCA2,1-proj-2-tuple(Dec_s(delta(H1((~M_14,mergeExpo(~M_121,~M_121)))),readVCC(~M_76,~M_82))))) with 1-proj-2-tuple(Dec_s(delta(H1((~M_14,mergeExpo(~M_121,~M_121)))),readVCC(~M_76,~M_82))) = VCC(deltaId(honest(idA))) at {23}
+
+event HappyUser(AliceData(honest(idA)),ja1,ja2) at {24} (goal)
+
+The event HappyUser(AliceData(honest(idA)),ja1,ja2) is executed at {24}.
+A trace has been found.
+RESULT not event(HappyUser(AliceData(id_alice),ja1[],ja2[])) is false.
+-- Query event(HappyUser(AliceData(honest(Id)),J1_2,J2_2)) ==> VCid_1 = deltaId(honest(Id)) && event(InsertBBCCR(VCid_1,((Enc_c1(R1),Enc_c2(ELpk_2,(v(j1),v(j2)),R1)),E21,pube(ske(VCid_1)),P1))) && event(BallotConfirmationProcessed(VCid_1,((Enc_c1(R1),Enc_c2(ELpk_2,(v(j1),v(j2)),R1)),E21,pube(ske(VCid_1)),P1))) && ((j1 = J1_2 && j2 = J2_2) || (j1 = J2_2 && j2 = J1_2)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 190 rules (88 with conclusion selected). Queue: 85 rules.
+400 rules inserted. Base: 335 rules (100 with conclusion selected). Queue: 97 rules.
+600 rules inserted. Base: 429 rules (102 with conclusion selected). Queue: 178 rules.
+800 rules inserted. Base: 544 rules (112 with conclusion selected). Queue: 272 rules.
+1000 rules inserted. Base: 552 rules (114 with conclusion selected). Queue: 203 rules.
+1200 rules inserted. Base: 618 rules (119 with conclusion selected). Queue: 138 rules.
+1400 rules inserted. Base: 652 rules (120 with conclusion selected). Queue: 101 rules.
+1600 rules inserted. Base: 680 rules (120 with conclusion selected). Queue: 88 rules.
+1800 rules inserted. Base: 703 rules (128 with conclusion selected). Queue: 81 rules.
+2000 rules inserted. Base: 673 rules (137 with conclusion selected). Queue: 81 rules.
+2200 rules inserted. Base: 744 rules (176 with conclusion selected). Queue: 66 rules.
+Starting query event(HappyUser(AliceData(honest(Id)),J1_2,J2_2)) ==> VCid_1 = deltaId(honest(Id)) && event(InsertBBCCR(VCid_1,((Enc_c1(R1),Enc_c2(ELpk_2,(v(j1),v(j2)),R1)),E21,pube(ske(VCid_1)),P1))) && event(BallotConfirmationProcessed(VCid_1,((Enc_c1(R1),Enc_c2(ELpk_2,(v(j1),v(j2)),R1)),E21,pube(ske(VCid_1)),P1))) && ((j1 = J1_2 && j2 = J2_2) || (j1 = J2_2 && j2 = J1_2))
+goal reachable: begin(BallotConfirmationProcessed(deltaId(honest(idA[])),((Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),pube(ske(deltaId(honest(idA[])))),ZKP(mergepk(pube(ELSk1[]),pube(ELSk2[])),pube(ske(deltaId(honest(idA[])))),(Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),R_1,ske(deltaId(honest(idA[]))))))) && begin(InsertBBCCR(deltaId(honest(idA[])),((Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),pube(ske(deltaId(honest(idA[])))),ZKP(mergepk(pube(ELSk1[]),pube(ELSk2[])),pube(ske(deltaId(honest(idA[])))),(Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja2[]),v(ja1[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja2[])),pCC(ske(deltaId(honest(idA[]))),v(ja1[]))),R_1,ske(deltaId(honest(idA[]))))))) && attacker(R_1) -> end(HappyUser(AliceData(honest(idA[])),ja1[],ja2[]))
+goal reachable: begin(BallotConfirmationProcessed(deltaId(honest(idA[])),((Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja1[]),v(ja2[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja1[])),pCC(ske(deltaId(honest(idA[]))),v(ja2[]))),pube(ske(deltaId(honest(idA[])))),ZKP(mergepk(pube(ELSk1[]),pube(ELSk2[])),pube(ske(deltaId(honest(idA[])))),(Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja1[]),v(ja2[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja1[])),pCC(ske(deltaId(honest(idA[]))),v(ja2[]))),R_1,ske(deltaId(honest(idA[]))))))) && begin(InsertBBCCR(deltaId(honest(idA[])),((Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja1[]),v(ja2[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja1[])),pCC(ske(deltaId(honest(idA[]))),v(ja2[]))),pube(ske(deltaId(honest(idA[])))),ZKP(mergepk(pube(ELSk1[]),pube(ELSk2[])),pube(ske(deltaId(honest(idA[])))),(Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),(v(ja1[]),v(ja2[])),R_1)),(pCC(ske(deltaId(honest(idA[]))),v(ja1[])),pCC(ske(deltaId(honest(idA[]))),v(ja2[]))),R_1,ske(deltaId(honest(idA[]))))))) && attacker(R_1) -> end(HappyUser(AliceData(honest(idA[])),ja1[],ja2[]))
+RESULT event(HappyUser(AliceData(honest(Id)),J1_2,J2_2)) ==> VCid_1 = deltaId(honest(Id)) && event(InsertBBCCR(VCid_1,((Enc_c1(R1),Enc_c2(ELpk_2,(v(j1),v(j2)),R1)),E21,pube(ske(VCid_1)),P1))) && event(BallotConfirmationProcessed(VCid_1,((Enc_c1(R1),Enc_c2(ELpk_2,(v(j1),v(j2)),R1)),E21,pube(ske(VCid_1)),P1))) && ((j1 = J1_2 && j2 = J2_2) || (j1 = J2_2 && j2 = J1_2)) is true.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query(ies):
+ - Query not event(SetupComponentCompleted(vcid_1)) is false.
+ - Query not event(HappyUser(AliceData(id_alice),ja1[],ja2[])) is false.
+ - Query event(HappyUser(AliceData(honest(Id)),J1_2,J2_2)) ==> VCid_1 = deltaId(honest(Id)) && event(InsertBBCCR(VCid_1,((Enc_c1(R1),Enc_c2(ELpk_2,(v(j1),v(j2)),R1)),E21,pube(ske(VCid_1)),P1))) && event(BallotConfirmationProcessed(VCid_1,((Enc_c1(R1),Enc_c2(ELpk_2,(v(j1),v(j2)),R1)),E21,pube(ske(VCid_1)),P1))) && ((j1 = J1_2 && j2 = J2_2) || (j1 = J2_2 && j2 = J1_2)) is true.
+Associated restriction(s):
+ - Restriction event(InsertBBCCR(vcid_1,B1)) && event(InsertBBCCR(vcid_1,B2)) ==> B1 = B2 in process 1.
+
+--------------------------------------------------------------
+

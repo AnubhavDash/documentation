@@ -1,5 +1,26 @@
 # Changelog
 
+## Release 0.8.3.0 (2021-09-01)
+
+### Added (7)
+
+- [Symbolic proofs](Symbolic-models)
+- [ModSec & CRS Tuning process](Operations/ModSecurity-CRS-Tuning-Concept.md)
+- [Verifier specification](https://gitlab.com/swisspost-evoting/verifier)
+- [SDM Hardening guidlines](Operations/Recommendation_Safety_Measures_SDM.md)
+- [ABOUT](ABOUT.md)
+- [Auditability report](Reports/Evoting-Auditability-August-2021.pdf)
+- [E-voting sourcecode](https://gitlab.com/swisspost-evoting/e-voting/e-voting)
+
+### Fixed (4)
+
+- fixed smaller typos and errors
+- improved project structure and wording
+- improved README
+- improved markdown compliance according to markdownlint
+
+---
+
 ## Release 0.8.2.0 (2021-07-19)
 
 ### Added (4 Changes)

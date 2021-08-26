@@ -1,16 +1,10 @@
-# Overview
-
-## What is the content of this document?
-
-An overview of the systems and documents involved in the e-voting project.
-
-# Electoral Model
+# [Electoral Model](ElectoralModel.md)
 
 ## What is the content of this document?
 
 A quickstart and overview of the electoral model supported.
 
-# Software development process for the Swiss Post voting system
+# [Software development process for the Swiss Post voting system](Software%20development%20process%20of%20the%20Swiss%20Post%20voting%20system.md)
 
 ## What is the content of this document?
 
