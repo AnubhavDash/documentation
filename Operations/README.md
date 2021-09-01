@@ -10,7 +10,7 @@ The infrastructure whitepaper describes the e-voting infrastructure with all imp
 
 This document describes the procedure for tuning the reverse proxies.
 
-# [Recommendation saftey measures](Recommendation_Safety_Measures_SDM.md)
+# [Recommendation safety measures](Recommendation_Safety_Measures_SDM.md)
 
 ## What is the content of this document?
 

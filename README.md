@@ -2,37 +2,43 @@
 
 >**General information**
 >
->As part of the [**e-voting community programme**](https://evoting-community.post.ch/en), Swiss Post is disclosing its new e-voting system.
+>As part of the [**e-voting community programme**](https://evoting-community.post.ch/en), Swiss Post is disclosing the beta-version of its future e-voting system.
 >
->Get an overview [**about**](ABOUT.md) Swiss Post's new e-voting system disclosure and all the related projects.
->Before you contribute please read [**how to submit**](REPORTING.md) and acknowledge our [**code of conduct**](CONTRIBUTING.md).  
+>Get an overview [**about**](ABOUT.md) Swiss Post's e-voting system disclosure and all the related projects. Before you contribute please read [**how to submit**](REPORTING.md) and acknowledge our [**code of conduct**](CONTRIBUTING.md).  
 >
->Note: A [**Bug Bounty programme**](https://yeswehack.com), with attractive rewards, is in place.
+>Note: A continuous public [**bug bounty programme**](https://yeswehack.com/programs/swiss-post-evoting) with attractive rewards, is in place.
   
 This project contains all the relevant documents needed to understand how the source code works and performs certain operations.
 
 Swiss Post's e-voting system draws on the [VEleS (Federal Chancellery Ordinance on Electronic Voting)](https://www.bk.admin.ch/bk/en/home/politische-rechte/e-voting/versuchsbedingungen.html) and is based on the following components.
-The various components are published in several GitLab projects, [please read the About](ABOUT.md) to get an overview.
+The various components are published in several GitLab projects, [please read the about](ABOUT.md) to get an overview.
 
-![Overview](.gitlab/media/Overview.png)
+## Core documents
 
-**Proprietary**: The source code is subject to a proprietary licence of Swiss Post Ltd.  
+The most essential documents to understand the source code and the components:
 
-**Open Source**: The source code is subject to an Apache 2.0 licence.
+| Document | Content |
+| :------- | :------ |
+| [Protocol of the Swiss Post Voting System](Protocol/Swiss_Post_Voting_Protocol_Computational_proof.pdf) | This document describes the cryptographic building blocks and shows how they work together to ensure verifiability and vote privacy. Moreover, it provides a mathematical proof that the cryptographic protocol achieves the desired security objectives under a minimal set of assumptions. |
+| [System specification](System/System_Specification.pdf) | The system specification provides a detailed specification of the cryptographic protocol—from the configuration phase to the voting phase to the counting phase—and includes pseudo-code representations of most algorithms. |
+| [E-Voting Architecture](System/SwissPost_Voting_System_architecture_document.pdf) | Architecture documentation of the e-voting system based on the [arc42](https://arc42.org/) architecture documentation style. In case this is unfamiliar the [arc42](https://arc42.org/) site provides a concise overview and examples which are worth taking a moment to review . |
+| [Software development process](Product/Software%20development%20process%20of%20the%20Swiss%20Post%20voting%20system.md) | This document describes the software development process. Among other things, it provides information on the agile approach and the tools used, shows the quality aspects of software development and gives an overview of software specification for mathematical algorithms.   |
+| [Test Concept of the Swiss Post voting system](Testing/Test%20Concept%20of%20the%20Swiss%20Post%20Voting%20System.md) | This document describes the test concept for the e-voting service. The test concept shows the test procedure, defines the cooperation and the responsibilities of all persons involved in the test process. |
+| [Infrastructure whitepaper](Operations/Infrastructure%20whitepaper%20of%20the%20Swiss%20Post%20voting%20system.md) | The infrastructure whitepaper describes the e-voting infrastructure with all implemented security aspects. This includes information on the data centers, the structure and use of the infrastructure and databases. The various security measures are also described. |
 
-## Folders and their content
+## Folders and their Content
 
 If you are looking for a specific document, we shortly describe what you can find in the folders of this project.
 
-|Folder         | Content       | Description           |
-|:--------------|:--------------|:----------------------|
-| [Operations](Operations) |<ul><li>Infrastructure whitepaper</li></ul><ul><li>ModSec & security tuning</li></ul><ul><li>SDM-hardening-guidlines process</li></ul>|In this folder, you find documents describing the e-voting infrastructure and processes, as well as manuals on how to operate the e-voting system.|
-| [Product](Product)       |<ul><li>Software development process</li></ul><ul><li>Electoral model</li></ul>|In this folder, you find documents related to the product e-voting like the software development process.|
-| [Protocol](Protocol)     |<ul><li>Cryptographic protocol</li></ul>|<ul><li>This scientific document describes the Swiss Post e-voting system in mathematical form. It demonstrates that the cryptographic elements protect voting secrecy and guarantee individual and universal verifiability.</li></ul><ul><li>The Cryptographic analysis (Computational Proof of Complete Verifiability and Privacy) is intended to describe the security aims and trust assumptions of the e-voting system. Based on this, compliance with these aims and assumptions is demonstrated using mathematical methods. This formal demonstration is a key element of modern cryptography. The analysis is filed under [«Part IV» of the cryptographic protocol.](Protocol/Swiss_Post_Voting_Protocol_Computational_proof.pdf)</li></ul>|
-| [Reports](Reports)       |<ul><li>Evoting-Auditability-August-2021</li></ul>|The Auditability report present the result of the latest review done and the ranking obtained.|
-| [Symbolic-models](Symbolic-models)       |<ul><li>Symbolic proofs</li></ul>|Disclosure of our symbolic models and proofs for the e-voting system.|
-| [System](System)         |<ul><li>System specification</li></ul><ul><li>Architecture documentation</li></ul>|In this folder, you find documents related to the definition of the e-voting system: system specification and architecture documentation.|
-| [Testing](Testing)       |<ul><li>Test concept</li></ul>|Disclosure of our testing policies and procedures.|
+| Folder | Content | Type of documents |
+| :------- | :---- | :---- |
+|[Operation](Operations) | Documentation on how to operate the e-voting system. | Manuals, Guidelines |
+|[Product](Product) | Documentation related to the product e-voting and the software development process. | Information |
+|[Protocol](Protocol) | Contains the cryptographic protocol of the Swiss Post e-voting system in mathematical form. It demonstrates that the cryptographic elements protect voting secrecy and guarantee individual and universal verifiability. | Specifications |
+|[Reports](Reports) | The latest auditability reports that help improve the structure, readability and comprehensibility of the source code and the documentation. | Information |
+|[Symbolic-models](Symbolic-models)| We provide a symbolic model of the Swiss Post Voting System and use the cryptographic protocol verifier ProVerif to prove verifiability (both individual and universal) and vote privacy. | Specifications |
+|[System](System)| All the specifications of the system, its components, and the architecture. | Specifications |
+|[Testing](Testing)| Disclosure of our testing policies and procedures.| Processes |
 
 ## FAQ
 

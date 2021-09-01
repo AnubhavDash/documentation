@@ -28,44 +28,41 @@ Furthermore, we have merged in one single document the proofs of complete verifi
 
 Version 0.9.10 of the computational proof contains the following changes:
 
-- Strengthened  the protocol to verify sent-as-intended properties and vote correctness online in the control components. See Gitlab issue [#7](https://gitlab.com/swisspost-evoting/documentation/-/issues/7) for further explanations.
-- Specified a recovery scenario for incorrectly inserted or discarded votes (tally phase). See Gitlab issue [#8](https://gitlab.com/swisspost-evoting/documentation/-/issues/8) for further explanations.
+- Strengthened  the protocol to verify sent-as-intended properties and vote correctness online in the control components. See Gitlab issue [#7](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/7) for further explanations.
+- Specified a recovery scenario for incorrectly inserted or discarded votes (tally phase). See Gitlab issue [#8](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/8) for further explanations.
 - Expanded the section on two-round return code schemes with alternative scenarios.
 - Switched from single-recipient to multi-recipient ElGamal encryption of the Choice Return Codes in the configuration phase.
 - Streamlined the usage and name of lists between the computational proofs and the system specifications.
 - Improved clarity of sequence diagrams.
-- Fixed smaller typos and erros in various sections.
+
 
 ## Changes in version 0.9.9
 
 Version 0.9.9 of the computational proof contains the following changes:
 
-- Fixed the error in the GenCMTable algorithm allowing the adversary to learn the set of possible return codes (reported by Thomas Haines in Gitlab [#2](https://gitlab.com/swisspost-evoting/documentation/-/issues/2)).
+- Fixed the error in the GenCMTable algorithm allowing the adversary to learn the set of possible return codes (reported by Thomas Haines in Gitlab [#2](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/2)).
 - Added an introduction about two-round return code schemes.
 - Referred to standard notions of security (IND-CPA) in the description of the ElGamal and symmetric encryption scheme.
-- Provided more explanation on key compression in the ElGamal multi-recipient encryption algorithm. Thomas Haines raised this point in Gitlab issue [#3](https://gitlab.com/swisspost-evoting/documentation/-/issues/3).
-- Verifiable mix net: Detailed the case of m=1 where the number of mixed votes is prime. Thomas Haines raised this point in Gitlab issue [#3](https://gitlab.com/swisspost-evoting/documentation/-/issues/3).
+- Provided more explanation on key compression in the ElGamal multi-recipient encryption algorithm. Thomas Haines raised this point in Gitlab issue [#3](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/3).
+- Verifiable mix net: Detailed the case of m=1 where the number of mixed votes is prime. Thomas Haines raised this point in Gitlab issue [#3](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/3).
 - Added a sequence diagram for the verifications in the voting phase.
 - Removed the Schnorr proof of knowledge, since the combination of plaintext equality proof and exponentiation proof prove equivalent knowledge.
-- Added additional auxiliary values to the decryption and plaintext equality proof systems. Thomas Haines raised this point in Gitlab issue [#3](https://gitlab.com/swisspost-evoting/documentation/-/issues/3).
+- Added additional auxiliary values to the decryption and plaintext equality proof systems. Thomas Haines raised this point in Gitlab issue [#3](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/3).
 - Aligned the order of certain algorithms in the protocol description (section 12).
 - Removed verification algorithms of untrustworthy components for the sake of readability.
 - Expanded the explanations on the length of the voter's codes.
 - Fixed smaller typos and erros in various sections.
 
-## Open Issue
+##  Open Issues
 
-The current version of the computational proofs contains the following open issue:
+The current version of the computational proofs contains the following open issues:
 
-- The computational proof still refers to the [current version of the Federal Chancellery's Ordinance on Electronic Voting (OEV)](https://www.bk.admin.ch/bk/en/home/politische-rechte/e-voting/versuchsbedingungen.html). Currently, a [new version of the Ordinance](https://www.bk.admin.ch/bk/en/home/politische-rechte/e-voting/versuchsbedingungen.html) is in public consultation. We plan to update the excerpts and references but do not expect significant changes to the security reductions.
+- The computational proof still refers to the current version of the Federal Chancellery's Ordinance on Electronic Voting (OEV). Currently, a [new version of the Ordinance](https://www.bk.admin.ch/bk/en/home/politische-rechte/e-voting/versuchsbedingungen.html) is in public consultation. We plan to update the excerpts and references but do not expect significant changes to the security reductions.
+
 
 ## Future Work
 
 In future versions, we plan to address the following issues:
-
-- Verify sent-as-intended properties and vote correctness online in the control components. See Gitlab issue [#7](https://gitlab.com/swisspost-evoting/documentation/-/issues/7) for further explanations.
-
-- Specify a rollback scenario for incorrectly inserted or discarded votes (tally phase). See Gitlab issue [#8](https://gitlab.com/swisspost-evoting/documentation/-/issues/8) for further explanations.
 
 - Currently, our system encrypts votes with a 2048-bit El Gamal key. While some standards deem 2048 bits sufficient, other standards advocate the use of 3072 bits. We plan to increase the key size to 3072 bits.
 

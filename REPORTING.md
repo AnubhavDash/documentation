@@ -1,30 +1,20 @@
 # Ways to submit
 
-> Before you contribute, we ask you to read and comply with our [Code of Conduct](CONTRIBUTING.md).
+You can hand in your contribution on three distinct channels:  
 
-You can hand in your contribution on two distinct channels.  
-Ultimately all contributions will be published as GitLab issues.
+- It is preferable that you report your findings to us via [GitLab](https://gitlab.com/swisspost-evoting), where you will find an overview of the various reports and can participate in discussions with our e-voting team and the community.  
 
-1. Directly on our [GitLab projects](https://gitlab.com/swisspost-evoting)
+- Alternatively, you can enter your report via an [online form.](https://evoting-community.post.ch/en/contributions/submitting-findings)  
 
-- For findings that are not subject to potential rewards, according to the Bug Bounty programme
-- Or if you wish to contribute without monetary reward
-- Any other type of submissions like improvements or questions.
+- As part of its [bug bounty programme.](https://yeswehack.com/programs/swiss-post-evoting), Swiss Post rewards anyone who reports a confirmed vulnerability. You can apply retroactively for a reward for confirmed reports submitted via GitLab or the online form by entering them additionally on the bug bounty platform or submitting them directly on Yes We Hack.  
 
-2. [E-voting Bug Bounty programm](https://yeswehack.com)
-
-- For findings that are potentially rewarded according to the Bug Bounty programme.
+> Please read the [Code of Conduct](CONTRIBUTING.md) before you submit a report to us.
 
 ---
   
-## Submit **findings** on GitLab
+## Submit findings on GitLab
 
-If your contribution does not qualify for rewards or decide to contribute without a reward, leverage GitLab to contribute.
-
-Create a new issue under any of our projects and select the **`Security and Bug`** template from the dropdown.  
-As an alternative to GitLab, you can also leverage this [online form](https://evoting-community.post.ch/en/findings/reporting-a-finding) to submit a finding.
-
-_Reminder: If you wish to report a potentially rewarded finding, please report under [Bug Bounty Swiss Post – E-voting]._
+Create a new issue under any of our projects and select the **`Security and Bug`** template from the dropdown.
 
 ## Scope of findings
 
@@ -33,7 +23,7 @@ You can analyse our artefacts by completing
 - a static test of documentation and source code.
 - dynamically testing a self-deployed and running instance of our system
 
-_**Note:** Internet tests will be made available under the bug bounty programme solely._
+_**Note:** Public intrusion tests will be made available in a later point in time under the bug bounty programme solely._
 
 ### Content of findings
 
@@ -70,8 +60,7 @@ Findings that have no direct impact on the application, system or voting process
 
 ### Important note
 
-If your finding is of critical or high severity, we ask you to give us up to 90 days to verify and fix the finding, before publication.  
-Therefore we ask you to fill them in as **confidential**, by ticking the checkbox "confidential".  
+If you consider the severity of the finding to be high or critical, then we ask you to check the **confidential**-checkbox in the template. Issues reported via GitLab are public by default.
 So that we can coordinate its publication according to the coordinated vulnerability disclosure.  
 
 ## Submit **improvements** on GitLab
@@ -84,11 +73,13 @@ Submit a question on GitLab by creating a [new issue](https://gitlab.com/groups/
   
 ## Anonymity and confidentiality of your contributions
 
-**Anonymity**
+### Anonymity
+
 On GitLab, you have the choice to work under a nickname and not disclose your personal information.  
 
-**Confidentiality**
-With regards to the confidentiality of your contribution, you are free to set a report as confidential with a checkbox below each report-option, so that your findings is only shared with the Swiss Post initially. Yet remember our aim is to ultimately disclose all findings to the public, so we will get in touch with you to see how we could make your contribution public.
+### Confidentiality  
+
+With regards to the confidentiality of your contribution, you are free to set a report as confidential with a checkbox below each report-option, so that your findings is only shared with the Swiss Post initially. Yet remember we aim to ultimately disclose all findings to the public, so we will get in touch with you to see how we could make your contribution public.
 
 ## Additional information & support
 

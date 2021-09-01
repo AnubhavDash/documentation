@@ -10,11 +10,11 @@ The e-voting service enables eligible voters ("Voters") to participate electroni
 
 ![Overview e-voting service](../.gitlab/media/whitepaper/image2.jpeg)
 
-The canton (through the “Electoral Administrators”) sets up the ballot by configuring the e-voting platform (“Voting Server”) with voting questions or lists of candidates via the SDM (“Secure Data Manager”) before a vote or election and assigns the authorisations for electronic voting. With the Voting Card Print Service and the printer, voting documents, including voting card (“Voting Card”), are provided.
+The canton (through the “Electoral Administrators”) sets up the ballot by configuring the e-voting platform (“Voting Server”) with voting questions or lists of candidates via the SDM (“Secure Data Manager”) before a vote or election and assigns the authorisations for electronic voting. The Voting Card Print Service and the printer provide voting documents, including the voting cards (“Voting Card”).
 
 The voting or election material, including the voting card, is sent to the voters by post. The voting or election material is provided with individual security codes. This enables the voter to identify his or her voting rights on the e-voting platform ("Voting Client" and "Voting Server") and to cast his or her vote once.
 
-The electronic voting channel is closed the day before the election date. On the Sunday, the Electoral Board can carry out the decoding and counting. The auditors can use the technical tool ("Verifier") to check that the vote has been conducted properly.
+The electronic voting channel is closed the day before the election date. On Sunday, the Electoral Board can carry out the decoding and counting. The auditors can use the technical tool ("Verifier") to check that the vote has been conducted properly.
 
 ## IT infrastructure
 
@@ -66,7 +66,7 @@ Key:
 
 - DB: database
 
-- ODA: Oracel database application
+- ODA: Oracle database application
 
 Only the control components are used together. Since these are used for the computational control of electoral levies, cantonal separation is not necessary. The Administration Portal (Admin Portal) is a browser-based tool for the administration and configuration of the canton-specific aspects.
 
@@ -110,7 +110,7 @@ Security is an essential factor for the e-voting infrastructure. Firewall demarc
 
 ###### Cluster structure for a canton
 
-Several worker nodes are provided for each canton. Each worker node is a virtualised server based on VMWare. The scaling of the individual instances takes place according to the load or through the set CPU / memory of the lower and upper limits. If the upper limits are reached, a new instance is automatically started to distribute the load as efficiently as possible. If the cluster management determines that the load is again within the specified values, instances that are no longer required are shut down again. For each canton, two instances each of the voter front and back end and a message service cluster consisting of three RabbitMQ instances are created as a basic set-up. All accesses to the cluster that do not comply with the HTTPS standard are routed via several proxy controllers.
+Several worker nodes are provided for each canton. Each worker node is a virtualised server based on VMWare. The scaling of the individual instances takes place according to the load or through the set CPU / memory of the lower and upper limits. If the upper limits are reached, a new instance is automatically started to distribute the load as efficiently as possible. If the cluster management determines that the load is again within the specified values, instances that are no longer required are shut down again. For each canton, two instances of the voter front and back end and a message service cluster consisting of three RabbitMQ instances are created as a basic set-up. All accesses to the cluster that do not comply with the HTTPS standard are routed via several proxy controllers.
 
 At a minimum, the system shown in the following diagram is initiated for each canton:
 

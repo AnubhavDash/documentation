@@ -2,8 +2,8 @@
 
 ## Introduction
 
-SwissPost provides the cantons with an electronic voting channel for votes and elections, in addition to postal and in-person voting.
-The administration of the persons who are entitled to vote, the content-related preparatory work for the ballot (questions, lists of candidates) and the consolidation and evaluation of the results remain the responsibility of the cantons. The cantons operate part of the e-voting systems within their own infrastructure (decentralised solution variant). They hold the voting registers and are responsible for the secure printing of the voting cards, including the personal authentication and verification codes.
+Swiss Post provides the cantons with an electronic voting channel for votes and elections, in addition to postal and in-person voting.
+The administration of the persons who are entitled to vote, the content-related preparatory work for the ballot (questions, lists of candidates) and the consolidation and evaluation of the results remain the responsibility of the cantons. The cantons operate part of the e-voting systems within their infrastructure (decentralised solution variant). They hold the voting registers and are responsible for the secure printing of the voting cards, including the personal authentication and verification codes.
 
 Several PCs with SDM (Secure Data Manager) installed are required at the cantonal offices responsible for election preparation and evaluation. Although the secure operation of these PCs is the responsibility of the cantons, they must be taken into account in the security arrangements of the e-voting platform. This document contains a catalogue of recommendations for the secure operation of SDM PCs as a supplement to the existing security concepts for the client infrastructure.
 
@@ -31,7 +31,7 @@ Several PCs with SDM (Secure Data Manager) installed are required at the cantona
 
 The procedure is described in detail in the relevant Operating and/or User Guide. It essentially comprises the following steps:
 
-![SDM steps](../.gitlab/media/sdm_steps.PNG)
+![SDM steps](../.gitlab/media/safety_measures/sdm_steps.PNG)
 
 Four PCs are required for administration at the canton:
 
@@ -49,12 +49,12 @@ For the transfer of data between the Online and Offline PCs, special USB sticks 
 ## Catalogue of generic security measures
 
 These generic security measures for the secure operation of SDM PCs are recommendations and are not binding. They can supplement the existing security concepts for the client infrastructure in the cantons where necessary and appropriate.
-It must be checked in each individual case whether the measures are compatible with the existing configurations on the clients.
+It must be checked in each case whether the measures are compatible with the existing configurations on the clients.
 For the conception and, if necessary, implementation, the involvement of persons with the appropriate knowledge is recommended.
 
 ## Principles for the use of cryptographic procedures
 
-The certificates used shall only be applied in accordance with the key usage defined in the certificate. This is mandatory for certificates with the associated asymmetric key, which is used to ensure non-repudiation (digital signature).
+The certificates used shall only be applied following the key usage defined in the certificate. This is mandatory for certificates with the associated asymmetric key, which is used to ensure non-repudiation (digital signature).
 Only algorithms whose specifications are published publicly and whose security is confirmed by experts should be used. Algorithms that are described or referenced in international standards are to be preferred to others.
 The use of self-signed certificates (X.509) is prohibited.
 
@@ -187,9 +187,9 @@ For this reason, SwissPost recommends that the cantons use a USB stick with an i
 - Use devices (PC, USB sticks) only for the intended SDM applications
 - Do not leave devices (PC, USB sticks) unattended (if you do, secure them with sealing glue)
 - Define processes for key management when using cryptological procedures
-- Define process for handling devices before, during and after a vote
-- Define process for security-relevant events
-- Integrate the devices into a livecycle management process
+- Define the process for handling devices before, during and after a vote
+- Define the process for security-relevant events
+- Integrate the devices into a lifecycle management process
 
 ## Recommendation for the secure handling of the system keys
 
@@ -213,4 +213,4 @@ The following procedure applies to the transmission:
 4. The password for the ZIP files is sent separately by SMS to another address (mobile phone)
 5. The hash values are sent in a separate e-mail, together with instructions on how to check them
 
-Alternatively, the keys can also be handed over to the cantonal officer in person by means of a secure USB stick.
+Alternatively, the keys can also be handed over to the cantonal officer in person using a secure USB stick.
