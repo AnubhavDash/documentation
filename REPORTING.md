@@ -6,7 +6,7 @@ You can hand in your contribution on three distinct channels:
 
 - Alternatively, you can enter your report via an [online form.](https://evoting-community.post.ch/en/contributions/submitting-findings)  
 
-- As part of its [bug bounty programme.](https://yeswehack.com/programs/swiss-post-evoting), Swiss Post rewards anyone who reports a confirmed vulnerability. You can apply retroactively for a reward for confirmed reports submitted via GitLab or the online form by entering them additionally on the bug bounty platform or submitting them directly on Yes We Hack.  
+- As part of its [bug bounty programme](https://yeswehack.com/programs/swiss-post-evoting), Swiss Post rewards anyone who reports a confirmed vulnerability. You can apply retroactively for a reward for confirmed reports submitted via GitLab or the online form by entering them additionally on the bug bounty platform or submitting them directly on Yes We Hack.  
 
 > Please read the [Code of Conduct](CONTRIBUTING.md) before you submit a report to us.
 
@@ -69,7 +69,7 @@ Submit an improvement on GitLab by creating a [new issue](https://gitlab.com/gro
   
 ## Submit **questions** on GitLab
 
-Submit a question on GitLab by creating a [new issue](https://gitlab.com/groups/swisspost-evoting/-/issues), and selecting the **`Questions`** template from the dropdown.  
+Create a new issue under any of our projects and select the **`Questions`** template from the dropdown.  
   
 ## Anonymity and confidentiality of your contributions
 

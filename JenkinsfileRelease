@@ -70,7 +70,7 @@ pipeline {
                 checkReleaseVersion(
                         releaseVersion: releaseVersion,
                         projectName: 'documentation')
-                mergeReleaseBranchToMaster(
+                overwriteReleaseBranchToMaster(
                         masterBranchName: 'master',
                         releaseBranch: releaseBranchName,
                         releaseMessage: releaseMessage,
