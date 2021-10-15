@@ -1,5 +1,15 @@
 # Changelog
 
+## Release 0.8.4.0 (2021-10-15)
+
+### Updated (3)
+
+- [Protocol](/Protocol)
+- [System Specification](/System/System_Specification.pdf)
+- [Verifier Specification](https://gitlab.com/swisspost-evoting/verifier/verifier)
+
+---
+
 ## Release 0.8.3.0 (2021-09-01)
 
 ### Added (7)
