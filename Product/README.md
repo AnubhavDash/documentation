@@ -1,17 +1,7 @@
-# [Electoral Model](ElectoralModel.md)
+# What is the content of this folder?
 
-## What is the content of this document?
-
-A quickstart and overview of the electoral model supported.
-
-# [Software development process for the Swiss Post voting system](Software%20development%20process%20of%20the%20Swiss%20Post%20voting%20system.md)
-
-## What is the content of this document?
-
-This document describes the software development process. Among other things, it provides information on the agile approach and the tools used, shows the quality aspects of software development and gives an overview of software specification for mathematical algorithms.
-
-# [Product Roadmap](Product_Roadmap.md)
-
-## What is the content of this document?
-
-Our roadmap lists the dates when we will publish or update certain documents. The planning is only made up to the production release and will be extended if necessary.
+| Document | Content | Download |
+| :------- |:--------|:---------|
+| [Electoral Model](ElectoralModel.md) | A quick start and an overview of the electoral models supported by the Swiss Post e-voting system. | <a href="https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/jobs/artifacts/master/raw/ElectoralModel.pdf?job=CONVERT"><img src="https://img.shields.io/badge/PDF-6583B3?style=for-the-badge&logo=DocuSign"></a> |
+| [Software development process for the Swiss Post voting system](Software%20development%20process%20of%20the%20Swiss%20Post%20voting%20system.md) | This document describes the software development process. Among other things, it provides information on the agile approach and the tools used, shows the quality aspects of software development and gives an overview of software specification for mathematical algorithms. | <a href="https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/jobs/artifacts/master/raw/Software%20development%20process%20of%20the%20Swiss%20Post%20voting%20system.pdf?job=CONVERT"><img src="https://img.shields.io/badge/PDF-6583B3?style=for-the-badge&logo=DocuSign"></a> |
+| [Product Roadmap](Product_Roadmap.md) | The roadmap sets out the dates for the availability of releases and documents that are planned to be made available. The planning is currently made up to the production release and will be extended later. |  |

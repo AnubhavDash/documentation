@@ -1,4 +1,17 @@
-# Infrastructure whitepaper of the Swiss Post voting system
+---
+layout: article
+title: Infrastructure whitepaper of the Swiss Post e-voting system
+author: © 2021 Swiss Post Ltd.
+
+toc-own-page: true
+titlepage: true
+titlepage-rule-color: "ffcc00"
+titlepage-text-color: "ffffff"
+footer-left: "Swiss Post"
+titlepage-background: ".gitlab/media/swisspostbackground.png"
+...
+
+# Infrastructure whitepaper of the Swss Post e-voting system
 
 ## Introduction
 
@@ -36,11 +49,11 @@ Features
 
 - Uninterruptible power supply
 
-All e-voting systems are redundantly located in both data centers. If the primary data center fails, the other data center takes over the services. The following graphic illustrates the site redundancy:
+All E-Voting Systems are redundantly located in both data centers ("DC's, DC1, DC2"). If the primary data center DC1 fails, the secondary data center DC2 takes over the services. The following graphic illustrates the site redundancy:
 
 ![Graphic of the data centers (DC)](../.gitlab/media/whitepaper/image3.jpeg)
 
-In addition to site redundancy, corresponding room redundancy is guaranteed within a data center. This ensures business continuity at all times. The following graphic illustrates the room redundancy:
+In addition to the geo redundancy, DC1 has a room redundancy with two completely independent installations, each with its own servers, power supplies etc. and both fire protection separated from each other. This ensures business continuity at all times. The following graphic illustrates the room redundancy:
 
 ![Graphic of the business continuity at the data centers](../.gitlab/media/whitepaper/image4.jpeg)
 
@@ -158,8 +171,6 @@ Key:
 
 - Admin = Admin Portal\
     The administration portal (Admin Portal front end) is a browser-based tool for the administration and configuration of canton-specific aspects.
-
--
 
 - SDM = Secure Data Manager (SDM)\
     Locally installed program for uploading, editing and configuring ballots

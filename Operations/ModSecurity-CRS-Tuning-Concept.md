@@ -1,3 +1,16 @@
+---
+layout: article
+title: ModSecurity CRS-Tuning-Concept
+author: © 2021 Swiss Post Ltd.
+
+toc-own-page: true
+titlepage: true
+titlepage-rule-color: "ffcc00"
+titlepage-text-color: "ffffff"
+footer-left: "Swiss Post"
+titlepage-background: ".gitlab/media/swisspostbackground.png"
+...
+
 # ModSecurity CRS-Tuning-Concept
 
 ## Introduction

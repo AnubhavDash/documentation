@@ -1,3 +1,16 @@
+---
+layout: article
+title: Recommendation safety measures (SDM hardening guidelines)
+author: © 2021 Swiss Post Ltd.
+
+toc-own-page: true
+titlepage: true
+titlepage-rule-color: "ffcc00"
+titlepage-text-color: "ffffff"
+footer-left: "Swiss Post"
+titlepage-background: ".gitlab/media/swisspostbackground.png"
+...
+
 # Recommendation safety measures (SDM hardening guidelines)
 
 ## Introduction

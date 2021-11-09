@@ -1,5 +1,27 @@
 # Changelog
 
+## Release 0.8.5.0 (2021-11-15)
+
+### Updated (3)
+
+- [README](README.md)
+- [E-voting sourcecode](https://gitlab.com/swisspost-evoting/e-voting/e-voting)
+- [Crypto-primitives sourcecode](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives)
+
+### Added (5)
+
+- Gitlab-script based on pandocker with custom Eisvogel-template to convert markdown documents into pdf documents
+- [Trusted Build of the Swiss Post Voting System](/Operations/Trusted%20Build%20of%20the%20Swiss%20Post%20Voting%20System.md)
+- [Operation whitepaper of the Swiss Post voting system](/Operations/Operation%20whitepaper%20of%20the%20Swiss%20Post%20voting%20system.md)
+- [Crypto-primitives-domain](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-domain)
+- [Verifier sourcecode](https://gitlab.com/swisspost-evoting/verifier/verifier)
+
+### Fixed (1)
+
+- fixed smaller typos and errors
+
+---
+
 ## Release 0.8.4.0 (2021-10-15)
 
 ### Updated (3)

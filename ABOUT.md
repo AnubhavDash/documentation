@@ -29,9 +29,10 @@ we have created a series of GitLab groups and projects. For you to quickly retri
 | :------- | :---- | :---- |
 | [E-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) | The system that allows electoral authorities to set up an e-voting procedure and voters to cast their vote electronically via computer, smartphone or tablet.| Disclosed |
 | [E-voting documentation](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation) | Contains all the core documentation like the architecture of the overall solution, the specification of the e-voting system as well as the cryptographic protocol. | Disclosed |
-| [Verifier](https://gitlab.com/swisspost-evoting/verifier/verifier) | Source code and documentation of the independent verification software, which checks whether elections held by means of e-voting have been conducted free of fraud. | *partially disclosed* |
+| [Verifier](https://gitlab.com/swisspost-evoting/verifier/verifier) | Source code and documentation of the independent verification software, which checks whether elections held by means of e-voting have been conducted free of fraud. | Disclosed |
 | [Crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) | Source code and documentation of the cryptographic primitives library containing key cryptographic algorithms. Used in both the e-voting system and the separate verification software.| Disclosed |
 | [Crypto-primitives.js](https://gitlab.com/swisspost-evoting/crypto-primitives) | Source code in typescript of the cryptographic primitives library containing key cryptographic algorithms. Used in both the e-voting system and the separate verification software. | *Not disclosed yet* |
+| [Crypto-primitives-domain](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-domain) | The Crypto-primitives-domain library encapsulates the data objects that are produced by the e-voting system and consumed by a verifier. It acts as a documentation of the interface between these two systems. | Disclosed |
   
 **Note:** The e-voting system is being disclosed in stages. We will subsequently publish further elements of the system as we move along.  
   
@@ -49,7 +50,11 @@ You can contribute on the GitLab projects directly, find out how [here.](REPORTI
 ### Contribute via Online form
 
 Alternatively, you can enter your report via an [online form.](https://evoting-community.post.ch/en/contributions/submitting-findings)
-  
+
+### Contribute via encrypted E-Mail
+
+Report your findings to us via encrypted e-mail. [Use the Incamail service for this purpose.](https://www.incamail.com/?vbox=7ef4739a-e16e-4dbe-af4e-38375b113c74)
+
 ### Contribute under the Bug Bounty programme
 
 In addition to GitLab, we have initiated a continuous reward programme [bug bounty Swiss Post – E-voting](https://yeswehack.com/programs/swiss-post-evoting), with rewards up to **230'000 EUR**.  

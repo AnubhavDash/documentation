@@ -1,3 +1,16 @@
+---
+layout: article
+title: Electoral Model
+author: © 2021 Swiss Post Ltd.
+
+toc-own-page: true
+titlepage: true
+titlepage-rule-color: "ffcc00"
+titlepage-text-color: "ffffff"
+footer-left: "Swiss Post"
+titlepage-background: ".gitlab/media/swisspostbackground.png"
+...
+
 # A quickstart and overview of the electoral model supported
 
 ## Introduction

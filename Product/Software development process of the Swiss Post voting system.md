@@ -1,3 +1,16 @@
+---
+layout: article
+title: Software development process for the Swiss Post voting system
+author: © 2021 Swiss Post Ltd.
+
+toc-own-page: true
+titlepage: true
+titlepage-rule-color: "ffcc00"
+titlepage-text-color: "ffffff"
+footer-left: "Swiss Post"
+titlepage-background: ".gitlab/media/swisspostbackground.png"
+...
+
 # Software development process for the Swiss Post voting system
 
 ## Introduction
@@ -115,6 +128,61 @@ The tools used and the main area of application are listed below.
   - DevOps platform
 
   - Source code management for publication
+
+The next chapter describes the Transparent Software Development.
+
+## Transparent Software Development
+
+The chapter provides an overview regarding the Transparent Software Development for the Swiss Post voting system. The source code of the voting system is published as part of a community programme. The community programme aims to make access easy for independent experts, to improve the system continually and to enable dialogue between experts and the Swiss Post e-voting team. It also serves to provide transparency and insight into the functions of the voting system. The community and interested parties can access and inspect the source code. Furthermore, changes from the community or interested parties can be integrated into the source code.
+
+For the source code publication, a dedicated source code repository "GitLab" is in place. On this repository are multiple branches used. The branches are firstly the *develop* branch and secondly the *master* branch. The *develop* branch contains the current development status of the software. The *master* branch contains the current versions/releases. The following graphic illustrates the publication source code repository. 
+
+![Graphic overview GitLab branches](../.gitlab/media/developement_process/image6.JPG)
+
+The Transparent Software Development approach supports the following points.
+
+**Permanent publication**
+
+- Swiss Post permanently discloses software releases
+- The releases are disclosed on the *master* branch on GitLab and are publicly available
+- A history between releases is available to track the changes
+- The granularity is “one commit per release"
+
+**Software Increment**
+
+- Software increments are published between releases and are made available on a designated branch (*develop*). 
+- An increment is a defined feature/task designed to make it easier to understand the changes in the source code.
+- The Product Owner (PO) defines the granularity of that task.
+- The name of the commit is the name of the task.
+- Publication of the *develop* branch usually occurs every two weeks
+
+**Commit History**
+
+- The commits history for the releases and software increments are published. 
+- For all files, the commit history can be examined either per release or per software increment.
+- Per version/release, the *commit* history is available on the GitLab *master* branch
+  - As an example: commit overview on e-voting (master branch): <https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/commits/master>
+- Per software increments, is the commit history available on the GitLab *develop* branch
+  - As an example: commit overview on e-voting (develop branch): <https://Gitlab.com/swisspost-evoting/e-voting/e-voting/-/commits/develop>
+
+**Contribution Community**
+
+The contributions from the community (e.g. pull requests) are reviewed, and if accepted, integrated into the e-voting source code. This means that changes or improvements from the community can be included in the source code.
+
+The community has to possibility to contribute new functions or improvements to the voting system.
+A contribution can be done with a "Pull Request".
+The "Pull Request" will be analysed from the Swiss Post's software development. If approved the contribution from the community are published on the *develop* branch on GitLab with a name identifying the pull-request. 
+Further information can be found here: <https://evoting-community.post.ch/>
+
+The software build of the voting system has to meet the requirements of the Federal Chancellery Ordinance on Electronic Voting (OEV). The meet the requirements are software build performed "trusted". The next chapter describes the Trusted Build.
+
+## Trusted Software Build
+
+The Trusted Software Build is an organisational approach that describes procedural and organisational measures to prove that the code running on the production system corresponds to the published source code. To this end, a traceable method is applied for making the system available from the source code through to its installation in production (build and deployment). The Trusted Bild implementation for the voting system is based on a "Reproducible Build" approach.
+
+The reproducible build is understood to be a process for deterministic compilation of the source code. The reproducible build is important for cooperation with the community. The public can use it to check and be sure that the published version is the same as the one created. For this purpose, hash values generated during the compilation are compared. To make a reproducible build possible, it is ensured during development that no non-determinism elements are used (e.g. time stamps in a manifest file). More information on reproducible builds can be found here: <https://reproducible-builds.org/>
+
+For more information on the Trusted Build, see the document “Trusted Build of the Swiss Post Voting System”.
 
 The next chapter describes the quality aspects in software development.
 
@@ -238,27 +306,6 @@ Testing of the e-voting service is carried out by the development team and by a 
 The reproducible build is understood to be a process for deterministic compilation of the source code. The reproducible build is important for cooperation with the community. The public can use it to check and be sure that the published version is the same as the one created. For this purpose, hash values generated during the compilation are compared. To make a reproducible build possible, it is ensured during development that no non-determinism elements are used (e.g. time stamps in a manifest file).
 
 More information on reproducible builds can be found here: <https://reproducible-builds.org/>
-
-##### Trusted build and deployment
-
-Trusted build and deployment is an organisational approach that describes procedural and organisational measures to prove that the code running on the production system corresponds to the published source code. To this end, a traceable method is applied for making the system available from the source code through to its installation in production (build and deployment).
-
-For more information on trusted build, see the document "Trusted build -- e-voting service".
-
-#### Transparent development -- source code disclosure
-
-Transparent development is Swiss Post's approach to software development for the e-voting service. The source code is published as part of a community programme. The aim of the community programme is to make access easy for independent experts, to improve the system on a continual basis and to enable dialogue between experts and the Swiss Post e-voting team. It also serves to provide transparency and insight into the functions of the e-voting service. Further information can be found here: <https://evoting-community.post.ch/>
-
-The transparent development approach supports disclosure on the following points:
-
-- Software increments
-    Software increments are published in addition to the releases. The software increments are made available on a designated environment (branch).
-
-- One commit per feature (in the software increments)
-    The commits represent the functional changes to the source code. There is one commit per feature for easier understanding of the changes in the source code.
-
-- Contributions from the community
-    Suggestions for changes (e.g. pull requests) from the community are received and reviewed, and if accepted, integrated into the e-voting source code. This means that changes or improvements from the community can be included in the source code.
 
 ## Software specification and implementation of mathematical algorithms
 

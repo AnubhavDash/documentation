@@ -1,3 +1,16 @@
+---
+layout: article
+title: Test concept of the Swiss Post voting system
+author: © 2021 Swiss Post Ltd.
+
+toc-own-page: true
+titlepage: true
+titlepage-rule-color: "ffcc00"
+titlepage-text-color: "ffffff"
+footer-left: "Swiss Post"
+titlepage-background: ".gitlab/media/swisspostbackground.png"
+...
+
 # Test concept of the Swiss Post voting system
 
 ## Introduction
