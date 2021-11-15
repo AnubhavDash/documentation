@@ -2,6 +2,7 @@
 layout: article
 title: Test concept of the Swiss Post voting system
 author: © 2021 Swiss Post Ltd.
+date: "2021-11-15"
 
 toc-own-page: true
 titlepage: true
@@ -49,7 +50,7 @@ At this stage, the deployment to other test environments is carried out. The tes
 
 In Stage 3, the system tests are carried out. These always include installation tests, functional tests and regression tests. If required, additional tests such as security tests, business logic security tests, load and performance tests, penetration tests, disaster and recovery tests, bug bounty tests or accessibility tests are also carried out at this stage. The different types of tests can sometimes be carried out on different environments in order to reduce the turnaround time.
 
-Not all tests are carried out for every software release, but only when required. The need is defined in consultation with Product Management and Development depending on the changes compared to the previous release, the use of the release (delivery to the cantons, interim release) and any other dependencies. These tests are listed as "optional tests" (load / performance tests, external penetration tests, disaster and recovery, accessibility) in the diagram.
+Not all tests are carried out for every software release, but only when required. The need is defined in consultation with Product Management and Development depending on the changes compared to the previous release, the use of the release (delivery to the cantons, interim release) and any other dependencies. These tests are listed as "optional tests" (load / performance tests, external penetration tests, disaster and recovery, accessibility) in the diagram. Depending on the defined tests, different system environments are used. 
 
 After the internal tests have been carried out, the release is handed over to the cantons. The release is installed on the cantons' integration environment. Each canton has its own system environment. If the tests are successful, the release is made productive.
 
@@ -487,7 +488,7 @@ In the context of the publication of the source code, the prior analysis of the 
 
 Implementation by Development (external) after specific releases*
 
-> *For more information on which tests are carried out after a release, see chapter 2 Test procedure.
+> *For more information on which tests are carried out after a release, see chapter "Test procedure".
 
 The following chapters shows which test type is to be applied to which test object at which test level. The quality features specified above must be covered in this table by corresponding test types.
 

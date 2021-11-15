@@ -2,6 +2,7 @@
 layout: article
 title: Infrastructure whitepaper of the Swiss Post e-voting system
 author: © 2021 Swiss Post Ltd.
+date: "2021-11-15"
 
 toc-own-page: true
 titlepage: true
@@ -17,7 +18,7 @@ titlepage-background: ".gitlab/media/swisspostbackground.png"
 
 The infrastructure whitepaper describes the e-voting infrastructure with all implemented security aspects. This includes information on the data centers, the structure and use of the infrastructure and databases. The various security measures are also described.
 
-### Overview of the e-voting service
+## Overview of the e-voting service
 
 The e-voting service enables eligible voters ("Voters") to participate electronically in votes and elections. The vote is cast via the web browser on a computer, smartphone or tablet. The various parties and software components shown on the schematic diagram below enable the voting to take place.
 
@@ -61,7 +62,7 @@ Key:
 
 - DC: data center
 
-#### E-voting infrastructure
+### E-voting infrastructure
 
 The e-voting infrastructure is set up for use within the cantons. Each canton has its own e-voting environment, which is logically completely separate from the environments of the other cantons. The following graphic shows the structure:
 
@@ -85,7 +86,7 @@ Only the control components are used together. Since these are used for the comp
 
 In addition to the cantonal separation, there is a dedicated access layer (reverse proxy infrastructure) that has been set up for voting citizens and cantonal administrators. In addition, various demo, test and integration environments are available. The access layer and the test, integration and productive environments are described in detail below.
 
-##### Access layer
+### Access layer
 
 The access layer manages access to the e-voting infrastructure. In addition to the cantonal separation, there is a dedicated access layer (reverse proxy infrastructure) that has been set up for voting citizens and cantonal administrators. Swiss Post's reverse proxies run on physical hardware. There are two physical productive servers per data center, a total of four servers for the e-voting environment. The reverse proxy functionality is ensured per server by several instances of the reverse proxy software. For each hardware server, there is one voter reverse proxy, one voter-SDM reverse proxy and one admin reverse proxy per canton. The instances are logically separated from each other. They run as different users with different certificates and separate IP addresses on specially hardened servers under a high-security operating system.
 
@@ -93,7 +94,7 @@ An open-source security framework is used on the reverse proxies. This is a modu
 
 The e-voting set-up per canton comprises two separate parts: the public voter part and the admin part. The two parts are completely separate; cross-connections are not permitted and are made impossible by firewalls. The admin part is used to set up an election with the SDM (Secure Data Manager). The election is set up via a specially secured channel on the voter application. The voter part is used for the actual ballot for the citizens to vote.
 
-###### Access for the cantons
+### Access for the cantons
 
 There are two different access options for the cantons. If the canton has its own infrastructure and its own portal, voters from the canton in question can use it to cast their ballot. Cantons without their own portal can use the Swiss Post voter portal for their voters. The following diagram visualises the access options:
 
@@ -101,7 +102,7 @@ There are two different access options for the cantons. If the canton has its ow
 
 In the graphic, the preferred access for the voter and for the administrator is depicted by a dark pink arrow.
 
-###### Integration and production cluster
+### Integration and production cluster
 
 The integration and productive systems are set up within a cluster. The cluster is in turn based on virtualised servers. With the use of this technology, various factors can be ensured:
 
@@ -121,7 +122,7 @@ The following diagram shows a schematic overview of the structure:
 
 Security is an essential factor for the e-voting infrastructure. Firewall demarcations within the cluster, the worker nodes and the cantonal instances are ensured by automated Iptables configurations. The use of special forensic software further increases security and is thus an essential part of the security concept. Communication outside and inside the cluster takes place exclusively via TLS (encrypted connection paths).
 
-###### Cluster structure for a canton
+### Cluster structure for a canton
 
 Several worker nodes are provided for each canton. Each worker node is a virtualised server based on VMWare. The scaling of the individual instances takes place according to the load or through the set CPU / memory of the lower and upper limits. If the upper limits are reached, a new instance is automatically started to distribute the load as efficiently as possible. If the cluster management determines that the load is again within the specified values, instances that are no longer required are shut down again. For each canton, two instances of the voter front and back end and a message service cluster consisting of three RabbitMQ instances are created as a basic set-up. All accesses to the cluster that do not comply with the HTTPS standard are routed via several proxy controllers.
 
@@ -149,7 +150,7 @@ Further information on Kubernetes and Rancher:
 
 Each cantonal e-voting instance is managed as a Rancher project with its own unique Kubernetes namespace. Within the cluster, the individual projects are shielded from each other and from outside to inside by firewall rules. This ensures that all cantons are shielded from each other and that access is possible only within each canton's own Rancher cluster project.
 
-#### Database infrastructure
+### Database infrastructure
 
 The e-voting database infrastructure consists of three productive and two integrative, dedicated systems. The ballot box is encrypted and signed on the database. The data must always be consistent and no data may be lost at any time. Therefore, the systems have "triple mirroring" and "zero data loss" to ensure consistency and loss of data.
 
@@ -177,11 +178,11 @@ Key:
 
 - RabbitMQ= messaging service
 
-### Safety measures
+## Safety measures
 
 The various safety measures are described in the coming chapters.
 
-#### Individual and universal verifiability
+### Individual and universal verifiability
 
 Individual and universal verifiability are security mechanisms for verifying the results of a ballot. Individual verifiability means that voters compare a verification code that they receive with their voting documents to the verification code displayed online when they go to the ballot box. This ensures that the vote was transmitted correctly.
 
@@ -191,7 +192,7 @@ Universal verifiability is used to check whether votes have been manipulated. Th
 
 The voting protocol used for this purpose enables verifiability. More detailed information can be found in the document [Swiss Post Voting Protocol Computational proof.pdf](https://gitlab.com/swisspost-evoting/documentation/-/tree/master/Protocol).
 
-##### Control components
+### Control components
 
 The control components are an essential part of the security measures of the e-voting service. Among other things, they are used to create and validate the codes for the voting cards. The control components are designed with fourfold redundancy and, to further increase the security against attacks, they run on four different operating systems and are operated by four different operating teams.
 
@@ -213,58 +214,58 @@ Each control component is physically present in both data centers. The two compo
 
 For the e-voting control components, a separate area was set up in a designated secure zone at Swiss Post. This area in turn contains four different zones (1--4), which are separated / protected from each other by means of a firewall. The e-voting area, in turn, is separated/protected from the other areas located in the superordinate zone by means of a firewall. Each additional zone is in turn separated by a firewall.
 
-###### Access layer / reverse proxies
+### Access layer / reverse proxies
 
-A large part of the security measures focuses on the access layer with its reverse proxies. This is described in chapter 3.2.1 Access layer. Essentially, it is about enforcing mandatory access control at both operating system and application level.
+A large part of the security measures focuses on the access layer with its reverse proxies. This is described in chapter "Access layer". Essentially, it is about enforcing mandatory access control at both operating system and application level.
 
-###### Firewalls, zones and areas
+### Firewalls, zones and areas
 
 The zone and area concept separates the servers from each other in terms of network technology. This means that the access layer, voter front end, Voter Portal, Admin Portal, admin back end and database are in different networks and cannot see each other. Each zone and area is protected by firewalls. The connection is made by means of regulated and defined firewall rules. The firewall rules define which traffic is allowed and which is prohibited through a firewall. The access layer is physically separated from the rest of the e-voting infrastructure.
 
-###### SDM access / sTunnel
+### SDM access / sTunnel
 
 The SDM (Secure Data Manager), which is used to set up the ballot and collect the election results, connects to the admin reverse proxy and to the voter SDM reverse proxy. There is a certificate on the SDM. This is validated by the reverse proxies and used for authentication. This means that only this client can call up the various Voting Admin URLs. The SDM client is always used based on the multi-eye principle and is stored securely when not in use.
 
 The SDM does not offer the possibility to access HTTPS resources directly (e-voting AP/VP). sTunnel or a similar tool must be installed on the notebooks at the cantons and by anyone who wants to use the SDM "securely" with SSL. The sTunnel creates a local HTTP port and then forwards everything to the external HTTPS port.
 
-###### High-security operating system
+### High-security operating system
 
-The infrastructure is built on an open-source high-security operating system that supports the access control mechanism. All servers, except those of the control components (see chapter 3.1.2), for the e-voting platform (reverse proxies and the e-voting servers) use this operating system.
+The infrastructure is built on an open-source high-security operating system that supports the access control mechanism. All servers, except those of the control components (see chapter "E-voting infrastructure"), for the e-voting platform (reverse proxies and the e-voting servers) use this operating system.
 
 This high-security operating system means that an e-voting server process runs in its own context and is completely encapsulated. This means that the process can access only the designated resources of the system. All other resources are not available to it (mandatory access control).
 
-###### Firewall (Iptable)
+### Firewall (Iptable)
 
 In addition to Swiss Post's own physical network firewalls, firewall software is also used at operating system level on the entire e-voting platform in order to provide additional access protection. Only access to the necessary system management ports and from defined web server IP addresses is permitted.
 
-###### Mutual authentication at SSL/TLS level
+### Mutual authentication at SSL/TLS level
 
 The various servers communicate in encrypted form. They always authenticate each other by means of certificates. This ensures complete end-to-end encryption (from the recording to the counting of votes) for e-voting.
 
-###### Integrity monitoring
+### Integrity monitoring
 
 Swiss Post uses an open-source solution for e-voting for integrity monitoring of the operating system and as an IDS (intrusion detection system) on the entire platform.
 
-###### JS response check
+### JS response check
 
 The reverse proxy validates the JavaScript files that are sent to a client (voter). In other words, the reverse proxy checks the hashes of the files in the HTTPS response body, which are delivered by the back end systems. If there is a deviation from the configured hash value, it refuses to deliver a possibly manipulated file. This is a control measure that ensures the correct JavaScript-based encryption of the ballots on the client.
 
-###### Air gap principle
+### Air gap principle
 
 The canton operates several workstations (clients) with the SDM software. These are needed for the execution and the verification of a ballot. A fundamental distinction is made here between online and offline devices. The offline device does not have access to a network at any time. Data is transmitted exclusively via encrypted data carriers. The following process visualises the air gap principle for constituting a ballot. The devices with a red square are so-called offline workstations. Data is not copied via a network connection, but exclusively via a medium provided for this purpose, such as a USB stick.
 
 ![Graphic of the air gap principle](../.gitlab/media/whitepaper/image13.jpeg)
 
-###### Four-eyes principle
+### Four-eyes principle
 
 The four-eyes principle controls administrative access to the complete e-voting infrastructure. If Swiss Post system administrators want to access an e-voting component, they need a token number, which they receive from another person from another department after identity and justification checks. This token number is valid only once and expires as soon as the administrator logs off again.
 
-###### E-voting monitoring
+### E-voting monitoring
 
 The infrastructure components are monitored according to a standardised and ISO-certified process. Alarms are carried out according to defined threshold values via SMS and/or e-mail alerts.
 
 In addition to this monitoring, a so-called voter monitoring was set up for e-voting. The e-voting application generates specific logs with events that can be assigned to individual phases in the voting process. Thus, received and completely anonymised votes can be observed, searched, filtered, statistically analysed and graphically evaluated in real time during a ballot. This monitoring primarily serves to control the orderly process of electronic voting. Critical conditions or anomalies during a ballot trigger an alert that is transmitted by SMS to the defined offices.
 
-###### E-voting deployment process
+### E-voting deployment process
 
 The deployment process describes how a new release is installed on the e-voting platform. Please note that the integrity of the created release is checked by means of a checksum and that the deployment is possible only with the principle of dual control. Each deployment is recorded in Swiss Post\'s change management tool, tracked and approved after completion of the deployment. Each release is created and published via the trusted build. In the trusted build process, the sources from GitLab, which are publicly accessible, are used. In a further step, it is checked whether these sources correspond to those in Swiss Post IT source management. This serves to prove that the sources in GitLab have not been falsified. If this is not the case, the artifacts are created and then the Docker images are created in turn from them. All these processes are monitored by an independent commission. Further information on the trusted build can be found in the document "E-voting service trusted build".

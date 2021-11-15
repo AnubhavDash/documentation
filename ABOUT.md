@@ -53,7 +53,7 @@ Alternatively, you can enter your report via an [online form.](https://evoting-c
 
 ### Contribute via encrypted E-Mail
 
-Report your findings to us via encrypted e-mail. [Use the Incamail service for this purpose.](https://www.incamail.com/?vbox=7ef4739a-e16e-4dbe-af4e-38375b113c74)
+Report your findings to us via encrypted e-mail. [Use the Incamail service for this purpose.](https://evoting-community.post.ch/en/contributions/submitting-findings)
 
 ### Contribute under the Bug Bounty programme
 
