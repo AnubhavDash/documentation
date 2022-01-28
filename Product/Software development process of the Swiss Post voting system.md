@@ -292,7 +292,7 @@ The quality of the source code is ensured through the use of various software to
   - Identified issues are resolved.
 
 An overview of the analyses carried out with the above-mentioned software tools is published regularly for the community. The overview provides information on software quality. An example can be found at the following link.
-Link: [Example -- overview of software quality](https://gitlab.com/swisspost-evoting/crypto-primitives/-/blob/master/README.md##code-quality)
+Link: [Example -- overview of software quality](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives/-/blob/master/README.md#code-quality)
 
 ###### Source code auditability
 

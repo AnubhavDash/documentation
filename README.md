@@ -35,7 +35,7 @@ If you are looking for a specific document, we shortly describe what you can fin
 |[Operation](Operations) | Documentation on how to operate the e-voting system. | Manuals, Guidelines |
 |[Product](Product) | Documentation related to the product e-voting and the software development process. | Information |
 |[Protocol](Protocol) | Contains the cryptographic protocol of the Swiss Post e-voting system in mathematical form. It demonstrates that the cryptographic elements protect voting secrecy and guarantee individual and universal verifiability. | Specifications |
-|[Reports](Reports) | The latest auditability reports that help improve the structure, readability and comprehensibility of the source code and the documentation. | Information |
+|[Reports](Reports) | Contains reports and articles about the e-voting system. | Information |
 |[Symbolic-models](Symbolic-models)| We provide a symbolic model of the Swiss Post Voting System and use the cryptographic protocol verifier ProVerif to prove verifiability (both individual and universal) and vote privacy. | Specifications |
 |[System](System)| All the specifications of the system, its components, and the architecture. | Specifications |
 |[Testing](Testing)| Disclosure of our testing policies and procedures.| Processes |

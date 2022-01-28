@@ -3,16 +3,6 @@
 
 replicationConfig = [
         [
-                sourceBranch: 'publication-master',
-                targetBranch: 'master',
-                remoteURL   : 'https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation.git'
-        ],
-        [
-                sourceBranch: 'publication-develop',
-                targetBranch: 'develop',
-                remoteURL   : 'https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation.git'
-        ],
-        [
                 sourceBranch: 'pre-publication-master',
                 targetBranch: 'master',
                 remoteURL   : 'https://gitlab.com/swisspost-evoting-int/e-voting/e-voting-documentation.git'
@@ -24,4 +14,4 @@ replicationConfig = [
         ],
 ]
 
-pipelineReplication(replicationConfig, "JenkinsfileReplicationGitlab")
+pipelineReplication(replicationConfig, "JenkinsfileReplicationGitlabInt,JenkinsfileReplicationGitlabProd")
