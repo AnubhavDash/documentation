@@ -2,7 +2,7 @@
 layout: article
 title: Trusted Build of the Swiss Post Voting System
 author: © 2021 Swiss Post Ltd.
-date: "2021-11-15"
+date: "2022-02-18"
 
 toc-own-page: true
 titlepage: true
@@ -16,13 +16,13 @@ titlepage-background: ".gitlab/media/swisspostbackground.png"
 
 ## Introduction
 
-The Trusted Build is a reliable and verifiable software compilation to ensure that the executable release is built from reviewed components. There are implemented procedural and organizational measures to meet the requirements of the lastest draft of the Federal Chancellery Ordinance on Electronic Voting (OEV). Section 24.3 “Reliable and verifiable compilation and deployment” sets out the requirements. This document provides an overview of the e-voting service, explains the Trusted Build implementation, shows the process and contains information about the risk assessment regarding the software build.  
+The Trusted Build is a reliable and verifiable software compilation to ensure that the executable release is built from reviewed components. There are implemented procedural and organizational measures to meet the requirements of the latest draft of the Federal Chancellery Ordinance on Electronic Voting (OEV). Section 24.3 “Reliable and verifiable compilation and deployment” sets out the requirements. This document provides an overview of the e-voting service, explains the Trusted Build implementation, shows the process and contains information about the risk assessment regarding the software build.  
 
 ### Overview of the e-voting service
 
 The e-voting service enables eligible voters to participate electronically in votes and elections. The vote is cast via the web browser on a computer, smartphone or tablet. The various parties and software components shown on the schematic diagram enable the voting to take place.
 
-![Overview of the e-voting service](../.gitlab/media/trusted_build/image1.jpg)
+![Overview of the e-voting service](../.gitlab/media/trusted_build/image1.png)
 
 The canton (through the “Electoral Administrators”) sets up the ballot by configuring the e-voting platform (“Voting Server”) with voting questions or lists of candidates via the SDM (“Secure Data Manager”) before a vote or election and assigns the authorisations for electronic voting. With the Voting Card Print Service and the printer, the voting card (“Voting Card”) will be provided.
 
@@ -32,9 +32,9 @@ The electronic voting channel is closed the day before the election date. On the
 
 ## Trusted Build implementation
 
-The chapter explains the implementation of the Trusted software build. The requirements of the lastest draft of the Federal Chancellery Ordinance on Electronic Voting (OEV) are simplified for this description. There must be a reliable and verifiable software compilation and proof that the source code in the production environments is the same as the publicly available source code. The diagram provides an overview about the key features. Details of the implementation are stated below.
+The chapter explains the implementation of the Trusted software build. The requirements of the latest draft of the Federal Chancellery Ordinance on Electronic Voting (OEV) are simplified for this description. There must be a reliable and verifiable software compilation and proof that the source code in the production environments is the same as the publicly available source code. The diagram provides an overview of the key features. Details of the implementation are stated below.
 
-![Diagram of Trusted Build implementation ](../.gitlab/media/trusted_build/image2.jpg)
+![Diagram of Trusted Build implementation ](../.gitlab/media/trusted_build/image2.png)
 
 **Key elements of the Trusted Build implementation**
 
@@ -42,11 +42,11 @@ The key elements are listed below.
 
 **Reproducible** **build**
 
-The proof is based on a reproducible build approach. To establish the proof, hash values are created for the different artefacts during the software build. With an overall reproducible build approach, it is possible to ensure that, when a software build is performed with different source code repositories, the software builds create the same artefacts and the same hash values.
+The proof is based on a reproducible build approach. To establish the proof, hash values are created for the different artefacts during the software build. With an overall reproducible build approach, it is possible to ensure that, when a software build is performed with different source code repositories, the software builds creates the same artefacts and the same hash values.
 
 The artefact hash values can be compared to ensure that the same source code is used for the different software builds from different source code repositories.
 
-The artefact hash values are created per release and per different operation system.
+The artefact hash values are created per release and per different operating system.
 
 More information on reproducible builds can be found here: <https://reproducible-builds.org/>
 
@@ -60,7 +60,7 @@ The Swiss Post IT organization relies on *Artifactory* as a proxy for third-part
 
 **Comparing artefacts hash values**
 
-For the Swiss Post voting system, two source code repository environments are operated. There is an internal source code repository environment named GitIT and a pubulic named GitLab. The internal code is not accessible for external users; GitLab is used for the source code publication and is accessible for external users.
+For the Swiss Post voting system, two source code repository environments are operated. There is an internal source code repository environment named GitIT and a public named GitLab. The internal code is not accessible for external users; GitLab is used for the source code publication and is accessible for external users.
 
 To verify that the source code is the same, the artefact hash values from the source code repository GitIT are compared against the artefact hash values of GitLab and vice-versa.
 
@@ -82,22 +82,22 @@ The software build process, the comparison of artefact hash values and the sourc
 
 **Acceptance protocol**
 
-For each software release, an acceptance protocol is created and published. The protocol contains information about the software release and the results from the comparison of artefact hash values.
+For each software release, a dedicated acceptance protocol is created and published. The protocol contains information about the software release and the results from the comparison of artefact hash values.
 
 ## Source code publication
 
-The source code of the voting system is publicly available as part of a community programme. The disclosure facilitates an in-depth examination and dialogue amongst specialists and our experts. It will enable us to gradually improve the system, by considering findings. Further information on the community programme can be found here <https://evoting-community.post.ch/>. This section explains how the source code is synchronized across the different source code repositories for the publication.
-The software development is only done on the Dev Branch on GitIT. The source code merges to the Master Branch are performed after 2 approvals. The four-eyes principle is applied as a security measure.  The current productive software versions and releases are on the Master Branch. Before the source code is published, the source code is synchronized to the Pre-Publication Branch. The repository serves to anonymize the source code and personal data is removed as a security measure. The graphic illustrates the high-level procedure for the source code publication.
+The source code of the voting system is publicly available as part of a community program. The disclosure facilitates an in-depth examination and dialogue amongst specialists and our experts. It will enable us to gradually improve the system, by considering findings. Further information on the community program can be found here <https://evoting-community.post.ch/>. This section explains how the source code is synchronized across the different source code repositories for publication.
+The software development is only done on the Dev-Branch on GitIT. The source code merges to the Master Branch are performed after 2 approvals. The four-eye principle is applied as a security measure.  The current productive software versions and releases are on the Master Branch. Before the source code is published, the source code is synchronized to the Pre-Publication Branch. The repository serves to anonymize the source code and personal data is removed as a security measure. The graphic illustrates the high-level procedure for the source code publication.
 
-![Overview of source code publication](../.gitlab/media/trusted_build/image3.jpg)
+![Overview of source code publication](../.gitlab/media/trusted_build/image3.png)
 
 Once the source code is anonymized on the "Pre-Publication Branch", it will be synchronized to the public source code repository on GitLab. The repository contains the published source code for external access (Community).
 
 ## Trusted Build process
 
-This chapter describes the Trusted Build process. The process is executed by the two different departments "Software Development" and "Software Operation". The graphic below illustrates these steps.
+This chapter describes the Trusted Build process. The process is executed by two different departments "Software Development" and "Software Operation". The graphic below illustrates these steps.
 
-![Trusted Build process](../.gitlab/media/trusted_build/image4.jpg)
+![Trusted Build process](../.gitlab/media/trusted_build/image4.png)
 
 The steps are described below.
 
@@ -107,7 +107,7 @@ Step 1 - Performing the build
 
 - Performing the software build on GitIT using dedicated scripts on the Jenkins platform
 - The artefacts are created for the different operating systems (Linux/Mac and Windows).
-- The step is part of the Continuous Integration and Continuous Delivery, CI/CD. More information on CI/CD is availabe in the document "Software development process of the Swiss Post Voting System".
+- The step is part of the Continuous Integration and Continuous Delivery, CI/CD. More information on CI/CD is available in the document "Software development process of the Swiss Post Voting System".
 
 Step 2 - Building artefacts hash values
 
@@ -127,7 +127,7 @@ Step 4 - Deploy
 Step 5 - Testing and Release
 
 - Test management tests the build according to the test concept of the Swiss Post voting system.
-- The build is validated by test management department and by the cantons
+- The build is validated by the test management department and by the cantons
 
 *Decision*
 
@@ -135,7 +135,7 @@ Step 5 - Testing and Release
 
 If an error occurs
 
-- Build is not released. An investigation and correction is required before the process can be started again.
+- The build is not released. An investigation and correction are required before the process can be started again.
 
 If the process step is passed
 
@@ -160,7 +160,7 @@ Step 7 - Compare Source Code
 
 If an error occurs or the comparison fails
 
-- Build is not released. An investigation and correction is required before the process can be started again.
+- The build is not released. An investigation and correction are required before the process can be started again.
 
 If there is no error and the comparison is successful
 
@@ -187,7 +187,7 @@ Step 10 - Compare artefacts hash values
 
 If an error occurs or the comparison fails
 
-- Build is not released. An investigation and correction is required before the process can be started again.
+- The build is not released. An investigation and correction are required before the process can be started again.
 
 If there is no error and the comparison is successful
 
@@ -195,7 +195,7 @@ If there is no error and the comparison is successful
 
 Step 11- Publication artefacts hash values
 
-- Publish the artifact hash values on GitLab and other channels (cantons) as a security measure.
+- Publish the artefact hash values on GitLab and other channels (cantons) as a security measure.
 
 Step 12- Publication acceptance protocol
 
@@ -209,17 +209,17 @@ The build process is carried out on a shielded Jenkins environment within the Ku
 
 ## Deployment
 
-This chapter explains the deployment of the voting system. Each software release follows a defined delivery chain based on the test procedure. The delivery chain is defined in stages. There is a software build performed by the software development department of the Swiss Post Internal Source Code Repository (GitIT) to initiate stage 0. The software build is deployed on the development (Dev) environments. After testing according to the test procedure, it will be deployed on the test and integration environments for stages 1-3. The graphic below illustrates the deployment on different system environments. The executed tests are also shown in the graphic.
+This chapter explains the deployment of the voting system. Each software release follows a defined delivery chain based on the test procedure. The delivery chain is defined in stages. There is a software build performed by the software development department of the Swiss Post Internal Source Code Repository (GitIT) to initiate stage 0. The software build is deployed on the development (Dev) environments. After testing according to the test procedure, it will be deployed on the test and integration environments for stages 1-3. The graphic below illustrates the deployment in different system environments. The executed tests are also shown in the graphic.
 
-![Overview delivery chain - Deployment](../.gitlab/media/trusted_build/image5.jpg)
+![Overview delivery chain - Deployment](../.gitlab/media/trusted_build/image5.png)
 
-If all tests are completed, the software build is deployed on the cantons’ system environments and tested by the cantons in stage 4. If these tests are also completed successfully, the trusted build is performed by the Software Operation department. The software build is validated and deployed in the production environments. Afterwards, another test is carried out by the participating cantons in stage 5.
+If all tests are completed, the software build is deployed on the cantons’ system environments and tested by the cantons in stage 4. If these tests are also completed successfully, the Trusted build is performed by the Software Operation department. The software build is validated and deployed in the production environments. Afterwards, another test is carried out by the participating cantons in stage 5.
 
 The deployment of the new e-voting version is triggered by a customer order by the cantons and delegated to the persons to be executed via the existing change management of the Swiss Post IT department. The change process is a standard process according to IT Service Management, ITSM ISO2000 and is applicable across the entire Swiss Post IT organization.
 
 Further information about the test procedure and change management is available in the documents “Test Concept of the Swiss Post Voting System” and “Operation Whitepaper of the Swiss Post Voting System”.
 
-## Artfact list
+## Artefact list
 
 The published artefacts of the Swiss Post voting system are listed below
 
@@ -249,12 +249,11 @@ Artefcats:
 
 ### Control Components
 
-The role of the Conrol Components is described [here](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/master/control-components).
+The role of the Control Components is described [here](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/master/control-components).
 
 Artefcats:
 
-- return-codes-service.jar
-- distributed-mixing-service.jar
+- control-component.jar
 
 ### Secure Data Manager (SDM)
 
@@ -276,26 +275,26 @@ The chapter states the exceptions for the artefacts, where a comparison of hash 
 
 | ID   | Artefacts               | Reason                                                       | Mitigation                                                   |
 | :--- | :---------------------- | :----------------------------------------------------------- | :----------------------------------------------------------- |
-|      | SDM Secure Data Manager | The SDM Secure Data Manager is using currently a third party library. This third party library does not a allow a reproducible build | The exceptions are addressed. The third party library will be replaced. The release date for the changes will be in accordance with the document “Product & Publication Roadmap of the Swiss Post Voting System”. It is possible to compare the zip files. The only file that is different is the "securedata manager.exe" |
+|  1   | SDM Secure Data Manager | The SDM Secure Data Manager is using currently a third-party library, which does not allow a reproducible build. | The exceptions are addressed and the third-party library will be replaced. It is possible to compare the zip files; the only different file is the "securedata manager.exe |
 
 Table of exceptions for reproducible build
 
 ## Risks and mitigations
 
-This chapter shows the risk assessment. The table below states the risks and the mitigations.
+This chapter shows the risk assessment. The table below states the risks and mitigations.
 
 | **No.** | **Risk**                                                     | **Mitigation / Controls**                                    |
 | ------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| 1       | Compromised source code is used. The source code may have been manipulated in the internal source code repository GitIT and publicationsource code repository GitLab | 1. From GitIT, only after a review of the pull request by a group of people from different organizational units (development & product) is the approval given to publish this code on Gitlab and accept it as the basis for the Trusted Build. The publication on Gitlab takes place after acceptance of this pull request through an automated Jenkins job. Only this job has the right to perform commits on the external Gitlab. |
+| 1       | Compromised source code is used. The source code may have been manipulated in the internal source code repository GitIT and publication source code repository GitLab | 1. From GitIT, only after a review of the pull request by a group of people from different organizational units (development & product) is the approval given to publish this code on Gitlab and accept it as the basis for the Trusted Build. The publication on Gitlab takes place after acceptance of this pull request through an automated Jenkins job. Only this job has the right to perform commits on the external Gitlab. |
 |         |                                                              | 2. Before the Trusted Build, the source code files between the code published on Gitlab and the code available on the internal Git are compared. If not all files between Gitlab and internal GitIT match, the build is aborted. A successful attack should therefore be able to manipulate both the sources in Gitlab and on the internal Git. |
-| 2       | The Trusted Build is created in a non-secure environment. This can lead to the Trusted Build being manipulated. | 1. The Trusted Build takes place on the production Kubernetes environment that is used for the cantonal ballots. The security measures to protect this environment are described in the [white paper Infrastructure](Infrastructure whitepaper of the Swiss Post voting system.md). |
+| 2       | The Trusted Build is created in a non-secure environment. This can lead to the Trusted Build being manipulated. | 1. The Trusted Build takes place on the production Kubernetes environment that is used for the cantonal ballots. The security measures to protect this environment are described in the [Infrastructure whitepaper of the Swiss Post voting system](Infrastructure whitepaper of the Swiss Post voting system.md). |
 |         |                                                              | 2. Due to the possibility that the Trusted Build can be carried out on different environments, the result of the checksums of the artefacts must always be the same. If this is not the case, it can be assumed that the environment used has been changed by manipulation. |
 | 3       | Use of manipulated or compressed libraries in the Trusted Build process. | Swiss Post relies on *Artifactory* as a proxy for third party dependencies and implements a whitelisting that restricts which dependencies can be used. The use of a new dependency requires an architectural decision. Existing third-party dependencies are checked for vulnerabilities and threats by special forensic and test software. Further information on the tools and processes used can be found in the document [Software Development Process](/Product/Software development process of the Swiss Post voting system.md) |
 | 4       | The generated artefacts / container images are compromised. This can lead to compromised artefacts / container images being used by the cantons. | Hash over the artefacts / container images are generated and published (SHA sums), so the cantons can check the integrity of the artefacts / containers.  Swiss Post, for its part, also checks the SHA sums as part of the build/deployment process.  The voting participants are also offered the option of also checking the SHA sums. |
 | 5       | Artifactory in which the created artefacts / container images are stored is not secure. This can lead to the generated artefacts / container images being compromised. | Before the artefacts are stored in Artifactory, the hashes of these artefacts are logged as evidence of the Trusted Build. These hashes correspond to the hashes that an independent researcher receives when he or she performs a build him or herself (reproducible build). This makes it possible to verify that these hashes are correct for the published code. Before deployment, the artefacts that originate from Artifactory are checked against these hashes. Manipulation during storage in Artifactory can thus be detected. |
 | 6       | Risk that the validated infrastructure environment in which the Trusted Build is carried out does not match that which has been subject to prior public inspection and independent verification. | The environments are checked internally by the Swiss Post and by the independent observers before the Trusted Build is executed |
 
-Table risk and mitigations
+Table risks and mitigations
 
 ## Glossary
 

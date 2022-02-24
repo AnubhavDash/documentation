@@ -1,5 +1,45 @@
 # Changelog
 
+## Release 0.8.5.2 (2022-02-18)
+
+### Added (2)
+
+- New repository [crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts) for the typescript of the e-voting-client
+- [Security advices](/Security-advices): Tips and instructions that voters can carry out on the device used for voting to ensure their vote has not been manipulated
+
+### Updated (8)
+
+- updated [e-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting)
+- updated [system specification](/System#changes-in-version-098)
+- updated [crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives#change-log-release-013)
+- updated [crypto-primitives specification](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives#change-log-release-013)
+- updated [crypto-primitives-domain](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-domain#change-log-release-013)
+- updated [verifier](https://gitlab.com/swisspost-evoting/verifier/verifier)
+- updated [Product roadmap](/Product/Product_Roadmap.md)
+- images in [Trusted Build of the Swiss Post Voting System](/Operations/Trusted%20Build%20of%20the%20Swiss%20Post%20Voting%20System.md) and [Infrastructure whitepaper of the Swiss Post voting system](/Operations/Infrastructure%20whitepaper%20of%20the%20Swiss%20Post%20voting%20system.md)
+
+### Fixed (4)
+
+- fixed smaller typos and text in [Trusted Build of the Swiss Post Voting System](/Operations/Trusted%20Build%20of%20the%20Swiss%20Post%20Voting%20System.md)
+- fixed smaller typos and text in [Infrastructure whitepaper of the Swiss Post voting system](/Operations/Infrastructure%20whitepaper%20of%20the%20Swiss%20Post%20voting%20system.md)
+- fixed broken urls in [Software development process of the Swiss Post voting system](/Product/Software%20development%20process%20of%20the%20Swiss%20Post%20voting%20system.md)
+- correction to the [E2E(evoting-e2e-dev)environment](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev)
+
+---
+
+## Release 0.8.5.1 (2022-02-04)
+
+### Added (1)
+
+- [The challenges of enabling public scrutiny, E-Vote-ID 2021](/Reports/e_vote_2021.pdf) under /Reports
+
+### Fixed (2)
+
+- fixed whitespaces in .gitlab-ci.yml
+- fixed smaller typos and errors
+
+---
+
 ## Release 0.8.5.0 (2021-11-15)
 
 ### Updated (3)

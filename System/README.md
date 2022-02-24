@@ -33,20 +33,29 @@ We have improved the system specification in multiple ways since the initial pub
 * Readability: Sequence diagrams and overview tables increase the specificiation's readability.
 * Separation of concerns: Each chapter focuses on a main aspect of the protocol. For instance, we moved the description on channel security (using digital signatures) to a separate chapter.
 
-## Changes in version 0.9.7
+## Changes in version 0.9.8
 
-Version 0.9.7 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts. The experts' reports will be published at a later point. We want to thank the experts for their high-quality, constructive remarks:
+Version 0.9.8 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts. The experts' reports will be published at a later point. We want to thank the experts for their high-quality, constructive remarks:
 
 - Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
 - Aleksander Essex (Western University Canada)
 - Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
 
-Version 0.9.7 of the system specification contains the following changes:
+Version 0.9.8 of the system specification contains the following changes:
+
+* Removed key compression in favor of dropping excess public keys (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
+* Replaced the KeyDerivationFunction and DeriveKey method with the KDF and KDFtoZq algorithms (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
+* Minor corrections in the DecryptPCC and MixDecOffline algorithm (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+* Fixed minor mistakes and typos in multiple algorithms.
+
+## Changes in version 0.9.7
+
+Version 0.9.7 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes:
 
 * Updated the system specification to the new version of the Ordinance on Electronic Voting (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
 * Specified the generation of SecureLogs. Carsten Schürmann raised this issue in his maturity analysis of the system documentation (see Gitlab issue [#9](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/9)).
 * Added a HashAndSquare operation before exponentiating the Ballot Casting Key to facilitate the security reduction in the computational proof (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
-* Specified a GetMixnetInitialPayload algorithm (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis)
+* Specified a GetMixnetInitialPayload algorithm (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
 * Removed the BasicDataTypes section.
 * Clarified the Testing-only security level.
 * Fixed the SendVote diagram.

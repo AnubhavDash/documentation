@@ -2,7 +2,7 @@
 layout: article
 title: Software development process for the Swiss Post voting system
 author: © 2021 Swiss Post Ltd.
-date: "2021-11-15"
+date: "2022-02-18"
 
 toc-own-page: true
 titlepage: true
