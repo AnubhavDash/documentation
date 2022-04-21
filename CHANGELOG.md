@@ -1,5 +1,31 @@
 # Changelog
 
+## Release 0.8.5.4 (2022-04-21)
+
+### Updated (8)
+
+- updated [e-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting#change-log-release-014)
+- updated [System specification](/System#changes-in-version-099)
+- updated [crypto-primitives-specification](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives/-/blob/master/Crypto-Primitives-Specification.pdf)
+- updated [crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives#change-log-release-014)
+- updated [crypto-primitives-domain](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-domain#change-log-release-014)
+- updated [crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts#change-log-release-014)
+- updated [Product roadmap](/Product/Product_Roadmap.md)
+- updated [Readme of Swiss Post's reponses to Examination 2021](/Reports/Examination2021/README.md)
+
+### Fixed (1)
+- correction to the [evoting-e2e-dev](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev)
+
+---
+
+## Release 0.8.5.3 (2022-04-20)
+
+### Added (1)
+
+- [Swiss Post’s reports in response to the expert reports](/Reports/Examination2021)
+
+---
+
 ## Release 0.8.5.2 (2022-02-18)
 
 ### Added (2)

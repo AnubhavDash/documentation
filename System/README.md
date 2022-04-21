@@ -33,15 +33,36 @@ We have improved the system specification in multiple ways since the initial pub
 * Readability: Sequence diagrams and overview tables increase the specificiation's readability.
 * Separation of concerns: Each chapter focuses on a main aspect of the protocol. For instance, we moved the description on channel security (using digital signatures) to a separate chapter.
 
-## Changes in version 0.9.8
+## Changes in version 0.9.9
 
-Version 0.9.8 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts. The experts' reports will be published at a later point. We want to thank the experts for their high-quality, constructive remarks:
+Version 0.9.9 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts. The experts' reports can be found under [Reports](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Reports/Examination2021). We want to thank the experts for their high-quality, constructive remarks:
 
 - Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
 - Aleksander Essex (Western University Canada)
 - Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
 
-Version 0.9.8 of the system specification contains the following changes:
+Version 0.9.9 of the system specification strengthens the cryptographic protocol by shifting responsibilities from the auditors and the voting server to the control components.
+Namely, each control component verifies the correctness of a confirmation attempt, and each control component verifies the preceding shuffle and decryption proofs.
+Making the control components perform additional validations prevents attacks against privacy, as highlighted by Cortier, Gaudry, and Debant (see [Gitlab issue #11](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/11)) without relying on a trustworthy auditor
+and prevents inconsistent views across control components.
+
+Moreover, Version 0.9.9 of the system specification contains the following changes:
+
+* Replaced the random value generation algorithms with crypto-primitive methods.
+* Explained operations on lists and key-value maps (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+* Introduced a usability section justifying the length of the Start Voting Key and the number of PBKDF iterations (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+* Extended the channel security section with tables detailing the context for every exchanged message (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+* Highlighted the MixOnline protocol with a separate sequence diagram.
+* Ensured that the GenCMTable algorithm produces distinct Choice Return Codes for each voting option per voter.
+* Removed the Shamir Secret Sharing algorithms since we no longer require this method in the strengthened cryptographic protocol.
+* Removed the SecureLogs algorithms since we no longer require the SecureLogs in the strengthened cryptographic protocol version.
+* Clarified minor points in the sequence diagrams.
+* Fixed minor mistakes in various algorithms.
+
+
+## Changes in version 0.9.8
+
+Version 0.9.8 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes:
 
 * Removed key compression in favor of dropping excess public keys (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
 * Replaced the KeyDerivationFunction and DeriveKey method with the KDF and KDFtoZq algorithms (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
