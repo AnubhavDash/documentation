@@ -1,8 +1,8 @@
 ---
 layout: article
 title: ModSecurity CRS-Tuning-Concept
-author: © 2021 Swiss Post Ltd.
-date: "2021-11-15"
+author: © 2022 Swiss Post Ltd.
+date: "2022-06-24"
 
 toc-own-page: true
 titlepage: true
@@ -125,8 +125,8 @@ However, if a rule is mistakenly violated by different requests, then it makes s
 Rule exclusions can generally be divided into three groups: fine-grained, medium-grained, and coarse-grained.
 
 Various ModSecurity directives can be used to create rule exclusions.
-Some of them are processed at start-up, others are processed during request handling.
-Depending on the time, the rule exclusions must be placed in different locations with respect to the rules of the CRS.
+Some of them are processed at start-up and others are processed during request handling.
+Depending on the time, the rule exclusions must be placed in different locations concerning the rules of the CRS.
 
 ### Fine-grained
 

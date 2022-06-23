@@ -12,20 +12,29 @@ In addition, the information on GitLab is always up to date:
 - [Readme Verifier](https://gitlab.com/swisspost-evoting/verifier/verifier/-/blob/master/README.md)
 
 
-## Release Q2 2022
-- Address findings from the ongoing independent examination [mandated by the Federal Chancellery](https://www.bk.admin.ch/bk/en/home/dokumentation/medienmitteilungen.msg-id-84337.html), as set out in the action plan.
-- Provide two new documents:
-  - *Operational Guide:* The Operational Guide covers all activities in connection with the e-voting system of Swiss Post. It describes the process for setting up an electronic election event, and all the necessary work steps that are carried out in the systems are set out in it.
-  - *Voting process description:* This document present a high-level description of the voting process for the public.
-
-## Release Q3 2022
-
+## Upcoming Releases 2022
 - Address findings from the ongoing independent examination [mandated by the Federal Chancellery](https://www.bk.admin.ch/bk/en/home/dokumentation/medienmitteilungen.msg-id-84337.html), as set out in the plan of action.
-- **Software releases for the production and the authorization process**
-- Address the issue (Voter Portal migration in Angular) from <https://gitlab.com/swisspost-evoting/e-voting/e-voting#known-issues>
-- Performance improvements for extended security level
+- The following artefacts will be updated:
 
-## Releases after relaunch
+#### Symbolic Analysis, Q3 2022
+- Address the changes done to the protocol related to <https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/11> in the [Symbolic Analysis](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Symbolic-models).
 
+#### Protocol of the Swiss Post Voting System, Q3 2022
+- Update of Part III and IV of the [Computational Proof](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Protocol).
+
+#### Verifier, Q3 2022
+- Alignment of the [Verifier source code](https://gitlab.com/swisspost-evoting/verifier/verifier).
+
+#### E-voting System, Q4 2022
+Address the following issues from <https://gitlab.com/swisspost-evoting/e-voting/e-voting#known-issues>
+ - Voter Portal rewrite in Angular
+ - Write-Ins 
+ - Performance improvements for extended security level
+
+
+
+## Future Releases (after Relaunch)
+
+- Address further known issues and future work 
 - Further findings of lower priority from the ongoing independent examination [mandated by the Federal Chancellery](https://www.bk.admin.ch/bk/en/home/dokumentation/medienmitteilungen.msg-id-84337.html) will be addressed in future improvements, in line with already known [measures communicated from the Federal Chancellery](https://www.bk.admin.ch/dam/bk/en/dokumente/pore/Final%20report%20SC%20VE_November%202020.pdf.download.pdf/Final%20report%20SC%20VE_November%202020.pdf).
 

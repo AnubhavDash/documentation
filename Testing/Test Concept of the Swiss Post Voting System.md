@@ -1,8 +1,8 @@
 ---
 layout: article
 title: Test concept of the Swiss Post voting system
-author: © 2021 Swiss Post Ltd.
-date: "2021-11-15"
+author: © 2022 Swiss Post Ltd.
+date: "2022-06-24"
 
 toc-own-page: true
 titlepage: true
@@ -12,29 +12,19 @@ footer-left: "Swiss Post"
 titlepage-background: ".gitlab/media/swisspostbackground.png"
 ...
 
-# Test concept of the Swiss Post voting system
+# Test concept of the Swiss Post Voting System
 
 ## Introduction
 
-This document describes the test concept for the e-voting service. The test concept shows the test procedure and defines the cooperation and the responsibilities of all persons involved in the test process. It contains the requirements for the tests, the necessary test environment (including the tools used and their application guidelines), and the test stages to be carried out (including acceptance criteria). It also defines which type of test is to be used at which test level, under which conditions and in which system environment. The test concept also ensures conformity with the Ordinance of the Federal Chancellery (FC) on Electronic Voting (VEleS).
+This document describes the test concept for the Voting System. The test concept shows the test procedure and defines the cooperation and the responsibilities of all persons involved in the test process. It contains the requirements for the tests, the necessary test environment (including the tools used and their application guidelines), and the test stages to be carried out (including acceptance criteria). It also defines which type of test is to be used at which test level, under which conditions and in which system environment. The test concept also ensures conformity with the Ordinance of the Federal Chancellery (FC) on Electronic Voting (OEV).
 
-### Overview of the e-voting service
-
-The e-voting service enables eligible voters ("voters") to participate electronically in votes and elections. The vote is cast via the web browser on a computer, smartphone or tablet. The various parties and software components shown on the schematic diagram below enable the voting to take place.
-
-![Overview e-voting service](../.gitlab/media/test-concept/image2.jpeg)
-
-The canton (through the "Electoral Administrators") sets up the ballot by configuring the e-voting platform ("Voting Server") with voting questions or lists of candidates via the SDM ("Secure Data Manager") before a vote or election and assigns the authorisations for electronic voting. With the Voting Card Print Service and the printer, voting documents, including voting card ("Voting Card"), are provided.
-
-The voting or election material, including the voting card, is sent to the voters by post. The voting or election material is provided with individual security codes. This enables the voter to identify his or her voting rights on the e-voting platform ("Voting Client" and "Voting Server") and to cast his or her vote once.
-
-The electronic voting channel is closed the day before the election date. On the Sunday, the Electoral Board can carry out the decoding and counting. The auditors can use the technical tool ("Verifier") to check that the vote has been conducted properly.
+The Swiss Post Voting System enables eligible voters to participate electronically in votes and elections. The vote is cast via the web browser on a computer, smartphone or tablet. The various software components and the system architecture are explained in the [system specification and system architecture documents](../System).
 
 ## Test procedure
 
 The test procedure is based, among other things, on the software development process, the organisation and the internal requirements of Swiss Post\'s IT department. The software is developed according to an agile process model. The Post Agile Methodology (PAM) is a process model adapted to Swiss Post IT. It is based, among other things, on the Scrum process model. A Scrum team develops the software in two-week sprints. Software Development, Swiss Post Ltd and Test Management and the cantons are involved in the tests. Organisationally, Software Development and Test Management are independent units. Five stages are defined for the test process. The diagram below shows the test procedure accordingly.
 
-![Graphic of the test procedure -- representation of five stages](../.gitlab/media/test-concept/image3.jpg)
+![Graphic of the test procedure -- representation of five stages](../.gitlab/media/test_concept/image2.png)
 
 ### Stage 0
 
@@ -68,7 +58,7 @@ The next chapter gives an overview of the quality features for the software prod
 
 The software is tested according to Post CH Ltd's internal specifications and the requirements of the Ordinance of the Federal Chancellery on Electronic Voting (VEleS). The internal test specifications are based on the ISO 25010 standard. The following diagram shows the quality features according to ISO 25010. The quality features are covered by the corresponding test types.
 
-![Graphic of ISO 25010](../.gitlab/media/test-concept/image4.jpg)
+![Graphic of ISO 25010](../.gitlab/media/test_concept/image3.png)
 
 The requirements of the VEleS are defined in the requirements catalogue "Technical and administrative requirements for electronic voting". All information can be found on the Federal Chancellery website.
 
@@ -80,7 +70,7 @@ The test activities are based on the general V model. As a rule, the test activi
 
 The change from one test level to the next takes place only when the current test level delivers no or only a few defects. If the defect density is still too high, numerous subsequent defects can occur in the next test level, which mask the real defects that should be detected in that level. The test stages do not always have to be conducted in a purely sequential manner. Different test objects can be placed in different test stages. In an iterative incremental procedure (for example, Scrum) in particular, a test object can perform several test stages again and again very quickly one after the other. The following graphic shows the test levels used.
 
-![Graphic of the test levels](../.gitlab/media/test-concept/image5.png)
+![Graphic of the test levels](../.gitlab/media/test_concept/image4.png)
 
 The test levels are described in detail in the following chapters. Listed are the test level with a description, the test system, which test data are used, and the start, end and termination conditions.
 
@@ -161,15 +151,15 @@ The conditions listed below must be fulfilled before the integration tests can b
 
 - Termination
 
-  - Fatal errors are present that make testing of the system or a software module impossible (the project manager and the test manager must make a decision together)
-  - An accumulation of defects has led to the fact that further tests of the system or of a software module are no longer useful (the project manager and the test manager have to make a decision together)^
+  - Blocking errors are present that make testing of the system or a software module impossible (the product owner and the test manager must make a decision together)
+  - An accumulation of defects has led to the fact that further tests of the system or of a software module are no longer useful (the product owner and the test manager have to make a decision together)^
   - Other reasons exist, such as missing or non-functioning peripheral systems, or missing or non-functioning systems
 
 - Resumption
 
   In order for the tests to be resumed, the following requirements must be met:
 
-- There is a confirmation that the fatal errors that occurred have been eliminated and that, at a minimum, all changed components and the peripheral systems involved have been successfully checked and tested by the supplier
+- There is a confirmation that the blocking errors that occurred have been eliminated and that, at a minimum, all changed components and the peripheral systems involved have been successfully checked and tested by the supplier
 
 - The test platform and infrastructure must be available and prepared as before the test termination.
 
@@ -213,13 +203,13 @@ The conditions listed below must be fulfilled before the system tests can be sta
 - End
   - The tests have been carried out and the acceptance criteria have been met
 - Termination
-  - Fatal errors exist that make the testing of the system or a software module impossible (the project manager and the test manager must make a decision together)
-  - An accumulation of defects has led to the fact that further tests of the system or of a software module are no longer useful (the project manager and the test manager have to make a decision together)
+  - Blocking errors exist that make the testing of the system or a software module impossible (the product owner and the test manager must make a decision together)
+  - An accumulation of defects has led to the fact that further tests of the system or of a software module are no longer useful (the product owner and the test manager have to make a decision together)
   - Other reasons exist, such as missing or non-functioning peripheral systems, or missing or non-functioning systems
 
 - Resumption
   In order for the tests to be resumed, the following requirements must be met:
-  - Confirmation is available that the fatal errors that occurred have been rectified and that, at a minimum, all modified components and the peripheral systems involved have been successfully checked and tested by the supplier
+  - Confirmation is available that the blocking errors that occurred have been rectified and that, at a minimum, all modified components and the peripheral systems involved have been successfully checked and tested by the supplier
 
   - The test platform and infrastructure must be available and prepared as before the test termination
 
@@ -255,14 +245,14 @@ The conditions listed below must be fulfilled before the system tests can be sta
 
 - Termination
 
-  - Fatal errors are present that make the testing of the system or a software module impossible (the project manager and the test manager must make a decision together)
+  - Blocking errors are present that make the testing of the system or a software module impossible (the product owner and the test manager must make a decision together)
 
-  - An accumulation of defects has led to the fact that further testing of the system or a software module is no longer useful (the project manager and the test manager must make a decision together)
+  - An accumulation of defects has led to the fact that further testing of the system or a software module is no longer useful (the product owner and the test manager must make a decision together)
   - Other reasons exist, such as missing or non-functioning peripheral systems, or missing or non-functioning systems
 
 - Resumption
    In order for the tests to be resumed, the following requirements must be met:
-  - There is confirmation that the fatal errors that occurred have been rectified and that, at a minimum, all changed components and the peripheral systems involve have been successfully checked and tested by the supplier
+  - There is confirmation that the blocking errors that occurred have been rectified and that, at a minimum, all changed components and the peripheral systems involve have been successfully checked and tested by the supplier
 
   - The test platform and infrastructure must be available and prepared as before the test termination
 
@@ -272,7 +262,7 @@ The next chapter describes the test objects.
 
 This chapter lists the test objects. Test objects are the components or systems that are to be tested. The test objects are shown in the diagram below. The different colours each correspond to a defined test object.
 
-![Graphic of the test objects](../.gitlab/media/test-concept/image6.png)
+![Graphic of the test objects](../.gitlab/media/test_concept/image5.png)
 
 A description and the interfaces of the test objects are listed below:
 
@@ -400,7 +390,7 @@ Regression test and continuity test have been successfully carried out.
 
 Maximum of 0 blocker, 3 critical and 10 other defects.
 
-The number of serious defects must not have the same combined effect as a fatal defect.
+The number of critical defects must not have the same combined effect as a blocking defect.
 
 With the client’s consent, the specialist service is free to issue a GO for the start of production, even if the number of defects is higher.
 
@@ -460,7 +450,7 @@ Implementation by Testing after specific releases*
 
 #### Test type - Disaster and recovery tests
 
-The disaster and recovery tests ensure that the failure of the secondary data center has no noticeable impact on the functionality and behaviour of the e-voting service for voters. Voting by means of the load simulation should be able to continue without interruptions or restrictions.
+The disaster and recovery tests ensure that the failure of the secondary data center has no noticeable impact on the functionality and behaviour of the e-voting system for voters. Voting by means of the load simulation should be able to continue without interruptions or restrictions.
 
 Implementation by Testing after specific releases*
 
@@ -711,7 +701,7 @@ Not a blocker, as further processing is possible. However, one or more functions
 
 - In elections: alliances, cumulations and write-ins do not work
 - Checkboxes cannot be selected
-- Data is calculated incorrectly. A workaround is not possible
+
 
 ##### 3 - Major
 
@@ -827,7 +817,7 @@ Test reporting is performed as follows for the different test levels:
 
 The following figure schematically shows the process flow for the test procedure and the creation of the software release test report:
 
-![Graphic of the process overview of the test procedure](../.gitlab/media/test-concept/image7.jpg)
+![Graphic of the process overview of the test procedure](../.gitlab/media/test_concept/image6.png)
 
 ## Test organisation
 
@@ -898,10 +888,6 @@ If a test is required that is not covered by the standard tests, an outlay estim
 
 The test planning is created by the Test Manager in consultation with Product Management and is produced both in clear table form and in Outlook.
 
-This graphic shows an example of a test plan:
-
-![Graphic of an example of a test plan](../.gitlab/media/test-concept/image8.png)
-
 #### Training
 
 One quality aspect is training. The Test Managers and Testers are trained on the internal requirements. This includes training on Post Agile Methodology (PAM) and training on, among other things, the Code of Conduct, safety and testing standards.
@@ -918,3 +904,5 @@ Development is responsible for approving the release for deployment. Infrastruct
 4. [Common Criteria Protection Profile for Basic Set of Security Requirements for Online Elective Products, Version 1.0](https://www.bsi.bund.de/SharedDocs/Zertifikate_CC/PP/Archiv/PP_0037.html)
 5. [Open Web Application Security Project OWASP Top 10, 2017](https://owasp.org/www-project-top-ten/)
 6. [ISO/IEC 27002:2017 Standard](https://www.iso.org/standard/54533.html)
+7. The various parties and software components are explained in the [system specification and system architecture](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/System) documents.
+

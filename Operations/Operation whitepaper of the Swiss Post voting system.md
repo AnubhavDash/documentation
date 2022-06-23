@@ -1,8 +1,8 @@
 ---
 layout: article
 title: Operation whitepaper of the Swiss Post e-voting system
-author: © 2021 Swiss Post Ltd.
-date: "2021-11-15"
+author: © 2022 Swiss Post Ltd.
+date: "2022-06-24"
 
 toc-own-page: true
 titlepage: true
@@ -12,23 +12,13 @@ footer-left: "Swiss Post"
 titlepage-background: ".gitlab/media/swisspostbackground.png"
 ...
 
-# Operation whitepaper of the Swiss Post voting system
+# Operation whitepaper of the Swiss Post Voting System
 
 ## Introduction
 
-The operation whitepaper describes the E-Voting operational procedures with all implemented security aspects. This includes information on the operational organisation, support regulation, change & maintenance and backup & restore procedure.
+The operation whitepaper describes the E-Voting operational procedures with all implemented security aspects. Aspects include information on the operational organisation, support regulation, change & maintenance and backup & restore procedures.
 
-## Overview of the E-Voting service
-
-The E-Voting service enables eligible voters (”Voters”) to participate electronically in votes and elections. The vote is cast via the web browser on a computer, smartphone or tablet. The various parties and software components shown on the schematic diagram below enable the voting to take place.
-
-![Overview E-Voting Service](../.gitlab/media/operation_whitepaper/image1.jpeg)
-
-The canton (through the ”Electoral Administrators”) sets up the ballot by configuring the E-Voting platform (”Voting Server”) with voting questions or lists of candidates via the SDM (”Secure Data Manager”) before a vote or election and assigns the authorisations for electronic voting. The Voting Card Print Service and the printer provide voting documents, including the voting cards (”Voting Card”).
-
-The voting or election material, including the voting card, is sent to the voters by post. The voting or election material is provided with individual security codes. This enables the voter to identify his or her voting rights on the E-Voting platform (”Voting Client” and ”Voting Server”) and to cast his or her vote once.
-
-The electronic voting channel is closed the day before the election date. On Sunday, the Electoral Board carries out the decoding and counting. The auditors can use the technical tool (”Verifier”) to check that the vote has been conducted properly.
+The Swiss Post Voting System enables eligible voters to participate electronically in votes and elections. The vote is cast via the web browser on a computer, smartphone or tablet. The various software components and the system architecture are explained in the [system specification and system architecture documents](../System).
 
 ## Operational organisation
 
@@ -38,20 +28,20 @@ Further information can be found in the Infrastructure whitepaper of the Swiss P
 
 ### Safety precautions
 
-The E-Voting infrastructure is set up for use within the cantons. Each canton has its own E-Voting environment, which is logically completely separated from the environments of the other cantons. In order to guarantee the segregation of duties and the four-eyes principle there are a large number of teams involved. The four-eyes principle is put into practice with at least two persons from at least two different teams. For the four-eyes principle each token request will be recorded and compared to the access protocols.
+The E-Voting infrastructure is set up for use within the cantons. Each canton has its own E-Voting environment, which is logically completely separated from the environments of the other cantons. To guarantee the segregation of duties and the four-eyes principle there are a large number of teams involved. The four-eyes principle is put into practice with by having at least two people from different teams. For the four-eyes principle, each token request will be recorded and compared to the access protocols.
 
 In general, the operation mode of each of the various E-Voting components depends on different aspects.
 Among others, the following aspects are considered as being of particular importance:
 
 - trustworthiness (is a component especially safety-critical and trusted or can it be considered as a standard case?)
 
-- degree of specialisation (is a component for a specific project case or for a general purpose?)
+- degree of specialisation (is a component for a specific project case or a general-purpose?)
 
 In the Swiss Post E-Voting solution, safety-critical and trusted components are always in different dedicated E-Voting environments and network areas. This includes:
 
-- each Control Component (these are the main trusted E-Voting components)
+- each Control Component
 
-- SDM (Secure Data Manager)
+- SDM (Secure Data Manager) implementing the Setup Component and Tally Control Component functionality. The cantons operate the SDM in their own infrastructure, see [Recommendation Safetey Measures](../Operations)
 
 Moreover, the Swiss Post has different dedicated E-Voting environments and network areas for the following other components:
 
@@ -71,13 +61,13 @@ Other components are in the standard Swiss Post environment, for example:
 
 - Different monitoring infrastructures
 
-The standard Swiss Post environment and network is ISO certified and ensures:
+The standard Swiss Post environment and network are ISO certified and ensure:
 
 - robust operation
 
 - a high standard of security
 
-- high quality monitoring
+- high-quality monitoring
 
 - the segregation of duties
 
@@ -89,13 +79,13 @@ The standard Swiss Post environment and network is ISO certified and ensures:
 
 All critical operations on the Control Components (”CC's, CC1, CC2, CC3, CC4”) are based on the four-eyes principle.
 
-- For example, the first person in a first group is carring out operations and the second person in a second group supervises the first person.
+- For example, the first person in the first group carries out operations and the second person in a second group supervises the first person.
 
 All critical knowledge such as administrator passwords etc. are kept apart and secret.
 
 - For example, the first person in a first group knows the administrator password but has no system access rights and the second person in a second group does not know the administrator password but has system access rights.
 
-![Teams](../.gitlab/media/operation_whitepaper/image5.jpg)
+![Teams](../.gitlab/media/operation_whitepaper/image2.png)
 
 #### Teams
 
@@ -143,11 +133,11 @@ OS Team
 
 4 CC Teams
 
-- Each of four CC Teams is able to install the software components on their dedicated Control Component.
+- Each of the four CC Teams is able to install the software components on their dedicated Control Component.
 
 - But they cannot do anything without a token from the Token Team.
 
-- Each of four CC Teams receives alerting data from their dedicated Control Component.
+- Each of the four CC Teams receives alerting data from their dedicated Control Component.
 
 #### System modifications
 
@@ -157,15 +147,15 @@ Physical installation on the Control Components:
 
 - It will be executed by the Infra Team on all Control Components.
 
-- On each Control Component, the corresponding CC Group supervises the Infra Team in accordance with the four-eyes principle.
+- On each Control Component, the corresponding CC group supervises the infra team in accordance with the four-eyes principle.
 
 - Both parties sign a protocol with the executed activities.
 
-Installation of the operation system on the Control Components:
+Installation of the operating system on the Control Components:
 
-- The installation of the operation system needs a change, an incident or an emergency change.
+- The installation of the operating system needs a change, an incident or an emergency change.
 
-- It will be executed by the OS Team on all Control Components but it needs the administrator passwords of the Vault Team.
+- It will be executed by the OS team on all Control Components but it needs the administrator passwords entered by the Vault Team.
 
 - On each Control Component, the corresponding CC Group supervises the Infra Team in accordance with the four-eyes principle.
 
@@ -201,15 +191,15 @@ The Swiss Post standard change & maintenance procedure (”Standard C&M Procedur
 
 - sets down executions rules according to uniform principles and within a defined scope
 
-- enables a maximum degree of topicality, correctness, completeness and quality in order to reduce any failures to a strict minimum
+- enables a maximum degree of topicality, correctness, completeness and quality to reduce any failures to a strict minimum
 
 - is dedicated to all divisions and employees of Swiss Post IT
 
 - is compulsorily required for any kind of service and infrastructure modifications
 
-![Swiss Post standard Change & Maintenance Procedure](../.gitlab/media/operation_whitepaper/image10.jpg)
+![Swiss Post standard Change & Maintenance Procedure](../.gitlab/media/operation_whitepaper/image3.png)
 
-The complex E-Voting Service has further particularities defined by the Swiss Post E-Voting Change & Maintenance Procedure (”E-Voting C&M Procedure”), which:
+The complex E-Voting system has further particularities defined by the Swiss Post E-Voting Change & Maintenance Procedure (”E-Voting C&M Procedure”), which:
 
 - is an extension to the general Standard C&M Procedure
 
@@ -235,7 +225,7 @@ There are two types of change & maintenance windows:
 
 - On the other, Switzerland has four predefined official blank voting dates a year, which are the reference points for any change & maintenance windows (further dates can be defined by the cantons).
 
-Since both types of windows do not correspond to each other, the E-Voting System (”E-Voting System”) has its own Swiss Post E-Voting change & maintenance windows (”E-Voting C&M Window”). The E-Voting C&M Window fits in two consecutive voting dates, that are after the end of a voting event (”Voting Event”) and the begin of the next Voting Event:
+Since both types of windows do not correspond to each other, the E-Voting System (”E-Voting System”) has its own Swiss Post E-Voting change & maintenance windows (”E-Voting C&M Window”). The E-Voting C&M Window fits in two consecutive voting dates, that are after the end of a voting event (”Voting Event”) and before the beginning of the next Voting Event:
 
 - The beginning of a Voting Event is approximately 2 weeks before the official voting phase begins.
 
@@ -243,13 +233,13 @@ Since both types of windows do not correspond to each other, the E-Voting System
 
 The cantons
 
-- define all final appointments and points in time during an Voting Event
+- define all final appointments and points in time during a Voting Event
 
 - can extend the voting phase, e.g. for subsequent or re-elections
 
-Although the change & maintenance windows are different, a change on the E-Voting system always needs an official Swiss Post change in order to guarantee a clearly defined procedure.
+Although the change & maintenance windows are different, a change on the E-Voting system always needs an official Swiss Post change to guarantee a clearly defined procedure.
 
-In order to avoid failures and interruptions, two kinds of E-Voting Change & Maintenance phases are defined:
+To avoid failures and interruptions, two kinds of E-Voting Change & Maintenance phases are defined:
 
 - Red phase (”Red Phase”): during any productive Voting Event
 
@@ -261,7 +251,7 @@ During the Red Phase:
 
 - For any actions, the E-Voting Competence Center has to be involved and decide about the procedure.
 
-- Automated operations such as an automated patching need to be deactivated temporarily as well.
+- Automated operations such as automated patching need to be deactivated temporarily as well.
 
 ## Backup & restore procedure
 
@@ -283,10 +273,10 @@ General E-Voting information can be found on the following sites:
 
 | **Content**                                                     | **URL**                                                 |
 | --------------------------------------------------------------- | ------------------------------------------------------- |
-| Information for cantons, municipalities  and experts            | <https://www.post.ch/en/business-solutions/e-voting>   |
+| Information for cantons, municipalities and experts            | <https://www.post.ch/en/business-solutions/e-voting>   |
 | Blog for experts and interested parties                         | [https:/evoting-blog.ch/](https://www.evoting-blog.ch/) |
 | Community with news, insights etc.                              | <https://evoting-community.post.ch>                     |
-| Security advices, help for browser, certificate, hashcode  etc. | <https://www.evoting.ch/>                               |
+| Security advice, help for browser, certificate, hashcode etc. | <https://www.evoting.ch/>                               |
 
 ### Voter
 

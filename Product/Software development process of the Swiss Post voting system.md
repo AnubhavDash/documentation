@@ -1,8 +1,8 @@
 ---
 layout: article
 title: Software development process for the Swiss Post voting system
-author: © 2021 Swiss Post Ltd.
-date: "2022-02-18"
+author: © 2022 Swiss Post Ltd.
+date: "2022-06-24"
 
 toc-own-page: true
 titlepage: true
@@ -12,30 +12,21 @@ footer-left: "Swiss Post"
 titlepage-background: ".gitlab/media/swisspostbackground.png"
 ...
 
-# Software development process for the Swiss Post voting system
+# Software development process for the Swiss Post Voting System
 
 ## Introduction
 
-This document describes the software development process. Among other things, it provides information on the agile approach and the tools used, shows the quality aspects of software development and gives an overview of software specification for mathematical algorithms.
+This document describes the software development process for the Swiss Post voting system. Furthermore, it provides information on the agile software development approach, explains the tools used and shows the quality aspects of the development process.
 
-### Overview of the e-voting service
-
-The e-voting service enables eligible voters to participate electronically in votes and elections. The vote is cast via the web browser on a computer, smartphone or tablet. The various parties and software components shown on the schematic diagram enable the voting to take place.
-
-![Overview of the e-voting service](../.gitlab/media/developement_process/image1.jpeg)
-
-The canton (through the "Electoral Administrators") sets up the ballot by configuring the e-voting platform ("Voting Server") with voting questions or lists of candidates via the SDM ("Secure Data Manager") before a vote or election and assigns the authorisations for electronic voting. With the Voting Card Print Service and the printer, the voting card (“Voting Card”) will be provided.
-The voting or election material, including the voting card, is sent to the voters by post. The voting or election material is provided with individual security codes. This enables the voter to identify his or her voting rights on the e-voting platform ("Voting Client" and "Voting Server") and to cast his or her vote once.
-
-The electronic voting channel is closed the day before the election date. On the Sunday, the Electoral Board can carry out the decoding and counting. The auditors can use the technical tool ("Verifier") to check that the vote has been conducted properly.
+The Swiss Post Voting System enables eligible voters to participate electronically in votes and elections. The vote is cast via the web browser on a computer, smartphone or tablet. The various software components and the system architecture are explained in the [system specification and system architecture documents](../System).
 
 ## Post Agile Methodology (PAM)
 
 The Post Agile Methodology (PAM) is applied by Software Development. The e-voting team uses the agile PAM approach during development. This is an agile approach adapted to software development at Swiss Post. The method is based largely on Scrum and focuses on the development of products and solutions in an empirical, incremental and iterative process, right up to market maturity.
 
-The Post Agile Methodology is designed to handle projects in a project mode. The agile practices help users to realise the promises of agile methods, such as "more flexibility", "more ownership", "more value for the customer" and "higher motivation in the team", while meeting the needs of a larger organisation with respect to governance and control.
+The Post Agile Methodology is designed to handle projects in a project mode. The agile practices help users to realise the promises of agile methods, such as "more flexibility", "more ownership", "more value for the customer" and "higher motivation in the team" while meeting the needs of a larger organisation with respect to governance and control.
 
-There is no uniform understanding of what is meant by agile practices and agile methods. For the Post Agile Methodology, we therefore use the following definitions:
+There is no uniform understanding of what is meant by agile practices and agile methods. For the Post Agile Methodology Swiss Post, therefore, uses the following definitions:
 
 **Agile values** -- form the foundation and describe the value system behind the agile way of working
 
@@ -45,15 +36,15 @@ There is no uniform understanding of what is meant by agile practices and agile 
 
 **Agile practices** (techniques) -- are concrete implementations of agile principles
 
-![Graphic Overview Methods and Practices](../.gitlab/media/developement_process/image2.png)
+![Graphic Overview Methods and Practices](../.gitlab/media/software_development_process/image2.png)
 
-In the Post Agile Methodology, principles and practices are thus combined into a coherent process. Five roles are described. The roles are the sponsor, the product owner, the Scrum master, the development team and the project controller. The role descriptions list the most important tasks, competences and responsibilities (TAR) for each role. The development team is usually made up of several technical roles. For this reason, PAM describes only the additional TARs that each member of the development team receives. The same applies to the project controller, whose TAR describes the additional tasks, competences and responsibilities that he or she receives in an agile approach.
+In the Post Agile Methodology, principles and practices are thus combined into a coherent process. Five roles are described. The roles are the sponsor, the product owner, the Scrum Master, the development team and the project controller. The role descriptions list the most important tasks, competencies and responsibilities (TAR) for each role. The development team is usually made up of several technical roles. For this reason, PAM describes only the additional TARs that each member of the development team receives. The same applies to the project controller, whose TAR describes the additional tasks, competencies and responsibilities that he or she receives in an agile approach.
 
-As can be seen in the figure below, the product owner, the development team and the Scrum master form the Scrum team. The sponsor and financial controller work closely with the Scrum team, but are not included. The same applies to supporting roles that are only called upon selectively.
+As can be seen in the figure below, the product owner, the development team and the Scrum master form the Scrum team. The sponsor and financial controller work closely with the Scrum team but are not included. The same applies to supporting roles that are only called upon selectively.
 
-![Graphic overview of roles in the Post Agile Methodology (PAM)](../.gitlab/media/developement_process/image3.png)
+![Graphic overview of roles in the Post Agile Methodology (PAM)](../.gitlab/media/software_development_process/image3.png)
 
-The product owner role is responsible for the product and for prioritising the backlog. The Scrum master is also part of the team and has the task of supporting the team in addressing and removing obstacles and helping to apply the agile principles and methods. A sponsor is defined to manage the financial matters and the requirements for the product.
+The Product Owner role is responsible for the product and for prioritising the backlog. The Scrum Master is also part of the team and has the task of supporting the team in addressing and removing obstacles and helping to apply the agile principles and methods. A sponsor is defined to manage the financial matters and the requirements for the product.
 
 In the next sections, you will find information about the Scrum methodology and ceremonies.
 
@@ -61,17 +52,17 @@ In the next sections, you will find information about the Scrum methodology and 
 
 The ceremonies are carried out using the Scrum method. The requirements, specifications and bug fixes are recorded as user stories or tasks in Jira. These stories form the product backlog. The prioritisation of the backlog is done by the product owner.
 
-Development is carried out in defined sprints. A sprint is a defined period of time -- for example, two weeks. The Scrum team defines the user stories to be completed in a sprint. During a sprint, the Scrum team meets daily to discuss questions or obstacles. After a sprint, a sprint review is conducted to check the work on the product. A sprint retrospective is also conducted to address and learn from positive and negative points. The following graphic gives an overview of Scrum.
+Development is carried out in defined Sprints. A Sprint is a defined period of time -- for example, two weeks. The Scrum team defines the user stories to be completed in a Sprint. During a sprint, the Scrum team meets daily to discuss questions or obstacles. After a Sprint, a Sprint review is conducted to check the work on the product. A Sprint retrospective is also conducted to address and learn from positive and negative points. The following graphic gives an overview of Scrum.
 
-![Graphic overview of Scrum](../.gitlab/media/developement_process/image4.png)
+![Graphic overview of Scrum](../.gitlab/media/software_development_process/image4.png)
 
 The next chapter shows the tools used for software development.
 
-## E-voting service toolchain
+## E-voting system toolchain
 
-This chapter on the toolchain gives an overview of the tools used for the development of the e-voting service. The tools used in software development are state of the art and widely used. They allow a high degree of automation for the build and deployment process. The tools used comply with the specifications and standards of the entire software development process at Swiss Post. The e-voting service is developed according to these specifications and standards. The following graphic illustrates the toolchain.
+This chapter on the toolchain gives an overview of the tools used for the development of the e-voting system. The tools used in software development are state of the art and widely used. They allow a high degree of automation for the build and deployment process. The tools used comply with the specifications and standards of the entire software development process at Swiss Post. The e-voting system is developed according to these specifications and standards. The following graphic illustrates the toolchain.
 
-![Graphic of toolchain for e-voting](../.gitlab/media/developement_process/image5.png)
+![Graphic of toolchain for e-voting](../.gitlab/media/software_development_process/image5.png)
 
 The tools used and the main area of application are listed below.
 
@@ -100,7 +91,7 @@ The tools used and the main area of application are listed below.
 
   - Software artefacts -- container runtime
 
-  - Used for the e-voting service and for Kubernetes
+  - Used for the e-voting system and for Kubernetes
 
 - [SonarQube](https://www.sonarqube.org/)
 
@@ -138,7 +129,7 @@ The chapter provides an overview regarding the Transparent Software Development 
 
 For the source code publication, a dedicated source code repository "GitLab" is in place. On this repository are multiple branches used. The branches are firstly the *develop* branch and secondly the *master* branch. The *develop* branch contains the current development status of the software. The *master* branch contains the current versions/releases. The following graphic illustrates the publication source code repository. 
 
-![Graphic overview GitLab branches](../.gitlab/media/developement_process/image6.JPG)
+![Graphic overview GitLab branches](../.gitlab/media/software_development_process/image6.png)
 
 The Transparent Software Development approach supports the following points.
 
@@ -300,7 +291,7 @@ One requirement from the e-voting regulation is: "The source code must be create
 
 #### Testing
 
-Testing of the e-voting service is carried out by the development team and by a dedicated test team. A test concept defines the tests to be carried out. Care is taken to ensure that the test concept can be implemented pragmatically. The defined test cases of the different test types cover the non-functional, the functional and security-specific requirements of the e-voting system. In addition to the manual tests, automated tests are also carried out. The development team performs unit tests, integration tests and end-to-end tests. Further information on the tests is listed in the test concept. The test concept is one of the published documents.
+Testing of the e-voting system is carried out by the development team and by a dedicated test team. A test concept defines the tests to be carried out. Care is taken to ensure that the test concept can be implemented pragmatically. The defined test cases of the different test types cover the non-functional, the functional and security-specific requirements of the e-voting system. In addition to the manual tests, automated tests are also carried out. The development team performs unit tests, integration tests and end-to-end tests. Further information on the tests is listed in the test concept. The test concept is one of the published documents.
 
 #### Reproducible build and deployment
 
@@ -310,4 +301,4 @@ More information on reproducible builds can be found here: <https://reproducible
 
 ## Software specification and implementation of mathematical algorithms
 
-The e-voting service contains complex mathematical algorithms. The algorithms are specified with LaTeX documentation software. With LaTeX, complex mathematical notations can be described very precisely. The use of the software allows for easy testing and implementation, which is a key element for the auditability of the system. Further information on LaTeX can be found here: <https://www.latex-project.org/>.
+The e-voting system contains complex mathematical algorithms. The algorithms are specified with LaTeX documentation software. With LaTeX, complex mathematical notations can be described very precisely. The use of the software allows for easy testing and implementation, which is a key element for the auditability of the system. Further information on LaTeX can be found here: <https://www.latex-project.org/>.
