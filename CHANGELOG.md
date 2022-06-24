@@ -1,5 +1,30 @@
 # Changelog
 
+## Release 0.8.5.5 (2022-06-24)
+
+### Updated (11)
+
+- updated [e-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting#change-log-release-015)
+- updated [Swiss Post Voting Protocol](Protocol/Swiss_Post_Voting_Protocol_Computational_proof.pdf)
+- updated [Architecture of the Swiss Post Voting System](System/SwissPost_Voting_System_architecture_document.pdf)
+- updated [System specification](/System)
+- updated [crypto-primitives-specification](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives/-/blob/master/Crypto-Primitives-Specification.pdf)
+- updated [crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives#change-log-release-015)
+- updated [crypto-primitives-domain](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-domain#change-log-release-015)
+- updated [crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts#change-log-release-015)
+- updated [Product roadmap](/Product/Product_Roadmap.md)
+- updated [Verifier specification](https://gitlab.com/swisspost-evoting/System/Verifier_Specification.pdf)
+- updated [Trusted Build of the Swiss Post Voting System](/Operations/Trusted%20Build%20of%20the%20Swiss%20Post%20Voting%20System.md)
+
+### Fixed (5)
+- minor corrections [Recommendation safety measures (cantonal infrastructure)](/Operations/Recommendation_Safety_Measures_Cantonal_Infrastructure.md)
+- minor corrections [Operation whitepaper of the Swiss Post voting system](/Operations/Operation%20whitepaper%20of%20the%20Swiss%20Post%20voting%20system.md)
+- minor corrections [Software development process of the Swiss Post voting system](/Product/Software%20development%20process%20of%20the%20Swiss%20Post%20voting%20system.md)
+- minor corrections [ModSec & CRS Tuning process](Operations/ModSecurity-CRS-Tuning-Concept.md)
+- minor corrections [Test concept of the swiss post voting system](Testing/Test%20Concept%20of%20the%20Swiss%20Post%20Voting%20System.md)
+
+---
+
 ## Release 0.8.5.4 (2022-04-21)
 
 ### Updated (8)

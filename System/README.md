@@ -4,6 +4,12 @@
 
 Architecture documentation of the e-voting system based on the arc42 architecture documentation style. In case this is unfamiliar the arc42 site provides a concise overview and examples which are worth taking a moment to review.
 
+# [Verifier of the Swiss Post Voting System](Verifier_Specification.pdf)
+
+## What is the content of this document?
+
+The Swiss Post Voting System requires a verification software—the verifier—to verify the cryptographic evidence. The specification and development of the verifier goes hand in hand with the Swiss Post Voting System, and the verifier challenges and extensively tests a protocol run.
+
 # [Specification of the Swiss Post Voting System](System_Specification.pdf)
 
 ## What is the content of this document?
@@ -33,13 +39,26 @@ We have improved the system specification in multiple ways since the initial pub
 * Readability: Sequence diagrams and overview tables increase the specificiation's readability.
 * Separation of concerns: Each chapter focuses on a main aspect of the protocol. For instance, we moved the description on channel security (using digital signatures) to a separate chapter.
 
+## Changes in version 1.0.0
+
+Version 1.0.0 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts. The experts' reports can be found under [Reports](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Reports/Examination2021). We want to thank the experts for their high-quality, constructive remarks:
+
+* Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
+* Aleksander Essex (Western University Canada)
+* Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+
+Version 1.0.0 of the system specification contains the following changes:
+
+* Specified the Tally control component's VerifyVotingClientProofs algorithm (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
+* Specified the derivation of the Electoral Board secret key from their passwords.
+* Replaced PBKDF with Argon2 (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+* Renamed DecodePlaintexts to ProcessPlaintexts and GetMixnetInitialPayload to GetMixnetInitialCiphertexts.
+* Detailed some consistency checks.
+* Minor corrections.
+
 ## Changes in version 0.9.9
 
-Version 0.9.9 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts. The experts' reports can be found under [Reports](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Reports/Examination2021). We want to thank the experts for their high-quality, constructive remarks:
-
-- Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
-- Aleksander Essex (Western University Canada)
-- Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+Version 0.9.9 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above).
 
 Version 0.9.9 of the system specification strengthens the cryptographic protocol by shifting responsibilities from the auditors and the voting server to the control components.
 Namely, each control component verifies the correctness of a confirmation attempt, and each control component verifies the preceding shuffle and decryption proofs.
@@ -58,7 +77,6 @@ Moreover, Version 0.9.9 of the system specification contains the following chang
 * Removed the SecureLogs algorithms since we no longer require the SecureLogs in the strengthened cryptographic protocol version.
 * Clarified minor points in the sequence diagrams.
 * Fixed minor mistakes in various algorithms.
-
 
 ## Changes in version 0.9.8
 
@@ -95,24 +113,20 @@ Version 0.9.6 of the system specification contains the following changes:
 * Moved the GetEncryptionParameters algorithm to the crypto-primitives specification.
 * Streamlined the usage and name of lists between the computational proofs and the system specifications.
 * Improved clarity of sequence diagrams.
-* Fixed smaller typos and erros in various sections.
+* Fixed smaller typos and errors in various sections.
 
-## Open Issues
+## Known Issues
 
-The current version of the system specification contains the following open issues:
+The current version of the system specification contains the following known issues:
 
-* Align the key derivation functions to the one described in the [computational proof document](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Protocol).
-* Write-in votes. Certain elections in Switzerland give voters the possibility to write the name of a candidate in a form instead of selecting a predefined candidate (so called write-in candidates). Usually, only a small fraction of voters select write-in candidates.
-The protocol supports write-in candidates; however, the protocol cannot provide individual verifiability for the write-in candidates, since it is impossible to map all possible write-in values to a Choice Return Code. Future versions of the document will describe how we encode and decode write-in candidates and include them as part of a multi-recipient ElGamal ciphertext. Carsten Schürmann raised this issue in his maturity analysis of the system documentation (see Gitlab issue [#9](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/9)).
-* Voter authentication. We do not describe how the voting client authenticates to the voting server.
-* Constitution of the electoral board and the administration board.
-* Keystore algorithms. Private keys are stored in keystores. Currently, we do not describe how to open and seal keystores.
+* Missing description of how we encode and decode write-in candidates and include them as part of a multi-recipient ElGamal ciphertext.
 
 ## Future Work
 
 In future versions, we plan to address the following issue:
 
-* Performance optimizations such as pre-computations in the voting client.
+* Performance optimizations such as fixed-base exponentiations in the setup component.
+* Voter authentication. Describe how the voting client authenticates to the voting server.
 
 ## Limitations
 
