@@ -1,521 +1,637 @@
+File "vote_privacy_CCM2-3-4.pv", line 275, characters 11-15:
+Warning: identifier pk_EL rebound.
 Biprocess 0 (that is, the initial process):
 (
-    {1}let id: agent_id = idA in
-    {2}let is_target_voter: bool = true in
-    {3}in(c, VCks_id: bitstring);
-    {4}let SVK_id: password = SVK(id) in
-    {5}let KSkey_id: symmetric_ekey = KSkey(SVK_id) in
-    {6}let Sk_id: private_ekey = catch-fail(Dec_s(VCks_id,KSkey_id)) in
-    {7}let v_1: bool = not-caught-fail(Sk_id) in
-    {8}let Sk_id_1: private_ekey = (if v_1 then Sk_id else fail-any) in
-    {9}if is_target_voter then
+    {1}let pk_EL_1: public_ekey = mergepk(pube(sk_EL_x)) in
+    {2}let id: agent_id = idA in
+    {3}let is_target_voter: bool = true in
+    {4}let Sk_id: private_ekey = ske(id) in
+    {5}let VCks_id: bitstring = Enc_s(KSkey(SVK(id)),Sk_id,pk_EL_1) in
+    {6}out(c, VCks_id);
+    {7}if is_target_voter then
     (
-        {10}let (hpCCA1: num,hpCCB1: num) = (H(pCC(Sk_id_1,v(jA1))),H(pCC(Sk_id_1,v(jB1)))) in
-        {11}let (lpCCA1: num,lpCCB1: num) = (H((hpCCA1,VC(id))),H((hpCCB1,VC(id)))) in
-        {12}let pCA1: num = tild(kCCR(VC(id)),H(pCC(Sk_id_1,v(jA1)))) in
-        {13}let pCB1: num = tild(kCCR(VC(id)),H(pCC(Sk_id_1,v(jB1)))) in
-        {14}let lCCA1: num = H(H((VC(id),pCA1))) in
-        {15}let lCCB1: num = H(H((VC(id),pCB1))) in
-        {16}let pVCC: num = tild(kCCR'(VC(id)),H(tild(Sk_id_1,sq(BCK(id))))) in
-        {17}let lVCC: num = H(H((VC(id),pVCC))) in
+        {8}let (hpCCA1: num,hpCCB1: num) = (H(pCC(Sk_id,v(jA1))),H(pCC(Sk_id,v(jB1)))) in
+        {9}let (lpCCA1: num,lpCCB1: num) = (H((hpCCA1,VC(id))),H((hpCCB1,VC(id)))) in
+        {10}let pCA1: num = tild(kCCR(VC(id)),H(pCC(Sk_id,v(jA1)))) in
+        {11}let pCB1: num = tild(kCCR(VC(id)),H(pCC(Sk_id,v(jB1)))) in
+        {12}let lCCA1: num = H(H((VC(id),pCA1))) in
+        {13}let lCCB1: num = H(H((VC(id),pCB1))) in
+        {14}let kCCR_all: private_ekey = merge_keys(kCCR'(1,VC(id)),kCCR'(2,VC(id)),kCCR'(3,VC(id)),kCCR'(4,VC(id))) in
+        {15}let lVCC_1: num = tild(kCCR'(1,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+        {16}let lVCC_2: num = tild(kCCR'(2,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+        {17}let lVCC_3: num = tild(kCCR'(3,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+        {18}let lVCC_4: num = tild(kCCR'(4,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+        {19}let hlVCC_1: num = H((lVCC_1,VC(id))) in
+        {20}let hlVCC_2: num = H((lVCC_2,VC(id))) in
+        {21}let hlVCC_3: num = H((lVCC_3,VC(id))) in
+        {22}let hlVCC_4: num = H((lVCC_4,VC(id))) in
+        {23}let hhlVCC: num = H((hlVCC_1,hlVCC_2,hlVCC_3,hlVCC_4,VC(id))) in
+        {24}let pVCC: num = tild(kCCR_all,H(tild(Sk_id,H(BCK(id))))) in
+        {25}let lVCC: num = H(H((VC(id),pVCC))) in
         (
-            {18}out(c, choice[lpCCA1,lpCCB1])
+            {26}out(c, choice[lpCCA1,lpCCB1])
         ) | (
-            {19}out(c, choice[lpCCB1,lpCCA1])
+            {27}out(c, choice[lpCCB1,lpCCA1])
         ) | (
-            {20}out(c, choice[lCCA1,lCCB1])
+            {28}out(c, choice[lCCA1,lCCB1])
         ) | (
-            {21}out(c, choice[lCCB1,lCCA1])
+            {29}out(c, choice[lCCB1,lCCA1])
         ) | (
-            {22}out(c, lVCC)
+            {30}out(c, (hlVCC_1,hlVCC_2,hlVCC_3,hlVCC_4,hhlVCC));
+            {31}out(c, lVCC)
         )
     ) | (
-        {23}!
-        {24}in(c, J: num);
-        {25}if (not(is_target_voter) || ((J ≠ jA1) && (J ≠ jB1))) then
-        {26}let hpCC: num = H(pCC(Sk_id_1,v(J))) in
-        {27}let lpCC: num = H((hpCC,VC(id))) in
-        {28}let pC: num = tild(kCCR(VC(id)),H(pCC(Sk_id_1,v(J)))) in
-        {29}let lCC: num = H(H((VC(id),pC))) in
-        {30}let pVCC_1: num = tild(kCCR'(VC(id)),H(tild(Sk_id_1,sq(BCK(id))))) in
-        {31}let lVCC_1: num = H(H((VC(id),pVCC_1))) in
-        {32}out(c, (lpCC,lCC,lVCC_1))
+        {32}!
+        {33}in(c, J: num);
+        {34}if (not(is_target_voter) || ((J ≠ jA1) && (J ≠ jB1))) then
+        {35}let hpCC: num = H(pCC(Sk_id,v(J))) in
+        {36}let lpCC: num = H((hpCC,VC(id))) in
+        {37}let pC: num = tild(kCCR(VC(id)),H(pCC(Sk_id,v(J)))) in
+        {38}let lCC: num = H(H((VC(id),pC))) in
+        {39}let kCCR_all_1: private_ekey = merge_keys(kCCR'(1,VC(id)),kCCR'(2,VC(id)),kCCR'(3,VC(id)),kCCR'(4,VC(id))) in
+        {40}let lVCC_5: num = tild(kCCR'(1,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+        {41}let lVCC_6: num = tild(kCCR'(2,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+        {42}let lVCC_7: num = tild(kCCR'(3,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+        {43}let lVCC_8: num = tild(kCCR'(4,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+        {44}let hlVCC: num = H((lVCC_5,VC(id))) in
+        {45}let hlVCC_5: num = H((lVCC_6,VC(id))) in
+        {46}let hlVCC_6: num = H((lVCC_7,VC(id))) in
+        {47}let hlVCC_7: num = H((lVCC_8,VC(id))) in
+        {48}let hhlVCC_1: num = H((hlVCC,hlVCC_5,hlVCC_6,hlVCC_7,VC(id))) in
+        {49}let pVCC_1: num = tild(kCCR_all_1,H(tild(Sk_id,H(BCK(id))))) in
+        {50}let lVCC_9: num = H(H((VC(id),pVCC_1))) in
+        {51}out(c, (lpCC,lCC,lVCC_9));
+        {52}out(c, (hlVCC,hlVCC_5,hlVCC_6,hlVCC_7,hhlVCC_1))
     )
 ) | (
-    {33}let id_1: agent_id = idB in
-    {34}let is_target_voter_1: bool = true in
-    {35}in(c, VCks_id_1: bitstring);
-    {36}let SVK_id_1: password = SVK(id_1) in
-    {37}let KSkey_id_1: symmetric_ekey = KSkey(SVK_id_1) in
-    {38}let Sk_id_2: private_ekey = catch-fail(Dec_s(VCks_id_1,KSkey_id_1)) in
-    {39}let v_2: bool = not-caught-fail(Sk_id_2) in
-    {40}let Sk_id_3: private_ekey = (if v_2 then Sk_id_2 else fail-any) in
-    {41}if is_target_voter_1 then
+    {53}let pk_EL_2: public_ekey = mergepk(pube(sk_EL_x)) in
+    {54}let id_1: agent_id = idB in
+    {55}let is_target_voter_1: bool = true in
+    {56}let Sk_id_1: private_ekey = ske(id_1) in
+    {57}let VCks_id_1: bitstring = Enc_s(KSkey(SVK(id_1)),Sk_id_1,pk_EL_2) in
+    {58}out(c, VCks_id_1);
+    {59}if is_target_voter_1 then
     (
-        {42}let (hpCCA1_1: num,hpCCB1_1: num) = (H(pCC(Sk_id_3,v(jA1))),H(pCC(Sk_id_3,v(jB1)))) in
-        {43}let (lpCCA1_1: num,lpCCB1_1: num) = (H((hpCCA1_1,VC(id_1))),H((hpCCB1_1,VC(id_1)))) in
-        {44}let pCA1_1: num = tild(kCCR(VC(id_1)),H(pCC(Sk_id_3,v(jA1)))) in
-        {45}let pCB1_1: num = tild(kCCR(VC(id_1)),H(pCC(Sk_id_3,v(jB1)))) in
-        {46}let lCCA1_1: num = H(H((VC(id_1),pCA1_1))) in
-        {47}let lCCB1_1: num = H(H((VC(id_1),pCB1_1))) in
-        {48}let pVCC_2: num = tild(kCCR'(VC(id_1)),H(tild(Sk_id_3,sq(BCK(id_1))))) in
-        {49}let lVCC_2: num = H(H((VC(id_1),pVCC_2))) in
+        {60}let (hpCCA1_1: num,hpCCB1_1: num) = (H(pCC(Sk_id_1,v(jA1))),H(pCC(Sk_id_1,v(jB1)))) in
+        {61}let (lpCCA1_1: num,lpCCB1_1: num) = (H((hpCCA1_1,VC(id_1))),H((hpCCB1_1,VC(id_1)))) in
+        {62}let pCA1_1: num = tild(kCCR(VC(id_1)),H(pCC(Sk_id_1,v(jA1)))) in
+        {63}let pCB1_1: num = tild(kCCR(VC(id_1)),H(pCC(Sk_id_1,v(jB1)))) in
+        {64}let lCCA1_1: num = H(H((VC(id_1),pCA1_1))) in
+        {65}let lCCB1_1: num = H(H((VC(id_1),pCB1_1))) in
+        {66}let kCCR_all_2: private_ekey = merge_keys(kCCR'(1,VC(id_1)),kCCR'(2,VC(id_1)),kCCR'(3,VC(id_1)),kCCR'(4,VC(id_1))) in
+        {67}let lVCC_10: num = tild(kCCR'(1,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {68}let lVCC_11: num = tild(kCCR'(2,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {69}let lVCC_12: num = tild(kCCR'(3,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {70}let lVCC_13: num = tild(kCCR'(4,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {71}let hlVCC_8: num = H((lVCC_10,VC(id_1))) in
+        {72}let hlVCC_9: num = H((lVCC_11,VC(id_1))) in
+        {73}let hlVCC_10: num = H((lVCC_12,VC(id_1))) in
+        {74}let hlVCC_11: num = H((lVCC_13,VC(id_1))) in
+        {75}let hhlVCC_2: num = H((hlVCC_8,hlVCC_9,hlVCC_10,hlVCC_11,VC(id_1))) in
+        {76}let pVCC_2: num = tild(kCCR_all_2,H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {77}let lVCC_14: num = H(H((VC(id_1),pVCC_2))) in
         (
-            {50}out(c, choice[lpCCA1_1,lpCCB1_1])
+            {78}out(c, choice[lpCCA1_1,lpCCB1_1])
         ) | (
-            {51}out(c, choice[lpCCB1_1,lpCCA1_1])
+            {79}out(c, choice[lpCCB1_1,lpCCA1_1])
         ) | (
-            {52}out(c, choice[lCCA1_1,lCCB1_1])
+            {80}out(c, choice[lCCA1_1,lCCB1_1])
         ) | (
-            {53}out(c, choice[lCCB1_1,lCCA1_1])
+            {81}out(c, choice[lCCB1_1,lCCA1_1])
         ) | (
-            {54}out(c, lVCC_2)
+            {82}out(c, (hlVCC_8,hlVCC_9,hlVCC_10,hlVCC_11,hhlVCC_2));
+            {83}out(c, lVCC_14)
         )
     ) | (
-        {55}!
-        {56}in(c, J_1: num);
-        {57}if (not(is_target_voter_1) || ((J_1 ≠ jA1) && (J_1 ≠ jB1))) then
-        {58}let hpCC_1: num = H(pCC(Sk_id_3,v(J_1))) in
-        {59}let lpCC_1: num = H((hpCC_1,VC(id_1))) in
-        {60}let pC_1: num = tild(kCCR(VC(id_1)),H(pCC(Sk_id_3,v(J_1)))) in
-        {61}let lCC_1: num = H(H((VC(id_1),pC_1))) in
-        {62}let pVCC_3: num = tild(kCCR'(VC(id_1)),H(tild(Sk_id_3,sq(BCK(id_1))))) in
-        {63}let lVCC_3: num = H(H((VC(id_1),pVCC_3))) in
-        {64}out(c, (lpCC_1,lCC_1,lVCC_3))
+        {84}!
+        {85}in(c, J_1: num);
+        {86}if (not(is_target_voter_1) || ((J_1 ≠ jA1) && (J_1 ≠ jB1))) then
+        {87}let hpCC_1: num = H(pCC(Sk_id_1,v(J_1))) in
+        {88}let lpCC_1: num = H((hpCC_1,VC(id_1))) in
+        {89}let pC_1: num = tild(kCCR(VC(id_1)),H(pCC(Sk_id_1,v(J_1)))) in
+        {90}let lCC_1: num = H(H((VC(id_1),pC_1))) in
+        {91}let kCCR_all_3: private_ekey = merge_keys(kCCR'(1,VC(id_1)),kCCR'(2,VC(id_1)),kCCR'(3,VC(id_1)),kCCR'(4,VC(id_1))) in
+        {92}let lVCC_15: num = tild(kCCR'(1,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {93}let lVCC_16: num = tild(kCCR'(2,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {94}let lVCC_17: num = tild(kCCR'(3,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {95}let lVCC_18: num = tild(kCCR'(4,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {96}let hlVCC_12: num = H((lVCC_15,VC(id_1))) in
+        {97}let hlVCC_13: num = H((lVCC_16,VC(id_1))) in
+        {98}let hlVCC_14: num = H((lVCC_17,VC(id_1))) in
+        {99}let hlVCC_15: num = H((lVCC_18,VC(id_1))) in
+        {100}let hhlVCC_3: num = H((hlVCC_12,hlVCC_13,hlVCC_14,hlVCC_15,VC(id_1))) in
+        {101}let pVCC_3: num = tild(kCCR_all_3,H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {102}let lVCC_19: num = H(H((VC(id_1),pVCC_3))) in
+        {103}out(c, (lpCC_1,lCC_1,lVCC_19));
+        {104}out(c, (hlVCC_12,hlVCC_13,hlVCC_14,hlVCC_15,hhlVCC_3))
     )
 ) | (
-    {65}out(c, pube(sk_EL_x));
-    {66}out(c, mergepk(pube(sk_EL_x)));
-    {67}let Id: agent_id = idA in
-    {68}out(c, pube(ske(Id)));
-    {69}let Id_1: agent_id = idB in
-    {70}out(c, pube(ske(Id_1)));
+    {105}out(c, pube(sk_EL_x));
+    {106}out(c, mergepk(pube(sk_EL_x)));
+    {107}let Id: agent_id = idA in
+    {108}out(c, pube(ske(Id)));
+    {109}let Id_1: agent_id = idB in
+    {110}out(c, pube(ske(Id_1)));
     (
-        {71}let InitData: bitstring = AliceData(idA) in
-        {72}let J1: num = choice[jA1,jB1] in
-        {73}let (SVK_id_2: password,VC_id: bitstring,BCK_id: num,VCCid: bitstring,CCid1: bitstring) = GetAliceData(InitData,J1) in
-        {74}out(c, VC_id);
-        {75}in(c, VCks_id_2: bitstring);
-        {76}let KSkey_id_2: symmetric_ekey = KSkey(SVK_id_2) in
-        {77}let Sk_id_4: private_ekey = catch-fail(Dec_s(VCks_id_2,KSkey_id_2)) in
-        {78}let v_3: bool = not-caught-fail(Sk_id_4) in
-        {79}let Sk_id_5: private_ekey = (if v_3 then Sk_id_4 else fail-any) in
-        {80}let pk_EL_1: public_ekey = mergepk(pube(sk_EL_x)) in
-        {81}let Pk_id: public_ekey = pube(Sk_id_5) in
-        {82}let V: num = v(J1) in
-        {83}new R: num;
-        {84}let E1: bitstring = Enc(pk_EL_1,V,R) in
-        {85}let E2: bitstring = pCC(Sk_id_5,v(J1)) in
-        {86}let P: bitstring = ZKP(pk_EL_1,Pk_id,VC_id,E1,E2,R,Sk_id_5) in
-        {87}out(c, (E1,E2,tild(Sk_id_5,E1),Pk_id,P));
-        {88}in(c, Rcv_CC_1: bitstring);
-        {89}if (Rcv_CC_1 = CCid1) then
-        {90}out(c, pCC(Sk_id_5,sq(BCK_id)));
-        {91}in(c, =VCCid)
+        {111}let InitData: bitstring = AliceData(idA) in
+        {112}let J1: num = choice[jA1,jB1] in
+        {113}let (SVK_id: password,VC_id: bitstring,BCK_id: num,VCCid: bitstring,CCid1: bitstring) = GetAliceData(InitData,J1) in
+        {114}out(c, VC_id);
+        {115}in(c, VCks_id_2: bitstring);
+        {116}in(c, pk_EL_3: public_ekey);
+        {117}let KSkey_id: symmetric_ekey = KSkey(SVK_id) in
+        {118}let Sk_id_2: private_ekey = catch-fail(Dec_s(KSkey_id,VCks_id_2,pk_EL_3)) in
+        {119}let v_1: bool = not-caught-fail(Sk_id_2) in
+        {120}let Sk_id_3: private_ekey = (if v_1 then Sk_id_2 else fail-any) in
+        {121}let Pk_id: public_ekey = pube(Sk_id_3) in
+        {122}let V: num = v(J1) in
+        {123}new R: num;
+        {124}let E1: bitstring = Enc(pk_EL_3,V,R) in
+        {125}let E2: bitstring = pCC(Sk_id_3,v(J1)) in
+        {126}let P: bitstring = ZKP(pk_EL_3,Pk_id,VC_id,E1,E2,R,Sk_id_3) in
+        {127}out(c, (E1,E2,tild(Sk_id_3,E1),Pk_id,P));
+        {128}in(c, Rcv_CC_1: bitstring);
+        {129}if (Rcv_CC_1 = CCid1) then
+        {130}out(c, pCC(Sk_id_3,H(BCK_id)));
+        {131}in(c, =VCCid)
     ) | (
-        {92}let InitData_1: bitstring = AliceData(idB) in
-        {93}let J1_1: num = choice[jB1,jA1] in
-        {94}let (SVK_id_3: password,VC_id_1: bitstring,BCK_id_1: num,VCCid_1: bitstring,CCid1_1: bitstring) = GetAliceData(InitData_1,J1_1) in
-        {95}out(c, VC_id_1);
-        {96}in(c, VCks_id_3: bitstring);
-        {97}let KSkey_id_3: symmetric_ekey = KSkey(SVK_id_3) in
-        {98}let Sk_id_6: private_ekey = catch-fail(Dec_s(VCks_id_3,KSkey_id_3)) in
-        {99}let v_4: bool = not-caught-fail(Sk_id_6) in
-        {100}let Sk_id_7: private_ekey = (if v_4 then Sk_id_6 else fail-any) in
-        {101}let pk_EL_2: public_ekey = mergepk(pube(sk_EL_x)) in
-        {102}let Pk_id_1: public_ekey = pube(Sk_id_7) in
-        {103}let V_1: num = v(J1_1) in
-        {104}new R_1: num;
-        {105}let E1_1: bitstring = Enc(pk_EL_2,V_1,R_1) in
-        {106}let E2_1: bitstring = pCC(Sk_id_7,v(J1_1)) in
-        {107}let P_1: bitstring = ZKP(pk_EL_2,Pk_id_1,VC_id_1,E1_1,E2_1,R_1,Sk_id_7) in
-        {108}out(c, (E1_1,E2_1,tild(Sk_id_7,E1_1),Pk_id_1,P_1));
-        {109}in(c, Rcv_CC: bitstring);
-        {110}if (Rcv_CC = CCid1_1) then
-        {111}out(c, pCC(Sk_id_7,sq(BCK_id_1)));
-        {112}in(c, =VCCid_1)
+        {132}let InitData_1: bitstring = AliceData(idB) in
+        {133}let J1_1: num = choice[jB1,jA1] in
+        {134}let (SVK_id_1: password,VC_id_1: bitstring,BCK_id_1: num,VCCid_1: bitstring,CCid1_1: bitstring) = GetAliceData(InitData_1,J1_1) in
+        {135}out(c, VC_id_1);
+        {136}in(c, VCks_id_3: bitstring);
+        {137}in(c, pk_EL_4: public_ekey);
+        {138}let KSkey_id_1: symmetric_ekey = KSkey(SVK_id_1) in
+        {139}let Sk_id_4: private_ekey = catch-fail(Dec_s(KSkey_id_1,VCks_id_3,pk_EL_4)) in
+        {140}let v_2: bool = not-caught-fail(Sk_id_4) in
+        {141}let Sk_id_5: private_ekey = (if v_2 then Sk_id_4 else fail-any) in
+        {142}let Pk_id_1: public_ekey = pube(Sk_id_5) in
+        {143}let V_1: num = v(J1_1) in
+        {144}new R_1: num;
+        {145}let E1_1: bitstring = Enc(pk_EL_4,V_1,R_1) in
+        {146}let E2_1: bitstring = pCC(Sk_id_5,v(J1_1)) in
+        {147}let P_1: bitstring = ZKP(pk_EL_4,Pk_id_1,VC_id_1,E1_1,E2_1,R_1,Sk_id_5) in
+        {148}out(c, (E1_1,E2_1,tild(Sk_id_5,E1_1),Pk_id_1,P_1));
+        {149}in(c, Rcv_CC: bitstring);
+        {150}if (Rcv_CC = CCid1_1) then
+        {151}out(c, pCC(Sk_id_5,H(BCK_id_1)));
+        {152}in(c, =VCCid_1)
     ) | (
-        {113}new idC: agent_id;
-        {114}out(c, AliceData(idC));
-        {115}let id_2: agent_id = idC in
-        {116}let is_target_voter_2: bool = false in
-        {117}in(c, VCks_id_4: bitstring);
-        {118}let SVK_id_4: password = SVK(id_2) in
-        {119}let KSkey_id_4: symmetric_ekey = KSkey(SVK_id_4) in
-        {120}let Sk_id_8: private_ekey = catch-fail(Dec_s(VCks_id_4,KSkey_id_4)) in
-        {121}let v_5: bool = not-caught-fail(Sk_id_8) in
-        {122}let Sk_id_9: private_ekey = (if v_5 then Sk_id_8 else fail-any) in
-        {123}if is_target_voter_2 then
+        {153}new idC: agent_id;
+        {154}out(c, AliceData(idC));
+        {155}let pk_EL_5: public_ekey = mergepk(pube(sk_EL_x)) in
+        {156}let id_2: agent_id = idC in
+        {157}let is_target_voter_2: bool = false in
+        {158}let Sk_id_6: private_ekey = ske(id_2) in
+        {159}let VCks_id_4: bitstring = Enc_s(KSkey(SVK(id_2)),Sk_id_6,pk_EL_5) in
+        {160}out(c, VCks_id_4);
+        {161}if is_target_voter_2 then
         (
-            {124}let (hpCCA1_2: num,hpCCB1_2: num) = (H(pCC(Sk_id_9,v(jA1))),H(pCC(Sk_id_9,v(jB1)))) in
-            {125}let (lpCCA1_2: num,lpCCB1_2: num) = (H((hpCCA1_2,VC(id_2))),H((hpCCB1_2,VC(id_2)))) in
-            {126}let pCA1_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_9,v(jA1)))) in
-            {127}let pCB1_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_9,v(jB1)))) in
-            {128}let lCCA1_2: num = H(H((VC(id_2),pCA1_2))) in
-            {129}let lCCB1_2: num = H(H((VC(id_2),pCB1_2))) in
-            {130}let pVCC_4: num = tild(kCCR'(VC(id_2)),H(tild(Sk_id_9,sq(BCK(id_2))))) in
-            {131}let lVCC_4: num = H(H((VC(id_2),pVCC_4))) in
+            {162}let (hpCCA1_2: num,hpCCB1_2: num) = (H(pCC(Sk_id_6,v(jA1))),H(pCC(Sk_id_6,v(jB1)))) in
+            {163}let (lpCCA1_2: num,lpCCB1_2: num) = (H((hpCCA1_2,VC(id_2))),H((hpCCB1_2,VC(id_2)))) in
+            {164}let pCA1_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_6,v(jA1)))) in
+            {165}let pCB1_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_6,v(jB1)))) in
+            {166}let lCCA1_2: num = H(H((VC(id_2),pCA1_2))) in
+            {167}let lCCB1_2: num = H(H((VC(id_2),pCB1_2))) in
+            {168}let kCCR_all_4: private_ekey = merge_keys(kCCR'(1,VC(id_2)),kCCR'(2,VC(id_2)),kCCR'(3,VC(id_2)),kCCR'(4,VC(id_2))) in
+            {169}let lVCC_20: num = tild(kCCR'(1,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {170}let lVCC_21: num = tild(kCCR'(2,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {171}let lVCC_22: num = tild(kCCR'(3,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {172}let lVCC_23: num = tild(kCCR'(4,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {173}let hlVCC_16: num = H((lVCC_20,VC(id_2))) in
+            {174}let hlVCC_17: num = H((lVCC_21,VC(id_2))) in
+            {175}let hlVCC_18: num = H((lVCC_22,VC(id_2))) in
+            {176}let hlVCC_19: num = H((lVCC_23,VC(id_2))) in
+            {177}let hhlVCC_4: num = H((hlVCC_16,hlVCC_17,hlVCC_18,hlVCC_19,VC(id_2))) in
+            {178}let pVCC_4: num = tild(kCCR_all_4,H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {179}let lVCC_24: num = H(H((VC(id_2),pVCC_4))) in
             (
-                {132}out(c, choice[lpCCA1_2,lpCCB1_2])
+                {180}out(c, choice[lpCCA1_2,lpCCB1_2])
             ) | (
-                {133}out(c, choice[lpCCB1_2,lpCCA1_2])
+                {181}out(c, choice[lpCCB1_2,lpCCA1_2])
             ) | (
-                {134}out(c, choice[lCCA1_2,lCCB1_2])
+                {182}out(c, choice[lCCA1_2,lCCB1_2])
             ) | (
-                {135}out(c, choice[lCCB1_2,lCCA1_2])
+                {183}out(c, choice[lCCB1_2,lCCA1_2])
             ) | (
-                {136}out(c, lVCC_4)
+                {184}out(c, (hlVCC_16,hlVCC_17,hlVCC_18,hlVCC_19,hhlVCC_4));
+                {185}out(c, lVCC_24)
             )
         ) | (
-            {137}!
-            {138}in(c, J_2: num);
-            {139}if (not(is_target_voter_2) || ((J_2 ≠ jA1) && (J_2 ≠ jB1))) then
-            {140}let hpCC_2: num = H(pCC(Sk_id_9,v(J_2))) in
-            {141}let lpCC_2: num = H((hpCC_2,VC(id_2))) in
-            {142}let pC_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_9,v(J_2)))) in
-            {143}let lCC_2: num = H(H((VC(id_2),pC_2))) in
-            {144}let pVCC_5: num = tild(kCCR'(VC(id_2)),H(tild(Sk_id_9,sq(BCK(id_2))))) in
-            {145}let lVCC_5: num = H(H((VC(id_2),pVCC_5))) in
-            {146}out(c, (lpCC_2,lCC_2,lVCC_5))
+            {186}!
+            {187}in(c, J_2: num);
+            {188}if (not(is_target_voter_2) || ((J_2 ≠ jA1) && (J_2 ≠ jB1))) then
+            {189}let hpCC_2: num = H(pCC(Sk_id_6,v(J_2))) in
+            {190}let lpCC_2: num = H((hpCC_2,VC(id_2))) in
+            {191}let pC_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_6,v(J_2)))) in
+            {192}let lCC_2: num = H(H((VC(id_2),pC_2))) in
+            {193}let kCCR_all_5: private_ekey = merge_keys(kCCR'(1,VC(id_2)),kCCR'(2,VC(id_2)),kCCR'(3,VC(id_2)),kCCR'(4,VC(id_2))) in
+            {194}let lVCC_25: num = tild(kCCR'(1,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {195}let lVCC_26: num = tild(kCCR'(2,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {196}let lVCC_27: num = tild(kCCR'(3,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {197}let lVCC_28: num = tild(kCCR'(4,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {198}let hlVCC_20: num = H((lVCC_25,VC(id_2))) in
+            {199}let hlVCC_21: num = H((lVCC_26,VC(id_2))) in
+            {200}let hlVCC_22: num = H((lVCC_27,VC(id_2))) in
+            {201}let hlVCC_23: num = H((lVCC_28,VC(id_2))) in
+            {202}let hhlVCC_5: num = H((hlVCC_20,hlVCC_21,hlVCC_22,hlVCC_23,VC(id_2))) in
+            {203}let pVCC_5: num = tild(kCCR_all_5,H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {204}let lVCC_29: num = H(H((VC(id_2),pVCC_5))) in
+            {205}out(c, (lpCC_2,lCC_2,lVCC_29));
+            {206}out(c, (hlVCC_20,hlVCC_21,hlVCC_22,hlVCC_23,hhlVCC_5))
         )
     ) | (
-        {147}let idA_1: agent_id = idA in
-        {148}let idB_1: agent_id = idB in
-        {149}in(c, (VC_id1: bitstring,B1: bitstring,VCC1: bitstring));
-        {150}in(c, (VC_id2: bitstring,B2: bitstring,VCC2: bitstring));
-        {151}in(c, (VC_id3: bitstring,B3: bitstring,VCC3: bitstring));
-        {152}if (VC_id1 = VC(idA_1)) then
-        {153}if (VC_id2 = VC(idB_1)) then
-        {154}let pk_EL_3: public_ekey = mergepk(pube(sk_EL_x)) in
-        {155}let v_6: bitstring = B1 in
-        {156}let v_7: bool = (not-caught-fail(v_6) && success?(1-proj-5-tuple(v_6))) in
-        {157}let P_2: bitstring = (if v_7 then 5-proj-5-tuple(v_6) else caught-fail) in
-        {158}let Pk_id_2: public_ekey = (if v_7 then 4-proj-5-tuple(v_6) else caught-fail) in
-        {159}let EC: num = (if v_7 then 3-proj-5-tuple(v_6) else caught-fail) in
-        {160}let E2_2: bitstring = (if v_7 then 2-proj-5-tuple(v_6) else caught-fail) in
-        {161}let E1_2: bitstring = (if v_7 then 1-proj-5-tuple(v_6) else caught-fail) in
-        {162}let Ok: bool = (if v_7 then catch-fail(VerifP(pk_EL_3,Pk_id_2,VC_id1,E1_2,E2_2,P_2)) else caught-fail) in
-        {163}let v_8: bool = not-caught-fail(Ok) in
-        {164}let Ok1: bool = (if v_7 then (if v_8 then true else fail-any) else fail-any) in
-        {165}let pk_EL_4: public_ekey = mergepk(pube(sk_EL_x)) in
-        {166}let v_9: bitstring = B2 in
-        {167}let v_10: bool = (not-caught-fail(v_9) && success?(1-proj-5-tuple(v_9))) in
-        {168}let P_3: bitstring = (if v_10 then 5-proj-5-tuple(v_9) else caught-fail) in
-        {169}let Pk_id_3: public_ekey = (if v_10 then 4-proj-5-tuple(v_9) else caught-fail) in
-        {170}let EC_1: num = (if v_10 then 3-proj-5-tuple(v_9) else caught-fail) in
-        {171}let E2_3: bitstring = (if v_10 then 2-proj-5-tuple(v_9) else caught-fail) in
-        {172}let E1_3: bitstring = (if v_10 then 1-proj-5-tuple(v_9) else caught-fail) in
-        {173}let Ok_1: bool = (if v_10 then catch-fail(VerifP(pk_EL_4,Pk_id_3,VC_id2,E1_3,E2_3,P_3)) else caught-fail) in
-        {174}let v_11: bool = not-caught-fail(Ok_1) in
-        {175}let Ok2: bool = (if v_10 then (if v_11 then true else fail-any) else fail-any) in
-        {176}let pk_EL_5: public_ekey = mergepk(pube(sk_EL_x)) in
-        {177}let v_12: bitstring = B3 in
-        {178}let v_13: bool = (not-caught-fail(v_12) && success?(1-proj-5-tuple(v_12))) in
-        {179}let P_4: bitstring = (if v_13 then 5-proj-5-tuple(v_12) else caught-fail) in
-        {180}let Pk_id_4: public_ekey = (if v_13 then 4-proj-5-tuple(v_12) else caught-fail) in
-        {181}let EC_2: num = (if v_13 then 3-proj-5-tuple(v_12) else caught-fail) in
-        {182}let E2_4: bitstring = (if v_13 then 2-proj-5-tuple(v_12) else caught-fail) in
-        {183}let E1_4: bitstring = (if v_13 then 1-proj-5-tuple(v_12) else caught-fail) in
-        {184}let Ok_2: bool = (if v_13 then catch-fail(VerifP(pk_EL_5,Pk_id_4,VC_id3,E1_4,E2_4,P_4)) else caught-fail) in
-        {185}let v_14: bool = not-caught-fail(Ok_2) in
-        {186}let Ok3: bool = (if v_13 then (if v_14 then true else fail-any) else fail-any) in
-        {187}if ((VC_id1 ≠ VC_id2) && ((VC_id1 ≠ VC_id3) && (VC_id2 ≠ VC_id3))) then
-        {188}let (E1_5: bitstring,E2_5: bitstring,EC1: num,Pk_id1: public_ekey,P1: bitstring) = B1 in
-        {189}let (E1_6: bitstring,E2_6: bitstring,EC2: num,Pk_id2: public_ekey,P2: bitstring) = B2 in
-        {190}let (E1_7: bitstring,E2_7: bitstring,EC3: num,Pk_id3: public_ekey,P3: bitstring) = B3 in
-        {191}let L_0: bitstring = (E1_5,E1_6,E1_7) in
-        {192}in(c, L: bitstring);
-        {193}let (=PDec2(E1_5),=PDec2(E1_6),=PDec2(E1_7)) = L in
-        {194}in(c, pi: bitstring);
-        {195}if (MixVerify2(L_0,L,pi) = true) then
-        {196}let (E1_8: bitstring,E2_8: bitstring,E3: bitstring) = L in
+        {207}let sk_EL_x_1: private_ekey = sk_EL_x in
+        {208}let pk_EL_6: public_ekey = mergepk(pube(sk_EL_x)) in
+        {209}let idA_1: agent_id = idA in
+        {210}let idB_1: agent_id = idB in
+        {211}in(c, (VC_id1: bitstring,B1: bitstring,VCC1: bitstring));
+        {212}in(c, (VC_id2: bitstring,B2: bitstring,VCC2: bitstring));
+        {213}in(c, (VC_id3: bitstring,B3: bitstring,VCC3: bitstring));
+        {214}if (VC_id1 = VC(idA_1)) then
+        {215}if (VC_id2 = VC(idB_1)) then
+        {216}let v_3: bitstring = B1 in
+        {217}let v_4: bool = success?(1-proj-5-tuple(v_3)) in
+        {218}let P_2: bitstring = (if v_4 then 5-proj-5-tuple(v_3) else caught-fail) in
+        {219}let Pk_id_2: public_ekey = (if v_4 then 4-proj-5-tuple(v_3) else caught-fail) in
+        {220}let EC: num = (if v_4 then 3-proj-5-tuple(v_3) else caught-fail) in
+        {221}let E2_2: bitstring = (if v_4 then 2-proj-5-tuple(v_3) else caught-fail) in
+        {222}let E1_2: bitstring = (if v_4 then 1-proj-5-tuple(v_3) else caught-fail) in
+        {223}let Ok: bool = (if v_4 then catch-fail(VerifP(pk_EL_6,Pk_id_2,VC_id1,E1_2,E2_2,P_2)) else caught-fail) in
+        {224}let v_5: bool = not-caught-fail(Ok) in
+        {225}let Ok1: bool = (if v_4 then (if v_5 then true else fail-any) else fail-any) in
+        {226}let v_6: bitstring = B2 in
+        {227}let v_7: bool = success?(1-proj-5-tuple(v_6)) in
+        {228}let P_3: bitstring = (if v_7 then 5-proj-5-tuple(v_6) else caught-fail) in
+        {229}let Pk_id_3: public_ekey = (if v_7 then 4-proj-5-tuple(v_6) else caught-fail) in
+        {230}let EC_1: num = (if v_7 then 3-proj-5-tuple(v_6) else caught-fail) in
+        {231}let E2_3: bitstring = (if v_7 then 2-proj-5-tuple(v_6) else caught-fail) in
+        {232}let E1_3: bitstring = (if v_7 then 1-proj-5-tuple(v_6) else caught-fail) in
+        {233}let Ok_1: bool = (if v_7 then catch-fail(VerifP(pk_EL_6,Pk_id_3,VC_id2,E1_3,E2_3,P_3)) else caught-fail) in
+        {234}let v_8: bool = not-caught-fail(Ok_1) in
+        {235}let Ok2: bool = (if v_7 then (if v_8 then true else fail-any) else fail-any) in
+        {236}let v_9: bitstring = B3 in
+        {237}let v_10: bool = success?(1-proj-5-tuple(v_9)) in
+        {238}let P_4: bitstring = (if v_10 then 5-proj-5-tuple(v_9) else caught-fail) in
+        {239}let Pk_id_4: public_ekey = (if v_10 then 4-proj-5-tuple(v_9) else caught-fail) in
+        {240}let EC_2: num = (if v_10 then 3-proj-5-tuple(v_9) else caught-fail) in
+        {241}let E2_4: bitstring = (if v_10 then 2-proj-5-tuple(v_9) else caught-fail) in
+        {242}let E1_4: bitstring = (if v_10 then 1-proj-5-tuple(v_9) else caught-fail) in
+        {243}let Ok_2: bool = (if v_10 then catch-fail(VerifP(pk_EL_6,Pk_id_4,VC_id3,E1_4,E2_4,P_4)) else caught-fail) in
+        {244}let v_11: bool = not-caught-fail(Ok_2) in
+        {245}let Ok3: bool = (if v_10 then (if v_11 then true else fail-any) else fail-any) in
+        {246}if ((VC_id1 ≠ VC_id2) && ((VC_id1 ≠ VC_id3) && (VC_id2 ≠ VC_id3))) then
+        {247}let (E1_5: bitstring,E2_5: bitstring,EC1: num,Pk_id1: public_ekey,P1: bitstring) = B1 in
+        {248}let (E1_6: bitstring,E2_6: bitstring,EC2: num,Pk_id2: public_ekey,P2: bitstring) = B2 in
+        {249}let (E1_7: bitstring,E2_7: bitstring,EC3: num,Pk_id3: public_ekey,P3: bitstring) = B3 in
+        {250}let L_0: bitstring = (E1_5,E1_6,E1_7) in
+        {251}in(c, L: bitstring);
+        {252}let (=PDec2(E1_5),=PDec2(E1_6),=PDec2(E1_7)) = L in
+        {253}in(c, pi: bitstring);
+        {254}if (MixVerify2(L_0,L,pi) = true) then
+        {255}let (E1_8: bitstring,E2_8: bitstring,E3: bitstring) = L in
         (
-            {197}out(mix, choice[E1_8,E2_8])
+            {256}out(mix, choice[E1_8,E2_8])
         ) | (
-            {198}out(mix, choice[E2_8,E1_8])
+            {257}out(mix, choice[E2_8,E1_8])
         ) | (
-            {199}in(mix, m1: bitstring);
-            {200}in(mix, m2: bitstring);
-            {201}let m3: bitstring = E3 in
-            {202}out(c, (PDec(sk_EL_x,m1),PDec(sk_EL_x,m2),PDec(sk_EL_x,m3)));
-            {203}out(c, PMix(sk_EL_x,(E1_8,E2_8,E3),(PDec(sk_EL_x,m1),PDec(sk_EL_x,m2),PDec(sk_EL_x,m3))))
+            {258}in(mix, m1: bitstring);
+            {259}in(mix, m2: bitstring);
+            {260}let m3: bitstring = E3 in
+            {261}out(c, (PDec(sk_EL_x_1,m1),PDec(sk_EL_x_1,m2),PDec(sk_EL_x_1,m3)));
+            {262}out(c, PMix(sk_EL_x_1,(E1_8,E2_8,E3),(PDec(sk_EL_x_1,m1),PDec(sk_EL_x_1,m2),PDec(sk_EL_x_1,m3))))
         )
     )
 )
 
 -- Observational equivalence in biprocess 1 (that is, biprocess 0, with let moved downwards):
 (
-    {3}in(c, VCks_id: bitstring);
-    {1}let id: agent_id = idA in
-    {4}let SVK_id: password = SVK(id) in
-    {5}let KSkey_id: symmetric_ekey = KSkey(SVK_id) in
-    {6}let Sk_id: private_ekey = catch-fail(Dec_s(VCks_id,KSkey_id)) in
-    {7}let v_1: bool = not-caught-fail(Sk_id) in
-    {8}let Sk_id_1: private_ekey = (if v_1 then Sk_id else fail-any) in
-    {2}let is_target_voter: bool = true in
-    {9}if is_target_voter then
+    {2}let id: agent_id = idA in
+    {4}let Sk_id: private_ekey = ske(id) in
+    {1}let pk_EL_1: public_ekey = mergepk(pube(sk_EL_x)) in
+    {5}let VCks_id: bitstring = Enc_s(KSkey(SVK(id)),Sk_id,pk_EL_1) in
+    {6}out(c, VCks_id);
+    {3}let is_target_voter: bool = true in
+    {7}if is_target_voter then
     (
-        {10}let (hpCCA1: num,hpCCB1: num) = (H(pCC(Sk_id_1,v(jA1))),H(pCC(Sk_id_1,v(jB1)))) in
-        {11}let (lpCCA1: num,lpCCB1: num) = (H((hpCCA1,VC(id))),H((hpCCB1,VC(id)))) in
+        {8}let (hpCCA1: num,hpCCB1: num) = (H(pCC(Sk_id,v(jA1))),H(pCC(Sk_id,v(jB1)))) in
+        {9}let (lpCCA1: num,lpCCB1: num) = (H((hpCCA1,VC(id))),H((hpCCB1,VC(id)))) in
         (
-            {18}out(c, choice[lpCCA1,lpCCB1])
+            {26}out(c, choice[lpCCA1,lpCCB1])
         ) | (
-            {19}out(c, choice[lpCCB1,lpCCA1])
+            {27}out(c, choice[lpCCB1,lpCCA1])
         ) | (
-            {13}let pCB1: num = tild(kCCR(VC(id)),H(pCC(Sk_id_1,v(jB1)))) in
-            {15}let lCCB1: num = H(H((VC(id),pCB1))) in
-            {12}let pCA1: num = tild(kCCR(VC(id)),H(pCC(Sk_id_1,v(jA1)))) in
-            {14}let lCCA1: num = H(H((VC(id),pCA1))) in
+            {11}let pCB1: num = tild(kCCR(VC(id)),H(pCC(Sk_id,v(jB1)))) in
+            {13}let lCCB1: num = H(H((VC(id),pCB1))) in
+            {10}let pCA1: num = tild(kCCR(VC(id)),H(pCC(Sk_id,v(jA1)))) in
+            {12}let lCCA1: num = H(H((VC(id),pCA1))) in
             (
-                {20}out(c, choice[lCCA1,lCCB1])
+                {28}out(c, choice[lCCA1,lCCB1])
             ) | (
-                {21}out(c, choice[lCCB1,lCCA1])
+                {29}out(c, choice[lCCB1,lCCA1])
             ) | (
-                {16}let pVCC: num = tild(kCCR'(VC(id)),H(tild(Sk_id_1,sq(BCK(id))))) in
-                {17}let lVCC: num = H(H((VC(id),pVCC))) in
-                {22}out(c, lVCC)
+                {18}let lVCC_4: num = tild(kCCR'(4,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+                {22}let hlVCC_4: num = H((lVCC_4,VC(id))) in
+                {17}let lVCC_3: num = tild(kCCR'(3,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+                {21}let hlVCC_3: num = H((lVCC_3,VC(id))) in
+                {16}let lVCC_2: num = tild(kCCR'(2,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+                {20}let hlVCC_2: num = H((lVCC_2,VC(id))) in
+                {15}let lVCC_1: num = tild(kCCR'(1,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+                {19}let hlVCC_1: num = H((lVCC_1,VC(id))) in
+                {23}let hhlVCC: num = H((hlVCC_1,hlVCC_2,hlVCC_3,hlVCC_4,VC(id))) in
+                {30}out(c, (hlVCC_1,hlVCC_2,hlVCC_3,hlVCC_4,hhlVCC));
+                {14}let kCCR_all: private_ekey = merge_keys(kCCR'(1,VC(id)),kCCR'(2,VC(id)),kCCR'(3,VC(id)),kCCR'(4,VC(id))) in
+                {24}let pVCC: num = tild(kCCR_all,H(tild(Sk_id,H(BCK(id))))) in
+                {25}let lVCC: num = H(H((VC(id),pVCC))) in
+                {31}out(c, lVCC)
             )
         )
     ) | (
-        {23}!
-        {24}in(c, J: num);
-        {25}if (not(is_target_voter) || ((J ≠ jA1) && (J ≠ jB1))) then
-        {30}let pVCC_1: num = tild(kCCR'(VC(id)),H(tild(Sk_id_1,sq(BCK(id))))) in
-        {31}let lVCC_1: num = H(H((VC(id),pVCC_1))) in
-        {28}let pC: num = tild(kCCR(VC(id)),H(pCC(Sk_id_1,v(J)))) in
-        {29}let lCC: num = H(H((VC(id),pC))) in
-        {26}let hpCC: num = H(pCC(Sk_id_1,v(J))) in
-        {27}let lpCC: num = H((hpCC,VC(id))) in
-        {32}out(c, (lpCC,lCC,lVCC_1))
+        {32}!
+        {33}in(c, J: num);
+        {34}if (not(is_target_voter) || ((J ≠ jA1) && (J ≠ jB1))) then
+        {39}let kCCR_all_1: private_ekey = merge_keys(kCCR'(1,VC(id)),kCCR'(2,VC(id)),kCCR'(3,VC(id)),kCCR'(4,VC(id))) in
+        {49}let pVCC_1: num = tild(kCCR_all_1,H(tild(Sk_id,H(BCK(id))))) in
+        {50}let lVCC_9: num = H(H((VC(id),pVCC_1))) in
+        {37}let pC: num = tild(kCCR(VC(id)),H(pCC(Sk_id,v(J)))) in
+        {38}let lCC: num = H(H((VC(id),pC))) in
+        {35}let hpCC: num = H(pCC(Sk_id,v(J))) in
+        {36}let lpCC: num = H((hpCC,VC(id))) in
+        {51}out(c, (lpCC,lCC,lVCC_9));
+        {43}let lVCC_8: num = tild(kCCR'(4,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+        {47}let hlVCC_7: num = H((lVCC_8,VC(id))) in
+        {42}let lVCC_7: num = tild(kCCR'(3,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+        {46}let hlVCC_6: num = H((lVCC_7,VC(id))) in
+        {41}let lVCC_6: num = tild(kCCR'(2,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+        {45}let hlVCC_5: num = H((lVCC_6,VC(id))) in
+        {40}let lVCC_5: num = tild(kCCR'(1,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+        {44}let hlVCC: num = H((lVCC_5,VC(id))) in
+        {48}let hhlVCC_1: num = H((hlVCC,hlVCC_5,hlVCC_6,hlVCC_7,VC(id))) in
+        {52}out(c, (hlVCC,hlVCC_5,hlVCC_6,hlVCC_7,hhlVCC_1))
     )
 ) | (
-    {35}in(c, VCks_id_1: bitstring);
-    {33}let id_1: agent_id = idB in
-    {36}let SVK_id_1: password = SVK(id_1) in
-    {37}let KSkey_id_1: symmetric_ekey = KSkey(SVK_id_1) in
-    {38}let Sk_id_2: private_ekey = catch-fail(Dec_s(VCks_id_1,KSkey_id_1)) in
-    {39}let v_2: bool = not-caught-fail(Sk_id_2) in
-    {40}let Sk_id_3: private_ekey = (if v_2 then Sk_id_2 else fail-any) in
-    {34}let is_target_voter_1: bool = true in
-    {41}if is_target_voter_1 then
+    {54}let id_1: agent_id = idB in
+    {56}let Sk_id_1: private_ekey = ske(id_1) in
+    {53}let pk_EL_2: public_ekey = mergepk(pube(sk_EL_x)) in
+    {57}let VCks_id_1: bitstring = Enc_s(KSkey(SVK(id_1)),Sk_id_1,pk_EL_2) in
+    {58}out(c, VCks_id_1);
+    {55}let is_target_voter_1: bool = true in
+    {59}if is_target_voter_1 then
     (
-        {42}let (hpCCA1_1: num,hpCCB1_1: num) = (H(pCC(Sk_id_3,v(jA1))),H(pCC(Sk_id_3,v(jB1)))) in
-        {43}let (lpCCA1_1: num,lpCCB1_1: num) = (H((hpCCA1_1,VC(id_1))),H((hpCCB1_1,VC(id_1)))) in
+        {60}let (hpCCA1_1: num,hpCCB1_1: num) = (H(pCC(Sk_id_1,v(jA1))),H(pCC(Sk_id_1,v(jB1)))) in
+        {61}let (lpCCA1_1: num,lpCCB1_1: num) = (H((hpCCA1_1,VC(id_1))),H((hpCCB1_1,VC(id_1)))) in
         (
-            {50}out(c, choice[lpCCA1_1,lpCCB1_1])
+            {78}out(c, choice[lpCCA1_1,lpCCB1_1])
         ) | (
-            {51}out(c, choice[lpCCB1_1,lpCCA1_1])
+            {79}out(c, choice[lpCCB1_1,lpCCA1_1])
         ) | (
-            {45}let pCB1_1: num = tild(kCCR(VC(id_1)),H(pCC(Sk_id_3,v(jB1)))) in
-            {47}let lCCB1_1: num = H(H((VC(id_1),pCB1_1))) in
-            {44}let pCA1_1: num = tild(kCCR(VC(id_1)),H(pCC(Sk_id_3,v(jA1)))) in
-            {46}let lCCA1_1: num = H(H((VC(id_1),pCA1_1))) in
+            {63}let pCB1_1: num = tild(kCCR(VC(id_1)),H(pCC(Sk_id_1,v(jB1)))) in
+            {65}let lCCB1_1: num = H(H((VC(id_1),pCB1_1))) in
+            {62}let pCA1_1: num = tild(kCCR(VC(id_1)),H(pCC(Sk_id_1,v(jA1)))) in
+            {64}let lCCA1_1: num = H(H((VC(id_1),pCA1_1))) in
             (
-                {52}out(c, choice[lCCA1_1,lCCB1_1])
+                {80}out(c, choice[lCCA1_1,lCCB1_1])
             ) | (
-                {53}out(c, choice[lCCB1_1,lCCA1_1])
+                {81}out(c, choice[lCCB1_1,lCCA1_1])
             ) | (
-                {48}let pVCC_2: num = tild(kCCR'(VC(id_1)),H(tild(Sk_id_3,sq(BCK(id_1))))) in
-                {49}let lVCC_2: num = H(H((VC(id_1),pVCC_2))) in
-                {54}out(c, lVCC_2)
+                {70}let lVCC_13: num = tild(kCCR'(4,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+                {74}let hlVCC_11: num = H((lVCC_13,VC(id_1))) in
+                {69}let lVCC_12: num = tild(kCCR'(3,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+                {73}let hlVCC_10: num = H((lVCC_12,VC(id_1))) in
+                {68}let lVCC_11: num = tild(kCCR'(2,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+                {72}let hlVCC_9: num = H((lVCC_11,VC(id_1))) in
+                {67}let lVCC_10: num = tild(kCCR'(1,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+                {71}let hlVCC_8: num = H((lVCC_10,VC(id_1))) in
+                {75}let hhlVCC_2: num = H((hlVCC_8,hlVCC_9,hlVCC_10,hlVCC_11,VC(id_1))) in
+                {82}out(c, (hlVCC_8,hlVCC_9,hlVCC_10,hlVCC_11,hhlVCC_2));
+                {66}let kCCR_all_2: private_ekey = merge_keys(kCCR'(1,VC(id_1)),kCCR'(2,VC(id_1)),kCCR'(3,VC(id_1)),kCCR'(4,VC(id_1))) in
+                {76}let pVCC_2: num = tild(kCCR_all_2,H(tild(Sk_id_1,H(BCK(id_1))))) in
+                {77}let lVCC_14: num = H(H((VC(id_1),pVCC_2))) in
+                {83}out(c, lVCC_14)
             )
         )
     ) | (
-        {55}!
-        {56}in(c, J_1: num);
-        {57}if (not(is_target_voter_1) || ((J_1 ≠ jA1) && (J_1 ≠ jB1))) then
-        {62}let pVCC_3: num = tild(kCCR'(VC(id_1)),H(tild(Sk_id_3,sq(BCK(id_1))))) in
-        {63}let lVCC_3: num = H(H((VC(id_1),pVCC_3))) in
-        {60}let pC_1: num = tild(kCCR(VC(id_1)),H(pCC(Sk_id_3,v(J_1)))) in
-        {61}let lCC_1: num = H(H((VC(id_1),pC_1))) in
-        {58}let hpCC_1: num = H(pCC(Sk_id_3,v(J_1))) in
-        {59}let lpCC_1: num = H((hpCC_1,VC(id_1))) in
-        {64}out(c, (lpCC_1,lCC_1,lVCC_3))
+        {84}!
+        {85}in(c, J_1: num);
+        {86}if (not(is_target_voter_1) || ((J_1 ≠ jA1) && (J_1 ≠ jB1))) then
+        {91}let kCCR_all_3: private_ekey = merge_keys(kCCR'(1,VC(id_1)),kCCR'(2,VC(id_1)),kCCR'(3,VC(id_1)),kCCR'(4,VC(id_1))) in
+        {101}let pVCC_3: num = tild(kCCR_all_3,H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {102}let lVCC_19: num = H(H((VC(id_1),pVCC_3))) in
+        {89}let pC_1: num = tild(kCCR(VC(id_1)),H(pCC(Sk_id_1,v(J_1)))) in
+        {90}let lCC_1: num = H(H((VC(id_1),pC_1))) in
+        {87}let hpCC_1: num = H(pCC(Sk_id_1,v(J_1))) in
+        {88}let lpCC_1: num = H((hpCC_1,VC(id_1))) in
+        {103}out(c, (lpCC_1,lCC_1,lVCC_19));
+        {95}let lVCC_18: num = tild(kCCR'(4,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {99}let hlVCC_15: num = H((lVCC_18,VC(id_1))) in
+        {94}let lVCC_17: num = tild(kCCR'(3,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {98}let hlVCC_14: num = H((lVCC_17,VC(id_1))) in
+        {93}let lVCC_16: num = tild(kCCR'(2,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {97}let hlVCC_13: num = H((lVCC_16,VC(id_1))) in
+        {92}let lVCC_15: num = tild(kCCR'(1,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {96}let hlVCC_12: num = H((lVCC_15,VC(id_1))) in
+        {100}let hhlVCC_3: num = H((hlVCC_12,hlVCC_13,hlVCC_14,hlVCC_15,VC(id_1))) in
+        {104}out(c, (hlVCC_12,hlVCC_13,hlVCC_14,hlVCC_15,hhlVCC_3))
     )
 ) | (
-    {65}out(c, pube(sk_EL_x));
-    {66}out(c, mergepk(pube(sk_EL_x)));
-    {67}let Id: agent_id = idA in
-    {68}out(c, pube(ske(Id)));
-    {69}let Id_1: agent_id = idB in
-    {70}out(c, pube(ske(Id_1)));
+    {105}out(c, pube(sk_EL_x));
+    {106}out(c, mergepk(pube(sk_EL_x)));
+    {107}let Id: agent_id = idA in
+    {108}out(c, pube(ske(Id)));
+    {109}let Id_1: agent_id = idB in
+    {110}out(c, pube(ske(Id_1)));
     (
-        {72}let J1: num = choice[jA1,jB1] in
-        {71}let InitData: bitstring = AliceData(idA) in
-        {73}let (SVK_id_2: password,VC_id: bitstring,BCK_id: num,VCCid: bitstring,CCid1: bitstring) = GetAliceData(InitData,J1) in
-        {74}out(c, VC_id);
-        {75}in(c, VCks_id_2: bitstring);
-        {76}let KSkey_id_2: symmetric_ekey = KSkey(SVK_id_2) in
-        {77}let Sk_id_4: private_ekey = catch-fail(Dec_s(VCks_id_2,KSkey_id_2)) in
-        {78}let v_3: bool = not-caught-fail(Sk_id_4) in
-        {79}let Sk_id_5: private_ekey = (if v_3 then Sk_id_4 else fail-any) in
-        {83}new R: num;
-        {85}let E2: bitstring = pCC(Sk_id_5,v(J1)) in
-        {82}let V: num = v(J1) in
-        {80}let pk_EL_1: public_ekey = mergepk(pube(sk_EL_x)) in
-        {84}let E1: bitstring = Enc(pk_EL_1,V,R) in
-        {81}let Pk_id: public_ekey = pube(Sk_id_5) in
-        {86}let P: bitstring = ZKP(pk_EL_1,Pk_id,VC_id,E1,E2,R,Sk_id_5) in
-        {87}out(c, (E1,E2,tild(Sk_id_5,E1),Pk_id,P));
-        {88}in(c, Rcv_CC_1: bitstring);
-        {89}if (Rcv_CC_1 = CCid1) then
-        {90}out(c, pCC(Sk_id_5,sq(BCK_id)));
-        {91}in(c, =VCCid)
+        {112}let J1: num = choice[jA1,jB1] in
+        {111}let InitData: bitstring = AliceData(idA) in
+        {113}let (SVK_id: password,VC_id: bitstring,BCK_id: num,VCCid: bitstring,CCid1: bitstring) = GetAliceData(InitData,J1) in
+        {114}out(c, VC_id);
+        {115}in(c, VCks_id_2: bitstring);
+        {116}in(c, pk_EL_3: public_ekey);
+        {117}let KSkey_id: symmetric_ekey = KSkey(SVK_id) in
+        {118}let Sk_id_2: private_ekey = catch-fail(Dec_s(KSkey_id,VCks_id_2,pk_EL_3)) in
+        {119}let v_1: bool = not-caught-fail(Sk_id_2) in
+        {120}let Sk_id_3: private_ekey = (if v_1 then Sk_id_2 else fail-any) in
+        {123}new R: num;
+        {125}let E2: bitstring = pCC(Sk_id_3,v(J1)) in
+        {122}let V: num = v(J1) in
+        {124}let E1: bitstring = Enc(pk_EL_3,V,R) in
+        {121}let Pk_id: public_ekey = pube(Sk_id_3) in
+        {126}let P: bitstring = ZKP(pk_EL_3,Pk_id,VC_id,E1,E2,R,Sk_id_3) in
+        {127}out(c, (E1,E2,tild(Sk_id_3,E1),Pk_id,P));
+        {128}in(c, Rcv_CC_1: bitstring);
+        {129}if (Rcv_CC_1 = CCid1) then
+        {130}out(c, pCC(Sk_id_3,H(BCK_id)));
+        {131}in(c, =VCCid)
     ) | (
-        {93}let J1_1: num = choice[jB1,jA1] in
-        {92}let InitData_1: bitstring = AliceData(idB) in
-        {94}let (SVK_id_3: password,VC_id_1: bitstring,BCK_id_1: num,VCCid_1: bitstring,CCid1_1: bitstring) = GetAliceData(InitData_1,J1_1) in
-        {95}out(c, VC_id_1);
-        {96}in(c, VCks_id_3: bitstring);
-        {97}let KSkey_id_3: symmetric_ekey = KSkey(SVK_id_3) in
-        {98}let Sk_id_6: private_ekey = catch-fail(Dec_s(VCks_id_3,KSkey_id_3)) in
-        {99}let v_4: bool = not-caught-fail(Sk_id_6) in
-        {100}let Sk_id_7: private_ekey = (if v_4 then Sk_id_6 else fail-any) in
-        {104}new R_1: num;
-        {106}let E2_1: bitstring = pCC(Sk_id_7,v(J1_1)) in
-        {103}let V_1: num = v(J1_1) in
-        {101}let pk_EL_2: public_ekey = mergepk(pube(sk_EL_x)) in
-        {105}let E1_1: bitstring = Enc(pk_EL_2,V_1,R_1) in
-        {102}let Pk_id_1: public_ekey = pube(Sk_id_7) in
-        {107}let P_1: bitstring = ZKP(pk_EL_2,Pk_id_1,VC_id_1,E1_1,E2_1,R_1,Sk_id_7) in
-        {108}out(c, (E1_1,E2_1,tild(Sk_id_7,E1_1),Pk_id_1,P_1));
-        {109}in(c, Rcv_CC: bitstring);
-        {110}if (Rcv_CC = CCid1_1) then
-        {111}out(c, pCC(Sk_id_7,sq(BCK_id_1)));
-        {112}in(c, =VCCid_1)
+        {133}let J1_1: num = choice[jB1,jA1] in
+        {132}let InitData_1: bitstring = AliceData(idB) in
+        {134}let (SVK_id_1: password,VC_id_1: bitstring,BCK_id_1: num,VCCid_1: bitstring,CCid1_1: bitstring) = GetAliceData(InitData_1,J1_1) in
+        {135}out(c, VC_id_1);
+        {136}in(c, VCks_id_3: bitstring);
+        {137}in(c, pk_EL_4: public_ekey);
+        {138}let KSkey_id_1: symmetric_ekey = KSkey(SVK_id_1) in
+        {139}let Sk_id_4: private_ekey = catch-fail(Dec_s(KSkey_id_1,VCks_id_3,pk_EL_4)) in
+        {140}let v_2: bool = not-caught-fail(Sk_id_4) in
+        {141}let Sk_id_5: private_ekey = (if v_2 then Sk_id_4 else fail-any) in
+        {144}new R_1: num;
+        {146}let E2_1: bitstring = pCC(Sk_id_5,v(J1_1)) in
+        {143}let V_1: num = v(J1_1) in
+        {145}let E1_1: bitstring = Enc(pk_EL_4,V_1,R_1) in
+        {142}let Pk_id_1: public_ekey = pube(Sk_id_5) in
+        {147}let P_1: bitstring = ZKP(pk_EL_4,Pk_id_1,VC_id_1,E1_1,E2_1,R_1,Sk_id_5) in
+        {148}out(c, (E1_1,E2_1,tild(Sk_id_5,E1_1),Pk_id_1,P_1));
+        {149}in(c, Rcv_CC: bitstring);
+        {150}if (Rcv_CC = CCid1_1) then
+        {151}out(c, pCC(Sk_id_5,H(BCK_id_1)));
+        {152}in(c, =VCCid_1)
     ) | (
-        {113}new idC: agent_id;
-        {114}out(c, AliceData(idC));
-        {117}in(c, VCks_id_4: bitstring);
-        {115}let id_2: agent_id = idC in
-        {118}let SVK_id_4: password = SVK(id_2) in
-        {119}let KSkey_id_4: symmetric_ekey = KSkey(SVK_id_4) in
-        {120}let Sk_id_8: private_ekey = catch-fail(Dec_s(VCks_id_4,KSkey_id_4)) in
-        {121}let v_5: bool = not-caught-fail(Sk_id_8) in
-        {122}let Sk_id_9: private_ekey = (if v_5 then Sk_id_8 else fail-any) in
-        {116}let is_target_voter_2: bool = false in
-        {123}if is_target_voter_2 then
+        {153}new idC: agent_id;
+        {154}out(c, AliceData(idC));
+        {156}let id_2: agent_id = idC in
+        {158}let Sk_id_6: private_ekey = ske(id_2) in
+        {155}let pk_EL_5: public_ekey = mergepk(pube(sk_EL_x)) in
+        {159}let VCks_id_4: bitstring = Enc_s(KSkey(SVK(id_2)),Sk_id_6,pk_EL_5) in
+        {160}out(c, VCks_id_4);
+        {157}let is_target_voter_2: bool = false in
+        {161}if is_target_voter_2 then
         (
-            {124}let (hpCCA1_2: num,hpCCB1_2: num) = (H(pCC(Sk_id_9,v(jA1))),H(pCC(Sk_id_9,v(jB1)))) in
-            {125}let (lpCCA1_2: num,lpCCB1_2: num) = (H((hpCCA1_2,VC(id_2))),H((hpCCB1_2,VC(id_2)))) in
+            {162}let (hpCCA1_2: num,hpCCB1_2: num) = (H(pCC(Sk_id_6,v(jA1))),H(pCC(Sk_id_6,v(jB1)))) in
+            {163}let (lpCCA1_2: num,lpCCB1_2: num) = (H((hpCCA1_2,VC(id_2))),H((hpCCB1_2,VC(id_2)))) in
             (
-                {132}out(c, choice[lpCCA1_2,lpCCB1_2])
+                {180}out(c, choice[lpCCA1_2,lpCCB1_2])
             ) | (
-                {133}out(c, choice[lpCCB1_2,lpCCA1_2])
+                {181}out(c, choice[lpCCB1_2,lpCCA1_2])
             ) | (
-                {127}let pCB1_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_9,v(jB1)))) in
-                {129}let lCCB1_2: num = H(H((VC(id_2),pCB1_2))) in
-                {126}let pCA1_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_9,v(jA1)))) in
-                {128}let lCCA1_2: num = H(H((VC(id_2),pCA1_2))) in
+                {165}let pCB1_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_6,v(jB1)))) in
+                {167}let lCCB1_2: num = H(H((VC(id_2),pCB1_2))) in
+                {164}let pCA1_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_6,v(jA1)))) in
+                {166}let lCCA1_2: num = H(H((VC(id_2),pCA1_2))) in
                 (
-                    {134}out(c, choice[lCCA1_2,lCCB1_2])
+                    {182}out(c, choice[lCCA1_2,lCCB1_2])
                 ) | (
-                    {135}out(c, choice[lCCB1_2,lCCA1_2])
+                    {183}out(c, choice[lCCB1_2,lCCA1_2])
                 ) | (
-                    {130}let pVCC_4: num = tild(kCCR'(VC(id_2)),H(tild(Sk_id_9,sq(BCK(id_2))))) in
-                    {131}let lVCC_4: num = H(H((VC(id_2),pVCC_4))) in
-                    {136}out(c, lVCC_4)
+                    {172}let lVCC_23: num = tild(kCCR'(4,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+                    {176}let hlVCC_19: num = H((lVCC_23,VC(id_2))) in
+                    {171}let lVCC_22: num = tild(kCCR'(3,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+                    {175}let hlVCC_18: num = H((lVCC_22,VC(id_2))) in
+                    {170}let lVCC_21: num = tild(kCCR'(2,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+                    {174}let hlVCC_17: num = H((lVCC_21,VC(id_2))) in
+                    {169}let lVCC_20: num = tild(kCCR'(1,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+                    {173}let hlVCC_16: num = H((lVCC_20,VC(id_2))) in
+                    {177}let hhlVCC_4: num = H((hlVCC_16,hlVCC_17,hlVCC_18,hlVCC_19,VC(id_2))) in
+                    {184}out(c, (hlVCC_16,hlVCC_17,hlVCC_18,hlVCC_19,hhlVCC_4));
+                    {168}let kCCR_all_4: private_ekey = merge_keys(kCCR'(1,VC(id_2)),kCCR'(2,VC(id_2)),kCCR'(3,VC(id_2)),kCCR'(4,VC(id_2))) in
+                    {178}let pVCC_4: num = tild(kCCR_all_4,H(tild(Sk_id_6,H(BCK(id_2))))) in
+                    {179}let lVCC_24: num = H(H((VC(id_2),pVCC_4))) in
+                    {185}out(c, lVCC_24)
                 )
             )
         ) | (
-            {137}!
-            {138}in(c, J_2: num);
-            {139}if (not(is_target_voter_2) || ((J_2 ≠ jA1) && (J_2 ≠ jB1))) then
-            {144}let pVCC_5: num = tild(kCCR'(VC(id_2)),H(tild(Sk_id_9,sq(BCK(id_2))))) in
-            {145}let lVCC_5: num = H(H((VC(id_2),pVCC_5))) in
-            {142}let pC_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_9,v(J_2)))) in
-            {143}let lCC_2: num = H(H((VC(id_2),pC_2))) in
-            {140}let hpCC_2: num = H(pCC(Sk_id_9,v(J_2))) in
-            {141}let lpCC_2: num = H((hpCC_2,VC(id_2))) in
-            {146}out(c, (lpCC_2,lCC_2,lVCC_5))
+            {186}!
+            {187}in(c, J_2: num);
+            {188}if (not(is_target_voter_2) || ((J_2 ≠ jA1) && (J_2 ≠ jB1))) then
+            {193}let kCCR_all_5: private_ekey = merge_keys(kCCR'(1,VC(id_2)),kCCR'(2,VC(id_2)),kCCR'(3,VC(id_2)),kCCR'(4,VC(id_2))) in
+            {203}let pVCC_5: num = tild(kCCR_all_5,H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {204}let lVCC_29: num = H(H((VC(id_2),pVCC_5))) in
+            {191}let pC_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_6,v(J_2)))) in
+            {192}let lCC_2: num = H(H((VC(id_2),pC_2))) in
+            {189}let hpCC_2: num = H(pCC(Sk_id_6,v(J_2))) in
+            {190}let lpCC_2: num = H((hpCC_2,VC(id_2))) in
+            {205}out(c, (lpCC_2,lCC_2,lVCC_29));
+            {197}let lVCC_28: num = tild(kCCR'(4,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {201}let hlVCC_23: num = H((lVCC_28,VC(id_2))) in
+            {196}let lVCC_27: num = tild(kCCR'(3,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {200}let hlVCC_22: num = H((lVCC_27,VC(id_2))) in
+            {195}let lVCC_26: num = tild(kCCR'(2,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {199}let hlVCC_21: num = H((lVCC_26,VC(id_2))) in
+            {194}let lVCC_25: num = tild(kCCR'(1,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {198}let hlVCC_20: num = H((lVCC_25,VC(id_2))) in
+            {202}let hhlVCC_5: num = H((hlVCC_20,hlVCC_21,hlVCC_22,hlVCC_23,VC(id_2))) in
+            {206}out(c, (hlVCC_20,hlVCC_21,hlVCC_22,hlVCC_23,hhlVCC_5))
         )
     ) | (
-        {149}in(c, (VC_id1: bitstring,B1: bitstring,VCC1: bitstring));
-        {150}in(c, (VC_id2: bitstring,B2: bitstring,VCC2: bitstring));
-        {151}in(c, (VC_id3: bitstring,B3: bitstring,VCC3: bitstring));
-        {147}let idA_1: agent_id = idA in
-        {152}if (VC_id1 = VC(idA_1)) then
-        {148}let idB_1: agent_id = idB in
-        {153}if (VC_id2 = VC(idB_1)) then
-        {155}let v_6: bitstring = B1 in
-        {156}let v_7: bool = (not-caught-fail(v_6) && success?(1-proj-5-tuple(v_6))) in
-        {157}let P_2: bitstring = (if v_7 then 5-proj-5-tuple(v_6) else caught-fail) in
-        {158}let Pk_id_2: public_ekey = (if v_7 then 4-proj-5-tuple(v_6) else caught-fail) in
-        {159}let EC: num = (if v_7 then 3-proj-5-tuple(v_6) else caught-fail) in
-        {160}let E2_2: bitstring = (if v_7 then 2-proj-5-tuple(v_6) else caught-fail) in
-        {161}let E1_2: bitstring = (if v_7 then 1-proj-5-tuple(v_6) else caught-fail) in
-        {154}let pk_EL_3: public_ekey = mergepk(pube(sk_EL_x)) in
-        {162}let Ok: bool = (if v_7 then catch-fail(VerifP(pk_EL_3,Pk_id_2,VC_id1,E1_2,E2_2,P_2)) else caught-fail) in
-        {163}let v_8: bool = not-caught-fail(Ok) in
-        {164}let Ok1: bool = (if v_7 then (if v_8 then true else fail-any) else fail-any) in
-        {166}let v_9: bitstring = B2 in
-        {167}let v_10: bool = (not-caught-fail(v_9) && success?(1-proj-5-tuple(v_9))) in
-        {168}let P_3: bitstring = (if v_10 then 5-proj-5-tuple(v_9) else caught-fail) in
-        {169}let Pk_id_3: public_ekey = (if v_10 then 4-proj-5-tuple(v_9) else caught-fail) in
-        {170}let EC_1: num = (if v_10 then 3-proj-5-tuple(v_9) else caught-fail) in
-        {171}let E2_3: bitstring = (if v_10 then 2-proj-5-tuple(v_9) else caught-fail) in
-        {172}let E1_3: bitstring = (if v_10 then 1-proj-5-tuple(v_9) else caught-fail) in
-        {165}let pk_EL_4: public_ekey = mergepk(pube(sk_EL_x)) in
-        {173}let Ok_1: bool = (if v_10 then catch-fail(VerifP(pk_EL_4,Pk_id_3,VC_id2,E1_3,E2_3,P_3)) else caught-fail) in
-        {174}let v_11: bool = not-caught-fail(Ok_1) in
-        {175}let Ok2: bool = (if v_10 then (if v_11 then true else fail-any) else fail-any) in
-        {177}let v_12: bitstring = B3 in
-        {178}let v_13: bool = (not-caught-fail(v_12) && success?(1-proj-5-tuple(v_12))) in
-        {179}let P_4: bitstring = (if v_13 then 5-proj-5-tuple(v_12) else caught-fail) in
-        {180}let Pk_id_4: public_ekey = (if v_13 then 4-proj-5-tuple(v_12) else caught-fail) in
-        {181}let EC_2: num = (if v_13 then 3-proj-5-tuple(v_12) else caught-fail) in
-        {182}let E2_4: bitstring = (if v_13 then 2-proj-5-tuple(v_12) else caught-fail) in
-        {183}let E1_4: bitstring = (if v_13 then 1-proj-5-tuple(v_12) else caught-fail) in
-        {176}let pk_EL_5: public_ekey = mergepk(pube(sk_EL_x)) in
-        {184}let Ok_2: bool = (if v_13 then catch-fail(VerifP(pk_EL_5,Pk_id_4,VC_id3,E1_4,E2_4,P_4)) else caught-fail) in
-        {185}let v_14: bool = not-caught-fail(Ok_2) in
-        {186}let Ok3: bool = (if v_13 then (if v_14 then true else fail-any) else fail-any) in
-        {187}if ((VC_id1 ≠ VC_id2) && ((VC_id1 ≠ VC_id3) && (VC_id2 ≠ VC_id3))) then
-        {188}let (E1_5: bitstring,E2_5: bitstring,EC1: num,Pk_id1: public_ekey,P1: bitstring) = B1 in
-        {189}let (E1_6: bitstring,E2_6: bitstring,EC2: num,Pk_id2: public_ekey,P2: bitstring) = B2 in
-        {190}let (E1_7: bitstring,E2_7: bitstring,EC3: num,Pk_id3: public_ekey,P3: bitstring) = B3 in
-        {192}in(c, L: bitstring);
-        {193}let (=PDec2(E1_5),=PDec2(E1_6),=PDec2(E1_7)) = L in
-        {194}in(c, pi: bitstring);
-        {191}let L_0: bitstring = (E1_5,E1_6,E1_7) in
-        {195}if (MixVerify2(L_0,L,pi) = true) then
-        {196}let (E1_8: bitstring,E2_8: bitstring,E3: bitstring) = L in
+        {211}in(c, (VC_id1: bitstring,B1: bitstring,VCC1: bitstring));
+        {212}in(c, (VC_id2: bitstring,B2: bitstring,VCC2: bitstring));
+        {213}in(c, (VC_id3: bitstring,B3: bitstring,VCC3: bitstring));
+        {209}let idA_1: agent_id = idA in
+        {214}if (VC_id1 = VC(idA_1)) then
+        {210}let idB_1: agent_id = idB in
+        {215}if (VC_id2 = VC(idB_1)) then
+        {216}let v_3: bitstring = B1 in
+        {217}let v_4: bool = success?(1-proj-5-tuple(v_3)) in
+        {218}let P_2: bitstring = (if v_4 then 5-proj-5-tuple(v_3) else caught-fail) in
+        {219}let Pk_id_2: public_ekey = (if v_4 then 4-proj-5-tuple(v_3) else caught-fail) in
+        {220}let EC: num = (if v_4 then 3-proj-5-tuple(v_3) else caught-fail) in
+        {221}let E2_2: bitstring = (if v_4 then 2-proj-5-tuple(v_3) else caught-fail) in
+        {222}let E1_2: bitstring = (if v_4 then 1-proj-5-tuple(v_3) else caught-fail) in
+        {208}let pk_EL_6: public_ekey = mergepk(pube(sk_EL_x)) in
+        {223}let Ok: bool = (if v_4 then catch-fail(VerifP(pk_EL_6,Pk_id_2,VC_id1,E1_2,E2_2,P_2)) else caught-fail) in
+        {224}let v_5: bool = not-caught-fail(Ok) in
+        {225}let Ok1: bool = (if v_4 then (if v_5 then true else fail-any) else fail-any) in
+        {226}let v_6: bitstring = B2 in
+        {227}let v_7: bool = success?(1-proj-5-tuple(v_6)) in
+        {228}let P_3: bitstring = (if v_7 then 5-proj-5-tuple(v_6) else caught-fail) in
+        {229}let Pk_id_3: public_ekey = (if v_7 then 4-proj-5-tuple(v_6) else caught-fail) in
+        {230}let EC_1: num = (if v_7 then 3-proj-5-tuple(v_6) else caught-fail) in
+        {231}let E2_3: bitstring = (if v_7 then 2-proj-5-tuple(v_6) else caught-fail) in
+        {232}let E1_3: bitstring = (if v_7 then 1-proj-5-tuple(v_6) else caught-fail) in
+        {233}let Ok_1: bool = (if v_7 then catch-fail(VerifP(pk_EL_6,Pk_id_3,VC_id2,E1_3,E2_3,P_3)) else caught-fail) in
+        {234}let v_8: bool = not-caught-fail(Ok_1) in
+        {235}let Ok2: bool = (if v_7 then (if v_8 then true else fail-any) else fail-any) in
+        {236}let v_9: bitstring = B3 in
+        {237}let v_10: bool = success?(1-proj-5-tuple(v_9)) in
+        {238}let P_4: bitstring = (if v_10 then 5-proj-5-tuple(v_9) else caught-fail) in
+        {239}let Pk_id_4: public_ekey = (if v_10 then 4-proj-5-tuple(v_9) else caught-fail) in
+        {240}let EC_2: num = (if v_10 then 3-proj-5-tuple(v_9) else caught-fail) in
+        {241}let E2_4: bitstring = (if v_10 then 2-proj-5-tuple(v_9) else caught-fail) in
+        {242}let E1_4: bitstring = (if v_10 then 1-proj-5-tuple(v_9) else caught-fail) in
+        {243}let Ok_2: bool = (if v_10 then catch-fail(VerifP(pk_EL_6,Pk_id_4,VC_id3,E1_4,E2_4,P_4)) else caught-fail) in
+        {244}let v_11: bool = not-caught-fail(Ok_2) in
+        {245}let Ok3: bool = (if v_10 then (if v_11 then true else fail-any) else fail-any) in
+        {246}if ((VC_id1 ≠ VC_id2) && ((VC_id1 ≠ VC_id3) && (VC_id2 ≠ VC_id3))) then
+        {247}let (E1_5: bitstring,E2_5: bitstring,EC1: num,Pk_id1: public_ekey,P1: bitstring) = B1 in
+        {248}let (E1_6: bitstring,E2_6: bitstring,EC2: num,Pk_id2: public_ekey,P2: bitstring) = B2 in
+        {249}let (E1_7: bitstring,E2_7: bitstring,EC3: num,Pk_id3: public_ekey,P3: bitstring) = B3 in
+        {251}in(c, L: bitstring);
+        {252}let (=PDec2(E1_5),=PDec2(E1_6),=PDec2(E1_7)) = L in
+        {253}in(c, pi: bitstring);
+        {250}let L_0: bitstring = (E1_5,E1_6,E1_7) in
+        {254}if (MixVerify2(L_0,L,pi) = true) then
+        {255}let (E1_8: bitstring,E2_8: bitstring,E3: bitstring) = L in
         (
-            {197}out(mix, choice[E1_8,E2_8])
+            {256}out(mix, choice[E1_8,E2_8])
         ) | (
-            {198}out(mix, choice[E2_8,E1_8])
+            {257}out(mix, choice[E2_8,E1_8])
         ) | (
-            {199}in(mix, m1: bitstring);
-            {200}in(mix, m2: bitstring);
-            {201}let m3: bitstring = E3 in
-            {202}out(c, (PDec(sk_EL_x,m1),PDec(sk_EL_x,m2),PDec(sk_EL_x,m3)));
-            {203}out(c, PMix(sk_EL_x,(E1_8,E2_8,E3),(PDec(sk_EL_x,m1),PDec(sk_EL_x,m2),PDec(sk_EL_x,m3))))
+            {258}in(mix, m1: bitstring);
+            {259}in(mix, m2: bitstring);
+            {260}let m3: bitstring = E3 in
+            {207}let sk_EL_x_1: private_ekey = sk_EL_x in
+            {261}out(c, (PDec(sk_EL_x_1,m1),PDec(sk_EL_x_1,m2),PDec(sk_EL_x_1,m3)));
+            {262}out(c, PMix(sk_EL_x_1,(E1_8,E2_8,E3),(PDec(sk_EL_x_1,m1),PDec(sk_EL_x_1,m2),PDec(sk_EL_x_1,m3))))
         )
     )
 )
 
 Translating the process into Horn clauses...
-Termination warning: v_15 ≠ v_16 && attacker2(v_17,v_15) && attacker2(v_17,v_16) -> bad
+Termination warning: v_12 ≠ v_13 && attacker2(v_14,v_12) && attacker2(v_14,v_13) -> bad
 Selecting 0
-Termination warning: v_15 ≠ v_16 && attacker2(v_15,v_17) && attacker2(v_16,v_17) -> bad
+Termination warning: v_12 ≠ v_13 && attacker2(v_12,v_14) && attacker2(v_13,v_14) -> bad
 Selecting 0
 Completing...
-200 rules inserted. Base: 200 rules (41 with conclusion selected). Queue: 141 rules.
-Termination warning: v_15 ≠ v_16 && attacker2(v_17,v_15) && attacker2(v_17,v_16) -> bad
+Termination warning: v_12 ≠ v_13 && attacker2(v_14,v_12) && attacker2(v_14,v_13) -> bad
 Selecting 0
-Termination warning: v_15 ≠ v_16 && attacker2(v_15,v_17) && attacker2(v_16,v_17) -> bad
+Termination warning: v_12 ≠ v_13 && attacker2(v_12,v_14) && attacker2(v_13,v_14) -> bad
 Selecting 0
-400 rules inserted. Base: 387 rules (46 with conclusion selected). Queue: 145 rules.
-600 rules inserted. Base: 552 rules (73 with conclusion selected). Queue: 206 rules.
-800 rules inserted. Base: 712 rules (82 with conclusion selected). Queue: 207 rules.
-1000 rules inserted. Base: 906 rules (82 with conclusion selected). Queue: 188 rules.
-1200 rules inserted. Base: 1075 rules (82 with conclusion selected). Queue: 182 rules.
-1400 rules inserted. Base: 1241 rules (83 with conclusion selected). Queue: 167 rules.
-1600 rules inserted. Base: 1372 rules (84 with conclusion selected). Queue: 118 rules.
-1800 rules inserted. Base: 1496 rules (86 with conclusion selected). Queue: 67 rules.
-2000 rules inserted. Base: 1575 rules (88 with conclusion selected). Queue: 43 rules.
-2200 rules inserted. Base: 1681 rules (92 with conclusion selected). Queue: 12 rules.
-2400 rules inserted. Base: 1701 rules (99 with conclusion selected). Queue: 6 rules.
+200 rules inserted. Base: 200 rules (68 with conclusion selected). Queue: 213 rules.
+400 rules inserted. Base: 392 rules (80 with conclusion selected). Queue: 214 rules.
+600 rules inserted. Base: 574 rules (86 with conclusion selected). Queue: 166 rules.
+800 rules inserted. Base: 740 rules (96 with conclusion selected). Queue: 107 rules.
+1000 rules inserted. Base: 920 rules (96 with conclusion selected). Queue: 67 rules.
+1200 rules inserted. Base: 1083 rules (101 with conclusion selected). Queue: 81 rules.
+1400 rules inserted. Base: 1230 rules (102 with conclusion selected). Queue: 17 rules.
+1600 rules inserted. Base: 1373 rules (113 with conclusion selected). Queue: 50 rules.
 RESULT Observational equivalence is true.
 
 --------------------------------------------------------------
@@ -524,4 +640,3 @@ Verification summary:
 Observational equivalence is true.
 
 --------------------------------------------------------------
-

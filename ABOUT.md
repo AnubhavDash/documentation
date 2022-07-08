@@ -61,9 +61,9 @@ In addition to GitLab, we have initiated a continuous reward programme [bug boun
 
 Our aim is to reward **security-related findings** you may find while performing:  
   
-- a static test of documentation and source code.
-- dynamically testing a self-deployed and running instance of our system.
-- while participating in our periodical public intrusion test of the infrastructure (starting at a later point in time).
+- a static test of documentation and source code
+- dynamically testing a self-deployed and running instance of our system
+- while participating in our periodical public intrusion test of the infrastructure
   
 Check out the [programme policy](https://yeswehack.com/programs/swiss-post-evoting) for further details and the full reward grid.  
 

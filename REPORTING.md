@@ -18,12 +18,11 @@ Create a new issue under any of our projects and select the **`Security and Bug`
 
 ## Scope of findings
 
-You can analyse our artefacts by completing
+You can analyse our artefacts by completing:
 
-- a static test of documentation and source code.
+- a static test of documentation and source code
 - dynamically testing a self-deployed and running instance of our system
-
-_**Note:** Public intrusion tests will be made available in a later point in time under the bug bounty programme solely._
+- an annual public intrusion test with a duration of 4 weeks each temporarily complements the e-voting community bug bounty programme
 
 ### Content of findings
 
@@ -34,7 +33,7 @@ We expect a finding to include:
 - a list of affected code, document and their precise location in the GitLab repository
 - a reproduction guide for the issue
 - accompanying evidence (e.g. screenshots, videos, proof of concept code, dumps, etc.) if possible
-- contact information for clarifications (recommended).
+- contact information for clarifications (recommended)
 
 ### Severity of findings
 

@@ -10,17 +10,7 @@ In addition to the symbolic models and proofs described here, we also provide a 
 
 We model the Swiss Post Voting System using ProVerif: a state-of-the-art tool for automated reasoning on symbolic models that has been used to model numerous cryptographic protocols [4].  ProVerif allows modeling cryptographic operators and proving security properties such as authentication, equivalence, and reachability.  You can find a list of publications as well as tutorials and an installation guide on the [ProVerif website](https://prosecco.gforge.inria.fr/personal/bblanche/proverif/).
 
-## Threat Model and Security Objectives
-
-The Swiss Post Voting System considers the following threat model:
-
-| Component    | Trust assumption  |
-| ------------- |-------------|
-| Voting Client | untrustworthy for verifiability, trustworthy for vote privacy |
-| Voting Server  | untrustworthy  |
-| Control Components | 3 out of 4 control components untrustworthy, one control component trustworthy |
-| Setup Component | trustworthy |
-| Auditor | trustworthy |
+## Security Objectives
 
 We derive the following security objectives from the Federal Chancellery's ordinance on electronic voting (VEleS - Verordnung über die elektronische Stimmabgabe) and its technical annex (VEleS annex):
 
@@ -32,21 +22,21 @@ We derive the following security objectives from the Federal Chancellery's ordin
 
 The VEleS annex states the following security objective:
 
-> 2.5 The voter is given a proof [...] to confirm that the attacker:
+> 2.5 The voter is given proofs [...] to confirm that no attacker:
 >
-> * has not altered any partial vote before the vote has been registered as cast in conformity with the system;
-> * has not maliciously cast a vote on the voter's behalf which has subsequently been registered as a vote cast in conformity with the system and counted.
+> * has altered any partial vote before the vote has been registered as cast in conformity with the system;
+> * has maliciously cast a vote on the voter's behalf which has subsequently been registered as a vote cast in conformity with the system and counted.
 >
-> 2.6 The auditors receive a proof [...] to confirm that the attacker:
+> 2.6 The auditors receive a proof [...] to confirm that no attacker:
 >
-> * after the votes were registered as cast in conformity with the system, did not alter or misappropriate any partial votes before the result was determined
-> * did not insert any votes or partial votes not cast in conformity with the system which were taken into account in determining the result.
+> * after the votes were registered as cast in conformity with the system, has altered or misappropriated any partial votes before the result was determined
+> * has inserted any votes or partial votes not cast in conformity with the system which were taken into account in determining the result.
 
 In the symbolic setting, we model these security objectives by properties on the occurrences of the events HappyUser and HappyAuditor. The system never reaches a state where the untrustworthy components (voting client, voting server, and all but one control component) successfully inserted, altered, or dropped a vote **without** detection by a voter or an auditor.
 
 By the nature of our two-round return code scheme, the verifiability definition also covers the security objective of **effective authentication**.
 
-> 2.8 It must be ensured that the attacker cannot cast a vote in conformity with the system without having control over the voters concerned.
+> 2.8 It must be ensured that no attacker can cast a vote in conformity with the system without having control over the voters concerned.
 
 The individual verifiability models execute within the following scenario:
 
@@ -60,7 +50,7 @@ We provide two ProVerif Files for proving individual verifiability:
 * [Individual-Verifiability-2CCRs-n=4-psi=1.pv](./verifiability/Individual-Verifiability-2CCRs-n=4-psi=1.pv): 4 voting options and voters selecting 1 voting option.
 * [Individual-Verifiability-2CCRs-n=4-psi=2.pv](./verifiability/Individual-Verifiability-2CCRs-n=4-psi=2.pv): 4 voting options and voters selecting 2 voting options.
 
-Moreover, we provide a ProVerif file [Individual-Verifiability-2CCRs-n=4-psi=1-Haines-attack.pv](./verifiability/Individual-Verifiability-2CCRs-n=4-psi=1-Haines-attack.pv) that models the attack against individual verifiability that Thomas Haines found in an earlier version of the cryptographic protocol (see [Gitlab issue #2](https://gitlab.com/swisspost-evoting/documentation/-/issues/2)). ProVerif [finds the attack](./verifiability/results_verifiability/results_individual_verifiability_attack_haines.txt) and provides an additional validation of the symbolic model of individual verifiability.
+Moreover, we provide a ProVerif file [Individual-Verifiability-2CCRs-n=4-psi=1-Haines-attack.pv](./verifiability/Individual-Verifiability-2CCRs-n=4-psi=1-Haines-attack.pv) that models the attack against individual verifiability that Thomas Haines found in an earlier version of the cryptographic protocol (see [Gitlab issue #2](https://gitlab.com/swisspost-evoting/documentation/-/issues/2)). ProVerif [finds the attack](./verifiability/results_verifiability/results_individual_verifiability_attack_haines.txt) and provides an additional validation of the symbolic model of individual verifiability. Please note that the attack is modelled based on version 0.9 of the symbolic proofs.
 
 The file [Universal-Verifiability-2CCMs-n=4-psi=2.pv](./verifiability/Universal-Verifiability-2CCMs-n=4-psi=2.pv) captures the model for universal verifiability and runs in the following scenario:
 
@@ -73,7 +63,7 @@ The file [Universal-Verifiability-2CCMs-n=4-psi=2.pv](./verifiability/Universal-
 
 The security objective in the VEleS annex regarding vote privacy is the following:
 
-> 2.7 It must be ensured that the attacker is unable to breach voting secrecy or establish premature results unless he can control the voters or their user devices.
+> 2.7 It must be ensured that no attacker is able to breach voting secrecy or establish premature results unless he can control the voters or their user devices.
 
 Since a malicious voting client can spy on voter's choices, we limit our threat model for vote privacy to a trustworthy voting client. Furthermore, we exclude trivial privacy breaches, such as when all honest voters select the same voting options or when the ballot box contains only one vote.
 
@@ -92,8 +82,8 @@ The privacy model runs with n (unbounded) voting options out of which the voter 
 
 The ProVerif model for privacy contains two files:
 
-* [vote_privacy_CCM1.pv](./verifiability/vote_privacy_CCM1.pv]): CCM1 is trustworthy, the other CCMs are untrustworthy
-* [vote_privacy_CCM2-3-4.pv](./verifiability/vote_privacy_CCM2-3-4.pv): at least one CCM (CCM2, CCM3, or CCM4) is trustworthy
+* [vote_privacy_CCM1.pv](./privacy/vote_privacy_CCM1.pv): CCM1 is trustworthy, the other CCMs are untrustworthy
+* [vote_privacy_CCM2-3-4.pv](./privacy/vote_privacy_CCM2-3-4.pv): at least one CCM (CCM2, CCM3, or CCM4) is trustworthy
 
 ## Abstractions / Limitations
 
@@ -103,9 +93,9 @@ We describe some of our modeling choices to delimit our symbolic analysis better
 
 In the Swiss Post Voting System, the voting client encrypts the partial choice return codes with the Choice Return Codes Encryption public key, and the control components jointly decrypt them. Our symbolic model omits the encryption of the partial Choice Return Codes and strengthens the adversary since the voting client sends the partial choice return codes in plaintext; we simplify the model without impacting the analyzed security properties.
 
-### Offline mixing control component
+### Tally control component
 
-The symbolic model omits the distinction between online and offline mixing control components. Whereas the actual implementation splits the electoral board secret key among different electoral board members (reenforcing the security of the final decryption step), our model assumes a single mixing control component that may be malicious.
+The symbolic model omits the Tally control component since we consider the Tally control component an untrustworthy element. In the actual implementation, the Tally control component acts as a "weak" control component that verifies the voting client's zero-knowledge proofs and the online control components' shuffle and decryption proofs.
 
 ### Public parameters
 
@@ -124,7 +114,7 @@ Our model focuses on verifiability and vote privacy, and we leave off details ab
 ## Results
 
 We demonstrate that the Swiss Post Voting System guarantees vote privacy and individual and universal verifiability within our symbolic model.
-While we encourage the reader to run the symbolic models in ProVerif by themselves, we provide the ProVerif (Using ProVerif 2.02p11) output here:
+While we encourage the reader to run the symbolic models in ProVerif by themselves, we provide the ProVerif (Using ProVerif 2.04) output here:
 
 * [Verifiability](./verifiability/results_verifiability)
 * [Privacy](./privacy/results_privacy)
@@ -140,13 +130,20 @@ Since the initial publication of 2019, we improved the following aspects of the 
 * We made the symbolic models compatible with the latest version of ProVerif (2.02p11)
 * We aligned the models to the new Ordinance and the latest version of the system specification.
 
+## Change Log Release 1.0
+
+* Implemented the improved cryptographic protocol where the control components determine each voter's confirmation status.
+* Added the configuration phase's exponentiation proofs.
+* Added the authenticated encryption scheme.
+* Improved the generation and registration of voters.
+
 ## Future Work
 
 The symbolic proofs implement the Swiss Post Voting System faithfully and according to best practices in symbolic modelling. Nevertheless, we plan the following improvements in future versions of the ProVerif models.
 
 * Unify the verifiabilty and privacy models. For instance, the symbols tild() and pCC() both model an exponentiation and should be merged, i.e. tild(k,x) = pCC(k,x) = x^k.
 * (Individual Verifiability) In addition to the individual verifiability property, one could consider a "recorded-as-intended" property, i.e. a property of the form CCRconfirmed() ==> VoterSentConfirm() || dishonestVoter()
-* (Universal Verifiability) Model the cleansing and verification algorithms more faithfully. Currently, the symbolic models simplify these aspects by modelling the result of the verification algorithms instead of modelling the verification algorithms themselves.
+* (Universal Verifiability) Model the auditor's verification algorithms more faithfully. Currently, the symbolic models simplify these aspects by modelling the result of the verification algorithms instead of modelling the verification algorithms themselves.
 * (Privacy) Model the VerifyConfigPhase algorithm more faithfully. Currently, our model assumes that the CCR behave honestly during the configuration phase. The fact that the auditors verify the CCR's operations during the configuration phase justifies this modeling decision, but a more faithful representation would be desirable.
 * Make the models more general by increasing the number of possible voting options and by modelling multiple ballot boxes.
 * Prove additional properties (beyond those required by the Ordinance)
@@ -156,7 +153,7 @@ The symbolic proofs implement the Swiss Post Voting System faithfully and accord
 
 ## Authorship and License
 
-(c) Copyright 2021 Swiss Post Ltd.
+(c) Copyright 2022 Swiss Post Ltd.
 
 Based on original work by Scytl Secure Electronic Voting S.A. (succeeded by Scytl Election Technologies S.L.U.), modified by Swiss Post. Scytl Election Technologies S.L.U. is not responsible for the information contained in this document.
 
@@ -172,6 +169,7 @@ E-Voting Community Program Material - please follow our [Code of Conduct](https:
 | ------------- |-------------| ------------- |-------------| -------------|
 | 0.8 | Original Work by Scytl R&S for sVote 2.2.1 | EL, TF, NC | JP | 2020-04-03 |
 | 0.9 | Initial published version | OE | CK, XM | 2021-08-23 |
+| 1.0 | Update to new protocol version | OE | XM | 2022-07-05 |
 
 
 ## References

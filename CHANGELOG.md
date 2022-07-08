@@ -1,5 +1,11 @@
 # Changelog
 
+## Release 0.8.5.8 (2022-07-07)
+
+### Updated (1)
+
+- updated [Symbolic Models](/Symbolic-models)
+
 ## Release 0.8.5.7 (2022-06-24)
 
 ### Updated (2)

@@ -10,7 +10,7 @@ In the system specification which fixes the attack, skcc_{id,i} = KDF(lCC_{id,i}
 - the same difference applies for the encryption of the Vote Cast Return Code (VCC).
 *)
 
-(* Changes in the files - this is the output of the 'diff' command applied on
+(* Changes in the files - this is the output of the 'diff' command applied on previous versions of
 the two ProVerif models: Individual-Verifiability-2CCRs-n=4-psi=1.pv and Individual-Verifiability-2CCRs-n=4-psi=1-Haines-attack.pv
 134,135c167,168
 <     readCC( H1(H1((VCid, pC))) , CCM_table(Enc_s( delta( H1((VCid, pC)) ) , CC(VCid,v(J))))) =
