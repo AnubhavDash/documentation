@@ -12,25 +12,29 @@ A [security protocol](https://en.wikipedia.org/wiki/Cryptographic_protocol) (cry
 
 In line with the current best practice in cryptography, the Federal Chancellery requires a cryptographic proof of verifiability and privacy. To cite [Katz and Lindell](https://www.cs.umd.edu/~jkatz/imc.html): *Without proof that no adversary of the specified power can break the scheme, we are left only with our intuition that this is the case. Experience has shown that intuition in cryptography and computer security is disastrous. There are countless examples of unproven schemes that were broken, sometimes immediately and sometimes years after being presented or deployed.*
 
-## Changes since publication in 2019
+## Changes in version 1.0.0
 
-Since its initial publication in 2019, we have improved our cryptographic protocol to ensure that it is more:
+Version 1.0.0 fixes the following known issues and incorporates feedback from the Federal Chancellery's mandated experts. The experts' reports can be found under [Reports](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Reports/Examination2021). We want to thank the experts for their high-quality, constructive remarks:
 
-- complete: we have significantly expanded the description of the underlying building blocks (mix net, zero-knowledge proofs, etc.).
+- Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
+- Aleksander Essex (Western University Canada)
+- Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
 
-- understandable: we have simplified the description of the protocol and aligned key, variable and algorithm names.
+Version 1.0.0 of the computational proof contains the following changes:
 
-- rigorous: we have improved the coherence of the theorems and proofs; for instance, by taking into account multiple voting options.
-
-Furthermore, we have merged in one single document the proofs of complete verifiability and vote secrecy.
+- Updated the security analysis to the latest version of the Federal Chancellery's Ordinance.
+- Incorporated the protocol changes from the system specification version 1.0.0
+- Added a section to address potential inconsistencies between control components (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines, addresses [GitLab issue #1](https://gitlab.com/swisspost-evoting/verifier/verifier/-/issues/1))
+- Improved the clarity of the Return Codes Mapping Table Correctness proof  (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis, Vanessa Teague, Olivier Pereira, and Thomas Haines).
+- Clarified the definition of Individual Verifiability (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
+- Improved the clarity of each individual game hop and included numerous explicit reductions to make the security analysis more convincing (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
+- Changed the formal vote privacy definition from BPRIV to Benaloh (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
+- Removed the redundant protocol description (fixes [GitLab issue #25](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/25))
+- Added general improvements and clarifications to the computational proof (addresses [GitLab issue #3](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/3))
 
 ## Changes in version 0.9.12
 
-Version 0.9.12 incorporates some of the feedback from the Federal Chancellery's mandated experts. The experts' reports can be found under [Reports](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Reports/Examination2021). We want to thank the experts for their high-quality, constructive remarks:
-
-- Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (UniversitÃ© catholique Louvain), Thomas Edmund Haines (Australian National University)
-- Aleksander Essex (Western University Canada)
-- Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+Version 0.9.12 incorporates some of the feedback from the Federal Chancellery's mandated experts (see above)
 
 Version 0.9.12 of the computational proof contains the following changes:
 
@@ -75,7 +79,6 @@ Version 0.9.10 of the computational proof contains the following changes:
 - Streamlined the usage and name of lists between the computational proofs and the system specifications.
 - Improved clarity of sequence diagrams.
 
-
 ## Changes in version 0.9.9
 
 Version 0.9.9 of the computational proof contains the following changes:
@@ -93,12 +96,17 @@ Version 0.9.9 of the computational proof contains the following changes:
 - Expanded the explanations on the length of the voter's codes.
 - Fixed smaller typos and erros in various sections.
 
-##  Known Issues
+## Changes since publication in 2019
 
-The current version of the computational proofs contains the following open issues:
+Since its initial publication in 2019, we have improved our cryptographic protocol to ensure that it is more:
 
-- The current version omits part III (modelisation of the Swiss Post Voting System) and the part IV (Security Analysis). We will publish these parts by the end of July.
+- complete: we have significantly expanded the description of the underlying building blocks (mix net, zero-knowledge proofs, etc.).
 
+- understandable: we have simplified the description of the protocol and aligned key, variable and algorithm names.
+
+- rigorous: we have improved the coherence of the theorems and proofs; for instance, by taking into account multiple voting options.
+
+Furthermore, we have merged in one single document the proofs of complete verifiability and vote secrecy.
 
 ## Limitations
 
@@ -110,7 +118,7 @@ However, no cryptographic protocol is unconditionally secure. The protocol of th
 
 - Second, for the purpose of providing vote secrecy, the protocol of the Swiss Post Voting System assumes that the attacker is not controlling the voting client. While we guarantee individual verifiability even if the voting client is malicious, we cannot use cryptography to prevent attackers from spying on the voter's choices on malicious clients. However, the Swiss Post Voting System prevents the server from breaking vote secrecy if at least one control component is honest.
 
-- Third, the protocol of the Swiss Post Voting System assumes a trustworthy print office. The print office generates keys and codes in conjunction with the control components and sends the voters' voting cards. By its nature, the print office handles sensitive data, and the process for generating and sending voting cards must meet [rigorous requirements](https://www.bk.admin.ch/dam/bk-intra/de/dokumente/pore/politische_rechte/anforderungskatalogdruckereien.pdf.download.pdf/anforderungskatalogdruckereien.pdf). In general, e-voting systems aim to distribute trust and detect any attack or malfunction if at least one control component works correctly. However, we believe that there are certain limits for distributing the functionality of the print office: one cannot expect the voter to combine different code sheets by hand, and the costs of printing multiple code sheets in independent printing facilities would be currently prohibitive. For now, we propose to implement a return code scheme with a single print office, which must put organizational and technical means into place to prevent leaking the secret codes. * The reduction of trust assumptions in the print office is part of the [final report of the e-voting steering committee of cantons and confederation for the revision of the current conditions, Measure A.5](https://www.newsd.admin.ch/newsd/message/attachments/64680.pdf).
+- Third, the protocol of the Swiss Post Voting System assumes a trustworthy setup component. The setup component generates keys and codes in conjunction with the control components. By its nature, the setup component handles sensitive data, and the process for generating and sending voting cards must meet [rigorous requirements](https://www.bk.admin.ch/dam/bk-intra/de/dokumente/pore/politische_rechte/anforderungskatalogdruckereien.pdf.download.pdf/anforderungskatalogdruckereien.pdf). In general, e-voting systems aim to distribute trust and detect any attack or malfunction if at least one control component works correctly. However, we believe that there are certain limits for distributing the functionality of the setup and printing component: one cannot expect the voter to combine different code sheets by hand, and the costs of printing multiple code sheets in independent printing facilities would be currently prohibitive. For now, we propose to implement a return code scheme with a single setup and printing, which must put organizational and technical means into place to prevent leaking the secret codes. * The reduction of trust assumptions in the setup component is part of the [final report of the e-voting steering committee of cantons and confederation for the revision of the current conditions, Measure A.5](https://www.newsd.admin.ch/newsd/message/attachments/64680.pdf).
 
 ## Subgroup Generated by Small Primes (SGSP)
 

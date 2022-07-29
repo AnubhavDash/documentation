@@ -1,5 +1,31 @@
 # Changelog
 
+## Release 0.9.0.0 (2022-07-29)
+
+### Updated (7)
+
+- updated the [Computational proofs](Protocol/Swiss_Post_Voting_Protocol_Computational_proof.pdf)
+- updated the [Product roadmap](Product/Product_Roadmap.md)
+- updated the [evoting-e2e-dev](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev) repository to the latest version of evoting
+- updated the [e-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository
+- updated the [crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) repository
+- updated the [crypto-primitives-domain](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-domain) repository
+- updated the [crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts) repository
+
+### Fixed (4)
+
+- fixed text and images in [Infrastructure whitepaper of the Swiss Post voting system](Operations/Infrastructure%20whitepaper%20of%20the%20Swiss%20Post%20voting%20system.md)
+- fixed text and smaller typos in [Software development process of the Swiss Post voting system](Product/Software%20development%20process%20of%20the%20Swiss%20Post%20voting%20system.md)
+- fixed text and images in [Test concept of the swiss post voting system](Testing/Test%20Concept%20of%20the%20Swiss%20Post%20Voting%20System.md)
+- fixed text and images in [Trusted Build](Operations/Trusted%20Build%20of%20the%20Swiss%20Post%20Voting%20System.md)
+
+### Added (2)
+
+- added the [Trusted Build](Trusted-Build) directory for the disclosure of the swiss post trusted build releases and their hash values, protocols and scripting procedures
+- re-assessment of the E-Voting Auditability is available under [Reports](Reports/Evoting-Auditability-July-2022.pdf)
+
+---
+
 ## Release 0.8.5.8 (2022-07-07)
 
 ### Updated (1)

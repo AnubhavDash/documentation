@@ -22,7 +22,7 @@ You can analyse our artefacts by completing:
 
 - a static test of documentation and source code
 - dynamically testing a self-deployed and running instance of our system
-- an annual public intrusion test with a duration of 4 weeks each temporarily complements the e-voting community bug bounty programme
+- a periodical public intrusion test with a duration of 4 weeks each temporarily complements the e-voting community bug bounty programme
 
 ### Content of findings
 

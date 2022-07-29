@@ -40,6 +40,7 @@ If you are looking for a specific document, we shortly describe what you can fin
 |[Symbolic-models](Symbolic-models)| We provide a symbolic model of the Swiss Post Voting System and use the cryptographic protocol verifier ProVerif to prove verifiability (both individual and universal) and vote privacy. | Specifications |
 |[System](System)| All the specifications of the system, its components, and the architecture. | Specifications |
 |[Testing](Testing)| Disclosure of our testing policies and procedures.| Processes |
+|[Trusted-Build](Trusted-Build)| Disclosure of all the relevant information needed to perform your own trusted build and compare your hash results with those of Swiss Post.| Processes |
 
 ## FAQ
 

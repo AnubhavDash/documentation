@@ -16,12 +16,6 @@ In addition, the information on GitLab is always up to date:
 - Address findings from the ongoing independent examination [mandated by the Federal Chancellery](https://www.bk.admin.ch/bk/en/home/dokumentation/medienmitteilungen.msg-id-84337.html), as set out in the plan of action.
 - The following artefacts will be updated:
 
-#### Symbolic Analysis, Q3 2022
-- Address the changes done to the protocol related to <https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/11> in the [Symbolic Analysis](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Symbolic-models).
-
-#### Protocol of the Swiss Post Voting System, Q3 2022
-- Update of Part III and IV of the [Computational Proof](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Protocol).
-
 #### Verifier, Q3 2022
 - Alignment of the [Verifier source code](https://gitlab.com/swisspost-evoting/verifier/verifier).
 

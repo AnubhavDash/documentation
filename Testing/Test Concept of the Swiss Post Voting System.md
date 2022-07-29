@@ -266,16 +266,9 @@ This chapter lists the test objects. Test objects are the components or systems 
 
 A description and the interfaces of the test objects are listed below:
 
-### "Voting Portal" test object (Voting Server)
+### "Voter Portal" test object 
 
 Web-based interface, execution of voting Interfaces
-
-- Voting Server
-
-### "Admin Portal" test object
-
-The administration portal (admin portal front end) is a browser-based tool for the administration and configuration of canton-specific aspects.
-Interfaces
 
 - Voting Server
 
@@ -285,29 +278,9 @@ Locally installed program for uploading, editing and configuring ballot rounds. 
 
 - Voting Server
 
-### "Data Integration Service (DIS)" test object
-
-A converter (Data Integration Service (DIS)) is used to integrate the submitted files and add e-voting-specific information. This data is then forwarded in order to print the voting cards. The voting register is also anonymised and transferred to the EV system in this form.
-
-### "Integration tools" test object
-
-Tools for the transfer of data to the eCH standard. Interfaces
-
-- Admin Portal
-
-- Secure Data Manager
-
 ### "Verifier" test object
 
 The e-voting system produces evidence of the correct determination of results, which the Verifiers check using a technical tool (verification software, or Verifier for short).
-
-### "Voting Output Service (VOS)" and "Voting Card Manager (VCM)" test object
-
-This component reads the voting card barcode in order to be able to check whether an electronic vote with a specific voting card has already been cast.
-
-### "Voting Card Print Service (VCPS)" test object
-
-The Voting Card Print Service (VCPS), or voting card preparation component, reads the files in order to create a print-ready version of the voting card.
 
 The next chapter describes the acceptance criteria at each test level.
 
