@@ -1,6 +1,6 @@
 # Changelog
 
-## Release 0.9.1.0 (2022-08-18)
+## Release 0.9.1.1 (2022-08-18)
 
 ### Added (1)
 
@@ -9,7 +9,7 @@
 ### Updated (5)
 
 - updated [verifier](https://gitlab.com/swisspost-evoting/verifier/verifier)
-- updated [Verifier specification](https://gitlab.com/swisspost-evoting/System/Verifier_Specification.pdf)
+- updated [Verifier specification](System/Verifier_Specification.pdf)
 - updated [Architecture of the Swiss Post Voting System](System/SwissPost_Voting_System_architecture_document.pdf)
 - updated [evoting-e2e-dev](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev)
 - updated the [Product roadmap](Product/Product_Roadmap.md)
