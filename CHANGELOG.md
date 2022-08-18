@@ -1,5 +1,25 @@
 # Changelog
 
+## Release 0.9.1.0 (2022-08-18)
+
+### Added (1)
+
+- response to the [Scopes 1+2+3 Final Report by Bryan Ford](/Reports/Examination2021/Scope-1-2-3-Ford-Examination-eVoting-System-Response-Swiss-Post.pdf)
+
+### Updated (5)
+
+- updated [verifier](https://gitlab.com/swisspost-evoting/verifier/verifier)
+- updated [Verifier specification](https://gitlab.com/swisspost-evoting/System/Verifier_Specification.pdf)
+- updated [Architecture of the Swiss Post Voting System](System/SwissPost_Voting_System_architecture_document.pdf)
+- updated [evoting-e2e-dev](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev)
+- updated the [Product roadmap](Product/Product_Roadmap.md)
+
+### Fixed (1)
+
+- fixed missing parts, text and layout in the [Run-Guide of the e2e](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev/-/blob/master/Run_Election_Event.md)
+
+---
+
 ## Release 0.9.0.0 (2022-07-29)
 
 ### Updated (7)

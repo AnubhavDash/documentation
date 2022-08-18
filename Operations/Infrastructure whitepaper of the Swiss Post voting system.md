@@ -2,7 +2,7 @@
 layout: article
 title: Infrastructure whitepaper of the Swiss Post e-voting system
 author: © 2022 Swiss Post Ltd.
-date: "2022-06-24"
+date: "2022-07-29"
 
 toc-own-page: true
 titlepage: true

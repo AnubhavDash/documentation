@@ -4,11 +4,26 @@
 
 Architecture documentation of the e-voting system based on the arc42 architecture documentation style. In case this is unfamiliar the arc42 site provides a concise overview and examples which are worth taking a moment to review.
 
+## Changes in version 1.1.0
+
+Version 1.1.0 of the architecture document contains the following changes:
+
+* Added the architecture description of the Swiss Post Verifier.
+
 # [Verifier of the Swiss Post Voting System](Verifier_Specification.pdf)
 
 ## What is the content of this document?
 
 The Swiss Post Voting System requires a verification software—the verifier—to verify the cryptographic evidence. The specification and development of the verifier goes hand in hand with the Swiss Post Voting System, and the verifier challenges and extensively tests a protocol run.
+
+## Changes in version 1.0.1
+
+Version 1.0.1 of the verifier specification contains the following changes:
+
+* Detailed the tally verification algorithms.
+* Detailed the different consistency checks.
+* Aligned the Completeness sections to the Channel Security section.
+* Small fixes and improvements.
 
 # [Specification of the Swiss Post Voting System](System_Specification.pdf)
 

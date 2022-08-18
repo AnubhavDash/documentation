@@ -16,8 +16,6 @@ In addition, the information on GitLab is always up to date:
 - Address findings from the ongoing independent examination [mandated by the Federal Chancellery](https://www.bk.admin.ch/bk/en/home/dokumentation/medienmitteilungen.msg-id-84337.html), as set out in the plan of action.
 - The following artefacts will be updated:
 
-#### Verifier, Q3 2022
-- Alignment of the [Verifier source code](https://gitlab.com/swisspost-evoting/verifier/verifier).
 
 #### E-voting System, Q4 2022
 Address the following issues from <https://gitlab.com/swisspost-evoting/e-voting/e-voting#known-issues>
