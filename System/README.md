@@ -16,6 +16,24 @@ Version 1.1.0 of the architecture document contains the following changes:
 
 The Swiss Post Voting System requires a verification software—the verifier—to verify the cryptographic evidence. The specification and development of the verifier goes hand in hand with the Swiss Post Voting System, and the verifier challenges and extensively tests a protocol run.
 
+## Changes in version 1.1.0
+
+Version 1.1.0 of the verifier specification incorporates some of the feedback from the Federal Chancellery's mandated experts.
+The experts' reports can be found under [Reports](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Reports/Examination2021). We want to thank the experts for their high-quality, constructive remarks:
+
+* Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
+* Aleksander Essex (Western University Canada)
+* Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+
+Version 1.1.0 of the system specification contains the following changes:
+
+* Ensured that all protocol participants have a consistent view of the primes mapping table (pTable) by adding the actual and encoded voting options to the voting client proofs (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+* Incorporated the algorithm VerifyTallyFiles to the verification VerifyTallyControlComponent (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+* Added the verification of the Schnorr proofs in the verification VerifyKeyGenerationSchnorrProofs (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
+* Added a verification to the algorithm VerifyEncryptionParameters that we use the EXTENDED security level (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+* Constrained the domain of the actual voting options.
+* Added a comment clarifying that the domain of input and context elements must be verified (feedback from Aleksander Essex).
+
 ## Changes in version 1.0.1
 
 Version 1.0.1 of the verifier specification contains the following changes:
@@ -53,6 +71,28 @@ We have improved the system specification in multiple ways since the initial pub
 * Structure: The specification describes low-level algorithms separately and references them in high-level algorithms; therefore avoiding repetition.
 * Readability: Sequence diagrams and overview tables increase the specificiation's readability.
 * Separation of concerns: Each chapter focuses on a main aspect of the protocol. For instance, we moved the description on channel security (using digital signatures) to a separate chapter.
+
+## Changes in version 1.1.0
+
+Version 1.1.0 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts.
+The experts' reports can be found under [Reports](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Reports/Examination2021). We want to thank the experts for their high-quality, constructive remarks:
+
+* Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
+* Aleksander Essex (Western University Canada)
+* Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+
+Version 1.1.0 of the system specification contains the following changes:
+
+* Ensured that all protocol participants have a consistent view of the primes mapping table (pTable) by adding the actual and encoded voting options to the voting client proofs (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+* Incorporated the DecodeVotingOptions method into the ProcessPlaintexts algorithm  (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+* Added a section about the generation of the tally files (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+* Added the input and output XML files to the Channel Security section and specified the signature of XML files (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+* Added the generation and verification of the Schnorr proofs in the algorithms GenKeysCCR, GenVerCardSetKeys, and SetupTallyEB  (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
+* Integrated the updated Argon2id functions (GenArgon2id and GetArgon2id) into the GetKey and GenCredDat algorithms.
+* Specified the GetElectionEventsParametersPayload algorithm  (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+* Added additional context variables to the GenEncLongCodeShares and CombineEncLongCodeShares algorithm.
+* Constrained the domain of the actual voting options.
+* Added a comment clarifying that the domain of input and context elements must be verified (feedback from Aleksander Essex).
 
 ## Changes in version 1.0.0
 

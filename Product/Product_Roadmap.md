@@ -12,18 +12,26 @@ In addition, the information on GitLab is always up to date:
 - [Readme Verifier](https://gitlab.com/swisspost-evoting/verifier/verifier/-/blob/master/README.md)
 
 
+
+----------
+
 ## Upcoming Releases 2022
-- Address findings from the ongoing independent examination [mandated by the Federal Chancellery](https://www.bk.admin.ch/bk/en/home/dokumentation/medienmitteilungen.msg-id-84337.html), as set out in the plan of action.
-- The following artefacts will be updated:
+Address findings from the ongoing independent examination [mandated by the Federal Chancellery](https://www.bk.admin.ch/bk/en/home/dokumentation/medienmitteilungen.msg-id-84337.html), as set out in the plan of action.
+
+The following artefacts will be updated:
 
 
-#### E-voting System, Q4 2022
-Address the following issues from <https://gitlab.com/swisspost-evoting/e-voting/e-voting#known-issues>
- - Voter Portal rewrite in Angular
- - Write-Ins 
- - Performance improvements for extended security level
+#### E-voting System, October 2022
+Address the following issues from <https://gitlab.com/swisspost-evoting/e-voting/e-voting#known-issues>:
+- Support write-in elections.
+- Implement the generation of the eCH-0222 file in the Secure Data Manager.
+
+#### E-voting System, December 2022
+- Bug Fix release
 
 
+
+----------
 
 ## Future Releases (after Relaunch)
 

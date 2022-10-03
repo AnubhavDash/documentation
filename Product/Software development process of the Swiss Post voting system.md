@@ -216,7 +216,7 @@ Link: [Example -- overview of software quality](https://gitlab.com/swisspost-evo
 
 ###### Source code auditability
 
-One requirement from the e-voting regulation is: "The source code must be created and documented according to best practices". This concept is known as auditability. To ensure auditability, the source code is audited by external firms. The companies SIG [(](https://www.softwareimprovementgroup.com/)<https://www.softwareimprovementgroup.com/>) and S&P [(https://www.sieberpartners.com/)](https://www.sieberpartners.com/) have a model in place for this purpose. The source code, test artefacts and documents to be published are analysed and checked according to this model. The results of the audit are listed in an auditability report. The auditability report is available [here](../reports).
+One requirement from the e-voting regulation is: "The source code must be created and documented according to best practices". This concept is known as auditability. To ensure auditability, the source code is audited by external firms. The companies SIG [(](https://www.softwareimprovementgroup.com/)<https://www.softwareimprovementgroup.com/>) and S&P [(https://www.sieberpartners.com/)](https://www.sieberpartners.com/) have a model in place for this purpose. The source code, test artefacts and documents to be published are analysed and checked according to this model. The results of the audit are listed in an auditability report. The auditability report is available [here](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Reports).
 
 #### Testing
 
