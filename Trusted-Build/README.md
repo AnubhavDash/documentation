@@ -5,6 +5,6 @@ Related documentation can be found [here](../Operations/Trusted%20Build%20of%20t
 
 | Folder | Content | Type of file |
 |:-------|:--------|:-------------|
-|[Release-0.15.2.1](Release-0.15.2.1) | Includes hash values and logs files of the trusted build run of each release. | .md, .html, .txt |
-|[Release-0.15.2.1\Protocols](Release-0.15.2.1\Protocols) | Includes the acceptance protocols of the trusted build and the trusted deployment. | .pdf |
+|[Release-1.0.0.2](Release-1.0.0.2) | Includes hash values, protocols and log files of the trusted build run of each release. | .md, .html, .txt, .pdf |
+|[Release-0.15.2.1](Release-0.15.2.1) | Includes hash values, protocols and log files of the trusted build run of each release. | .md, .html, .txt, .pdf |
 |[Scripts](Scripts)| Contains all used script files, of the trusted build run, used in the Kubernetes Jenkins environment of Swiss Post. | scripts |

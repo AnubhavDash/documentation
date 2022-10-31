@@ -1,5 +1,30 @@
 # Changelog
 
+## Release 1.1.0.0 (2022-10-31)
+
+### Added (2)
+
+- a separate [changelog](System/CHANGELOG.md) for all the specifications under [System](Sytsem)
+- the build and deployment protocols for the 1.0.0.2 [Release](Trusted-Build)
+
+### Updated (9)
+
+- updated the [e-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository
+- updated the [System specification](System)
+- updated the [verifier](https://gitlab.com/swisspost-evoting/verifier/verifier) repository
+- updated the [Verifier specification](System/Verifier_Specification.pdf)
+- updated the [crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) repository
+- updated the [Crypto-primitives-specification](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives/-/blob/master/Crypto-Primitives-Specification.pdf)
+- updated the [crypto-primitives-domain](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-domain) repository
+- updated the [crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts) repository
+- updated the [Product Roadmap](Product/Product_Roadmap.md)
+
+### Fixed (1)
+
+- fixed some layouts, texts and images
+
+---
+
 ## Release 1.0.0.0 (2022-10-03)
 
 ### Added (1)

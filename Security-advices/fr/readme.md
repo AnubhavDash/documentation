@@ -37,6 +37,11 @@ Pour s’assurer que le code JavaScript sur l’appareil de l’électeur ou de 
 | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | [Browser](hash_browser.md)                                   | [Windows](hash_windows.md)                                   | [macOS](hash_macos.md)                                       |
 
-## Utiliser un mode de navigation sans add-on
+## Utiliser un mode de navigation sans add-on (mode incognito ou privé)
 
 Par mesure de précaution supplémentaire, nous vous recommandons d’utiliser un mode de navigation bloquant par défaut les add-on du navigateur. Sur Chrome ou Microsoft Edge, il s’agit du mode Incognito, sur Internet Explorer du mode InPrivate, et sur Safari du mode Navigation privée. Vous pouvez également contrôler manuellement les add-on et les extensions du navigateur, et les désactiver le cas échéant.
+
+
+| [![google-chrome](../icons/google-chrome.png)](#) | [![Microsoft-Edge](../icons/microsoft-edge.png)](#) | [![firefox](../icons/firefox.png)](#) | [![apple-safari](../icons/apple-safari.png)](#) |
+| ----------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| [Google Chrome](incognito_chrome.md)           | [Edge](incognito_edge.md)                                         | [Firefox](incognito_firefox.md)                                   | [Safari](incognito_safari.md)                                    |

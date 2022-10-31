@@ -10,7 +10,7 @@ set -o errexit
 
 FIND_FILE_SELECTION=" -not -path "*/.m2/*" -a
 (
--name "control-components*.jar"
+-name "control-components-runnable*.jar"
 -o ( -path "*/online-voting*/*" -a -name "*assembly-*.zip" )
 -o -name "*-rest.war"
 -o -name "*message-broker-orchestrator-*.jar"

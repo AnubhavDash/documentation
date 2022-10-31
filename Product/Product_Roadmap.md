@@ -21,13 +21,8 @@ Address findings from the ongoing independent examination [mandated by the Feder
 The following artefacts will be updated:
 
 
-#### E-voting System, October 2022
-Address the following issues from <https://gitlab.com/swisspost-evoting/e-voting/e-voting#known-issues>:
-- Support write-in elections.
-- Implement the generation of the eCH-0222 file in the Secure Data Manager.
-
 #### E-voting System, December 2022
-- Bug Fix release
+- Release
 
 
 
