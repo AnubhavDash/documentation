@@ -20,11 +20,28 @@ Version 1.1.0 of the Architecture of the Swiss Post Voting System contains the f
 
 ## Changelog for the Verifier specification of the Swiss Post Voting System
 
+### Changes in version 1.3.0
+
+Version 1.3.0 of the verifier specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community. 
+We want to thank the experts for their high-quality, constructive remarks:
+
+- Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
+- Aleksander Essex (Western University Canada)
+- Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+
+Version 1.3.0 of the Verifier specification contains the following changes and improvements:
+
+- Clarified that all verifications of a certain phase must be executed (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+- Specified the auditors' manual checks (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
+- Added pseudo-code algorithms for the authenticity verifications (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+- Added pseudo-code algorithms for the consistency verifications (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+- Modified the verification of the signature of the election event configuration by using the canton's certificate.
+- Separated the setup component public keys and the election event context object.
+- Added some minor clarifications and corrections 
+
 ### Changes in version 1.2.0
 
-Version 1.2.0 of the verifier specification incorporates some of the feedback from the Federal Chancellery's mandated experts. The experts' reports can be found under [Reports](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Reports/Examination2021). We want to thank the experts for their high-quality, constructive remarks:
-Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
-Aleksander Essex (Western University CanadaRolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+Version 1.2.0 of the verifier specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above)
 
 Version 1.2.0 of the Verifier specification contains the following changes and improvements:
 
@@ -56,13 +73,32 @@ Version 1.0.1 of the Verifier specification contains the following changes and i
 
 ## Changelog for the System Specification of the Swiss Post Voting System
 
+## Changes in version 1.2.0
+
+Version 1.2.0 of the system specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+We want to thank the experts for their high-quality, constructive remarks:
+
+* Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
+* Aleksander Essex (Western University Canada)
+* Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+
+Version 1.2.0 of the system specification contains the following changes:
+
+* Added a section about handling inconsistent views of confirmed votes (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
+* Explained how a voter can receive a proof of non-participation (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
+* Improved the definition of other CCR's indices in the DecryptPCC and VerifyLVCCHash algorithms (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
+* Avoided the reuse of variables in the ExtractCRC and ExtractVCC algorithms (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
+* Improved the specification of the VerifyMixDecOnline and VerifyVotingClientProofs algorithm (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
+* Added a reference about fulfilling the requirement 2.7.3 from the Federal Chancellery's ordinance (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
+* Simplified the QuadraticResidueToWrite algorithm (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
+* Detailed how the cantonal authority can block voting cards and query the voting card status.
+* Clarified that the "CANTON" signs the election event's configuration.
+* Clarified the return value when the method GenUniqueDecimalStrings returns a single element (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
+* Clarified the nesting of lists in pseudo-code.
+
 ### Changes in version 1.1.1
 
-Version 1.1.1 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts. The experts' reports can be found under [Reports](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Reports/Examination2021). We want to thank the experts for their high-quality, constructive remarks:
-Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
-Aleksander Essex (Western University Canada) Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
-
-Version 1.1.1 of the System Specification contains the following changes and improvements:
+Version 1.1.1 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes:
 
 - Added a section about the encoding and decoding of write-ins. Integrated the decoding of write-ins into the ProcessPlainTexts algorithm (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
 - Added the eCH-0222 file to the tally files and included the file in the Channel Security section.

@@ -152,7 +152,7 @@ Biprocess 0 (that is, the initial process):
         {127}out(c, (E1,E2,tild(Sk_id_3,E1),Pk_id,P));
         {128}in(c, Rcv_CC_1: bitstring);
         {129}if (Rcv_CC_1 = CCid1) then
-        {130}out(c, pCC(Sk_id_3,H(BCK_id)));
+        {130}out(c, tild(Sk_id_3,H(BCK_id)));
         {131}in(c, =VCCid)
     ) | (
         {132}let InitData_1: bitstring = AliceData(idB) in
@@ -174,7 +174,7 @@ Biprocess 0 (that is, the initial process):
         {148}out(c, (E1_1,E2_1,tild(Sk_id_5,E1_1),Pk_id_1,P_1));
         {149}in(c, Rcv_CC: bitstring);
         {150}if (Rcv_CC = CCid1_1) then
-        {151}out(c, pCC(Sk_id_5,H(BCK_id_1)));
+        {151}out(c, tild(Sk_id_5,H(BCK_id_1)));
         {152}in(c, =VCCid_1)
     ) | (
         {153}new idC: agent_id;
@@ -460,7 +460,7 @@ Biprocess 0 (that is, the initial process):
         {127}out(c, (E1,E2,tild(Sk_id_3,E1),Pk_id,P));
         {128}in(c, Rcv_CC_1: bitstring);
         {129}if (Rcv_CC_1 = CCid1) then
-        {130}out(c, pCC(Sk_id_3,H(BCK_id)));
+        {130}out(c, tild(Sk_id_3,H(BCK_id)));
         {131}in(c, =VCCid)
     ) | (
         {133}let J1_1: num = choice[jB1,jA1] in
@@ -482,7 +482,7 @@ Biprocess 0 (that is, the initial process):
         {148}out(c, (E1_1,E2_1,tild(Sk_id_5,E1_1),Pk_id_1,P_1));
         {149}in(c, Rcv_CC: bitstring);
         {150}if (Rcv_CC = CCid1_1) then
-        {151}out(c, pCC(Sk_id_5,H(BCK_id_1)));
+        {151}out(c, tild(Sk_id_5,H(BCK_id_1)));
         {152}in(c, =VCCid_1)
     ) | (
         {153}new idC: agent_id;
@@ -629,9 +629,9 @@ Selecting 0
 600 rules inserted. Base: 574 rules (86 with conclusion selected). Queue: 166 rules.
 800 rules inserted. Base: 740 rules (96 with conclusion selected). Queue: 107 rules.
 1000 rules inserted. Base: 920 rules (96 with conclusion selected). Queue: 67 rules.
-1200 rules inserted. Base: 1083 rules (101 with conclusion selected). Queue: 81 rules.
-1400 rules inserted. Base: 1230 rules (102 with conclusion selected). Queue: 17 rules.
-1600 rules inserted. Base: 1373 rules (113 with conclusion selected). Queue: 50 rules.
+1200 rules inserted. Base: 1075 rules (101 with conclusion selected). Queue: 79 rules.
+1400 rules inserted. Base: 1220 rules (104 with conclusion selected). Queue: 17 rules.
+1600 rules inserted. Base: 1365 rules (115 with conclusion selected). Queue: 50 rules.
 RESULT Observational equivalence is true.
 
 --------------------------------------------------------------
@@ -640,3 +640,4 @@ Verification summary:
 Observational equivalence is true.
 
 --------------------------------------------------------------
+

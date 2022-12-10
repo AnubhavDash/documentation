@@ -12,13 +12,31 @@ A [security protocol](https://en.wikipedia.org/wiki/Cryptographic_protocol) (cry
 
 In line with the current best practice in cryptography, the Federal Chancellery requires a cryptographic proof of verifiability and privacy. To cite [Katz and Lindell](https://www.cs.umd.edu/~jkatz/imc.html): *Without proof that no adversary of the specified power can break the scheme, we are left only with our intuition that this is the case. Experience has shown that intuition in cryptography and computer security is disastrous. There are countless examples of unproven schemes that were broken, sometimes immediately and sometimes years after being presented or deployed.*
 
-## Changes in version 1.0.0
+## Changes in version 1.1.0
 
-Version 1.0.0 fixes the following known issues and incorporates feedback from the Federal Chancellery's mandated experts. The experts' reports can be found under [Reports](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Reports/Examination2021). We want to thank the experts for their high-quality, constructive remarks:
+Version 1.1.0 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+We want to thank the experts for their high-quality, constructive remarks:
 
 - Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
 - Aleksander Essex (Western University Canada)
 - Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+
+Version 1.1.0 of the computational proof contains the following changes:
+
+- Improved the security analysis' use of extractors and added multiple clarifications (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
+- Improved the vote privacy security analysis by adding additional game hops (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
+- Added a reference to the system specification and clarified the handling of inconsistent views among control components and its impact on the security analysis (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
+- Improved multiple definitions in the section on proof systems.
+- Clarified the trust assumptions on the protocol participants for different security objectives (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
+- Fixed the definition of weak pseudorandom functions (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
+- Added a section on proving that no unallocated credentials were used.
+- Replaced the building block symmetric encryption with authenticated encryption with associated data (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
+
+---
+
+## Changes in version 1.0.0
+
+Version 1.0.0 incorporates some of the feedback from the Federal Chancellery's mandated experts (see above)
 
 Version 1.0.0 of the computational proof contains the following changes:
 
@@ -31,6 +49,8 @@ Version 1.0.0 of the computational proof contains the following changes:
 - Changed the formal vote privacy definition from BPRIV to Benaloh (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
 - Removed the redundant protocol description (fixes [GitLab issue #25](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/25))
 - Added general improvements and clarifications to the computational proof (addresses [GitLab issue #3](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/3))
+
+---
 
 ## Changes in version 0.9.12
 

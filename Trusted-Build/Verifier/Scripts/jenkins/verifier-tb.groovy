@@ -5,80 +5,78 @@
  */
 
 
-String DIR_SOURCE = "evoting"
+String DIR_SOURCE = "verifier"
 String DIR_CHECK = "check"
 String DIR_RESOURCES = "resources"
 String DIR_TARGET = "target"
 
 pipeline {
     agent any
-	
+    
     parameters {
-		separator(name: "BUILD_ENVIRONMENT", sectionHeader: "Basic Build Environment",
-			separatorStyle: "border-width: 0",
-			sectionHeaderStyle: """
-				background-color: #7ea6d3;
-				text-align: center;
-				padding: 4px;
-				color: #343434;
-				font-size: 22px;
-				font-weight: normal;
-				text-transform: uppercase;
-				font-family: 'Orienta', sans-serif;
-				letter-spacing: 1px;
-				font-style: italic;
-			"""
-		)
+        separator(name: "BUILD_ENVIRONMENT", sectionHeader: "Basic Build Environment",
+            separatorStyle: "border-width: 0",
+            sectionHeaderStyle: """
+                background-color: #7ea6d3;
+                text-align: center;
+                padding: 4px;
+                color: #343434;
+                font-size: 22px;
+                font-weight: normal;
+                text-transform: uppercase;
+                font-family: 'Orienta', sans-serif;
+                letter-spacing: 1px;
+                font-style: italic;
+            """
+        )
 
         credentials(name: 'credential_artifactory', description: 'Artifactory credential', credentialType: "Username with password")
-		string(name: 'root_ca', description: 'Repository for RootCA-Pem', defaultValue: '')
-		string(name: 'intermediate_ca', description: 'Repository for IntermediateCA-PEM', defaultValue: '')
+        string(name: 'root_ca', description: 'Repository for RootCA-Pem', defaultValue: '')
+        string(name: 'intermediate_ca', description: 'Repository for IntermediateCA-PEM', defaultValue: '')
         string(name: 'search_url', description: 'Artifact search URL for hash values compare', defaultValue: '')
 
         string(name: 'url_docu', description: 'Repository for public documentation', defaultValue: '')
-        string(name: 'branch_docu', description: 'Branch for public documentation', defaultValue: 'master')
-        string(name: 'url_builder', description: 'Repository for docker builder image', defaultValue: '')
-        string(name: 'branch_builder', description: 'Branch for docker builder image', defaultValue: 'develop')
+        string(name: 'branch_docu', description: 'Branch for public documentation', defaultValue: 'develop')
 
-        string(name: 'file_to_remove', defaultValue: 'JenkinsfileReplicationGitlab JenkinsfileReplicationGitlabInt JenkinsfileReplicationGitlabProd', description: 'Path of the files to remove in both repositories before doing the check, separated by comma')
+        string(name: 'folder_to_remove', defaultValue: 'jenkins', description: 'Path of the folders to remove in both repositories before doing the check, separated by blank space')
         string(name: 'path_to_artefacts', defaultValue: 'export', description: 'Export path of the artefacts files created by the docker image')
         
-		separator(name: "Internal_Repository", sectionHeader: "Internal Repository (GITIT)",
-			separatorStyle: "border-width: 0",
-			sectionHeaderStyle: """
-				background-color: #ffcc00;
-				text-align: center;
-				padding: 4px;
-				color: #343434;
-				font-size: 22px;
-				font-weight: normal;
-				text-transform: uppercase;
-				font-family: 'Orienta', sans-serif;
-				letter-spacing: 1px;
-				font-style: italic;
-			"""
-		)
+        separator(name: "Internal_Repository", sectionHeader: "Internal Repository (GITIT)",
+            separatorStyle: "border-width: 0",
+            sectionHeaderStyle: """
+                background-color: #ffcc00;
+                text-align: center;
+                padding: 4px;
+                color: #343434;
+                font-size: 22px;
+                font-weight: normal;
+                text-transform: uppercase;
+                font-family: 'Orienta', sans-serif;
+                letter-spacing: 1px;
+                font-style: italic;
+            """
+        )
         credentials(name: 'credential_id_check', description: 'GITIT credential', credentialType: "Username with password")
-        string(name: 'url_check', description: 'GITIT << e-voting master >> repository from which get the content to comparing the source', defaultValue: '')
-        text(name: 'url_repro_list', defaultValue: 'e-voting, \ncrypto-primitives, \ncrypto-primitives-domain, \ncrypto-primitives-ts, ', description: 'List of repros and tag version in form of << evoting,0.13.0.0 >> or << crypto-primitives,0.13.0.1 >>')
+        string(name: 'url_check', description: 'GITIT << verifier master >> repository from which get the content to comparing the source', defaultValue: '')
+        text(name: 'url_repro_list', defaultValue: 'verifier, \ncrypto-primitives, \ncrypto-primitives-domain, ', description: 'List of repros and tag version in form of << verifier,1.2.0.0 >> or << crypto-primitives,1.1.0.0 >>')
 
-		separator(name: "External_Repository", sectionHeader: "Community Repository (GITLAB)",
-			separatorStyle: "border-width: 0",
-			sectionHeaderStyle: """
-				background-color: #fc6d26;
-				text-align: center;
-				padding: 4px;
-				color: #343434;
-				font-size: 22px;
-				font-weight: normal;
-				text-transform: uppercase;
-				font-family: 'Orienta', sans-serif;
-				letter-spacing: 1px;
-				font-style: italic;
-			"""
-		)
+        separator(name: "External_Repository", sectionHeader: "Community Repository (GITLAB)",
+            separatorStyle: "border-width: 0",
+            sectionHeaderStyle: """
+                background-color: #fc6d26;
+                text-align: center;
+                padding: 4px;
+                color: #343434;
+                font-size: 22px;
+                font-weight: normal;
+                text-transform: uppercase;
+                font-family: 'Orienta', sans-serif;
+                letter-spacing: 1px;
+                font-style: italic;
+            """
+        )
         credentials(name: 'credential_id_source', description: 'GITLAB credential', credentialType: "Username with password")
-		string(name: 'url_source', description: 'GITLAB << evoting >> repository from which the build will be done', defaultValue: 'https://gitlab.com/swisspost-evoting/')
+        string(name: 'url_source', description: 'GITLAB << verifier >> repository from which the build will be done', defaultValue: 'https://gitlab.com/swisspost-evoting/')
                
     }
 
@@ -87,33 +85,26 @@ pipeline {
         timestamps()
     }
 
-    tools {
-        maven 'maven-3.8.4'
-        nodejs 'node-17.0.1'
-        jdk 'jdk-17'
-    }
-
     environment {
         NO_RELEASE        = getReleaseTag("${params.url_repro_list}")
-        TAG_DOCU          = 'feature/trusted_build_${NO_RELEASE}'
+        TAG_DOCU          = 'feature/trusted_build_verifier_${NO_RELEASE}'
        
-        GIT_LAB           = credentials("${params.credential_id_source}")
         GIT_IT            = credentials("${params.credential_id_check}")
         PWDARTIFACTORY    = credentials("${params.credential_artifactory}")
         
-        WORKDIR           = "${env.WORKSPACE}/tbp"
+        WORKDIR           = "${env.WORKSPACE}/verifier"
         PATH_SOURCE       = "${WORKDIR}/${DIR_SOURCE}"
         PATH_CHECK        = "${WORKDIR}/${DIR_CHECK}"
         PATH_DOCU         = "${WORKDIR}/docu"
-        PATH_TOOL         = "${WORKDIR}/evoting-build-images/tools"
-        PATH_DOCU_TB_REL  = "${PATH_DOCU}/Trusted-Build/Release-${NO_RELEASE}"
+        PATH_DOCU_TB_REL  = "${PATH_DOCU}/Trusted-Build/Verifier/Release-${NO_RELEASE}"
+        PATH_BUILD_SCRIPTS= "${PATH_DOCU}/Trusted-Build/Verifier/Scripts"
+        PATH_BUILD_TOOLS  = "${PATH_BUILD_SCRIPTS}/tools"
         PATH_RESOURCES    = "${WORKDIR}/${DIR_RESOURCES}"
         EXPORT_ARCTEFACTE = "${PATH_RESOURCES}/${params.path_to_artefacts}"
-
-
     }
 
     stages {
+        
         stage('Initialization and Workspace cleanup') {
             steps {
                 logInfo("Initialization and Workspace cleanup")
@@ -121,28 +112,23 @@ pipeline {
                 && mkdir -p ${PATH_SOURCE}    \
                 && mkdir -p ${PATH_CHECK}     \
                 && mkdir -p ${PATH_RESOURCES} \
-				&& mkdir -p ${PATH_DOCU}      \
+                && mkdir -p ${PATH_DOCU}      \
                 && mkdir -p ${EXPORT_ARCTEFACTE} \
-                && mkdir -p ${WORKDIR}/image \
                 && mkdir -p ${WORKDIR}/certificates \
                 && mkdir -p ${WORKDIR}/certs'
-                
+              
                 printJobParameters()
                 checkCredentials()
-				extractCertificates("${WORKDIR}/certificates", "${params.root_ca}","${params.intermediate_ca}")
+                extractCertificates("${WORKDIR}/certificates", "${params.root_ca}","${params.intermediate_ca}")
 
             }
         }
+        
         stage('STEP 7.0 Clone GITIT repository source') {
             steps {
                 logInfo("STEP 7.0 Clone GITIT repository source")
                 dir("${PATH_CHECK}") {
-                    withCredentials([[$class : 'UsernamePasswordMultiBinding',
-                        credentialsId   : "${params.credential_id_check}",
-                        usernameVariable: 'GIT_IT_USR',
-                        passwordVariable: 'GIT_IT_PSW']]) {
-                            loadRepositories(params.url_check, params.url_repro_list, "${GIT_IT_USR}", "${GIT_IT_PSW}", '')
-                        }
+                    loadRepositories(params.credential_id_check, params.url_check, params.url_repro_list, '')
                     removeUnwantedFiles("${PATH_CHECK}")
                 }
             }
@@ -152,12 +138,7 @@ pipeline {
             steps {
                 logInfo("STEP 7.1 Clone GitLab repository source")
                 dir("${PATH_SOURCE}") {
-                    withCredentials([[$class : 'UsernamePasswordMultiBinding',
-                        credentialsId   :"${params.credential_id_source}",
-                        usernameVariable: 'GIT_LAB_USR',
-                        passwordVariable: 'GIT_LAB_PSW']]) {
-                            loadRepositories(params.url_source, params.url_repro_list, "${GIT_LAB_USR}", "${GIT_LAB_PSW}", 'e-voting')
-                        }
+                    loadRepositories(params.credential_id_source, params.url_source, params.url_repro_list, 'verifier')
                     removeUnwantedFiles("${PATH_SOURCE}")
                 }
             }
@@ -171,28 +152,24 @@ pipeline {
                 }
             }
         }
-		
+        
         stage('STEP 8.0 Init builder') {
-			steps {
+            steps {
                 logInfo("STEP 8.0 Init Maven Docker builder")
-                dir ("${WORKDIR}/image") {
-                    withCredentials([[$class : 'UsernamePasswordMultiBinding',
-                        credentialsId   :"${params.credential_id_check}",
-                        usernameVariable: 'GIT_IT_USR',
-                        passwordVariable: 'GIT_IT_PSW']]) {
-                            loadRepository('clone -qb', params.url_builder, params.branch_builder, "${GIT_IT_USR}", "${GIT_IT_PSW}", ".", "")
-                        }
-                    sh 'mv evoting-build-images ../ && chmod +x "${PATH_TOOL}"/*.sh'
-                    sh 'sed -i -E -e "56 a HOSTNAME="/home/baseuser"" -e "/^git /d" -e "/^mkdir /d" -e "s/mvn /mvn -U /g" "${PATH_TOOL}"/evoting-tb-build.sh \
-                    && cat "${PATH_TOOL}"/evoting-tb-build.sh && echo ====== && cat "${WORKDIR}"/evoting-build-images/evoting-tb-build-linux-base.Dockerfile '
-                }
+                dir("${PATH_DOCU}") { loadRepository(params.credential_id_check, 'clone -qb', params.url_docu, params.branch_docu, ".", "${TAG_DOCU}") }
+				sh """ cp -r $PATH_BUILD_TOOLS $WORKDIR && chown -R 1000:1000 $WORKDIR/tools """
+
+                sh """chmod +x $WORKDIR/tools/*.sh \
+                    && sed -i -E -e "/^git /d" -e "/^mkdir /d" $WORKDIR/tools/verifier-tb-build.sh \
+                    && cat $WORKDIR/tools/verifier-tb-build.sh && echo ====== && cat $PATH_BUILD_SCRIPTS/verifier-tb-build-linux-base.Dockerfile """
+                
             }
         }
 
-		stage('STEP 9.0 Run builder') {
-			steps {
+        stage('STEP 9.0 Run builder') {
+            steps {
                 logInfo("STEP 9.0 Run Maven Docker builder")
-				dir("${WORKDIR}") {
+                dir("${WORKDIR}") {
                    podTemplate(yaml: '''
                         apiVersion: v1
                         kind: Pod
@@ -259,38 +236,29 @@ pipeline {
                     ''') {
                          node(POD_LABEL) {
                             container('docker') {
-                               sh 'cp /var/jenkins_home/certs/ca.pem /etc/ssl/certs/ca-certificates.crt \
-                                   && cp /appl_proxy_ca ${WORKDIR}/certs/ && cp /maven_settings "${WORKDIR}/settings.xml" \
-                                   && cp /sed.txt ${WORKDIR}/ && cp /npmrc "${WORKDIR}/npmrc" && mkdir -p ~/.docker/ && cp /config.json ~/.docker/ && cd "${WORKDIR}" \
-                                   && docker build -t evoting-builder -f evoting-build-images/evoting-tb-build-linux-base.Dockerfile . \
-                                   && docker run --user baseuser --name evoting-builder -t evoting-builder \
-                                   && docker container cp evoting-builder:/home/baseuser/export/evoting "${EXPORT_ARCTEFACTE}" \
-                                   && chown -R 1000:1000 ${EXPORT_ARCTEFACTE}'
+                               sh("""cp /appl_proxy_ca /etc/ssl/certs/ca-certificates.crt \
+                                   && cp /appl_proxy_ca $WORKDIR/certs/ && cp /maven_settings $WORKDIR/settings.xml \
+                                   && cp /sed.txt $WORKDIR/ && cp /npmrc $WORKDIR/npmrc && mkdir -p ~/.docker/ && cp /config.json ~/.docker/ && cd $WORKDIR \
+                                   && docker build -t verifier-builder -f $PATH_BUILD_SCRIPTS/verifier-tb-build-linux-base.Dockerfile . \
+                                   && docker run --user baseuser --name verifier-builder -t verifier-builder \
+                                   && docker container cp verifier-builder:/home/baseuser/export/verifier $EXPORT_ARCTEFACTE \
+                                   && chown -R 1000:1000 $EXPORT_ARCTEFACTE """)
                             }
                          }
                     }
-				} 
-			}
+                }
+                
+            }
         }
 
         stage('STEP 10.0 Compare artefact hash values') {
-            when { expression { return fileExists ("${EXPORT_ARCTEFACTE}/evoting/hashes_256.txt") } }
+            when { expression { return fileExists ("${EXPORT_ARCTEFACTE}/verifier/hashes_256.txt") } }
             steps {
                 logInfo("STEP 10.0 Compare artefact hash values")
-				dir("${PATH_DOCU}") {
-                    withCredentials([[$class : 'UsernamePasswordMultiBinding',
-                        credentialsId   : "${params.credential_id_check}",
-                        usernameVariable: 'GIT_IT_USR',
-                        passwordVariable: 'GIT_IT_PSW']]) {
-                            loadRepository('clone -qb', params.url_docu, "${params.branch_docu}", "${GIT_IT_USR}", "${GIT_IT_PSW}", ".", "${TAG_DOCU}")
-                    } 
-					withCredentials([[$class : 'UsernamePasswordMultiBinding',
-                        credentialsId   : "${params.credential_artifactory}",
-                        usernameVariable: 'ARTI_USR',
-                        passwordVariable: 'ARTI_PWD']]) {
-					        compareArtefacteHashes("${params.search_url}", "${EXPORT_ARCTEFACTE}/evoting/hashes_256.txt", "${PATH_DOCU_TB_REL}", "${NO_RELEASE}", "${ARTI_USR}:${ARTI_PWD}", "" )
-                    }
-				}
+                dir("${PATH_DOCU}") {
+                    compareArtefacteHashes("${params.search_url}", "${EXPORT_ARCTEFACTE}/verifier/hashes_256.txt", "${PATH_DOCU_TB_REL}", "${NO_RELEASE}", "" )
+                }
+
             }
         }
 
@@ -303,12 +271,7 @@ pipeline {
                     ansiLog2Html("${PATH_DOCU_TB_REL}","log.txt", "${WORKDIR}/sed.txt")
                 }
                 dir("${PATH_DOCU}") {
-                    withCredentials([[$class : 'UsernamePasswordMultiBinding',
-                        credentialsId   : "${params.credential_id_check}",
-                        usernameVariable: 'GIT_IT_USR',
-                        passwordVariable: 'GIT_IT_PSW']]) {
-                            publishArtefacte("${PATH_DOCU}", "${TAG_DOCU}", "${NO_RELEASE}", "${PATH_DOCU_TB_REL}" )
-                    } 
+                    publishArtefacte("${PATH_DOCU}", "${TAG_DOCU}", "${NO_RELEASE}", "${PATH_DOCU_TB_REL}" )
                 }
             }
         }
@@ -367,11 +330,11 @@ def ansiLog2Html(String path, String logFile, String sedTxt) {
     def fileName = "${path}/${logFile}"
     def htmlFile = "${path}/log.html"
 
-	if (fileExists(sedTxt)) {
+    if (fileExists(sedTxt)) {
         def lines = ''
         lines = readFile sedTxt
         sh """sed ${lines} ${fileName}"""
-	} 
+    } 
     
     htext = readFile fileName
     htext = htext.replace("[20", '<p style="font-weight:normal; color:#333f48">[20')
@@ -428,20 +391,18 @@ void printJobParameters() {
 }
 
 void checkCredentials() {
-    if (!("${GIT_LAB_USR}" ==~ /^[\w-.]+$/)) error("Username for git source contains forbidden charts")
-    if (!("${GIT_LAB_PSW}" ==~ /^[\w-.]+$/)) error("Token for git source contains forbidden charts")
     if (!("${GIT_IT_USR}" ==~ /^[\w-.]+$/)) error("Username for git check contains forbidden charts")
     if (!("${GIT_IT_PSW}" ==~ /^[\w-.]+$/)) error("Token for git check contains forbidden charts")
 }
 
 void extractCertificates(String path, String rootCA, String interCA) {
 
-	if (rootCA.length() > 0 && interCA.length() > 0 ) {
+    if (rootCA.length() > 0 && interCA.length() > 0 ) {
         sh """ cd ${path} && curl -ks -o RootCA-PEM.zip ${rootCA} && unzip RootCA-PEM.zip && rm RootCA-PEM.zip \
-               && curl -ks -o IntermediateCA-PEM.zip ${interCA} && unzip IntermediateCA-PEM.zip && rm IntermediateCA-PEM.zip """		
-	} else {
-		logInfo("No certificates are given to extract for.")
-	}
+               && curl -ks -o IntermediateCA-PEM.zip ${interCA} && unzip IntermediateCA-PEM.zip && rm IntermediateCA-PEM.zip """        
+    } else {
+        logInfo("No certificates are given to extract for.")
+    }
 }
 
 String getUrlWithCredential(String url, String user, String password) {
@@ -449,16 +410,24 @@ String getUrlWithCredential(String url, String user, String password) {
     return url.replaceFirst("^https://${hostName}", "https://${user}:${password}@${hostName}")
 }
 
-void loadRepository(String action, String url, String tag, String user, String password, String path, String newBranch) {
-    if ( url.length() > 0 ) {
-        sh "git ${action} ${tag} ${getUrlWithCredential(url, user, password)} ${path}"
+void loadRepository(String _credential, String _action, String _url, String _tag, String _path, String _newBranch) {
+    if ( _url.length() > 0 ) {
+        if (_credential != null && _credential.length() > 0 ) {
+            withCredentials([gitUsernamePassword(credentialsId: _credential,
+                gitToolName: 'git-tool')]) {
+                sh """git $_action $_tag $_url $_path"""
+            }        
+        }    
+        else {
+            sh """git $_action $_tag $_url $_path"""
+        }    
     }
-    if (newBranch.length() > 0) {
-        sh "git branch ${newBranch} && git checkout ${newBranch}"
+    if (_newBranch.length() > 0) {
+        sh("""git branch $_newBranch && git checkout $_newBranch""")
     }
 }
 
-void loadRepositories(String base_url, String repositories, String user, String password, String sub_repository) {
+void loadRepositories(String credential, String base_url, String repositories, String sub_repository) {
     repositories.split('\n').each {
         def values = []
         values = it.split(",")
@@ -469,54 +438,56 @@ void loadRepositories(String base_url, String repositories, String user, String 
         
             // This is only for GitLab, because the names are different to the internal git
         if ( sub_repository != '' ) {
-            if ( path == 'e-voting') {
+            if ( path == 'verifier') {
                 url = base_url + sub_repository + '/' + sub_repository + '.git'
             } else {
                 url = base_url +  'crypto-primitives/' + name + '.git'
             }    
         }
-            // Only evoting must be checked out to the main folder, all other are sub folders of evonting
-        if ( path == 'e-voting') {
+            // Only verifier must be checked out to the main folder, all other are sub folders of evonting
+        if ( path == 'verifier') {
             path = '.'
         }
         
-        loadRepository('clone -qb', url, tag, user, password, path, "")
+        loadRepository(credential, 'clone -qb', url, tag, path, "")
     }
                             
 }
 
 void removeUnwantedFiles(String path) {
-    String files = "${params.file_to_remove}".trim()
+    String files = "${params.folder_to_remove}".trim()
     if (files) {
         files.split(' ').each {
-            sh "for c in `find ${path} -type f -name ${it.trim()}`; do rm " + '${c}; done'
+            sh "for c in `find ${path} -type d -name ${it.trim()}`; do rm -rf " + '${c}; done'
         }
     }
 }
 
 void appendFile(String fileName, String line) {
-	def current = ""
-	if (fileExists(fileName)) {
-		current = readFile fileName
-	}
-	writeFile file: fileName, text: current + "\n" + line
+    def current = ""
+    if (fileExists(fileName)) {
+        current = readFile fileName
+    }
+    writeFile file: fileName, text: current + "\n" + line
 }
-	
+    
 void createMDFile(String fileName) {
     if (fileExists(fileName)) {
         sh """rm ${fileName}"""
     }
-		// Write an file which is needed as md file.
-	appendFile(fileName, "| Artefact     | Version    | Checksum    |")
-	appendFile(fileName, "| --------|---------|---------|")
+        // Write an file which is needed as md file.
+    appendFile(fileName, "| Artefact     | Version    | Checksum    |")
+    appendFile(fileName, "| --------|---------|---------|")
 }
-	
-void compareArtefacteHashes(String searchUrl, String hashfile, String docuFolder,  String release_no, String artiuser, String excludes) {
+    
+void compareArtefacteHashes(String searchUrl, String hashfile, String docuFolder,  String release_no, String excludes) {
     
     loadColors()
 
     String fileName = ""
     String hashValue = ""
+    def compareValue = ""
+    def url = ""
     def lines = []
     def fitems = ""
     def mdFile = "${docuFolder}/checksum.md"
@@ -528,77 +499,66 @@ void compareArtefacteHashes(String searchUrl, String hashfile, String docuFolder
         folder.mkdirs()
     }
 
-	if (fileExists(hashfile)) {
-	    sh "sed -i 's/target/${release_no}/g' ${hashfile}"
+    if (fileExists(hashfile)) {
+        sh "sed -i 's/target/${release_no}/g' ${hashfile}"
 
-		def hFile = new File("${hashfile}")
+        def hFile = new File("${hashfile}")
       
-			// If the file exists but the length will be zero, throw an error
+            // If the file exists but the length will be zero, throw an error
         if (hFile.length() > 0 ) {
-    		lines = hFile.readLines()
+            lines = hFile.readLines()
             createMDFile(mdFile)
         } else {
             error ("No builded artefact found.")
         }  
         
-	} else {
+    } else {
         error ("No builded artefact found.")
     }
 
-	def url = "-u${artiuser} -X POST ${searchUrl} -H 'Content-Type: text/plain' -d "
-    def compareValue = ""
-    
+
     lines.each {
-		def checkValues = it.split('  ')
-		hashValue    = checkValues[0].trim()
-		String aName = checkValues[1].trim().substring(2)
+        def checkValues = it.split('  ')
+        hashValue    = checkValues[0].trim()
+        String aName = checkValues[1].trim().substring(2)
 
-		def artefactName = aName.split("/")
-		fileName = artefactName[artefactName.length-1]
-		
-		if (fileName != excludes) {
+        def artefactName = aName.split("/")
+        fileName = artefactName[artefactName.length-1]
+        
+        if (fileName != excludes) {
 
-    		logInfo("Check hash value::${BLUE}$hashValue${NC}, for artifact::${BLUE}$fileName${NC}")
-	    	fitems = 'items.find( { "repo":"libs-release-evoting-local", "sha256" : "'+hashValue+'" }).include("name","repo","path","sha256")'
+            logInfo("Check hash value::${BLUE}$hashValue${NC}, for artifact::${BLUE}$fileName${NC}")
+            fitems = 'items.find( { "repo":"libs-release-evoting-local", "sha256" : "'+hashValue+'" }).include("name","repo","path","sha256")'
 
-            compareValue = sh (script:"set +xe; curl $url '$fitems'", returnStdout: true).trim() as String
+        withCredentials([[$class : 'UsernamePasswordMultiBinding',
+        credentialsId   : "${params.credential_artifactory}",
+        usernameVariable: 'PWDARTIFACTORY_USR',
+        passwordVariable: 'PWDARTIFACTORY_PSW']]) {
+            url = """-u$PWDARTIFACTORY_USR:$PWDARTIFACTORY_PSW -X POST ${searchUrl} -H 'Content-Type: text/plain' -d '${fitems}'"""
+            compareValue = sh(script:"""set +xe; curl $url""", returnStdout: true).trim() as String
+        }    
             def jObject = readJSON text: compareValue;
         
-		    if (jObject.range.total == 0 ) {
-			    logError("The Artefact << ${RED}${fileName}${NC} >> could not be found in artifactory via the checksum ${hashValue}")
-			    error ("Error: The Artefact checksum of '${fileName}' is not as expected << ${hashValue}>> get <<${jObject.results[0].sha256}>>.")
-		    } else {
-		        logPassed("Identical checksums \n${GREEN}${hashValue}${NC} \n${GREEN}${jObject.results[0].sha256}${NC}")
-	            appendFile(mdFile, "| **${fileName}**  |  ${release_no}  |  ${hashValue} |")
-		    }
-            
-          	if ( fileName == "voter-portal-${release_no}.zip") {
-                  // Unzip the voter-portal-xx zip and get the checksum of the listed files
-              	dir ("${EXPORT_ARCTEFACTE}/evoting/voter-portal/target") {
-                    unzip zipFile: fileName, dir: 'export'
+            if (jObject.range.total == 0 ) {
+                logError("The Artefact << ${RED}${fileName}${NC} >> could not be found in artifactory via the checksum ${hashValue}")
+                error ("Error: The Artefact checksum of '${fileName}' is not as expected << ${hashValue}>> get <<${jObject.results[0].sha256}>>.")
+            } else {
+                logPassed("Identical checksums \n${GREEN}${hashValue}${NC} \n${GREEN}${jObject.results[0].sha256}${NC}")
+                appendFile(mdFile, "| **${fileName}**  |  ${release_no}  |  ${hashValue} |")
+            }
 
-                    def vp_root = "export/webapps/ROOT/"
-                    def vp_files = ["voter-portal.js","voter-portal-templates.js","voter-portal-vendors.js","crypto/ov-api.min.js"]
-                    vp_files.each {
-                        def filename = it.trim()
-                        def f = new File( "${vp_root}"+"${filename}" )
-                        def hashvp = sha256 file: "${vp_root}"+"${filename}"
-                        filename = f.getName()
-                        appendFile(mdFile, "|   ** ¦-> ${filename}**  |  ${release_no}  |  ${hashvp} |")
-                    }
+        }
 
-              	}
-
-          	}
-
-		}
-
-	}
+    }
 
  }
 
 void publishArtefacte(String pathDocu, String branch, String releaseTag, String newDocuDir) {
     logInfo("Adding new branch:: ${branch} to repository.")
-    sh 'git config --global user.email "infopevoting@post.ch" && git config --global user.name "jenkinsevoting"'
-	sh "cd ${pathDocu} && git status && git add -A && git commit -m 'Trusted Build release ${releaseTag}' && git push origin ${branch} && git status "
+    withCredentials([gitUsernamePassword(credentialsId: "${params.credential_id_check}",
+            gitToolName: 'git')]) {    
+            sh 'git config --global user.email "infopevoting@post.ch" && git config --global user.name "jenkinsevoting"'
+            sh "cd ${pathDocu} && git add -A && git commit -m 'Verifier Trusted Build release ${releaseTag}' && git push origin ${branch} && git status "
+
+    }
 }

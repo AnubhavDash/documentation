@@ -34,10 +34,6 @@ The VEleS annex states the following security objective:
 
 In the symbolic setting, we model these security objectives by properties on the occurrences of the events HappyUser and HappyAuditor. The system never reaches a state where the untrustworthy components (voting client, voting server, and all but one control component) successfully inserted, altered, or dropped a vote **without** detection by a voter or an auditor.
 
-By the nature of our two-round return code scheme, the verifiability definition also covers the security objective of **effective authentication**.
-
-> 2.8 It must be ensured that no attacker can cast a vote in conformity with the system without having control over the voters concerned.
-
 The individual verifiability models execute within the following scenario:
 
 * 2 CCRs (Return code control components), 2CCMs (Mixing control components)
@@ -67,7 +63,7 @@ The security objective in the VEleS annex regarding vote privacy is the followin
 
 Since a malicious voting client can spy on voter's choices, we limit our threat model for vote privacy to a trustworthy voting client. Furthermore, we exclude trivial privacy breaches, such as when all honest voters select the same voting options or when the ballot box contains only one vote.
 
-By extension, voting secrecy implies the exclusion of premature results provided that the electoral authorities perform the final decryption of the votes *only after* the election event ended. Operational and technical safeguards to prevent premature decryption of the votes are not part of the symbolic models (see abstractions below).
+If the operational procedures ensure that the adversary cannot run the tally phase prematurely, voting secrecy implies excluding early provisional results.
 
 In line with standard practice in symbolic analysis, we model vote privacy as the observational equivalence of two processes: the attacker does not see the difference when Alice votes j0 and Bob votes j1, from the case when the votes are swapped (Alice votes j1, Bob votes j0) [5].
 
@@ -97,6 +93,16 @@ In the Swiss Post Voting System, the voting client encrypts the partial choice r
 
 The symbolic model omits the Tally control component since we consider the Tally control component an untrustworthy element. In the actual implementation, the Tally control component acts as a "weak" control component that verifies the voting client's zero-knowledge proofs and the online control components' shuffle and decryption proofs.
 
+### Electoral Board Key Pair and Hashes
+
+As an operational safeguard, the Swiss Post Voting System derives the Electoral Board secret key 
+from the passwords of the electoral board members. 
+For usability reasons, the Tally control component checks the correctness of the passwords using hashes 
+based on the Argon2id key derivation function.
+From the trust model's point of view, 
+however, the electoral board together with the tally control component is either trustworthy or not.
+Therefore, we omit the distributed nature of the electoral board secret key and the corresponding hashes.
+
 ### Public parameters
 
 Similar to the computational model, we assume that each party knows the election's public parameters, such as the list of voters, the number of voting options, and the applicable rules for selecting voting options.
@@ -104,12 +110,47 @@ In practice, the auditors enforce the consistency of this information: They chec
 
 ### Write-in votes
 
-We limit our symbolic analysis to selecting pre-defined voting options; we exclude write-in options from our model.
-In Switzerland, most election events have a fixed set of voting options, and even if write-in options are allowed, only a small percentage of voters use write-ins.
+In Switzerland, most election events have a fixed set of voting options; even if write-in options are allowed, only a tiny percentage of voters use write-ins.
 
-### Authentication
+The Swiss Post Voting System supports write-in candidates: using multi-recipient ElGamal encryption, the system encodes
+and encrypts write-in candidates as separate messages along with the pre-defined candidates.
+However, the protocol cannot provide individual verifiability for the write-in candidates 
+since it is impossible to map all possible write-in values to a Choice Return Code.
 
-Our model focuses on verifiability and vote privacy, and we leave off details about the authentication layer. The voter *knows* the start voting key (SVK) that allows him to open the Verification Card Keystore (VCksid) - which we assume to be public and known to everybody in the symbolic model. In practice, the Swiss Post Voting System authenticates the voter using a challenge-response mechanism. Since the adversary controls the voting server (which stores the Keystores), we omit the authentication layer and assume that the adversary knows all verification card Keystores. However, the adversary cannot open the Keystores without learning the start voting key from the voter.
+Since the voting client encodes write-ins as separate ciphertext elements, it is evident that the presence of write-in votes does not impact verifiability.
+Moreover, the presence of write-ins does not impact vote privacy either because the voting client's zero-knowledge proofs include the contents of the write-ins.
+Hence a malicious voting server cannot undetectably change the write-in ciphertexts without controlling the voting client.
+Bear in mind that for vote privacy, the voting client is considered trustworthy: an attacker controlling the voting client could break vote privacy anyway by spying on the voter's choices.
+
+For all these reasons, we limit our symbolic analysis to selecting pre-defined voting options; we exclude write-in options from our model.
+
+### Effective Authentication and Voter Authentication
+
+The Federal Chancellery's Ordinance defines the property of **effective authentication**
+
+> 2.8 It must be ensured that no attacker can cast a vote in conformity with the system without having control over the voters concerned.
+
+By the nature of our two-round return code scheme, the security objective of **effective authentication** follows naturally from the property of individual verifiability
+since an attacker cannot confirm a vote without knowing the voter's ballot casting key (BCK).
+
+Moreover, we abstract away the voter authentication protocol. In practice, the voting server authenticates the voter using a challenge-response mechanism.
+However, since both the voting client and the voting server are untrustworthy for verifiability, adding the voter authentication protocol would be useless.
+Obviously, the values exchanged in the voter authentication protocol are 
+independent of the values from the cryptographic protocol (such as the Return Codes or the Ballot Casting Key); 
+hence we can safely abstract away the voter authentication layer to increase the symbolic model's readability and executability.
+
+### Channel Security
+
+The Swiss Post voting system requires each protocol participant to cryptographically sign its messages and to verify the other participants' messages 
+upon reception. As a consequence, the Swiss Post Voting System requires an out-of-band channel to exchange certificates and to ascertain the authenticity 
+of each other's certificate (direct trust approach). The system specification as well as the architecture document of the Swiss Post Voting System detail 
+how the Swiss Post Voting System achieves channel security.
+
+The Federal Chancellery's ordinance explains that one can assume trustworthy channels to exchange certificates.
+
+> 2.13.3 It may be assumed that trustworthy channels exist to distribute electronic certificates among system participants.
+
+Therefore, the symbolic model omits modelling the out-of-band channel and the corresponding exchange of certificates.
 
 ## Results
 
@@ -127,15 +168,12 @@ Since the initial publication of 2019, we improved the following aspects of the 
 * We relaxed some of the trust assumptions in the symbolic model.
 * We made the symbolic models more robust by performing additional sanity checks.
 * We improved the model's readability by adding clearer comments and explanation.
-* We made the symbolic models compatible with the latest version of ProVerif (2.02p11)
+* We made the symbolic models compatible with the latest version of ProVerif.
 * We aligned the models to the new Ordinance and the latest version of the system specification.
 
-## Change Log Release 1.0
+## Change Log
 
-* Implemented the improved cryptographic protocol where the control components determine each voter's confirmation status.
-* Added the configuration phase's exponentiation proofs.
-* Added the authenticated encryption scheme.
-* Improved the generation and registration of voters.
+An overview of all major changes within the published releases is available [here.](CHANGELOG.md)
 
 ## Future Work
 
@@ -165,12 +203,12 @@ E-Voting Community Program Material - please follow our [Code of Conduct](https:
 
 ## Revision History
 
-| Version    | Description  |  Author | Reviewer | Date
-| ------------- |-------------| ------------- |-------------| -------------|
-| 0.8 | Original Work by Scytl R&S for sVote 2.2.1 | EL, TF, NC | JP | 2020-04-03 |
-| 0.9 | Initial published version | OE | CK, XM | 2021-08-23 |
-| 1.0 | Update to new protocol version | OE | XM | 2022-07-05 |
-
+| Version | Description                                   |  Author | Reviewer | Date       
+|---------|-----------------------------------------------| ------------- |----------|------------|
+| 0.8     | Original Work by Scytl R&S for sVote 2.2.1    | EL, TF, NC | JP       | 2020-04-03 |
+| 0.9     | Initial published version                     | OE | CK, XM   | 2021-08-23 |
+| 1.0     | Update to new protocol version                | OE | XM       | 2022-07-05 |
+| 1.1     | Minor update to incorporate experts' feedback | OE | AH       | 2022-12-09 |
 
 ## References
 

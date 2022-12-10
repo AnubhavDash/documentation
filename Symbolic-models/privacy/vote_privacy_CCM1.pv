@@ -279,8 +279,8 @@ let Alice_Cmp(InitData:bitstring,J1:num) =
     out(c, CreateVote(pk_EL,VC_id,J1,pube(Sk_id),Sk_id));	(* Creates the voting ballot. *)
     in( c, Rcv_CC_1:bitstring);					(* Receives the Choices Return Codes from the voting server. *)
     if ((Rcv_CC_1=CCid1)) then (				(* Compares the choice return codes. *)
-      out(c, pCC(Sk_id,H(t_num(BCK_id))));				(* Confirms the Vote *)
-      in( c, =VCCid)						(* Receives and checks the Vote Cast Return Code. *)
+      out(c, tild(Sk_id,t_num(H(t_num(BCK_id)))));				(* Confirms the Vote *)
+      in( c, =VCCid)  					(* Receives and checks the Vote Cast Return Code. *)
     ).
 
 

@@ -2,7 +2,7 @@
 layout: article
 title: Infrastructure whitepaper of the Swiss Post e-voting system
 author: © 2022 Swiss Post Ltd.
-date: "2022-07-29"
+date: "2022-12-09"
 
 toc-own-page: true
 titlepage: true
@@ -182,23 +182,23 @@ The Swiss Post Voting System provides individual verifiability and universal ver
 
 The control components are an essential part of the security measures of the e-voting service. Among other things, they are used to create and validate the codes for the voting cards. There are 12 Blade Servers with four different operating systems, three for each control component with fourfold redundancy and, to further increase the security against attacks, they run on four different operating systems and are operated by four different operating teams.
 
-The control components are subject to separate security. In the trust model of universal verifiability, only the control components in their combination are trusted. In addition to the security elements of the e-voting platform that have already been mentioned, additional precautions have been taken to increase security. These support the trust model.
+The control components are subject to separate security measures. In the trust model of universal verifiability, only the control components in their combination are trusted. In addition to the security elements of the e-voting platform that have already been mentioned, additional precautions have been taken to increase security. These support the trust model.
 
-The control components are operated independently of each other so that a possible successful attack on one component cannot affect other components. This ensures that the trustworthiness of a group of control components remains guaranteed.
+The control components are operated independently so that a possible successful attack on one component cannot affect another. This ensures that the trustworthiness of a group of control components remains guaranteed.
 
-The operation and monitoring of the control components are the responsibility of different persons. Certain hardware components and the operating systems of the control components differ. The control components are connected to different networks. They are accessible only to persons who are responsible for the operation and monitoring of a specific control component. Access attempts are detected and reported to the person responsible for the corresponding control components.
+The operation and monitoring of the control components are the responsibility of different persons. Specific hardware components and the operating systems of the control components differ. The control components are connected to different networks. They are accessible only to persons who are responsible for the operation and monitoring of a specific control component. Access attempts are detected and reported to the person responsible for the corresponding control components.
 
-All control components are based on dedicated and disaster-proof hardware. Each control component group (also called CC group) has its own hardware. Furthermore, the four CC groups are based on different operating systems in order to do justice to the approach of diversity. The operating systems used must meet Swiss Post IT's minimum requirements and are supplemented by additional security software when they are put into operation.
-
-The use of the four control component groups aims to ensure that the cryptographic operations are checked by several systems that use different technology (e.g. different operating systems). The first operating part is performed in parallel and the results are valid only if all four results are identical. The second operations part such as mixing are performed sequentially, and the final result is valid only if all four partial results are correct.
+All control components are based on dedicated and disaster-proof hardware. Each control component group (also called CC group) has its own hardware. The use of the four control component groups aims to ensure that the cryptographic operations are checked by several systems that use different technology (e.g. different operating systems). The first operating part is performed in parallel and the results are valid only if all four results are identical. The second operations part such as mixing are performed sequentially, and the final result is valid only if all four partial results are correct.
 
 ![Graphic of the control components](../.gitlab/media/infrastructure_whitepaper/image11.png)
 
-The control components consist exclusively of physical servers (bare-metal approach) and must meet Swiss Post IT's minimum-security standard. Further security measures are then taken in the course of configuring the servers. Furthermore, the control components differ physically from each other. This means that different server models with different processor architectures are in use.
+The control components consist exclusively of physical servers (bare-metal approach). Further security measures are then taken in the course of configuring the servers. Furthermore, the control components differ physically from each other. This means that different server models with different processor architectures are in use.
 
 Each control component has instances deployed in both data centers. The 12 servers are distributed in 2 units each to the data centres DC1 and DC2 and connected by redundant load balancers. These load balancers primarily serve to ensure high availability. If a control component instance (Server, Loadbalancer) in one data centre fails, the other control component instance, located in the other data centre, takes over the service. Even in the event of a total failure of a control component in a data centre, this concept ensures smooth operation. Furthermore, it is ensured that no control component server of the same or a foreign group is physically installed in the same rack, and the racks within the high-security data centre are also locked.
 
 For the e-voting control components, a separate network area was set up in a designated secure zone at Swiss Post. This area in turn contains four different zones (1--4), which are separated/protected from each other by means of a firewall. The e-voting area, in turn, is separated/protected from the other areas located in the superordinate zone by means of a firewall. Each additional zone is in turn separated by a firewall.
+
+Additional security measures are in place for the database servers. Each control component owns its own database that runs on high availability, physically separated, bare metal servers. The same security measures apply to the database servers as to the control components application servers, such as different operating systems, segregation of duty and the 4 eyes principle and monitoring.
 
 ### Access layer / reverse proxies
 

@@ -22,6 +22,10 @@ The system specification details all relevant cryptographic operations of the cr
 
 Moreover, the system specification links the [computational proof](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Protocol) which formally proves verifiability and vote secrecy to the actual source code.
 
+## Changelog
+
+An overview of all major changes within the published documents is available [here](CHANGELOG.md).
+
 ## Changes since publication 2019
 
 We have improved the system specification in multiple ways since the initial publication of 2019:

@@ -1,5 +1,33 @@
 # Changelog
 
+## Release 1.2.0.0 (2022-12-09)
+
+### Added (3)
+
+- documents related to the ISO/IEC 27001:2013 certification of Swiss Post: [two ISO Certificates and the Statement of applicability (SOA)](Product/ISO/README.md)
+- the [Trusted Build Verifier directory](Trusted-Build/Verifier) for the disclosure of the swiss post trusted build releases and their hash values, protocols and scripting procedures of the Verifier
+- a [document](Reports/E-Voting-Community%20und%20Bug-Bounty-Programm%20Post.pdf) providing information on the activities carried out by Swiss Post to ensure public scrutiny
+
+### Updated (11)
+
+- updated the [E-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository
+- updated the [Computational proofs](Protocol)
+- updated the [Infrastructure whitepaper of the Swiss Post voting system](Operations/Infrastructure%20whitepaper%20of%20the%20Swiss%20Post%20voting%20system.md)
+- updated the [System specification](System)
+- updated the [Verifier](https://gitlab.com/swisspost-evoting/verifier/verifier) repository
+- updated the [Verifier specification](System/Verifier_Specification.pdf)
+- updated the [Crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) repository
+- updated the [Crypto-primitives-specification](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives/-/blob/master/Crypto-Primitives-Specification.pdf)
+- updated the [Crypto-primitives-domain](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-domain) repository
+- updated the [Crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts) repository
+- updated the [Roadmap of Swiss Post's e-voting system](Product/Product_Roadmap.md)
+
+### Fixed (1)
+
+- fixed some layouts, texts and images
+
+---
+
 ## Release 1.1.0.0 (2022-10-31)
 
 ### Added (2)
