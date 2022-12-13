@@ -93,6 +93,14 @@ In the Swiss Post Voting System, the voting client encrypts the partial choice r
 
 The symbolic model omits the Tally control component since we consider the Tally control component an untrustworthy element. In the actual implementation, the Tally control component acts as a "weak" control component that verifies the voting client's zero-knowledge proofs and the online control components' shuffle and decryption proofs.
 
+### Auditors / Verifier
+
+We omit to model the role of the auditors and their technical aid (verifier). 
+The auditors perform multiple verifications after the configuration and the tally phase. 
+However, the auditors only verify information; they do not process data that serves as input for other algorithms.
+In the symbolic setting, the auditors ensure that specific properties are always true; for instance, the control components correctly mixed and decrypted the votes. 
+Hence, we model the auditors' checks as conditions in the ProVerif queries and avoid bloating the models with an additional actor with a limited role.
+
 ### Electoral Board Key Pair and Hashes
 
 As an operational safeguard, the Swiss Post Voting System derives the Electoral Board secret key 
@@ -117,9 +125,10 @@ and encrypts write-in candidates as separate messages along with the pre-defined
 However, the protocol cannot provide individual verifiability for the write-in candidates 
 since it is impossible to map all possible write-in values to a Choice Return Code.
 
-Since the voting client encodes write-ins as separate ciphertext elements, it is evident that the presence of write-in votes does not impact verifiability.
+Since the voting client encodes write-ins as separate ciphertext elements, it is evident that the presence of write-in votes does not impact the verifiability of the chosen pre-defined candidates.
 Moreover, the presence of write-ins does not impact vote privacy either because the voting client's zero-knowledge proofs include the contents of the write-ins.
 Hence a malicious voting server cannot undetectably change the write-in ciphertexts without controlling the voting client.
+Thus, the zero-knowledge proofs prevent an adversary from marking a vote in order to break vote privacy.
 Bear in mind that for vote privacy, the voting client is considered trustworthy: an attacker controlling the voting client could break vote privacy anyway by spying on the voter's choices.
 
 For all these reasons, we limit our symbolic analysis to selecting pre-defined voting options; we exclude write-in options from our model.

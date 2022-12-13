@@ -2,12 +2,17 @@
 
 ## Changes in version 1.1
 
-Version 1.1 of the symbolic models incorporates some of the feedback from the Federal Chancellery's mandated experts. 
-The experts' reports can be found under [Reports](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Reports/Examination2021). 
+Version 1.1 of the symbolic models incorporates feedback from the Federal Chancellery's mandated experts. 
 We want to thank Saša Radomirović, Ioanna Boureanu, and Steve Schneider 
 from the University of Surrey for their high-quality, constructive remarks.
 
-* To be completed
+* Fixed a problem where the symbolic models could not reach the end of the voting process.
+* Provided additional explanation on the modeling choices regarding the tally control component and the electoral board key pair and hashes.
+* Added a section about the modeling of the auditors and their technical aid (verifier).
+* Justified the abstraction of voter authentication from the symbolic models.
+* Provided additional explanations on the omission of write-in votes from the symbolic models.
+* Provided operational details on ensuring channel security and the corresponding handling of certificates.
+* Aligned the explanation about premature results with the computational proof.
 
 ---
 

@@ -10,6 +10,21 @@
 
 ## Changelog for the Architecture of the Swiss Post Voting System
 
+### Changes in version 1.2.0
+
+Version 1.2.0 of the architecture document includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+We want to thank the experts for their high-quality, constructive remarks:
+
+- Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
+- Aleksander Essex (Western University Canada)
+- Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+
+Version 1.2.0 of the Architecture of the Swiss Post Voting System contains the following changes and improvements:
+
+- Better justified the use of frameworks and design patterns in e-voting and the verifier (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
+- Explained the code structure of the crypto-primitives library (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+- Elaborated on the defense-in-depth mechanism for sub-algorithms (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+
 ### Changes in version 1.1.0
 
 Version 1.1.0 of the Architecture of the Swiss Post Voting System contains the following changes and improvements:

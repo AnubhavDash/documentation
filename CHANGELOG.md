@@ -1,6 +1,15 @@
 # Changelog
 
-## Release 1.2.0.0 (2022-12-09)
+## Release 1.3.0.0 (2022-12-13)
+
+### Updated (2)
+
+- updated the [Symbolic Analysis of the Swiss Post Voting System](Symbolic-models)
+- updated the [Architecture of the Swiss Post Voting System](System/SwissPost_Voting_System_architecture_document.pdf)
+
+---
+
+## Release 1.2.0.0 (2022-12-10)
 
 ### Added (3)
 
