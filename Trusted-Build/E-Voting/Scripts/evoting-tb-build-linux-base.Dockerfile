@@ -6,7 +6,7 @@ FROM eurolinux/centos-stream-9
 
 USER root
 
-RUN yum install glibc.i686 git bzip2 unzip xz -y
+RUN yum install glibc.i686 git bzip2 unzip xz openssl -y
 
 COPY ./certs/appl_proxy_ca /etc/pki/ca-trust/source/anchors/appl_proxy_ca.crt
 RUN update-ca-trust

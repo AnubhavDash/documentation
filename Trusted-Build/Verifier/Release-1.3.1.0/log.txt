@@ -1,0 +1,31 @@
+Masking supported pattern matches of $PWDARTIFACTORY or $PWDARTIFACTORY_PSW or $GIT_IT or $GIT_IT_PSW
++ set +xe
+-e [ [0;34mINFO[0m ] Release Tag is set to 1.3.1.0
++ set +xe
+-e [ [0;34mINFO[0m ] Release Tag is set to 1.3.1.0
+[8mha:////4PnNhdFIZkm18/6PPYgRJQYeDPUwjIPM+hKzJ6RolgOlAAAAqx+LCAAAAAAAAP9b85aBtbiIQSujNKU4P0+vIKc0PTOvWC8xrzgzOT8nv0gvMbkkEyjhCKb88ktSdwVsu2efuqidiYHRh4EDIu2ZUsIg5JOVWJaon5OYl64fXFKUmZduXVHEIAU1ODk/rzg/J1XPGUKDDGKAAEYmBoaKghIGlUSTpCRzU0sLXYM0IzNdE0tzS90kM1ND3eSURMPUJPNk89RUCwDRK4vvrwAAAA==[0m
+Stage "Initialization and Workspace cleanup" skipped due to this build restarting at stage "STEP 10.0 Compare artefact hash values"
+Stage "STEP 7.0 Clone GITIT repository source" skipped due to this build restarting at stage "STEP 10.0 Compare artefact hash values"
+Stage "STEP 7.1 Clone GitLab repository source" skipped due to this build restarting at stage "STEP 10.0 Compare artefact hash values"
+Stage "STEP 7.2 Compare GITLAB <=> GITIT" skipped due to this build restarting at stage "STEP 10.0 Compare artefact hash values"
+Stage "STEP 8.0 Init builder" skipped due to this build restarting at stage "STEP 10.0 Compare artefact hash values"
+Stage "STEP 9.0 Run builder" skipped due to this build restarting at stage "STEP 10.0 Compare artefact hash values"
+[2023-01-05T12:57:02.144Z] + set +xe
+[2023-01-05T12:57:02.145Z] -e [ [0;34mINFO[0m ] STEP 10.0 Compare artefact hash values
+[2023-01-05T12:57:02.412Z] Running in /*****/workspace/Verifier/verifier/docu
+[2023-01-05T12:57:03.596Z] + sed -i s/target/1.3.1.0/g /*****/workspace/Verifier/verifier/resources/export/verifier/hashes_256.txt
+[2023-01-05T12:57:04.427Z] + rm /*****/workspace/Verifier/verifier/docu/Trusted-Build/Verifier/Release-1.3.1.0/checksum.md
+[2023-01-05T12:57:06.195Z] + set +xe
+[2023-01-05T12:57:06.200Z] -e [ [0;34mINFO[0m ] Check hash value::[0;34m258e1320c540de35515daeef26e376cabad4ba0f8c811e1fec1ca86a4b21b1fa[0m, for artifact::[0;34mverifier-assembly-1.3.1.0.zip[0m
+[2023-01-05T12:57:06.437Z] Masking supported pattern matches of $PWDARTIFACTORY_PSW
+[2023-01-05T12:57:07.277Z] + set +xe
+[2023-01-05T12:57:07.277Z]   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+[2023-01-05T12:57:07.277Z]                                  Dload  Upload   Total   Spent    Left  Speed
+[2023-01-05T12:57:07.277Z]   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   493    0   323  100   170   1631    858 --:--:-- --:--:-- --:--:--  2489
+[2023-01-05T12:57:08.217Z] + set +xe
+[2023-01-05T12:57:08.220Z] -e [ [0;32mPASSED[0m ] Identical checksums 
+[2023-01-05T12:57:08.220Z] [0;32m258e1320c540de35515daeef26e376cabad4ba0f8c811e1fec1ca86a4b21b1fa[0m 
+[2023-01-05T12:57:08.220Z] [0;32m258e1320c540de35515daeef26e376cabad4ba0f8c811e1fec1ca86a4b21b1fa[0m
+[2023-01-05T12:57:10.283Z] + set +xe
+[2023-01-05T12:57:10.288Z] -e [ [0;34mINFO[0m ] STEP 11 Publish hash values and build report to GitIT
+[2023-01-05T12:57:10.643Z] Running in /*****/workspace/Verifier/verifier/docu/Trusted-Build/Verifier/Release-1.3.1.0
