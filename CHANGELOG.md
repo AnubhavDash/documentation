@@ -1,5 +1,19 @@
 # Changelog
 
+## Update 2023-02-24
+
+### Updated (7)
+
+- updated the [e-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository
+- updated the [crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) repository
+- updated the [Crypto-primitives-specification](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives/-/blob/master/Crypto-Primitives-Specification.pdf)
+- updated the [crypto-primitives-domain](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-domain) repository
+- updated the [crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts) repository
+- updated the [verifier](https://gitlab.com/swisspost-evoting/verifier/verifier) repository
+- updated the [Verifier specification](System/Verifier_Specification.pdf)
+
+---
+
 ## Update 2022-12-13
 
 ### Updated (2)
@@ -19,16 +33,16 @@
 
 ### Updated (11)
 
-- updated the [E-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository
+- updated the [e-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository
 - updated the [Computational proofs](Protocol)
 - updated the [Infrastructure whitepaper of the Swiss Post voting system](Operations/Infrastructure%20whitepaper%20of%20the%20Swiss%20Post%20voting%20system.md)
 - updated the [System specification](System)
-- updated the [Verifier](https://gitlab.com/swisspost-evoting/verifier/verifier) repository
+- updated the [verifier](https://gitlab.com/swisspost-evoting/verifier/verifier) repository
 - updated the [Verifier specification](System/Verifier_Specification.pdf)
-- updated the [Crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) repository
+- updated the [crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) repository
 - updated the [Crypto-primitives-specification](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives/-/blob/master/Crypto-Primitives-Specification.pdf)
-- updated the [Crypto-primitives-domain](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-domain) repository
-- updated the [Crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts) repository
+- updated the [crypto-primitives-domain](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-domain) repository
+- updated the [crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts) repository
 - updated the [Roadmap of Swiss Post's e-voting system](Product/Product_Roadmap.md)
 
 ### Fixed (1)

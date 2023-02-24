@@ -35,14 +35,24 @@ Version 1.1.0 of the Architecture of the Swiss Post Voting System contains the f
 
 ## Changelog for the Verifier specification of the Swiss Post Voting System
 
-### Changes in version 1.3.0
+### Changes in version 1.3.1
 
-Version 1.3.0 of the verifier specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community. 
+Version 1.3.1 of the verifier specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
 We want to thank the experts for their high-quality, constructive remarks:
 
 - Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
 - Aleksander Essex (Western University Canada)
 - Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+
+Version 1.3.1 of the Verifier specification contains the following changes and improvements:
+
+- Elaborated on the auditors' manual checks (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis, Vanessa Teague, Olivier Pereira, and Thomas Haines).
+
+---
+
+### Changes in version 1.3.0
+
+Version 1.3.0 of the verifier specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above)
 
 Version 1.3.0 of the Verifier specification contains the following changes and improvements:
 
