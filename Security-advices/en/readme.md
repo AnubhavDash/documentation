@@ -31,11 +31,11 @@ If you want to make sure that no conclusions can be drawn about your vote on you
 
 ## Verify hash values (extended check)
 
-To ensure the JavaScript code on the voter’s device carries out the intended operations and encodes the vote correctly, the voter can verify the integrity of the JavaScript code and the root certificate used. To do this, voters can compare the hash values of the two JavaScript files in question with the values published on the e-voting portal. These can be found in the website source code of the e-voting portal.
+To ensure the JavaScript code on the voter’s device carries out the intended operations and encodes the vote correctly, the voter can verify the integrity of the JavaScript code used. To do this, voters can compare the hash values of the two JavaScript files in question with the values published on the e-voting portal. These can be found in the website source code of the e-voting portal.
 
-| [![Microsoft-Edge](../icons/microsoft-edge.png)](#) | [![microsoft-windows](../icons/microsoft-windows.png)](#) | [![apple](../icons/apple.png)](#) |
-| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| [Browser](hash_browser.md)                                   | [Windows](hash_windows.md)                                   | [macOS](hash_macos.md)                                       |
+| [![Microsoft-Edge](../icons/microsoft-edge.png)](#) |
+| ------------------------------------------------------------ |
+| [Browser](hash_browser.md)                                   |
 
 ## Use browser mode without add-ons (Incognito or Private Mode)
 

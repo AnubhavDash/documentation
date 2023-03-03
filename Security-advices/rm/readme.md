@@ -31,11 +31,11 @@ Sche Vus vulais far la segira ch'i n'è betg pussaivel da trair eventualas concl
 
 ## Controllar las valurs hash (verificaziun extendida)
 
-Per verifitgar ch'il code da Javascript sin l'apparat da la votanta u dal votant exequeschia l'operaziun previsa e codeschia endretg la vusch po la votanta resp. il votant controllar l'integritad dal code da Javascript e dal certificat da basa utilisà. La votanta resp. il votant po controllar las valurs hash da las duas datotecas da Javascript pertutgadas cun las valurs publitgadas sin il portal per la votaziun electronica. Las valurs chatt'ins en il text da funtauna da la pagina dal portal per la votaziun electronica.
+Per verifitgar ch'il code da Javascript sin l'apparat da la votanta u dal votant exequeschia l'operaziun previsa e codeschia endretg la vusch po la votanta resp. il votant controllar l'integritad dal code da Javascript utilisà. La votanta resp. il votant po controllar las valurs hash da las duas datotecas da Javascript pertutgadas cun las valurs publitgadas sin il portal per la votaziun electronica. Las valurs chatt'ins en il text da funtauna da la pagina dal portal per la votaziun electronica.
 
-| [![Microsoft-Edge](../icons/microsoft-edge.png)](#) | [![microsoft-windows](../icons/microsoft-windows.png)](#) | [![apple](../icons/apple.png)](#) |
-| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| [Browser](hash_browser.md)                                   | [Windows](hash_windows.md)                                   | [macOS](hash_macos.md)                                       |
+| [![Microsoft-Edge](../icons/microsoft-edge.png)](#) |
+| ------------------------------------------------------------ |
+| [Browser](hash_browser.md)                                   |
 
 ## Utilisar in modus dal navigatur senza add-ons (Incognito u il modus privat)
 

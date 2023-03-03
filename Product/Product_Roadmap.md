@@ -22,11 +22,13 @@ The main features of the upcoming releases are listed below:
 - Publication of the source code of the component *Data Integration Service* (part of the Pre Vote System)
 
 ### E-voting System, Q1 2024, Release 1.4
-- Extension / Adaptation of the protocol ([measure A.5 from the Federal Chancellery](https://www.bk.admin.ch/dam/bk/en/dokumente/pore/Final%20report%20SC%20VE_November%202020.pdf.download.pdf/Final%20report%20SC%20VE_November%202020.pdf)): "Weaken trust assumptions in the printing process and in the software that generates cryptographic parameters": proposal for an adapted protocol
 - The Secure Data Manager frontend is built using AngularJS. We will migrate this component from AngularJS to Angular ([link](https://gitlab.com/swisspost-evoting/e-voting/e-voting#known-issues))
 - Improvements from the independent examination [mandated by the Federal Chancellery](https://www.bk.admin.ch/bk/en/home/dokumentation/medienmitteilungen.msg-id-84337.html)
 
-### E-voting System, Q1 2025, Release 2.0
-- Extension / Adaptation of the protocol ([measure A.5 from the Federal Chancellery](https://www.bk.admin.ch/dam/bk/en/dokumente/pore/Final%20report%20SC%20VE_November%202020.pdf.download.pdf/Final%20report%20SC%20VE_November%202020.pdf)): "Weaken trust assumptions in the printing process and in the software that generates cryptographic parameters": implementation of the new protocol
+### E-voting System, Q1 2025, Release 1.5
+- Improvements from the independent examination [mandated by the Federal Chancellery](https://www.bk.admin.ch/bk/en/home/dokumentation/medienmitteilungen.msg-id-84337.html)
+
+### E-voting System, Q1 2026, Release 2.0
+- Extension / Adaptation of the protocol ([measure A.5 from the Federal Chancellery](https://www.bk.admin.ch/dam/bk/en/dokumente/pore/Final%20report%20SC%20VE_November%202020.pdf.download.pdf/Final%20report%20SC%20VE_November%202020.pdf)): "Weaken trust assumptions in the printing process and in the software that generates cryptographic parameters"
 - The voting server is untrusted: we distributed many functionalities to the mutually independent control components in the current protocol. However, for historical reasons, the voting server still performs additional validations not strictly necessary from the protocol point of view. Moreover, the voting server uses the JavaEE framework, while the other parts of the solution use SpringBoot. To improve maintainability, we want to reduce the voting server's responsibility to the strict minimum and align it to SpringBoot ([link](https://gitlab.com/swisspost-evoting/e-voting/e-voting#future-work))
 - Improvements from the independent examination [mandated by the Federal Chancellery](https://www.bk.admin.ch/bk/en/home/dokumentation/medienmitteilungen.msg-id-84337.html).

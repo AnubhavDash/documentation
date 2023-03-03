@@ -1,5 +1,15 @@
 # Changelog
 
+## Update 03.03.2023
+
+### Added (3)
+
+- [Swiss Post’s report in response to the expert reports 2022](Reports/Examination2022)
+- [Accessibility report of the eCH-005913 standard](Reports/Evoting-Accessibility_WCAG21_January-2023.pdf)
+- [Technical specifications of the main components of the e-voting system](Operations/Technical%20specifications%20of%20the%20main%20components%20of%20the%20e-voting%20system.md)
+
+---
+
 ## Update 2023-02-24
 
 ### Updated (7)
