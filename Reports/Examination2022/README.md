@@ -5,7 +5,7 @@ The Federal Chancellery published initial reports from this audit in April 2022,
 
 Swiss Post subsequently worked hard to remove the findings reported. These implementations were again subject to the independent audit on behalf of the Confederation, and the final reports from this audit are now available.
 
-[In the response report to all expert's reports](../Examination2022/Examination-eVoting-System-Response-Swiss-Post-032023.pdf), Swiss Post summarizes the improvements that have already been implemented and specifies the findings that remain unaddressed, as well as whether and how they are to be rectified.
+[In the response report to all expert's reports](Examination-eVoting-System-Response-Swiss-Post_032023.pdf), Swiss Post summarizes the improvements that have already been implemented and specifies the findings that remain unaddressed, as well as whether and how they are to be rectified.
 
 
 | **Scope**    | **Expert / Organisation**                     | **Report**                         |

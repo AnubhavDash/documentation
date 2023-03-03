@@ -1,9 +1,9 @@
-# Instructions on how t- verify the JavaScript files of the e-voting portal in the browser
+# Instructions on how to verify the JavaScript files of the e-voting portal in the browser
 
 ## Verifying the SHA256 hash value of the JavaScript files in the browser
 
 - If you would like to check that the JavaScript files used by the official e-voting portal have not been altered, you can verify the relevant SHA256 hash values.
-- If you d- this before you cast your e-vote, you can rule out the possibility of the JavaScript files being manipulated or falsified (replaced).
+- If you do this before you cast your e-vote, you can rule out the possibility of the JavaScript files being manipulated or falsified (replaced).
 - The following description is based on the JavaScript file **main.js**, though it may alo- be used for other JavaScript files.
 
 ### Approach
