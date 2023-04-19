@@ -1,10 +1,19 @@
 # Changelog for the Symbolic Models of the Swiss Post Voting System
 
+## Changes in version 1.2
+
+Version 1.2 of the symbolic models incorporates feedback from the Federal Chancellery's mandated experts.
+We want to thank Saša Radomirović, Ioanna Boureanu, and Steve Schneider
+from the University of Surrey for their high-quality, constructive remarks.
+
+* Updated the symbolic models of verifiability and privacy to incorporate the new voter authentication protocol.
+* Improved the alignment between symbolic models and system specification.
+
+---
+
 ## Changes in version 1.1
 
-Version 1.1 of the symbolic models incorporates feedback from the Federal Chancellery's mandated experts. 
-We want to thank Saša Radomirović, Ioanna Boureanu, and Steve Schneider 
-from the University of Surrey for their high-quality, constructive remarks.
+Version 1.1 of the symbolic models incorporates some of the feedback from the Federal Chancellery's mandated experts (see above)
 
 * Fixed a problem where the symbolic models could not reach the end of the voting process.
 * Provided additional explanation on the modeling choices regarding the tally control component and the electoral board key pair and hashes.

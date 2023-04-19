@@ -1,6 +1,34 @@
 # Changelog
 
-## Update 03.03.2023
+## Update 2023-04-19
+
+### Added (3)
+
+- New repository [E-voting-libraries](https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries)
+- New repository [Data-integration-service](https://gitlab.com/swisspost-evoting/e-voting/data-integration-service)
+- A new [script-directory](Scripts) with PowerShell scripts for executing command-line interface tools
+
+### Updated (15)
+
+- updated the [e-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository
+- updated the [Computational proofs](Protocol)
+- updated the [System specification](System)
+- updated the [Symbolic Analysis of the Swiss Post Voting System](Symbolic-models)
+- updated the [Architecture of the Swiss Post Voting System](System/SwissPost_Voting_System_architecture_document.pdf)
+- updated the [Trusted Build directory](Trusted-Build)
+- updated the [Infrastructure whitepaper of the Swiss Post voting system](Operations/Infrastructure%20whitepaper%20of%20the%20Swiss%20Post%20voting%20system.md)
+- updated the [Technical specifications of the main components of the e-voting system](Operations/Technical%20specifications%20of%20the%20main%20components%20of%20the%20e-voting%20system.md)
+- updated the [crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) repository
+- updated the [Crypto-primitives-specification](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives/-/blob/master/Crypto-Primitives-Specification.pdf)
+- updated the [crypto-primitives-domain](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-domain) repository
+- updated the [crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts) repository
+- updated the [verifier](https://gitlab.com/swisspost-evoting/verifier/verifier) repository
+- updated the [Verifier specification](System/Verifier_Specification.pdf)
+- updated the [evoting-e2e-dev](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev) repository
+
+---
+
+## Update 2023-03-03
 
 ### Added (3)
 

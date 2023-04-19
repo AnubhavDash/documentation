@@ -31,11 +31,12 @@ Per essere sicuri che dal vostro dispositivo (computer, tablet, smartphone) non 
 
 ## Verificare i valori hash (verifica avanzata)
 
-Per assicurarsi che il codice JavaScript sul dispositivo dell’elettore / dell’elettrice esegua le operazioni previste e che il voto venga codificato correttamente, l’elettore / l’elettrice può verificare l’integrità del codice JavaScript utilizzato. Per farlo, l’elettore / l’elettrice confronta i valori hash dei due file JavaScript interessati con i valori pubblicati sul portale di voto elettronico. Questi valori si trovano nel testo sorgente del portale per il voto elettronico.
+Per assicurarsi che il codice JavaScript sul dispositivo dell’elettore / dell’elettrice esegua le operazioni previste e che il voto venga codificato correttamente, l’elettore / l’elettrice può verificare l’integrità del codice JavaScript utilizzato. A tal fine, l’elettore / l’elettrice confronta i valori hash dei file JavaScript coinvolti con i valori pubblicati nei protocolli dei Cantoni e degli esperti esterni, nonché sul portale di voto elettronico.
 
 | [[![Microsoft-Edge](../icons/microsoft-edge.png)](#) |
 | ------------------------------------------------------------ |
-| [Browser](hash_browser.md)                                   |
+| [Verificare automatico (SHA384-Hash)](hash_browser_automatic.md)
+| [Verificare manuale (SHA256-Hash)](hash_browser_manual.md)   
 
 ## Impiego della modalità browser senza add-on (Modalità Incognito o Privata)
 

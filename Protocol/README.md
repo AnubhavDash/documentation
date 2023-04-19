@@ -12,14 +12,24 @@ A [security protocol](https://en.wikipedia.org/wiki/Cryptographic_protocol) (cry
 
 In line with the current best practice in cryptography, the Federal Chancellery requires a cryptographic proof of verifiability and privacy. To cite [Katz and Lindell](https://www.cs.umd.edu/~jkatz/imc.html): *Without proof that no adversary of the specified power can break the scheme, we are left only with our intuition that this is the case. Experience has shown that intuition in cryptography and computer security is disastrous. There are countless examples of unproven schemes that were broken, sometimes immediately and sometimes years after being presented or deployed.*
 
-## Changes in version 1.1.0
+## Changes in version 1.2.0
 
-Version 1.1.0 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+Version 1.2.0 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
 We want to thank the experts for their high-quality, constructive remarks:
 
 - Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
 - Aleksander Essex (Western University Canada)
 - Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+
+Version 1.2.0 of the computational proof contains the following changes:
+
+- Updated the section about the abstraction of voter authentication with a more detailed justification and references to the algorithms in the system specification (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
+
+---
+
+## Changes in version 1.1.0
+
+Version 1.1.0 incorporates some of the feedback from the Federal Chancellery's mandated experts (see above)
 
 Version 1.1.0 of the computational proof contains the following changes:
 

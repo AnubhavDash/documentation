@@ -1,7 +1,7 @@
 ---
 layout: article
 title: Trusted Build of the Swiss Post Voting System
-author: © 2022 Swiss Post Ltd.
+author: © 2023 Swiss Post Ltd.
 date: "2022-07-29"
 
 toc-own-page: true

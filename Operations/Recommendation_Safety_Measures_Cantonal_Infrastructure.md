@@ -1,7 +1,7 @@
 ---
 layout: article
 title: Recommendation Safety Measures (Cantonal infrastructure)
-author: © 2022 Swiss Post Ltd.
+author: © 2023 Swiss Post Ltd.
 date: "2022-06-24"
 
 toc-own-page: true

@@ -76,7 +76,7 @@ if ! mvn ${MVN_SETTINGS} -X clean install -DskipTests; then
 fi
 
 cd ..
-if ! mvn ${MVN_SETTINGS} -X clean install -DskipTests; then
+if ! MAVEN_OPTS="-Xms256m -Xmx5g" mvn ${MVN_SETTINGS} -X clean install -DskipTests; then
   exit 10
 fi
 

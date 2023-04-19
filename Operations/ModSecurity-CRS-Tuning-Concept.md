@@ -1,7 +1,7 @@
 ---
 layout: article
 title: ModSecurity CRS-Tuning-Concept
-author: © 2022 Swiss Post Ltd.
+author: © 2023 Swiss Post Ltd.
 date: "2022-06-24"
 
 toc-own-page: true

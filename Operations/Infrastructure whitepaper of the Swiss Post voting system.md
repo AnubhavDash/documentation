@@ -1,8 +1,8 @@
 ---
 layout: article
 title: Infrastructure whitepaper of the Swiss Post e-voting system
-author: © 2022 Swiss Post Ltd.
-date: "2022-12-09"
+author: © 2023 Swiss Post Ltd.
+date: "2023-04-19"
 
 toc-own-page: true
 titlepage: true
@@ -194,11 +194,11 @@ All control components are based on dedicated and disaster-proof hardware. Each 
 
 The control components consist exclusively of physical servers (bare-metal approach). Further security measures are then taken in the course of configuring the servers. Furthermore, the control components differ physically from each other. This means that different server models with different processor architectures are in use.
 
-Each control component has instances deployed in both data centers. The 12 servers are distributed in 2 units each to the data centres DC1 and DC2 and connected by redundant load balancers. These load balancers primarily serve to ensure high availability. If a control component instance (Server, Loadbalancer) in one data centre fails, the other control component instance, located in the other data centre, takes over the service. Even in the event of a total failure of a control component in a data centre, this concept ensures smooth operation. Furthermore, it is ensured that no control component server of the same or a foreign group is physically installed in the same rack, and the racks within the high-security data centre are also locked.
+Each control component has instances deployed in both data centers. The 12 servers are distributed in 2 units each to the data centres DC1 and DC2 and connected by redundant load balancers. These load balancers primarily serve to ensure high availability. If a control component instance (Server, Loadbalancer) in one data centre fails, the other control component instance, located in the other data centre, takes over the service. Even in the event of a total failure of a control component in a data centre, this concept ensures smooth operation. Furthermore, it is ensured that no control component server of the same group is physically installed in the same rack, and the racks within the high-security data centre are also locked.
 
-For the e-voting control components, a separate network area was set up in a designated secure zone at Swiss Post. This area in turn contains four different zones (1--4), which are separated/protected from each other by means of a firewall. The e-voting area, in turn, is separated/protected from the other areas located in the superordinate zone by means of a firewall. Each additional zone is in turn separated by a firewall.
+For the e-voting control components, a separate network area was set up in a designated secure zone at Swiss Post. This area in turn contains four different zones (1-4), which are separated/protected from each other by means of a firewall. The e-voting area, in turn, is separated/protected from the other areas located in the superordinate zone by means of a firewall. Each additional zone is in turn separated by a firewall.
 
-Additional security measures are in place for the database servers. Each control component owns its own database that runs on high availability, physically separated, bare metal servers. The same security measures apply to the database servers as to the control components application servers, such as different operating systems, segregation of duty and the 4 eyes principle and monitoring.
+Additional security measures are in place for the database servers. Each control component owns its own database that runs on their exclusive high availability, physically separated, bare metal servers. The same security measures apply to the database servers as to the control components application servers, such as different operating systems, segregation of duty and the 4 eyes principle and monitoring.
 
 ### Access layer / reverse proxies
 
@@ -244,7 +244,7 @@ The recommended safety measures are described in the document "[Recommendation S
 
 ### Four-eyes principle
 
-The four-eyes principle controls administrative access to the complete e-voting infrastructure. If Swiss Post system administrators want to access an e-voting component, they need a token number, which they receive from another person from another department after identity and justification checks. This token number is valid only once and expires as soon as the administrator logs off again.
+The four-eyes principle controls administrative access to the complete e-voting infrastructure. If Swiss Post system administrators want to access an e-voting component, they need a token number or a group membership, which they receive from another person from another department after identity and justification checks. This token number is valid only once and expires as soon as the administrator logs off again. The group membership is removed directly after the work is completed and the access expires as soon as the administrator logs off.
 
 ### E-voting monitoring
 

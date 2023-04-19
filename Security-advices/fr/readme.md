@@ -31,11 +31,12 @@ Si vous souhaitez vous assurer qu’aucune reconstitution de votre bulletin de v
 
 ## Contrôle des valeurs hash (contrôle élargi)
 
-Pour s’assurer que le code JavaScript sur l’appareil de l’électeur ou de l’électrice exécute bien les opérations prévues et crypte correctement le vote, l’électeur ou l’électrice peut vérifier l’intégrité du code JavaScript utilisé. Pour ce faire, il/elle peut comparer les valeurs hash des deux fichiers JavaScript en question avec les valeurs publiées sur le portail de vote électronique. Celles-ci figurent dans le code source du portail.
+Pour s’assurer que le code JavaScript sur l’appareil de l’électeur ou de l’électrice exécute bien les opérations prévues et crypte correctement le vote, l’électeur ou l’électrice peut vérifier l’intégrité du code JavaScript utilisé. Pour ce faire, l’électrice ou l’électeur peut comparer les valeurs hash des fichiers Javascript concernés avec celles publiées dans les protocoles des cantons et des experts externes ainsi que sur le portail de vote électronique.
 
 | [![Microsoft-Edge](../icons/microsoft-edge.png)](#) |
 | ------------------------------------------------------------ |
-| [Browser](hash_browser.md)                                   |
+| [Contrôle automatique (SHA384-Hash)](hash_browser_automatic.md)
+| [Contrôle manuel (SHA256-Hash)](hash_browser_manual.md)   
 
 ## Utiliser un mode de navigation sans add-on (mode incognito ou privé)
 

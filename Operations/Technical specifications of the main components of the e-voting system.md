@@ -2,7 +2,7 @@
 layout: article
 title: Technical specifications of the main components of the e-voting system
 author: © 2023 Swiss Post Ltd.
-date: "2023-03-03"
+date: "2023-04-19"
 
 toc-own-page: true
 titlepage: true
@@ -17,7 +17,6 @@ titlepage-background: ".gitlab/media/swisspostbackground.png"
 This detailed list specifies all software and hardware components for the e-voting system. 
 This list does not include security software components that are subject to constant updating and are part of the operating system used. 
 Only components of the e-voting production environment are listed. 
-The next update of the list will take place on **31.3.2023**.
 
 **NOTE: Components that are subject to regular version updates are reffered to as dynamic software and hardware.**
 
@@ -25,9 +24,9 @@ The next update of the list will take place on **31.3.2023**.
 
 | Hardware                  | OS         | Version                                             | Dynamic | 
 |---------------------------|------------|-----------------------------------------------------|---------|
-| ProLiant BL460c Gen10     | Redhat     | 8.5                                                 | No      |
-| ProLiant BL460c Gen10     | Debian     | 9.13                                                | No      |
-| ProLiant BL460c Gen10     | Ubuntu     | 18.04                                               | No      |
+| ProLiant BL460c Gen10     | Redhat     | 8.7                                                 | No      |
+| ProLiant BL460c Gen10     | Debian     | 11.6                                                | No      |
+| ProLiant BL460c Gen10     | Ubuntu     | 20.04                                              | No      |
 | ProLiant DL385 Gen10      | Windows    | BASIS Server (Windows Server 2019 Standard Edition) | No      |
 
 | Software                               | Version    | Dynamic |
@@ -41,9 +40,8 @@ The next update of the list will take place on **31.3.2023**.
 
 | Hardware                  | OS        | Version                                                    | Dynamic |
 |---------------------------|-----------|------------------------------------------------------------|---------|
-| cisco UCS C240 M6         | RedHat    | 8.5                                                        | No      |
+| cisco UCS C240 M6         | RedHat    | 8.7                                                        | No      |
 | cisco UCS C240 M6         | Windows   | BASIS Server (Windows Server 2019 R2 Standard x64 Edition) | No      |
-| Virtual Machine           | RedHat    | 8.5                                                        | No      |
 
 | Software                  | Version    | Dynamic |
 |---------------------------|------------|---------|
@@ -69,7 +67,7 @@ The next update of the list will take place on **31.3.2023**.
 
 | Hardware                                          | OS      | Version   | Dynamic    |
 |---------------------------------------------------|---------|-----------|------------|
-| Virtual Machine                                   | RedHat  | 8.5       | No         |
+| Virtual Machine                                   | RedHat  | 8.7       | No         |
 
 | Software                                          | Version         | Dynamic |
 |---------------------------------------------------|-----------------|---------|

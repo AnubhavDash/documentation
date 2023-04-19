@@ -31,11 +31,12 @@ Wenn Sie sicher sein wollen, dass auf Ihrem Gerät (Computer, Tablet, Smartphone
 
 ## Hashwerte überprüfen (erweiterte Prüfung)
 
-Um sicherzustellen, dass der Javascript-Code auf dem Gerät des/der Stimmberechtigten die vorhergesehenen Operationen durchführt und die Stimme korrekt verschlüsselt, kann der/die Stimmberechtigte die Integrität des Javascript Codes prüfen. Dafür kann der/die Stimmberechtigte die Hashwerte der zwei betroffenen Javascript-Dateien mit den Werten vergleichen, die auf dem Portal zur elektronischen Stimmabgabe publiziert sind. Diese sind im Seitenquelltext des Portals zur elektronischen Stimmabgabe zu finden.
+Um sicherzustellen, dass der Javascript-Code auf dem Gerät des/der Stimmberechtigten die vorhergesehenen Operationen durchführt und die Stimme korrekt verschlüsselt, kann der/die Stimmberechtigte die Integrität des Javascript Codes prüfen. Dafür kann der/die Stimmberechtigte die Hashwerte der betroffenen Javascript-Dateien mit den Werten vergleichen, die in den publizierten Protokollen der Kantone und der externen Experten sowie auf dem Portal zur elektronischen Stimmabgabe publiziert sind.
 
 | [![Microsoft-Edge](../icons/microsoft-edge.png)](#)
 | ------------------------------------------------------------ 
-| [Browser](hash_browser.md)                                   
+| [automatische Prüfung (SHA384-Hash)](hash_browser_automatic.md)
+| [manuelle Prüfung (SHA256-Hash)](hash_browser_manual.md)                                       
 
 ## Browsermodus ohne Add-ons nutzen (Inkognito oder Private Modus)
 

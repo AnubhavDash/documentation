@@ -181,6 +181,62 @@ readVCC( H(t_num(H((VC(Id),tild(kCCR_all,t_num(H(t_num(tild(ske(Id), t_num(H(t_n
   VCC(Id),
   empty_data).
 
+(* Crypto primitives used during the authentication steps *)
+type election_event.
+const ee:election_event. (* It is a public constant because this model describes a unique election *)
+
+type extended_auth. fun t_extended_auth(extended_auth):bitstring [typeConverter].
+fun EA(agent_id):extended_auth [data]. (* This function is inversible because the extended_auth data is a low entropy value *)
+
+type salt_type. fun t_bitstring_to_salt(bitstring):salt_type [typeConverter].
+const credentialId:bitstring.
+fun Argon2id(bitstring,salt_type):bitstring.
+
+letfun DeriveCredentialId(ee:election_event,SVK_id:password) =
+    let salt = t_bitstring_to_salt(t_num( H( (ee,credentialId) ) )) in
+    let credentialId_id = Argon2id(t_password(SVK_id),salt) in
+    credentialId_id.
+
+const hAuth:bitstring.
+letfun DeriveBaseAuthenticationChallenge(ee:election_event,SVK_id:password,EA_id:extended_auth) =
+    let salt = t_bitstring_to_salt(t_num( H( (ee,hAuth) ) )) in
+    let k = (EA_id,SVK_id) in
+    let hAuth_id = Argon2id(k,salt) in
+    hAuth_id.
+
+letfun GetVoterAuthenticationData(ee:election_event,Id:agent_id,SVK_id:password,EA_id:extended_auth) =
+  let credentialId_id = DeriveCredentialId(ee,SVK_id) in
+  let hAuth_id = DeriveBaseAuthenticationChallenge(ee,SVK_id,EA_id) in
+  (credentialId_id,hAuth_id).
+
+const authenticateVoter,sendVote,confirmVote:bitstring.
+const derAuth:bitstring.
+type timestamp.
+letfun GetAuthenticationChallenge(ee:election_event,authStep:bitstring,SVK_id:password,EA_id:extended_auth,T:timestamp) =
+  let credentialId_id = DeriveCredentialId(ee,SVK_id) in
+  let hAuth_id = DeriveBaseAuthenticationChallenge(ee,SVK_id,EA_id) in
+  let salt = t_bitstring_to_salt(t_num( H( (ee,credentialId_id,derAuth,authStep) ) )) in
+  let hhAuth_id = Argon2id((hAuth_id,T),salt) in
+  (credentialId_id,hhAuth_id).
+
+(* The voting server being compromised, there is no need to model the verification algorithm *)
+(* Here is just an example of how it could be modelled *)
+table auth_log(bitstring,bitstring,bitstring).
+const auth_verified,auth_failed,auth_initialised,init_value:bitstring.
+letfun InitAuthLog(credentialId_id:bitstring,hAuth_id:bitstring) = insert auth_log(credentialId_id,hAuth_id,init_value); auth_initialised.
+letfun VerifyAuthenticationChallenge(ee:election_event,authStep:bitstring,credentialId_id:bitstring,hhAuth_id:bitstring,hAuth_id:bitstring,T:timestamp) =
+    get auth_log(=credentialId_id,=hAuth_id,=hhAuth_id) in
+      auth_failed (* someone tries to replay an authentication step *)
+    else (
+      get auth_log(=credentialId_id,=hAuth_id,hhAuth_id_old:bitstring) in
+        let salt = t_bitstring_to_salt(t_num( H( (ee,credentialId_id,derAuth,authStep) ) )) in
+        let hhAuth_id_new = Argon2id((hAuth_id,T),salt) in
+        if hhAuth_id_new = hhAuth_id then
+          insert auth_log(credentialId_id,hAuth_id,hhAuth_id);
+          auth_verified
+    ).
+
+
 (* 4. Phases and Roles *)
 
 free idA, idB : agent_id. (* Defines the identity of two honest voters Alice and Bob  # public *)
@@ -226,7 +282,8 @@ let Publish_setup(pk_EL:public_ekey, id:agent_id, is_target_voter:bool) =
     out(c, choice[lpCCA1,lpCCB1]) | out(c, choice[lpCCB1,lpCCA1]) |
     out(c, choice[lCCA1,lCCB1]) | out(c, choice[lCCB1,lCCA1]) |
     out(c, (hlVCC_1,hlVCC_2,hlVCC_3,hlVCC_4,hhlVCC));
-    out(c, lVCC)
+    out(c, lVCC);
+    out(c, GetVoterAuthenticationData(ee,id,SVK(id),EA(id)))
   ) |
   !(
   in(c, J:num);
@@ -254,32 +311,39 @@ let Publish_setup(pk_EL:public_ekey, id:agent_id, is_target_voter:bool) =
     let lVCC = H(t_num(H((VC(id),pVCC)))) in
     (* ouput of all the data *)
     out(c, (lpCC,lCC,lVCC));
-    out(c, (hlVCC_1,hlVCC_2,hlVCC_3,hlVCC_4,hhlVCC))
+    out(c, (hlVCC_1,hlVCC_2,hlVCC_3,hlVCC_4,hhlVCC));
+    out(c, GetVoterAuthenticationData(ee,id,SVK(id),EA(id)))
   ).
 
 (* Voting Card for agent 'Id', as produced by the Setup Component during the configuration phase *)
 (* Since the Voting Cards are transferred to the Voters in a secure manner (postal mail), this data is made private.          *)
 (* The GetAliceData reduction allows the voters to retrieve the codes he needs to vote w.r.t. his voting choices.          *)
 fun   AliceData(agent_id) : bitstring [private].
-reduc forall Id:agent_id, J1:num; GetAliceData(AliceData(Id),J1) = (SVK(Id), VC(Id), BCK(Id), VCC(Id), CC(Id,J1)).
+reduc forall Id:agent_id, J1:num; GetAliceData(AliceData(Id),J1) = (SVK(Id), EA(Id), VC(Id), BCK(Id), VCC(Id), CC(Id,J1)).
 
 (* Voting Phase, Voter + Voting Client point of view *)
 let Alice_Cmp(InitData:bitstring,J1:num) =
     (* Post-configuration phase --  Gets the Voting Card from the Setup Component through the postal channel *)
-    let (SVK_id:password, VC_id:bitstring, BCK_id:num, VCCid:bitstring, CCid1:bitstring) = GetAliceData(InitData,J1) in
+    let (SVK_id:password, EA_id:extended_auth, VC_id:bitstring, BCK_id:num, VCCid:bitstring, CCid1:bitstring) = GetAliceData(InitData,J1) in
 
-    (* Authentication phase --  the specific authentication method used is not modeled.  *)
-    out(c, VC_id);						(* Send the Verification Card ID to the Voting System.	*)
-    in(c, VCks_id:bitstring);					(* Receive the encrypted Verification Card keystore.	*)
-    in(c, pk_EL:public_ekey); (* Receive the public election key *)
+    (* Authentication phase  *)
+    new T_init:timestamp; out(c, T_init); (* The timestamp should be public; time is guessable *)
+    let (credentialId_id_init:bitstring,hhAuth_id_init:bitstring) = GetAuthenticationChallenge(ee,authenticateVoter,SVK_id,EA_id,T_init) in
+    out(c, (credentialId_id_init,hhAuth_id_init));
+    in(c, (VCks_id:bitstring, pk_EL:public_ekey)); (* Receive the keystore and the public election key - Note: pkCCR is not needed because the encryption of E2 is not modelled *)
 
     (* Voting phase --  the voting process followed by agent Alice.		*)
     let Sk_id = GetKey(SVK_id,pk_EL,VCks_id) in	(* Recover the Verification Card private key. *)
 	  (* Note: 'k_id' -> 'Sk_id' *)
-    out(c, CreateVote(pk_EL,VC_id,J1,pube(Sk_id),Sk_id));	(* Creates the voting ballot. *)
+    let ballot = CreateVote(pk_EL,VC_id,J1,pube(Sk_id),Sk_id) in (* Creates the voting ballot. *)
+    new T_vote:timestamp; out(c, T_vote); (* The timestamp should be public; time is guessable *)
+    let (credentialId_id_vote:bitstring,hhAuth_id_vote:bitstring) = GetAuthenticationChallenge(ee,authenticateVoter,SVK_id,EA_id,T_vote) in
+    out(c, (ballot,credentialId_id_vote,hhAuth_id_vote));
     in( c, Rcv_CC_1:bitstring);					(* Receives the Choices Return Codes from the voting server. *)
     if ((Rcv_CC_1=CCid1)) then (				(* Compares the choice return codes. *)
-      out(c, tild(Sk_id,t_num(H(t_num(BCK_id)))));				(* Confirms the Vote *)
+      new T_confirm:timestamp; out(c, T_confirm); (* The timestamp should be public; time is guessable *)
+      let (credentialId_id_confirm:bitstring,hhAuth_id_confirm:bitstring) = GetAuthenticationChallenge(ee,authenticateVoter,SVK_id,EA_id,T_confirm) in
+      out(c, (tild(Sk_id,t_num(H(t_num(BCK_id)))),credentialId_id_confirm,hhAuth_id_confirm));				(* Confirms the Vote *)
       in( c, =VCCid)  					(* Receives and checks the Vote Cast Return Code. *)
     ).
 

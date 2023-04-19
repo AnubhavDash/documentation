@@ -10,14 +10,27 @@
 
 ## Changelog for the Architecture of the Swiss Post Voting System
 
-### Changes in version 1.2.0
+### Changes in version 1.3.0
 
-Version 1.2.0 of the architecture document includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+Version 1.3.0 of the architecture document includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
 We want to thank the experts for their high-quality, constructive remarks:
 
 - Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
 - Aleksander Essex (Western University Canada)
 - Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+
+Version 1.3.0 of the Architecture of the Swiss Post Voting System contains the following changes and improvements:
+
+- Removed the cryptolib and cryptolib-js components, which were replaced by the crypto-primitives and crypto-primitives-ts.
+- Detailed the new voting-server architecture based on SpringBoot instead of JavaEE.
+- Removed SpringBoot in the Secure Data Manager.
+- Minor corrections and updates.
+
+---
+
+### Changes in version 1.2.0
+
+Version 1.2.0 of the architecture document incorporates some of the feedback from the Federal Chancellery's mandated experts (see above)
 
 Version 1.2.0 of the Architecture of the Swiss Post Voting System contains the following changes and improvements:
 
@@ -35,14 +48,28 @@ Version 1.1.0 of the Architecture of the Swiss Post Voting System contains the f
 
 ## Changelog for the Verifier specification of the Swiss Post Voting System
 
-### Changes in version 1.3.1
+### Changes in version 1.4.0
 
-Version 1.3.1 of the verifier specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+Version 1.4.0 of the verifier specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
 We want to thank the experts for their high-quality, constructive remarks:
 
 - Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
 - Aleksander Essex (Western University Canada)
 - Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+
+Version 1.4.0 of the Verifier specification contains the following changes and improvements:
+
+- Added pseudo-code algorithms for the VerifySetupCompleteness and VerifyTallyCompleteness verifications (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+- Added the semantic information of the voting options to the primes mapping table (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+- Extended the VerifyPrimesMappingTableConsistency verification to check that the setup component's primes mapping table corresponds to the canton's configuration XML.
+- Modified the VerifyProcessPlaintexts verification to use the GetEncodedVotingOptions and GetActualVotingOptions algorithm.
+- Added the verification of the eCH-0222 raw ballot data XML file to the VerifyTallyFiles algorithm.
+
+---
+
+### Changes in version 1.3.1
+
+Version 1.3.1 of the verifier specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above)
 
 Version 1.3.1 of the Verifier specification contains the following changes and improvements:
 
@@ -62,7 +89,7 @@ Version 1.3.0 of the Verifier specification contains the following changes and i
 - Added pseudo-code algorithms for the consistency verifications (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
 - Modified the verification of the signature of the election event configuration by using the canton's certificate.
 - Separated the setup component public keys and the election event context object.
-- Added some minor clarifications and corrections 
+- Added some minor clarifications and corrections.
 
 ### Changes in version 1.2.0
 
@@ -98,14 +125,31 @@ Version 1.0.1 of the Verifier specification contains the following changes and i
 
 ## Changelog for the System Specification of the Swiss Post Voting System
 
-## Changes in version 1.2.0
+## Changes in version 1.3.0
 
-Version 1.2.0 of the system specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+Version 1.3.0 of the system specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
 We want to thank the experts for their high-quality, constructive remarks:
 
 * Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
 * Aleksander Essex (Western University Canada)
 * Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+
+Version 1.3.0 of the system specification contains the following changes:
+
+- Specified the new voter authentication protocol (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis, and Aleksander Essex).
+- Completed the sequence diagrams of the sub-protocols SendVote and ConfirmVote with the messages from the voter authentication protocol (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis, and Aleksander Essex).
+- Added the semantic information of voting options to the primes mapping table and included it in the voting client's zero-knowledge proofs (CreateVote, VerifyBallotCCR, VerifyVotingClientProofs) and in the associated data of the verification key store (GenCredDat, GetKey) (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
+- Added the GetSemanticInformation algorithm.
+- Renamed the EncodeVotingOptions and DecodeVotingOptions to GetEncodedVotingOptions and GetActualVotingOptions and slightly modified the input parameters and operations.
+- Clarified the Argon2id profile used with references to the crypto-primitives-specification (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis, and Aleksander Essex).
+- Increased the maximum size of supported voting options from 1200 to 3000.
+- Added some minor clarifications and formatting improvements.
+
+---
+
+## Changes in version 1.2.0
+
+Version 1.2.0 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes:
 
 Version 1.2.0 of the system specification contains the following changes:
 

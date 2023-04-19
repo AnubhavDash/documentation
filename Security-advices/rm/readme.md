@@ -31,11 +31,12 @@ Sche Vus vulais far la segira ch'i n'è betg pussaivel da trair eventualas concl
 
 ## Controllar las valurs hash (verificaziun extendida)
 
-Per verifitgar ch'il code da Javascript sin l'apparat da la votanta u dal votant exequeschia l'operaziun previsa e codeschia endretg la vusch po la votanta resp. il votant controllar l'integritad dal code da Javascript utilisà. La votanta resp. il votant po controllar las valurs hash da las duas datotecas da Javascript pertutgadas cun las valurs publitgadas sin il portal per la votaziun electronica. Las valurs chatt'ins en il text da funtauna da la pagina dal portal per la votaziun electronica.
+Per verifitgar ch'il code da Javascript sin l'apparat da la votanta u dal votant exequeschia l'operaziun previsa e codeschia endretg la vusch po la votanta resp. il votant controllar l'integritad dal code da Javascript utilisà. La persuna cun dretg da votar po cumparegliar las valurs hash da las datotecas da Javascript pertutgadas cun las valurs publitgadas en ils protocols publics dals chantuns e dals experts externs sco era sin il portal per la votaziun electronica.
 
 | [![Microsoft-Edge](../icons/microsoft-edge.png)](#) |
 | ------------------------------------------------------------ |
-| [Browser](hash_browser.md)                                   |
+| [Controllar automatica (SHA384-Hash)](hash_browser_automatic.md)
+| [Controllar manuala (SHA256-Hash)](hash_browser_manual.md)   
 
 ## Utilisar in modus dal navigatur senza add-ons (Incognito u il modus privat)
 

@@ -5,4 +5,5 @@ Related documentation can be found [here](../../Operations/Trusted%20Build%20of%
 
 | Folder | Content | Type of file |
 |:-------|:--------|:-------------|
+|[Release-x.x.x.x] | Includes hash values, protocols and log files of the trusted build run of the release. | .md, .html, .txt, .pdf |
 |[Scripts](Scripts)| Contains all used script files, of the trusted build run, used in the Kubernetes Jenkins environment of Swiss Post. | scripts |

@@ -563,10 +563,11 @@ void compareArtefacteHashes(String searchUrl, String hashfile, String docuFolder
                     def vp_files = ["crypto.ov-api.min.js","main.js","polyfills.js","runtime.js"]
                     vp_files.each {
                         def filename = it.trim()
-                        def f = new File( "${vp_root}"+"${filename}" )
-                        def hashvp = sha256 file: "${vp_root}"+"${filename}"
-                        filename = f.getName()
+                        def f = "${vp_root}"+"${filename}"
+                        def hashvp = sha256 file: "${f}"
+                        def srihash = sh returnStdout: true, script: 'cat ${f} | openssl dgst -sha384 -binary | openssl base64 -A'
                         appendFile(mdFile, "|    --> ${filename}  |  ${release_no}  |  ${hashvp} |")
+                        appendFile(mdFile, "|    --> ${filename}  |  ${release_no}  |  sha384-${srihash} |")
                     }
 
                   }

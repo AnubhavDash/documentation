@@ -124,9 +124,12 @@ reduc forall VCid:vc_id, CMId:bitstring, vCCId: bitstring; (* Enc_s(VCC,VCC) *)
       Enc_s( delta( H1((VCid, CMId)) ), (vCCId, VCC(VCid)), empty_data).
 
 (* Registration data for any voter id -- AliceData(svk) produced by the Setup Component for Alice -- opened with a reduction *)
+type extended_auth. fun t_extended_auth(extended_auth):bitstring [typeConverter].
+fun EA(agent_name):extended_auth [data]. (* This function is inversible because the extended_auth data is a low entropy value *)
+
 fun AliceData(agent_name) : bitstring [private].
 reduc forall id_Alice:agent_name, J1:num;
-    GetAliceData(AliceData(id_Alice),J1) = (id_Alice, deltaId(id_Alice), deltaPassword(deltaId(id_Alice)), bck(id_Alice), VCC(deltaId(id_Alice)), CC(deltaId(id_Alice),v(J1))).
+    GetAliceData(AliceData(id_Alice),J1) = (id_Alice, EA(id_Alice), deltaId(id_Alice), deltaPassword(deltaId(id_Alice)), bck(id_Alice), VCC(deltaId(id_Alice)), CC(deltaId(id_Alice),v(J1))).
 (* Note: The code CC(id,v(J)) is the Choice Return Code of the intended vote of Alice. *)
 
 (* Registration data for the Voting Server -- ServData(pke,sks) produced by the Setup Component -- opened with a reduction *)
@@ -164,7 +167,7 @@ letfun ProcessVoteCheck(ELpk:public_ekey,VCid:vc_id,B:bitstring) =
 (* These are public tags that are added on top of messages, to indicate from which step they originate. *)
 (* They do not affect the executability nor the semantics of the protocol since they are
 public, i.e. known by the attacker who can also change them. *)
-free mAC1, mAC2, mCA1, mCA2 : bitstring.
+free mAC0, mAC1, mAC2, mCA1, mCA2 : bitstring.
 free ElementMapping, KeyMapping, EncVotingOptions, ExpoVotingOptions, EncBCK, ExpoBCK, VCIdTag, CMTag, VCCidTag, vCCIdTag, E2ExpoTag: bitstring.
 
 table User(agent_name). (* Store the name of the voters *)
@@ -173,11 +176,13 @@ event Corrupted(agent_name). (* Identify the malicious voters *)
 (* Alice -- The client process *)
 let Alice(Ch1:channel,InitData:bitstring,J1:num) =
     (* Retrieves registration data obtained from the Setup Component -- Set of initial data given to Alice by the Setup Component. *)
-    let (id_Alice: agent_name, VCid: vc_id, SVKid:password, BCKid:bitstring, VCCid:bitstring, CCid1:bitstring) = GetAliceData(InitData,J1) in
+    let (id_Alice: agent_name, EAid:extended_auth, VCid: vc_id, SVKid:password, BCKid:bitstring, VCCid:bitstring, CCid1:bitstring) = GetAliceData(InitData,J1) in
     !out(AliceSCChannel, id_Alice) |
 
+    (* Authentication part *)
+    out(Ch1, (mAC0,(VCid,SVKid,EAid)));
     (* Voting part -- The voting process followed by agent Alice *)
-    out(Ch1, ( mAC1,VCid, SVKid,J1));
+    out(Ch1, ( mAC1,J1));
     in( Ch1, (=mCA1,(CC_Received1:bitstring)));
     if ((CC_Received1=CCid1)) then (* Compares the short Choice Return Codes. *)
     (

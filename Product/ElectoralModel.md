@@ -1,7 +1,7 @@
 ---
 layout: article
 title: Electoral Model
-author: © 2022 Swiss Post Ltd.
+author: © 2023 Swiss Post Ltd.
 date: "2021-11-15"
 
 toc-own-page: true

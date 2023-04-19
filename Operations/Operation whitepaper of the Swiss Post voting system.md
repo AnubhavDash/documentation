@@ -1,7 +1,7 @@
 ---
 layout: article
 title: Operation whitepaper of the Swiss Post e-voting system
-author: © 2022 Swiss Post Ltd.
+author: © 2023 Swiss Post Ltd.
 date: "2022-06-24"
 
 toc-own-page: true

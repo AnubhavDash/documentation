@@ -42,7 +42,6 @@ We have improved the system specification in multiple ways since the initial pub
 In future versions, we plan to address the following issue:
 
 * Performance optimizations such as fixed-base exponentiations in the setup component.
-* Voter authentication. Describe how the voting client authenticates to the voting server.
 
 ## Limitations
 

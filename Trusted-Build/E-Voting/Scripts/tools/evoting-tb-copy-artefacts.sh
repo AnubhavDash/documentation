@@ -8,14 +8,14 @@
 
 set -o errexit
 
-FIND_FILE_SELECTION=" -not -path "*/.m2/*" -a
+FIND_FILE_SELECTION=" -not -path "*/.m2/*" -not -path "*/archive-tmp/*" -a
 (
--name "control-components-runnable*.jar"
--o ( -path "*/online-voting*/*" -a -name "*assembly-*.zip" )
+-name "control-component-runnable*.jar"
 -o -name "*-rest.war"
 -o -name "*message-broker-orchestrator-*.jar"
 -o -name "*secure-data-manager-*.zip"
 -o -name "*voter-portal-*.zip"
+-o -name "xml-signature-*.jar"
 )"
 
 COPY_OPTION="--parents"
