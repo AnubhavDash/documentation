@@ -7,3 +7,5 @@ Related documentation can be found [here](../Operations/Trusted%20Build%20of%20t
 |:-------|:--------|:-------------|
 |[E-Voting](E-Voting) | Includes hash values, protocols, scripts and log files of the trusted build run of each release of E-Voting. | .md, .html, .txt, .pdf |
 |[Verifier](Verifier) | Includes hash values, protocols, scripts and log files of the trusted build run of each release of Verifier. | .md, .html, .txt, .pdf |
+
+The correspondence between the Verifier and E-voting system version is indicated [here](https://gitlab.com/swisspost-evoting/verifier/verifier#e-voting-compatibility).

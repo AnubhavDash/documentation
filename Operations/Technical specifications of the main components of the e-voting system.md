@@ -106,6 +106,10 @@ Only components of the e-voting production environment are listed.
 
 | Scripte                                 | Version    | Dynamic    |
 |-----------------------------------------|------------|------------|
+| dis-tb.groovy                           | latest     | Yes        |
+| dis-tb-build-linux-base.Dockerfile      | latest     | Yes        |
+| dis-tb-build.sh                         | latest     | Yes        |
+| dis-tb-copy-artefacts.sh                | latest     | Yes        |
 | evoting-tb.groovy                       | latest     | Yes        |
 | evoting-tb-build-linux-base.Dockerfile  | latest     | Yes        |
 | evoting-tb-build.sh                     | latest     | Yes        |

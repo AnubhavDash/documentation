@@ -1,5 +1,18 @@
 # Changelog
 
+## Update 2023-05-04
+
+### Added (2)
+
+- the [Trusted Build DIS directory](Trusted-Build/DIS) for the disclosure of the Swiss Post trusted build data-integration-service releases, their hash values and scripting procedures
+- the [Accessibility report](Reports/Evoting-Accessibility_WCAG21_April-2023.pdf)
+
+### Updated (1)
+
+- the [Trusted Build report of the Cantons](Trusted-Build/Trusted_Build_Report_Thurgau_TG_SG_BS.pdf)
+
+---
+
 ## Update 2023-04-19
 
 ### Added (3)
