@@ -1,5 +1,12 @@
 # Changelog for the Symbolic Models of the Swiss Post Voting System
 
+## Changes in version 1.2.1
+
+Version 1.2.1 contains two small fixes in the voter authentication protocol.
+
+* Added the authentication nonce in alignment to the system specification 1.3.1
+* Fixed the name of the fixed string "derAuth" to "dAuth"
+
 ## Changes in version 1.2
 
 Version 1.2 of the symbolic models incorporates feedback from the Federal Chancellery's mandated experts.

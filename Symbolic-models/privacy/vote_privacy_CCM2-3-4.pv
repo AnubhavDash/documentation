@@ -210,30 +210,32 @@ readVCC( H(t_num(H((VC(Id),tild(kCCR_all,t_num(H(t_num(tild(ske(Id), t_num(H(t_n
     (credentialId_id,hAuth_id).
 
   const authenticateVoter,sendVote,confirmVote:bitstring.
-  const derAuth:bitstring.
+  const dAuth:bitstring.
   type timestamp.
+  type Nonce. 
   letfun GetAuthenticationChallenge(ee:election_event,authStep:bitstring,SVK_id:password,EA_id:extended_auth,T:timestamp) =
     let credentialId_id = DeriveCredentialId(ee,SVK_id) in
     let hAuth_id = DeriveBaseAuthenticationChallenge(ee,SVK_id,EA_id) in
-    let salt = t_bitstring_to_salt(t_num( H( (ee,credentialId_id,derAuth,authStep) ) )) in
+    new nonce:Nonce; 
+    let salt = t_bitstring_to_salt(t_num( H( (ee,credentialId_id,dAuth,authStep,nonce) ) )) in
     let hhAuth_id = Argon2id((hAuth_id,T),salt) in
-    (credentialId_id,hhAuth_id).
+    (credentialId_id,hhAuth_id,nonce).
 
   (* The voting server being compromised, there is no need to model the verification algorithm *)
-  (* Here is just an example of how it could be modelled *)
-  table auth_log(bitstring,bitstring,bitstring).
-  const auth_verified,auth_failed,auth_initialised,init_value:bitstring.
-  letfun InitAuthLog(credentialId_id:bitstring,hAuth_id:bitstring) = insert auth_log(credentialId_id,hAuth_id,init_value); auth_initialised.
-  letfun VerifyAuthenticationChallenge(ee:election_event,authStep:bitstring,credentialId_id:bitstring,hhAuth_id:bitstring,hAuth_id:bitstring,T:timestamp) =
-      get auth_log(=credentialId_id,=hAuth_id,=hhAuth_id) in
+  (* Here is just an example of how it could be modelled. *)
+  (* Note that the max attempts check is abstracted away, and L_authChallenge is modelled with a lookup table *)
+  table L_authChallenge(bitstring,bitstring). (* Note: the model does not take into account that L_authChallenge can be reset if enough time elapsed *)
+  const auth_verified,auth_failed,L_authChallenge_initialised,init_value:bitstring.
+  letfun InitL_authChallenge(credentialId_id:bitstring) = insert L_authChallenge(credentialId_id,init_value); L_authChallenge_initialised.
+  letfun VerifyAuthenticationChallenge(ee:election_event,authStep:bitstring,credentialId_id:bitstring,hhAuth_id:bitstring,hAuth_id:bitstring,nonce:Nonce,T:timestamp) =
+      get L_authChallenge(=credentialId_id,=hhAuth_id) in
         auth_failed (* someone tries to replay an authentication step *)
       else (
-        get auth_log(=credentialId_id,=hAuth_id,hhAuth_id_old:bitstring) in
-          let salt = t_bitstring_to_salt(t_num( H( (ee,credentialId_id,derAuth,authStep) ) )) in
-          let hhAuth_id_new = Argon2id((hAuth_id,T),salt) in
-          if hhAuth_id_new = hhAuth_id then
-            insert auth_log(credentialId_id,hAuth_id,hhAuth_id);
-            auth_verified
+        let salt = t_bitstring_to_salt(t_num( H( (ee,credentialId_id,dAuth,authStep,nonce) ) )) in
+        let hhAuth_id_new = Argon2id((hAuth_id,T),salt) in
+        if hhAuth_id_new = hhAuth_id then
+          insert L_authChallenge(credentialId_id,hhAuth_id);
+          auth_verified
       ).
 
 (* 4. Phases and Roles *)
@@ -327,8 +329,8 @@ let Alice_Cmp(InitData:bitstring,J1:num) =
 
     (* Authentication phase  *)
     new T_init:timestamp; out(c, T_init); (* The timestamp should be public; time is guessable *)
-    let (credentialId_id_init:bitstring,hhAuth_id_init:bitstring) = GetAuthenticationChallenge(ee,authenticateVoter,SVK_id,EA_id,T_init) in
-    out(c, (credentialId_id_init,hhAuth_id_init));
+    let (credentialId_id_init:bitstring,hhAuth_id_init:bitstring,nonce_init:Nonce) = GetAuthenticationChallenge(ee,authenticateVoter,SVK_id,EA_id,T_init) in
+    out(c, (credentialId_id_init,hhAuth_id_init,nonce_init));
     in(c, (VCks_id:bitstring, pk_EL:public_ekey)); (* Receive the keystore and the public election key - Note: pkCCR is not needed because the encryption of E2 is not modelled *)
 
     (* Voting phase --  the voting process followed by agent Alice.		*)
@@ -336,13 +338,13 @@ let Alice_Cmp(InitData:bitstring,J1:num) =
 	  (* Note: 'k_id' -> 'Sk_id' *)
     let ballot = CreateVote(pk_EL,VC_id,J1,pube(Sk_id),Sk_id) in (* Creates the voting ballot. *)
     new T_vote:timestamp; out(c, T_vote); (* The timestamp should be public; time is guessable *)
-    let (credentialId_id_vote:bitstring,hhAuth_id_vote:bitstring) = GetAuthenticationChallenge(ee,authenticateVoter,SVK_id,EA_id,T_vote) in
-    out(c, (ballot,credentialId_id_vote,hhAuth_id_vote));
+    let (credentialId_id_vote:bitstring,hhAuth_id_vote:bitstring,nonce_vote:Nonce) = GetAuthenticationChallenge(ee,authenticateVoter,SVK_id,EA_id,T_vote) in
+    out(c, (ballot,hhAuth_id_vote,nonce_vote));
     in( c, Rcv_CC_1:bitstring);					(* Receives the Choices Return Codes from the voting server. *)
     if ((Rcv_CC_1=CCid1)) then (				(* Compares the choice return codes. *)
       new T_confirm:timestamp; out(c, T_confirm); (* The timestamp should be public; time is guessable *)
-      let (credentialId_id_confirm:bitstring,hhAuth_id_confirm:bitstring) = GetAuthenticationChallenge(ee,authenticateVoter,SVK_id,EA_id,T_confirm) in
-      out(c, (tild(Sk_id,t_num(H(t_num(BCK_id)))),credentialId_id_confirm,hhAuth_id_confirm));				(* Confirms the Vote *)
+      let (credentialId_id_confirm:bitstring,hhAuth_id_confirm:bitstring,nonce_confirm:Nonce) = GetAuthenticationChallenge(ee,authenticateVoter,SVK_id,EA_id,T_confirm) in
+      out(c, (tild(Sk_id,t_num(H(t_num(BCK_id)))),hhAuth_id_confirm,nonce_confirm));				(* Confirms the Vote *)
       in( c, =VCCid)						(* Receives and checks the Vote Cast Return Code. *)
     ).
 

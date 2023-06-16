@@ -2,7 +2,7 @@
 layout: article
 title: Trusted Build of the Swiss Post Voting System
 author: © 2023 Swiss Post Ltd.
-date: "2022-07-29"
+date: "2023-06-15"
 
 toc-own-page: true
 titlepage: true
@@ -254,11 +254,10 @@ Artefacts:
 
 Content:
 
-- voter-portal.js
-- voter-portal-templates.js
-- voter-portal-vendors.js
-- ov-api.min.js
- 
+- crypto.ov-api.min.js
+- main.js
+- polyfills.js
+- runtime.js
 
 ### Voting Server
 
@@ -266,15 +265,7 @@ The role of the Voting Server is described [here](https://gitlab.com/swisspost-e
 
 Artefacts:
 
-- ag-ws-rest.war
-- au-ws-rest.war
-- cr-ws-rest-.war
-- ei-ws-rest-.war
-- ea-ws-rest.war
-- or-ws-rest.war
-- vw-ws-rest.war
-- vv-ws-rest.war
-- vm-ws-rest.war
+- voting-server-*-runnable.jar
 
 ### Control Components
 
@@ -282,7 +273,7 @@ The role of the Control Components is described [here](https://gitlab.com/swissp
 
 Artefacts:
 
-- control-components.jar
+- control-component-runnable.jar
 
 ### Secure Data Manager (SDM)
 
@@ -293,14 +284,6 @@ Artefacts:
 - secure-data-manager-package-[VERSION].zip
 
 More information on the artefacts is available here: [Swiss Post Voting System Architecture Document](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/System/SwissPost_Voting_System_architecture_document.pdf)
-
-### Message Brocker Orchestrator
-
-The role of the Message Brocker Orchestrator is described [here](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/masters).
-
-Artefacts:
-
-- message-broker-orchestrator-[VERSION].zip
 
 ## Trusted Deployment
 

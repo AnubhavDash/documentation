@@ -9,6 +9,8 @@ switch ($mode) {
     "t" {
         Write-Host "Starting Testmode"
         $bypass = "true"
+        $bypass2 = Read-Host "Do you want to define all counting circles as test? [Y] for Yes, [N] for No"
+        if ($bypass2 -ne "y") { $bypass2 = "false" } else { $bypass2 = "true" }
     }
     "n" {
         Write-Host "Starting Normal mode"
@@ -35,10 +37,10 @@ if ($Daten.Count -gt 1) {
 	foreach ($d in $Daten) {
 		$array += $d
 		$datum = $d.LastWriteTime
-		Write-Host "[$i] for $d - Change Date $datum" 
+		Write-Host "[$i] for $d - Change Date $datum"
 		$i++
 	}
-	
+
 	$version = Read-Host "Which Version do you want to start?"
     $ver = $array[$version]
 }
@@ -72,13 +74,21 @@ if ($ech0045 -lt 1) {
 	exit 1
 }
 
-if ($param -eq 0) {
-    Read-Host "There is no param.xml file. Stopping the script. To exit please press Enter"
+if ($param -ne 1) {
+    Read-Host "There is no or multiple param.xml file. Stopping the script. To exit please press Enter"
     exit 1
 }
 
+if ($param -eq 1) {
+    $ea = (cat ((Get-ChildItem src -Filter "*param*.xml").FullName) | Select-String "AuthenticationKey")
+    if ($ea -like "*Year*") { "Extended Authentication is set to year of birth" } else { "Extended Authentication is set to date of birth" }
+    $continue = Read-Host "Is this correct? If you want to stop, then enter [N]"
+}
+
+if ($continue -eq "n") { exit 1 }
+
 #Starting the DIS with the parameters
-Start-Process "java.exe" -ArgumentList "-Dbypass.checkConsistency.dates=$bypass -Ddirect.trust.keystore.location.canton=cert\signing_keystore_canton.p12 -Ddirect.trust.keystore.password.location.canton=cert\signing_pw_canton.txt -Ddirectory.source=src -jar $ver" -NoNewWindow -Wait
+Start-Process "java.exe" -ArgumentList "-Dbypass.checkConsistency.dates=$bypass -DcountingCircle.allTest=$bypass2 -Ddirect.trust.keystore.location.canton=cert\signing_keystore_canton.p12 -Ddirect.trust.keystore.password.location.canton=cert\signing_pw_canton.txt -Ddirectory.source=src -jar $ver" -NoNewWindow -Wait
 
 #Setting new variables of the SDM
 $sdm = "$PSScriptRoot\..\sdm"
@@ -98,4 +108,4 @@ Copy-Item $PSScriptRoot\target\configuration-anonymized.xml -Destination $sdm\in
 If ((Test-Path $sdm\input\configuration-anonymized.xml) -AND (Test-Path $sdm\input\encryptionParametersPayload.json)) {
     Read-Host "Event created and all files are present. Press Enter to close"
 }
-else { Read-Host "encryptionParameters file is missing. Please generate the parameters and restart if needed. Press Enter to exit" }
+else { Read-Host "encryptionParameters file is missing. Please generate the parameters and restart if needed" }

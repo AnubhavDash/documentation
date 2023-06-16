@@ -2,7 +2,7 @@
 layout: article
 title: Technical specifications of the main components of the e-voting system
 author: © 2023 Swiss Post Ltd.
-date: "2023-04-19"
+date: "2023-06-15"
 
 toc-own-page: true
 titlepage: true
@@ -17,8 +17,9 @@ titlepage-background: ".gitlab/media/swisspostbackground.png"
 This detailed list specifies all software and hardware components for the e-voting system. 
 This list does not include security software components that are subject to constant updating and are part of the operating system used. 
 Only components of the e-voting production environment are listed. 
+Unless a version update fixes a critical vulnerability, we update OS versions in regular maintenance windows between election events.
 
-**NOTE: Components that are subject to regular version updates are reffered to as dynamic software and hardware.**
+**NOTE: Components that are subject to regular version updates are referred to as dynamic software and hardware.**
 
 ## Software and Hardware components - Control Components Server
 
@@ -26,12 +27,12 @@ Only components of the e-voting production environment are listed.
 |---------------------------|------------|-----------------------------------------------------|---------|
 | ProLiant BL460c Gen10     | Redhat     | 8.7                                                 | No      |
 | ProLiant BL460c Gen10     | Debian     | 11.6                                                | No      |
-| ProLiant BL460c Gen10     | Ubuntu     | 20.04                                              | No      |
+| ProLiant BL460c Gen10     | Ubuntu     | 20.04.6                                             | No      |
 | ProLiant DL385 Gen10      | Windows    | BASIS Server (Windows Server 2019 Standard Edition) | No      |
 
 | Software                               | Version    | Dynamic |
 |----------------------------------------|------------|---------|
-| Windows jdk                            | 17.0.5+8   | Yes     |
+| Windows jdk                            | 17.0.7+7   | Yes     |
 | Windows NSSM                           | 2.24       | Yes     |
 | Windows Splunk UniversalForwarder      | 7.3        | Yes     |
 | Windows Flyway                         | 8.0        | Yes     |
@@ -85,11 +86,9 @@ Only components of the e-voting production environment are listed.
 
 | Software components of the e-voting software            | Version | Dynamic    |
 |---------------------------------------------------------|---------|------------|
-| Apache Tomcat                                           | 8.5.85  | Yes        |
-| TomEE                                                   | 8.0.14  | Yes        |
-| jdk                                                     | 17.0.5+8| Yes        |
-| Apache HTTPD                                            | 2.4.55  | Yes        |
-| RabbitMQ Message Broker                                 | 3.8     | Yes        |
+| jdk                                                     | 17.0.7+7| Yes        |
+| Apache HTTPD                                            | 2.4.57  | Yes        |
+| RabbitMQ Message Broker                                 | 3.11.11     | Yes        |
 
 **Note: The libraries used (from Maven Central) to create the e-voting software components are part of the publication and are not listed separately here.**
 
@@ -104,7 +103,7 @@ Only components of the e-voting production environment are listed.
 
 **Note: The Jenkins plugin list is part of the publication and is not listed separately here.**
 
-| Scripte                                 | Version    | Dynamic    |
+| Script                                 | Version    | Dynamic    |
 |-----------------------------------------|------------|------------|
 | dis-tb.groovy                           | latest     | Yes        |
 | dis-tb-build-linux-base.Dockerfile      | latest     | Yes        |

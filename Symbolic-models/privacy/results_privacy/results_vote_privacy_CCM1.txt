@@ -1,4 +1,4 @@
-File "vote_privacy_CCM1.pv", line 333, characters 31-35:
+File "privacy/vote_privacy_CCM1.pv", line 335, characters 31-35:
 Warning: identifier pk_EL rebound.
 Biprocess 0 (that is, the initial process):
 (
@@ -192,266 +192,272 @@ Biprocess 0 (that is, the initial process):
         {167}let k_4: bitstring = (EA_id_4,SVK_id_4) in
         {168}let hAuth_id_8: bitstring = Argon2id(k_4,salt_9) in
         {169}let hAuth_id_9: bitstring = hAuth_id_8 in
-        {170}let salt_10: salt_type = H((ee_5,credentialId_id_9,derAuth,authStep)) in
-        {171}let hhAuth_id: bitstring = Argon2id((hAuth_id_9,T),salt_10) in
-        {172}let (credentialId_id_init: bitstring,hhAuth_id_init: bitstring) = (credentialId_id_9,hhAuth_id) in
-        {173}out(c, (credentialId_id_init,hhAuth_id_init));
-        {174}in(c, (VCks_id_2: bitstring,pk_EL_3: public_ekey));
-        {175}let KSkey_id: symmetric_ekey = KSkey(SVK_id_4) in
-        {176}let Sk_id_2: private_ekey = catch-fail(Dec_s(KSkey_id,VCks_id_2,pk_EL_3)) in
-        {177}let v_1: bool = not-caught-fail(Sk_id_2) in
-        {178}let Sk_id_3: private_ekey = (if v_1 then Sk_id_2 else fail-any) in
-        {179}let Pk_id: public_ekey = pube(Sk_id_3) in
-        {180}let V: num = v(J1) in
-        {181}new R: num;
-        {182}let E1: bitstring = Enc(pk_EL_3,V,R) in
-        {183}let E2: bitstring = pCC(Sk_id_3,v(J1)) in
-        {184}let P: bitstring = ZKP(pk_EL_3,Pk_id,VC_id,E1,E2,R,Sk_id_3) in
-        {185}let ballot: bitstring = (E1,E2,tild(Sk_id_3,E1),Pk_id,P) in
-        {186}new T_vote: timestamp;
-        {187}out(c, T_vote);
-        {188}let ee_6: election_event = ee in
-        {189}let authStep_1: bitstring = authenticateVoter in
-        {190}let T_1: timestamp = T_vote in
-        {191}let salt_11: salt_type = H((ee_6,credentialId)) in
-        {192}let credentialId_id_10: bitstring = Argon2id(SVK_id_4,salt_11) in
-        {193}let credentialId_id_11: bitstring = credentialId_id_10 in
-        {194}let salt_12: salt_type = H((ee_6,hAuth)) in
-        {195}let k_5: bitstring = (EA_id_4,SVK_id_4) in
-        {196}let hAuth_id_10: bitstring = Argon2id(k_5,salt_12) in
-        {197}let hAuth_id_11: bitstring = hAuth_id_10 in
-        {198}let salt_13: salt_type = H((ee_6,credentialId_id_11,derAuth,authStep_1)) in
-        {199}let hhAuth_id_1: bitstring = Argon2id((hAuth_id_11,T_1),salt_13) in
-        {200}let (credentialId_id_vote: bitstring,hhAuth_id_vote: bitstring) = (credentialId_id_11,hhAuth_id_1) in
-        {201}out(c, (ballot,credentialId_id_vote,hhAuth_id_vote));
-        {202}in(c, Rcv_CC_1: bitstring);
-        {203}if (Rcv_CC_1 = CCid1) then
-        {204}new T_confirm: timestamp;
-        {205}out(c, T_confirm);
-        {206}let ee_7: election_event = ee in
-        {207}let authStep_2: bitstring = authenticateVoter in
-        {208}let T_2: timestamp = T_confirm in
-        {209}let salt_14: salt_type = H((ee_7,credentialId)) in
-        {210}let credentialId_id_12: bitstring = Argon2id(SVK_id_4,salt_14) in
-        {211}let credentialId_id_13: bitstring = credentialId_id_12 in
-        {212}let salt_15: salt_type = H((ee_7,hAuth)) in
-        {213}let k_6: bitstring = (EA_id_4,SVK_id_4) in
-        {214}let hAuth_id_12: bitstring = Argon2id(k_6,salt_15) in
-        {215}let hAuth_id_13: bitstring = hAuth_id_12 in
-        {216}let salt_16: salt_type = H((ee_7,credentialId_id_13,derAuth,authStep_2)) in
-        {217}let hhAuth_id_2: bitstring = Argon2id((hAuth_id_13,T_2),salt_16) in
-        {218}let (credentialId_id_confirm: bitstring,hhAuth_id_confirm: bitstring) = (credentialId_id_13,hhAuth_id_2) in
-        {219}out(c, (tild(Sk_id_3,H(BCK_id)),credentialId_id_confirm,hhAuth_id_confirm));
-        {220}in(c, =VCCid)
+        {170}new nonce: Nonce;
+        {171}let salt_10: salt_type = H((ee_5,credentialId_id_9,dAuth,authStep,nonce)) in
+        {172}let hhAuth_id: bitstring = Argon2id((hAuth_id_9,T),salt_10) in
+        {173}let (credentialId_id_init: bitstring,hhAuth_id_init: bitstring,nonce_init: Nonce) = (credentialId_id_9,hhAuth_id,nonce) in
+        {174}out(c, (credentialId_id_init,hhAuth_id_init,nonce_init));
+        {175}in(c, (VCks_id_2: bitstring,pk_EL_3: public_ekey));
+        {176}let KSkey_id: symmetric_ekey = KSkey(SVK_id_4) in
+        {177}let Sk_id_2: private_ekey = catch-fail(Dec_s(KSkey_id,VCks_id_2,pk_EL_3)) in
+        {178}let v_1: bool = not-caught-fail(Sk_id_2) in
+        {179}let Sk_id_3: private_ekey = (if v_1 then Sk_id_2 else fail-any) in
+        {180}let Pk_id: public_ekey = pube(Sk_id_3) in
+        {181}let V: num = v(J1) in
+        {182}new R: num;
+        {183}let E1: bitstring = Enc(pk_EL_3,V,R) in
+        {184}let E2: bitstring = pCC(Sk_id_3,v(J1)) in
+        {185}let P: bitstring = ZKP(pk_EL_3,Pk_id,VC_id,E1,E2,R,Sk_id_3) in
+        {186}let ballot: bitstring = (E1,E2,tild(Sk_id_3,E1),Pk_id,P) in
+        {187}new T_vote: timestamp;
+        {188}out(c, T_vote);
+        {189}let ee_6: election_event = ee in
+        {190}let authStep_1: bitstring = authenticateVoter in
+        {191}let T_1: timestamp = T_vote in
+        {192}let salt_11: salt_type = H((ee_6,credentialId)) in
+        {193}let credentialId_id_10: bitstring = Argon2id(SVK_id_4,salt_11) in
+        {194}let credentialId_id_11: bitstring = credentialId_id_10 in
+        {195}let salt_12: salt_type = H((ee_6,hAuth)) in
+        {196}let k_5: bitstring = (EA_id_4,SVK_id_4) in
+        {197}let hAuth_id_10: bitstring = Argon2id(k_5,salt_12) in
+        {198}let hAuth_id_11: bitstring = hAuth_id_10 in
+        {199}new nonce_1: Nonce;
+        {200}let salt_13: salt_type = H((ee_6,credentialId_id_11,dAuth,authStep_1,nonce_1)) in
+        {201}let hhAuth_id_1: bitstring = Argon2id((hAuth_id_11,T_1),salt_13) in
+        {202}let (credentialId_id_vote: bitstring,hhAuth_id_vote: bitstring,nonce_vote: Nonce) = (credentialId_id_11,hhAuth_id_1,nonce_1) in
+        {203}out(c, (ballot,hhAuth_id_vote,nonce_vote));
+        {204}in(c, Rcv_CC_1: bitstring);
+        {205}if (Rcv_CC_1 = CCid1) then
+        {206}new T_confirm: timestamp;
+        {207}out(c, T_confirm);
+        {208}let ee_7: election_event = ee in
+        {209}let authStep_2: bitstring = authenticateVoter in
+        {210}let T_2: timestamp = T_confirm in
+        {211}let salt_14: salt_type = H((ee_7,credentialId)) in
+        {212}let credentialId_id_12: bitstring = Argon2id(SVK_id_4,salt_14) in
+        {213}let credentialId_id_13: bitstring = credentialId_id_12 in
+        {214}let salt_15: salt_type = H((ee_7,hAuth)) in
+        {215}let k_6: bitstring = (EA_id_4,SVK_id_4) in
+        {216}let hAuth_id_12: bitstring = Argon2id(k_6,salt_15) in
+        {217}let hAuth_id_13: bitstring = hAuth_id_12 in
+        {218}new nonce_2: Nonce;
+        {219}let salt_16: salt_type = H((ee_7,credentialId_id_13,dAuth,authStep_2,nonce_2)) in
+        {220}let hhAuth_id_2: bitstring = Argon2id((hAuth_id_13,T_2),salt_16) in
+        {221}let (credentialId_id_confirm: bitstring,hhAuth_id_confirm: bitstring,nonce_confirm: Nonce) = (credentialId_id_13,hhAuth_id_2,nonce_2) in
+        {222}out(c, (tild(Sk_id_3,H(BCK_id)),hhAuth_id_confirm,nonce_confirm));
+        {223}in(c, =VCCid)
     ) | (
-        {221}let InitData_1: bitstring = AliceData(idB) in
-        {222}let J1_1: num = choice[jB1,jA1] in
-        {223}let (SVK_id_5: password,EA_id_5: extended_auth,VC_id_1: bitstring,BCK_id_1: num,VCCid_1: bitstring,CCid1_1: bitstring) = GetAliceData(InitData_1,J1_1) in
-        {224}new T_init_1: timestamp;
-        {225}out(c, T_init_1);
-        {226}let ee_8: election_event = ee in
-        {227}let authStep_3: bitstring = authenticateVoter in
-        {228}let T_3: timestamp = T_init_1 in
-        {229}let salt_17: salt_type = H((ee_8,credentialId)) in
-        {230}let credentialId_id_14: bitstring = Argon2id(SVK_id_5,salt_17) in
-        {231}let credentialId_id_15: bitstring = credentialId_id_14 in
-        {232}let salt_18: salt_type = H((ee_8,hAuth)) in
-        {233}let k_7: bitstring = (EA_id_5,SVK_id_5) in
-        {234}let hAuth_id_14: bitstring = Argon2id(k_7,salt_18) in
-        {235}let hAuth_id_15: bitstring = hAuth_id_14 in
-        {236}let salt_19: salt_type = H((ee_8,credentialId_id_15,derAuth,authStep_3)) in
-        {237}let hhAuth_id_3: bitstring = Argon2id((hAuth_id_15,T_3),salt_19) in
-        {238}let (credentialId_id_init_1: bitstring,hhAuth_id_init_1: bitstring) = (credentialId_id_15,hhAuth_id_3) in
-        {239}out(c, (credentialId_id_init_1,hhAuth_id_init_1));
-        {240}in(c, (VCks_id_3: bitstring,pk_EL_4: public_ekey));
-        {241}let KSkey_id_1: symmetric_ekey = KSkey(SVK_id_5) in
-        {242}let Sk_id_4: private_ekey = catch-fail(Dec_s(KSkey_id_1,VCks_id_3,pk_EL_4)) in
-        {243}let v_2: bool = not-caught-fail(Sk_id_4) in
-        {244}let Sk_id_5: private_ekey = (if v_2 then Sk_id_4 else fail-any) in
-        {245}let Pk_id_1: public_ekey = pube(Sk_id_5) in
-        {246}let V_1: num = v(J1_1) in
-        {247}new R_1: num;
-        {248}let E1_1: bitstring = Enc(pk_EL_4,V_1,R_1) in
-        {249}let E2_1: bitstring = pCC(Sk_id_5,v(J1_1)) in
-        {250}let P_1: bitstring = ZKP(pk_EL_4,Pk_id_1,VC_id_1,E1_1,E2_1,R_1,Sk_id_5) in
-        {251}let ballot_1: bitstring = (E1_1,E2_1,tild(Sk_id_5,E1_1),Pk_id_1,P_1) in
-        {252}new T_vote_1: timestamp;
-        {253}out(c, T_vote_1);
-        {254}let ee_9: election_event = ee in
-        {255}let authStep_4: bitstring = authenticateVoter in
-        {256}let T_4: timestamp = T_vote_1 in
-        {257}let salt_20: salt_type = H((ee_9,credentialId)) in
-        {258}let credentialId_id_16: bitstring = Argon2id(SVK_id_5,salt_20) in
-        {259}let credentialId_id_17: bitstring = credentialId_id_16 in
-        {260}let salt_21: salt_type = H((ee_9,hAuth)) in
-        {261}let k_8: bitstring = (EA_id_5,SVK_id_5) in
-        {262}let hAuth_id_16: bitstring = Argon2id(k_8,salt_21) in
-        {263}let hAuth_id_17: bitstring = hAuth_id_16 in
-        {264}let salt_22: salt_type = H((ee_9,credentialId_id_17,derAuth,authStep_4)) in
-        {265}let hhAuth_id_4: bitstring = Argon2id((hAuth_id_17,T_4),salt_22) in
-        {266}let (credentialId_id_vote_1: bitstring,hhAuth_id_vote_1: bitstring) = (credentialId_id_17,hhAuth_id_4) in
-        {267}out(c, (ballot_1,credentialId_id_vote_1,hhAuth_id_vote_1));
-        {268}in(c, Rcv_CC: bitstring);
-        {269}if (Rcv_CC = CCid1_1) then
-        {270}new T_confirm_1: timestamp;
-        {271}out(c, T_confirm_1);
-        {272}let ee_10: election_event = ee in
-        {273}let authStep_5: bitstring = authenticateVoter in
-        {274}let T_5: timestamp = T_confirm_1 in
-        {275}let salt_23: salt_type = H((ee_10,credentialId)) in
-        {276}let credentialId_id_18: bitstring = Argon2id(SVK_id_5,salt_23) in
-        {277}let credentialId_id_19: bitstring = credentialId_id_18 in
-        {278}let salt_24: salt_type = H((ee_10,hAuth)) in
-        {279}let k_9: bitstring = (EA_id_5,SVK_id_5) in
-        {280}let hAuth_id_18: bitstring = Argon2id(k_9,salt_24) in
-        {281}let hAuth_id_19: bitstring = hAuth_id_18 in
-        {282}let salt_25: salt_type = H((ee_10,credentialId_id_19,derAuth,authStep_5)) in
-        {283}let hhAuth_id_5: bitstring = Argon2id((hAuth_id_19,T_5),salt_25) in
-        {284}let (credentialId_id_confirm_1: bitstring,hhAuth_id_confirm_1: bitstring) = (credentialId_id_19,hhAuth_id_5) in
-        {285}out(c, (tild(Sk_id_5,H(BCK_id_1)),credentialId_id_confirm_1,hhAuth_id_confirm_1));
-        {286}in(c, =VCCid_1)
+        {224}let InitData_1: bitstring = AliceData(idB) in
+        {225}let J1_1: num = choice[jB1,jA1] in
+        {226}let (SVK_id_5: password,EA_id_5: extended_auth,VC_id_1: bitstring,BCK_id_1: num,VCCid_1: bitstring,CCid1_1: bitstring) = GetAliceData(InitData_1,J1_1) in
+        {227}new T_init_1: timestamp;
+        {228}out(c, T_init_1);
+        {229}let ee_8: election_event = ee in
+        {230}let authStep_3: bitstring = authenticateVoter in
+        {231}let T_3: timestamp = T_init_1 in
+        {232}let salt_17: salt_type = H((ee_8,credentialId)) in
+        {233}let credentialId_id_14: bitstring = Argon2id(SVK_id_5,salt_17) in
+        {234}let credentialId_id_15: bitstring = credentialId_id_14 in
+        {235}let salt_18: salt_type = H((ee_8,hAuth)) in
+        {236}let k_7: bitstring = (EA_id_5,SVK_id_5) in
+        {237}let hAuth_id_14: bitstring = Argon2id(k_7,salt_18) in
+        {238}let hAuth_id_15: bitstring = hAuth_id_14 in
+        {239}new nonce_3: Nonce;
+        {240}let salt_19: salt_type = H((ee_8,credentialId_id_15,dAuth,authStep_3,nonce_3)) in
+        {241}let hhAuth_id_3: bitstring = Argon2id((hAuth_id_15,T_3),salt_19) in
+        {242}let (credentialId_id_init_1: bitstring,hhAuth_id_init_1: bitstring,nonce_init_1: Nonce) = (credentialId_id_15,hhAuth_id_3,nonce_3) in
+        {243}out(c, (credentialId_id_init_1,hhAuth_id_init_1,nonce_init_1));
+        {244}in(c, (VCks_id_3: bitstring,pk_EL_4: public_ekey));
+        {245}let KSkey_id_1: symmetric_ekey = KSkey(SVK_id_5) in
+        {246}let Sk_id_4: private_ekey = catch-fail(Dec_s(KSkey_id_1,VCks_id_3,pk_EL_4)) in
+        {247}let v_2: bool = not-caught-fail(Sk_id_4) in
+        {248}let Sk_id_5: private_ekey = (if v_2 then Sk_id_4 else fail-any) in
+        {249}let Pk_id_1: public_ekey = pube(Sk_id_5) in
+        {250}let V_1: num = v(J1_1) in
+        {251}new R_1: num;
+        {252}let E1_1: bitstring = Enc(pk_EL_4,V_1,R_1) in
+        {253}let E2_1: bitstring = pCC(Sk_id_5,v(J1_1)) in
+        {254}let P_1: bitstring = ZKP(pk_EL_4,Pk_id_1,VC_id_1,E1_1,E2_1,R_1,Sk_id_5) in
+        {255}let ballot_1: bitstring = (E1_1,E2_1,tild(Sk_id_5,E1_1),Pk_id_1,P_1) in
+        {256}new T_vote_1: timestamp;
+        {257}out(c, T_vote_1);
+        {258}let ee_9: election_event = ee in
+        {259}let authStep_4: bitstring = authenticateVoter in
+        {260}let T_4: timestamp = T_vote_1 in
+        {261}let salt_20: salt_type = H((ee_9,credentialId)) in
+        {262}let credentialId_id_16: bitstring = Argon2id(SVK_id_5,salt_20) in
+        {263}let credentialId_id_17: bitstring = credentialId_id_16 in
+        {264}let salt_21: salt_type = H((ee_9,hAuth)) in
+        {265}let k_8: bitstring = (EA_id_5,SVK_id_5) in
+        {266}let hAuth_id_16: bitstring = Argon2id(k_8,salt_21) in
+        {267}let hAuth_id_17: bitstring = hAuth_id_16 in
+        {268}new nonce_4: Nonce;
+        {269}let salt_22: salt_type = H((ee_9,credentialId_id_17,dAuth,authStep_4,nonce_4)) in
+        {270}let hhAuth_id_4: bitstring = Argon2id((hAuth_id_17,T_4),salt_22) in
+        {271}let (credentialId_id_vote_1: bitstring,hhAuth_id_vote_1: bitstring,nonce_vote_1: Nonce) = (credentialId_id_17,hhAuth_id_4,nonce_4) in
+        {272}out(c, (ballot_1,hhAuth_id_vote_1,nonce_vote_1));
+        {273}in(c, Rcv_CC: bitstring);
+        {274}if (Rcv_CC = CCid1_1) then
+        {275}new T_confirm_1: timestamp;
+        {276}out(c, T_confirm_1);
+        {277}let ee_10: election_event = ee in
+        {278}let authStep_5: bitstring = authenticateVoter in
+        {279}let T_5: timestamp = T_confirm_1 in
+        {280}let salt_23: salt_type = H((ee_10,credentialId)) in
+        {281}let credentialId_id_18: bitstring = Argon2id(SVK_id_5,salt_23) in
+        {282}let credentialId_id_19: bitstring = credentialId_id_18 in
+        {283}let salt_24: salt_type = H((ee_10,hAuth)) in
+        {284}let k_9: bitstring = (EA_id_5,SVK_id_5) in
+        {285}let hAuth_id_18: bitstring = Argon2id(k_9,salt_24) in
+        {286}let hAuth_id_19: bitstring = hAuth_id_18 in
+        {287}new nonce_5: Nonce;
+        {288}let salt_25: salt_type = H((ee_10,credentialId_id_19,dAuth,authStep_5,nonce_5)) in
+        {289}let hhAuth_id_5: bitstring = Argon2id((hAuth_id_19,T_5),salt_25) in
+        {290}let (credentialId_id_confirm_1: bitstring,hhAuth_id_confirm_1: bitstring,nonce_confirm_1: Nonce) = (credentialId_id_19,hhAuth_id_5,nonce_5) in
+        {291}out(c, (tild(Sk_id_5,H(BCK_id_1)),hhAuth_id_confirm_1,nonce_confirm_1));
+        {292}in(c, =VCCid_1)
     ) | (
-        {287}new idC: agent_id;
-        {288}out(c, AliceData(idC));
-        {289}let pk_EL_5: public_ekey = mergepk(pube(sk_EL_1)) in
-        {290}let id_2: agent_id = idC in
-        {291}let is_target_voter_2: bool = false in
-        {292}let Sk_id_6: private_ekey = ske(id_2) in
-        {293}let VCks_id_4: bitstring = Enc_s(KSkey(SVK(id_2)),Sk_id_6,pk_EL_5) in
-        {294}out(c, VCks_id_4);
-        {295}if is_target_voter_2 then
+        {293}new idC: agent_id;
+        {294}out(c, AliceData(idC));
+        {295}let pk_EL_5: public_ekey = mergepk(pube(sk_EL_1)) in
+        {296}let id_2: agent_id = idC in
+        {297}let is_target_voter_2: bool = false in
+        {298}let Sk_id_6: private_ekey = ske(id_2) in
+        {299}let VCks_id_4: bitstring = Enc_s(KSkey(SVK(id_2)),Sk_id_6,pk_EL_5) in
+        {300}out(c, VCks_id_4);
+        {301}if is_target_voter_2 then
         (
-            {296}let (hpCCA1_2: num,hpCCB1_2: num) = (H(pCC(Sk_id_6,v(jA1))),H(pCC(Sk_id_6,v(jB1)))) in
-            {297}let (lpCCA1_2: num,lpCCB1_2: num) = (H((hpCCA1_2,VC(id_2))),H((hpCCB1_2,VC(id_2)))) in
-            {298}let pCA1_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_6,v(jA1)))) in
-            {299}let pCB1_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_6,v(jB1)))) in
-            {300}let lCCA1_2: num = H(H((VC(id_2),pCA1_2))) in
-            {301}let lCCB1_2: num = H(H((VC(id_2),pCB1_2))) in
-            {302}let kCCR_all_4: private_ekey = merge_keys(kCCR'(1,VC(id_2)),kCCR'(2,VC(id_2)),kCCR'(3,VC(id_2)),kCCR'(4,VC(id_2))) in
-            {303}let lVCC_20: num = tild(kCCR'(1,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {304}let lVCC_21: num = tild(kCCR'(2,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {305}let lVCC_22: num = tild(kCCR'(3,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {306}let lVCC_23: num = tild(kCCR'(4,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {307}let hlVCC_16: num = H((lVCC_20,VC(id_2))) in
-            {308}let hlVCC_17: num = H((lVCC_21,VC(id_2))) in
-            {309}let hlVCC_18: num = H((lVCC_22,VC(id_2))) in
-            {310}let hlVCC_19: num = H((lVCC_23,VC(id_2))) in
-            {311}let hhlVCC_4: num = H((hlVCC_16,hlVCC_17,hlVCC_18,hlVCC_19,VC(id_2))) in
-            {312}let pVCC_4: num = tild(kCCR_all_4,H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {313}let lVCC_24: num = H(H((VC(id_2),pVCC_4))) in
+            {302}let (hpCCA1_2: num,hpCCB1_2: num) = (H(pCC(Sk_id_6,v(jA1))),H(pCC(Sk_id_6,v(jB1)))) in
+            {303}let (lpCCA1_2: num,lpCCB1_2: num) = (H((hpCCA1_2,VC(id_2))),H((hpCCB1_2,VC(id_2)))) in
+            {304}let pCA1_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_6,v(jA1)))) in
+            {305}let pCB1_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_6,v(jB1)))) in
+            {306}let lCCA1_2: num = H(H((VC(id_2),pCA1_2))) in
+            {307}let lCCB1_2: num = H(H((VC(id_2),pCB1_2))) in
+            {308}let kCCR_all_4: private_ekey = merge_keys(kCCR'(1,VC(id_2)),kCCR'(2,VC(id_2)),kCCR'(3,VC(id_2)),kCCR'(4,VC(id_2))) in
+            {309}let lVCC_20: num = tild(kCCR'(1,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {310}let lVCC_21: num = tild(kCCR'(2,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {311}let lVCC_22: num = tild(kCCR'(3,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {312}let lVCC_23: num = tild(kCCR'(4,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {313}let hlVCC_16: num = H((lVCC_20,VC(id_2))) in
+            {314}let hlVCC_17: num = H((lVCC_21,VC(id_2))) in
+            {315}let hlVCC_18: num = H((lVCC_22,VC(id_2))) in
+            {316}let hlVCC_19: num = H((lVCC_23,VC(id_2))) in
+            {317}let hhlVCC_4: num = H((hlVCC_16,hlVCC_17,hlVCC_18,hlVCC_19,VC(id_2))) in
+            {318}let pVCC_4: num = tild(kCCR_all_4,H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {319}let lVCC_24: num = H(H((VC(id_2),pVCC_4))) in
             (
-                {314}out(c, choice[lpCCA1_2,lpCCB1_2])
+                {320}out(c, choice[lpCCA1_2,lpCCB1_2])
             ) | (
-                {315}out(c, choice[lpCCB1_2,lpCCA1_2])
+                {321}out(c, choice[lpCCB1_2,lpCCA1_2])
             ) | (
-                {316}out(c, choice[lCCA1_2,lCCB1_2])
+                {322}out(c, choice[lCCA1_2,lCCB1_2])
             ) | (
-                {317}out(c, choice[lCCB1_2,lCCA1_2])
+                {323}out(c, choice[lCCB1_2,lCCA1_2])
             ) | (
-                {318}out(c, (hlVCC_16,hlVCC_17,hlVCC_18,hlVCC_19,hhlVCC_4));
-                {319}out(c, lVCC_24);
-                {320}let ee_11: election_event = ee in
-                {321}let SVK_id_6: password = SVK(id_2) in
-                {322}let EA_id_6: extended_auth = EA(id_2) in
-                {323}let salt_26: salt_type = H((ee_11,credentialId)) in
-                {324}let credentialId_id_20: bitstring = Argon2id(SVK_id_6,salt_26) in
-                {325}let credentialId_id_21: bitstring = credentialId_id_20 in
-                {326}let salt_27: salt_type = H((ee_11,hAuth)) in
-                {327}let k_10: bitstring = (EA_id_6,SVK_id_6) in
-                {328}let hAuth_id_20: bitstring = Argon2id(k_10,salt_27) in
-                {329}let hAuth_id_21: bitstring = hAuth_id_20 in
-                {330}out(c, (credentialId_id_21,hAuth_id_21))
+                {324}out(c, (hlVCC_16,hlVCC_17,hlVCC_18,hlVCC_19,hhlVCC_4));
+                {325}out(c, lVCC_24);
+                {326}let ee_11: election_event = ee in
+                {327}let SVK_id_6: password = SVK(id_2) in
+                {328}let EA_id_6: extended_auth = EA(id_2) in
+                {329}let salt_26: salt_type = H((ee_11,credentialId)) in
+                {330}let credentialId_id_20: bitstring = Argon2id(SVK_id_6,salt_26) in
+                {331}let credentialId_id_21: bitstring = credentialId_id_20 in
+                {332}let salt_27: salt_type = H((ee_11,hAuth)) in
+                {333}let k_10: bitstring = (EA_id_6,SVK_id_6) in
+                {334}let hAuth_id_20: bitstring = Argon2id(k_10,salt_27) in
+                {335}let hAuth_id_21: bitstring = hAuth_id_20 in
+                {336}out(c, (credentialId_id_21,hAuth_id_21))
             )
         ) | (
-            {331}!
-            {332}in(c, J_2: num);
-            {333}if (not(is_target_voter_2) || ((J_2 ≠ jA1) && (J_2 ≠ jB1))) then
-            {334}let hpCC_2: num = H(pCC(Sk_id_6,v(J_2))) in
-            {335}let lpCC_2: num = H((hpCC_2,VC(id_2))) in
-            {336}let pC_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_6,v(J_2)))) in
-            {337}let lCC_2: num = H(H((VC(id_2),pC_2))) in
-            {338}let kCCR_all_5: private_ekey = merge_keys(kCCR'(1,VC(id_2)),kCCR'(2,VC(id_2)),kCCR'(3,VC(id_2)),kCCR'(4,VC(id_2))) in
-            {339}let lVCC_25: num = tild(kCCR'(1,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {340}let lVCC_26: num = tild(kCCR'(2,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {341}let lVCC_27: num = tild(kCCR'(3,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {342}let lVCC_28: num = tild(kCCR'(4,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {343}let hlVCC_20: num = H((lVCC_25,VC(id_2))) in
-            {344}let hlVCC_21: num = H((lVCC_26,VC(id_2))) in
-            {345}let hlVCC_22: num = H((lVCC_27,VC(id_2))) in
-            {346}let hlVCC_23: num = H((lVCC_28,VC(id_2))) in
-            {347}let hhlVCC_5: num = H((hlVCC_20,hlVCC_21,hlVCC_22,hlVCC_23,VC(id_2))) in
-            {348}let pVCC_5: num = tild(kCCR_all_5,H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {349}let lVCC_29: num = H(H((VC(id_2),pVCC_5))) in
-            {350}out(c, (lpCC_2,lCC_2,lVCC_29));
-            {351}out(c, (hlVCC_20,hlVCC_21,hlVCC_22,hlVCC_23,hhlVCC_5));
-            {352}let ee_12: election_event = ee in
-            {353}let SVK_id_7: password = SVK(id_2) in
-            {354}let EA_id_7: extended_auth = EA(id_2) in
-            {355}let salt_28: salt_type = H((ee_12,credentialId)) in
-            {356}let credentialId_id_22: bitstring = Argon2id(SVK_id_7,salt_28) in
-            {357}let credentialId_id_23: bitstring = credentialId_id_22 in
-            {358}let salt_29: salt_type = H((ee_12,hAuth)) in
-            {359}let k_11: bitstring = (EA_id_7,SVK_id_7) in
-            {360}let hAuth_id_22: bitstring = Argon2id(k_11,salt_29) in
-            {361}let hAuth_id_23: bitstring = hAuth_id_22 in
-            {362}out(c, (credentialId_id_23,hAuth_id_23))
+            {337}!
+            {338}in(c, J_2: num);
+            {339}if (not(is_target_voter_2) || ((J_2 ≠ jA1) && (J_2 ≠ jB1))) then
+            {340}let hpCC_2: num = H(pCC(Sk_id_6,v(J_2))) in
+            {341}let lpCC_2: num = H((hpCC_2,VC(id_2))) in
+            {342}let pC_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_6,v(J_2)))) in
+            {343}let lCC_2: num = H(H((VC(id_2),pC_2))) in
+            {344}let kCCR_all_5: private_ekey = merge_keys(kCCR'(1,VC(id_2)),kCCR'(2,VC(id_2)),kCCR'(3,VC(id_2)),kCCR'(4,VC(id_2))) in
+            {345}let lVCC_25: num = tild(kCCR'(1,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {346}let lVCC_26: num = tild(kCCR'(2,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {347}let lVCC_27: num = tild(kCCR'(3,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {348}let lVCC_28: num = tild(kCCR'(4,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {349}let hlVCC_20: num = H((lVCC_25,VC(id_2))) in
+            {350}let hlVCC_21: num = H((lVCC_26,VC(id_2))) in
+            {351}let hlVCC_22: num = H((lVCC_27,VC(id_2))) in
+            {352}let hlVCC_23: num = H((lVCC_28,VC(id_2))) in
+            {353}let hhlVCC_5: num = H((hlVCC_20,hlVCC_21,hlVCC_22,hlVCC_23,VC(id_2))) in
+            {354}let pVCC_5: num = tild(kCCR_all_5,H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {355}let lVCC_29: num = H(H((VC(id_2),pVCC_5))) in
+            {356}out(c, (lpCC_2,lCC_2,lVCC_29));
+            {357}out(c, (hlVCC_20,hlVCC_21,hlVCC_22,hlVCC_23,hhlVCC_5));
+            {358}let ee_12: election_event = ee in
+            {359}let SVK_id_7: password = SVK(id_2) in
+            {360}let EA_id_7: extended_auth = EA(id_2) in
+            {361}let salt_28: salt_type = H((ee_12,credentialId)) in
+            {362}let credentialId_id_22: bitstring = Argon2id(SVK_id_7,salt_28) in
+            {363}let credentialId_id_23: bitstring = credentialId_id_22 in
+            {364}let salt_29: salt_type = H((ee_12,hAuth)) in
+            {365}let k_11: bitstring = (EA_id_7,SVK_id_7) in
+            {366}let hAuth_id_22: bitstring = Argon2id(k_11,salt_29) in
+            {367}let hAuth_id_23: bitstring = hAuth_id_22 in
+            {368}out(c, (credentialId_id_23,hAuth_id_23))
         )
     ) | (
-        {363}let sk_EL: private_ekey = sk_EL_1 in
-        {364}let pk_EL_6: public_ekey = mergepk(pube(sk_EL_1)) in
-        {365}let idA_1: agent_id = idA in
-        {366}let idB_1: agent_id = idB in
-        {367}in(c, (VC_id1: bitstring,B1: bitstring,VCC1: bitstring));
-        {368}in(c, (VC_id2: bitstring,B2: bitstring,VCC2: bitstring));
-        {369}in(c, (VC_id3: bitstring,B3: bitstring,VCC3: bitstring));
-        {370}if (VC_id1 = VC(idA_1)) then
-        {371}if (VC_id2 = VC(idB_1)) then
-        {372}let v_3: bitstring = B1 in
-        {373}let v_4: bool = success?(1-proj-5-tuple(v_3)) in
-        {374}let P_2: bitstring = (if v_4 then 5-proj-5-tuple(v_3) else caught-fail) in
-        {375}let Pk_id_2: public_ekey = (if v_4 then 4-proj-5-tuple(v_3) else caught-fail) in
-        {376}let EC: num = (if v_4 then 3-proj-5-tuple(v_3) else caught-fail) in
-        {377}let E2_2: bitstring = (if v_4 then 2-proj-5-tuple(v_3) else caught-fail) in
-        {378}let E1_2: bitstring = (if v_4 then 1-proj-5-tuple(v_3) else caught-fail) in
-        {379}let Ok: bool = (if v_4 then catch-fail(VerifP(pk_EL_6,Pk_id_2,VC_id1,E1_2,E2_2,P_2)) else caught-fail) in
-        {380}let v_5: bool = not-caught-fail(Ok) in
-        {381}let Ok1: bool = (if v_4 then (if v_5 then true else fail-any) else fail-any) in
-        {382}let v_6: bitstring = B2 in
-        {383}let v_7: bool = success?(1-proj-5-tuple(v_6)) in
-        {384}let P_3: bitstring = (if v_7 then 5-proj-5-tuple(v_6) else caught-fail) in
-        {385}let Pk_id_3: public_ekey = (if v_7 then 4-proj-5-tuple(v_6) else caught-fail) in
-        {386}let EC_1: num = (if v_7 then 3-proj-5-tuple(v_6) else caught-fail) in
-        {387}let E2_3: bitstring = (if v_7 then 2-proj-5-tuple(v_6) else caught-fail) in
-        {388}let E1_3: bitstring = (if v_7 then 1-proj-5-tuple(v_6) else caught-fail) in
-        {389}let Ok_1: bool = (if v_7 then catch-fail(VerifP(pk_EL_6,Pk_id_3,VC_id2,E1_3,E2_3,P_3)) else caught-fail) in
-        {390}let v_8: bool = not-caught-fail(Ok_1) in
-        {391}let Ok2: bool = (if v_7 then (if v_8 then true else fail-any) else fail-any) in
-        {392}let v_9: bitstring = B3 in
-        {393}let v_10: bool = success?(1-proj-5-tuple(v_9)) in
-        {394}let P_4: bitstring = (if v_10 then 5-proj-5-tuple(v_9) else caught-fail) in
-        {395}let Pk_id_4: public_ekey = (if v_10 then 4-proj-5-tuple(v_9) else caught-fail) in
-        {396}let EC_2: num = (if v_10 then 3-proj-5-tuple(v_9) else caught-fail) in
-        {397}let E2_4: bitstring = (if v_10 then 2-proj-5-tuple(v_9) else caught-fail) in
-        {398}let E1_4: bitstring = (if v_10 then 1-proj-5-tuple(v_9) else caught-fail) in
-        {399}let Ok_2: bool = (if v_10 then catch-fail(VerifP(pk_EL_6,Pk_id_4,VC_id3,E1_4,E2_4,P_4)) else caught-fail) in
-        {400}let v_11: bool = not-caught-fail(Ok_2) in
-        {401}let Ok3: bool = (if v_10 then (if v_11 then true else fail-any) else fail-any) in
-        {402}if ((VC_id1 ≠ VC_id2) && ((VC_id1 ≠ VC_id3) && (VC_id2 ≠ VC_id3))) then
-        {403}let (E1_5: bitstring,E2_5: bitstring,EC1: num,Pk_id1: public_ekey,P1: bitstring) = B1 in
-        {404}let (E1_6: bitstring,E2_6: bitstring,EC2: num,Pk_id2: public_ekey,P2: bitstring) = B2 in
-        {405}let (E1_7: bitstring,E2_7: bitstring,EC3: num,Pk_id3: public_ekey,P3: bitstring) = B3 in
-        {406}let L_0: bitstring = (E1_5,E1_6,E1_7) in
-        {407}let (E1_8: bitstring,E2_8: bitstring,E3: bitstring) = L_0 in
+        {369}let sk_EL: private_ekey = sk_EL_1 in
+        {370}let pk_EL_6: public_ekey = mergepk(pube(sk_EL_1)) in
+        {371}let idA_1: agent_id = idA in
+        {372}let idB_1: agent_id = idB in
+        {373}in(c, (VC_id1: bitstring,B1: bitstring,VCC1: bitstring));
+        {374}in(c, (VC_id2: bitstring,B2: bitstring,VCC2: bitstring));
+        {375}in(c, (VC_id3: bitstring,B3: bitstring,VCC3: bitstring));
+        {376}if (VC_id1 = VC(idA_1)) then
+        {377}if (VC_id2 = VC(idB_1)) then
+        {378}let v_3: bitstring = B1 in
+        {379}let v_4: bool = success?(1-proj-5-tuple(v_3)) in
+        {380}let P_2: bitstring = (if v_4 then 5-proj-5-tuple(v_3) else caught-fail) in
+        {381}let Pk_id_2: public_ekey = (if v_4 then 4-proj-5-tuple(v_3) else caught-fail) in
+        {382}let EC: num = (if v_4 then 3-proj-5-tuple(v_3) else caught-fail) in
+        {383}let E2_2: bitstring = (if v_4 then 2-proj-5-tuple(v_3) else caught-fail) in
+        {384}let E1_2: bitstring = (if v_4 then 1-proj-5-tuple(v_3) else caught-fail) in
+        {385}let Ok: bool = (if v_4 then catch-fail(VerifP(pk_EL_6,Pk_id_2,VC_id1,E1_2,E2_2,P_2)) else caught-fail) in
+        {386}let v_5: bool = not-caught-fail(Ok) in
+        {387}let Ok1: bool = (if v_4 then (if v_5 then true else fail-any) else fail-any) in
+        {388}let v_6: bitstring = B2 in
+        {389}let v_7: bool = success?(1-proj-5-tuple(v_6)) in
+        {390}let P_3: bitstring = (if v_7 then 5-proj-5-tuple(v_6) else caught-fail) in
+        {391}let Pk_id_3: public_ekey = (if v_7 then 4-proj-5-tuple(v_6) else caught-fail) in
+        {392}let EC_1: num = (if v_7 then 3-proj-5-tuple(v_6) else caught-fail) in
+        {393}let E2_3: bitstring = (if v_7 then 2-proj-5-tuple(v_6) else caught-fail) in
+        {394}let E1_3: bitstring = (if v_7 then 1-proj-5-tuple(v_6) else caught-fail) in
+        {395}let Ok_1: bool = (if v_7 then catch-fail(VerifP(pk_EL_6,Pk_id_3,VC_id2,E1_3,E2_3,P_3)) else caught-fail) in
+        {396}let v_8: bool = not-caught-fail(Ok_1) in
+        {397}let Ok2: bool = (if v_7 then (if v_8 then true else fail-any) else fail-any) in
+        {398}let v_9: bitstring = B3 in
+        {399}let v_10: bool = success?(1-proj-5-tuple(v_9)) in
+        {400}let P_4: bitstring = (if v_10 then 5-proj-5-tuple(v_9) else caught-fail) in
+        {401}let Pk_id_4: public_ekey = (if v_10 then 4-proj-5-tuple(v_9) else caught-fail) in
+        {402}let EC_2: num = (if v_10 then 3-proj-5-tuple(v_9) else caught-fail) in
+        {403}let E2_4: bitstring = (if v_10 then 2-proj-5-tuple(v_9) else caught-fail) in
+        {404}let E1_4: bitstring = (if v_10 then 1-proj-5-tuple(v_9) else caught-fail) in
+        {405}let Ok_2: bool = (if v_10 then catch-fail(VerifP(pk_EL_6,Pk_id_4,VC_id3,E1_4,E2_4,P_4)) else caught-fail) in
+        {406}let v_11: bool = not-caught-fail(Ok_2) in
+        {407}let Ok3: bool = (if v_10 then (if v_11 then true else fail-any) else fail-any) in
+        {408}if ((VC_id1 ≠ VC_id2) && ((VC_id1 ≠ VC_id3) && (VC_id2 ≠ VC_id3))) then
+        {409}let (E1_5: bitstring,E2_5: bitstring,EC1: num,Pk_id1: public_ekey,P1: bitstring) = B1 in
+        {410}let (E1_6: bitstring,E2_6: bitstring,EC2: num,Pk_id2: public_ekey,P2: bitstring) = B2 in
+        {411}let (E1_7: bitstring,E2_7: bitstring,EC3: num,Pk_id3: public_ekey,P3: bitstring) = B3 in
+        {412}let L_0: bitstring = (E1_5,E1_6,E1_7) in
+        {413}let (E1_8: bitstring,E2_8: bitstring,E3: bitstring) = L_0 in
         (
-            {408}out(mix, choice[E1_8,E2_8])
+            {414}out(mix, choice[E1_8,E2_8])
         ) | (
-            {409}out(mix, choice[E2_8,E1_8])
+            {415}out(mix, choice[E2_8,E1_8])
         ) | (
-            {410}in(mix, m1: bitstring);
-            {411}in(mix, m2: bitstring);
-            {412}let m3: bitstring = E3 in
-            {413}out(c, (PDec(sk_EL,m1),PDec(sk_EL,m2),PDec(sk_EL,m3)));
-            {414}out(c, PMix(sk_EL,(E1_8,E2_8,E3),(PDec(sk_EL,m1),PDec(sk_EL,m2),PDec(sk_EL,m3))))
+            {416}in(mix, m1: bitstring);
+            {417}in(mix, m2: bitstring);
+            {418}let m3: bitstring = E3 in
+            {419}out(c, (PDec(sk_EL,m1),PDec(sk_EL,m2),PDec(sk_EL,m3)));
+            {420}out(c, PMix(sk_EL,(E1_8,E2_8,E3),(PDec(sk_EL,m1),PDec(sk_EL,m2),PDec(sk_EL,m3))))
         )
     )
 )
@@ -642,278 +648,284 @@ Biprocess 0 (that is, the initial process):
         {157}let (SVK_id_4: password,EA_id_4: extended_auth,VC_id: bitstring,BCK_id: num,VCCid: bitstring,CCid1: bitstring) = GetAliceData(InitData,J1) in
         {158}new T_init: timestamp;
         {159}out(c, T_init);
+        {170}new nonce: Nonce;
         {160}let ee_5: election_event = ee in
         {163}let salt_8: salt_type = H((ee_5,credentialId)) in
         {164}let credentialId_id_8: bitstring = Argon2id(SVK_id_4,salt_8) in
         {165}let credentialId_id_9: bitstring = credentialId_id_8 in
         {161}let authStep: bitstring = authenticateVoter in
-        {170}let salt_10: salt_type = H((ee_5,credentialId_id_9,derAuth,authStep)) in
+        {171}let salt_10: salt_type = H((ee_5,credentialId_id_9,dAuth,authStep,nonce)) in
         {167}let k_4: bitstring = (EA_id_4,SVK_id_4) in
         {166}let salt_9: salt_type = H((ee_5,hAuth)) in
         {168}let hAuth_id_8: bitstring = Argon2id(k_4,salt_9) in
         {169}let hAuth_id_9: bitstring = hAuth_id_8 in
         {162}let T: timestamp = T_init in
-        {171}let hhAuth_id: bitstring = Argon2id((hAuth_id_9,T),salt_10) in
-        {172}let (credentialId_id_init: bitstring,hhAuth_id_init: bitstring) = (credentialId_id_9,hhAuth_id) in
-        {173}out(c, (credentialId_id_init,hhAuth_id_init));
-        {174}in(c, (VCks_id_2: bitstring,pk_EL_3: public_ekey));
-        {175}let KSkey_id: symmetric_ekey = KSkey(SVK_id_4) in
-        {176}let Sk_id_2: private_ekey = catch-fail(Dec_s(KSkey_id,VCks_id_2,pk_EL_3)) in
-        {177}let v_1: bool = not-caught-fail(Sk_id_2) in
-        {178}let Sk_id_3: private_ekey = (if v_1 then Sk_id_2 else fail-any) in
-        {181}new R: num;
-        {186}new T_vote: timestamp;
-        {187}out(c, T_vote);
-        {188}let ee_6: election_event = ee in
-        {191}let salt_11: salt_type = H((ee_6,credentialId)) in
-        {192}let credentialId_id_10: bitstring = Argon2id(SVK_id_4,salt_11) in
-        {193}let credentialId_id_11: bitstring = credentialId_id_10 in
-        {189}let authStep_1: bitstring = authenticateVoter in
-        {198}let salt_13: salt_type = H((ee_6,credentialId_id_11,derAuth,authStep_1)) in
-        {195}let k_5: bitstring = (EA_id_4,SVK_id_4) in
-        {194}let salt_12: salt_type = H((ee_6,hAuth)) in
-        {196}let hAuth_id_10: bitstring = Argon2id(k_5,salt_12) in
-        {197}let hAuth_id_11: bitstring = hAuth_id_10 in
-        {190}let T_1: timestamp = T_vote in
-        {199}let hhAuth_id_1: bitstring = Argon2id((hAuth_id_11,T_1),salt_13) in
-        {200}let (credentialId_id_vote: bitstring,hhAuth_id_vote: bitstring) = (credentialId_id_11,hhAuth_id_1) in
-        {183}let E2: bitstring = pCC(Sk_id_3,v(J1)) in
-        {180}let V: num = v(J1) in
-        {182}let E1: bitstring = Enc(pk_EL_3,V,R) in
-        {179}let Pk_id: public_ekey = pube(Sk_id_3) in
-        {184}let P: bitstring = ZKP(pk_EL_3,Pk_id,VC_id,E1,E2,R,Sk_id_3) in
-        {185}let ballot: bitstring = (E1,E2,tild(Sk_id_3,E1),Pk_id,P) in
-        {201}out(c, (ballot,credentialId_id_vote,hhAuth_id_vote));
-        {202}in(c, Rcv_CC_1: bitstring);
-        {203}if (Rcv_CC_1 = CCid1) then
-        {204}new T_confirm: timestamp;
-        {205}out(c, T_confirm);
-        {206}let ee_7: election_event = ee in
-        {209}let salt_14: salt_type = H((ee_7,credentialId)) in
-        {210}let credentialId_id_12: bitstring = Argon2id(SVK_id_4,salt_14) in
-        {211}let credentialId_id_13: bitstring = credentialId_id_12 in
-        {207}let authStep_2: bitstring = authenticateVoter in
-        {216}let salt_16: salt_type = H((ee_7,credentialId_id_13,derAuth,authStep_2)) in
-        {213}let k_6: bitstring = (EA_id_4,SVK_id_4) in
-        {212}let salt_15: salt_type = H((ee_7,hAuth)) in
-        {214}let hAuth_id_12: bitstring = Argon2id(k_6,salt_15) in
-        {215}let hAuth_id_13: bitstring = hAuth_id_12 in
-        {208}let T_2: timestamp = T_confirm in
-        {217}let hhAuth_id_2: bitstring = Argon2id((hAuth_id_13,T_2),salt_16) in
-        {218}let (credentialId_id_confirm: bitstring,hhAuth_id_confirm: bitstring) = (credentialId_id_13,hhAuth_id_2) in
-        {219}out(c, (tild(Sk_id_3,H(BCK_id)),credentialId_id_confirm,hhAuth_id_confirm));
-        {220}in(c, =VCCid)
+        {172}let hhAuth_id: bitstring = Argon2id((hAuth_id_9,T),salt_10) in
+        {173}let (credentialId_id_init: bitstring,hhAuth_id_init: bitstring,nonce_init: Nonce) = (credentialId_id_9,hhAuth_id,nonce) in
+        {174}out(c, (credentialId_id_init,hhAuth_id_init,nonce_init));
+        {175}in(c, (VCks_id_2: bitstring,pk_EL_3: public_ekey));
+        {176}let KSkey_id: symmetric_ekey = KSkey(SVK_id_4) in
+        {177}let Sk_id_2: private_ekey = catch-fail(Dec_s(KSkey_id,VCks_id_2,pk_EL_3)) in
+        {178}let v_1: bool = not-caught-fail(Sk_id_2) in
+        {179}let Sk_id_3: private_ekey = (if v_1 then Sk_id_2 else fail-any) in
+        {182}new R: num;
+        {187}new T_vote: timestamp;
+        {188}out(c, T_vote);
+        {199}new nonce_1: Nonce;
+        {189}let ee_6: election_event = ee in
+        {192}let salt_11: salt_type = H((ee_6,credentialId)) in
+        {193}let credentialId_id_10: bitstring = Argon2id(SVK_id_4,salt_11) in
+        {194}let credentialId_id_11: bitstring = credentialId_id_10 in
+        {190}let authStep_1: bitstring = authenticateVoter in
+        {200}let salt_13: salt_type = H((ee_6,credentialId_id_11,dAuth,authStep_1,nonce_1)) in
+        {196}let k_5: bitstring = (EA_id_4,SVK_id_4) in
+        {195}let salt_12: salt_type = H((ee_6,hAuth)) in
+        {197}let hAuth_id_10: bitstring = Argon2id(k_5,salt_12) in
+        {198}let hAuth_id_11: bitstring = hAuth_id_10 in
+        {191}let T_1: timestamp = T_vote in
+        {201}let hhAuth_id_1: bitstring = Argon2id((hAuth_id_11,T_1),salt_13) in
+        {202}let (credentialId_id_vote: bitstring,hhAuth_id_vote: bitstring,nonce_vote: Nonce) = (credentialId_id_11,hhAuth_id_1,nonce_1) in
+        {184}let E2: bitstring = pCC(Sk_id_3,v(J1)) in
+        {181}let V: num = v(J1) in
+        {183}let E1: bitstring = Enc(pk_EL_3,V,R) in
+        {180}let Pk_id: public_ekey = pube(Sk_id_3) in
+        {185}let P: bitstring = ZKP(pk_EL_3,Pk_id,VC_id,E1,E2,R,Sk_id_3) in
+        {186}let ballot: bitstring = (E1,E2,tild(Sk_id_3,E1),Pk_id,P) in
+        {203}out(c, (ballot,hhAuth_id_vote,nonce_vote));
+        {204}in(c, Rcv_CC_1: bitstring);
+        {205}if (Rcv_CC_1 = CCid1) then
+        {206}new T_confirm: timestamp;
+        {207}out(c, T_confirm);
+        {218}new nonce_2: Nonce;
+        {208}let ee_7: election_event = ee in
+        {211}let salt_14: salt_type = H((ee_7,credentialId)) in
+        {212}let credentialId_id_12: bitstring = Argon2id(SVK_id_4,salt_14) in
+        {213}let credentialId_id_13: bitstring = credentialId_id_12 in
+        {209}let authStep_2: bitstring = authenticateVoter in
+        {219}let salt_16: salt_type = H((ee_7,credentialId_id_13,dAuth,authStep_2,nonce_2)) in
+        {215}let k_6: bitstring = (EA_id_4,SVK_id_4) in
+        {214}let salt_15: salt_type = H((ee_7,hAuth)) in
+        {216}let hAuth_id_12: bitstring = Argon2id(k_6,salt_15) in
+        {217}let hAuth_id_13: bitstring = hAuth_id_12 in
+        {210}let T_2: timestamp = T_confirm in
+        {220}let hhAuth_id_2: bitstring = Argon2id((hAuth_id_13,T_2),salt_16) in
+        {221}let (credentialId_id_confirm: bitstring,hhAuth_id_confirm: bitstring,nonce_confirm: Nonce) = (credentialId_id_13,hhAuth_id_2,nonce_2) in
+        {222}out(c, (tild(Sk_id_3,H(BCK_id)),hhAuth_id_confirm,nonce_confirm));
+        {223}in(c, =VCCid)
     ) | (
-        {222}let J1_1: num = choice[jB1,jA1] in
-        {221}let InitData_1: bitstring = AliceData(idB) in
-        {223}let (SVK_id_5: password,EA_id_5: extended_auth,VC_id_1: bitstring,BCK_id_1: num,VCCid_1: bitstring,CCid1_1: bitstring) = GetAliceData(InitData_1,J1_1) in
-        {224}new T_init_1: timestamp;
-        {225}out(c, T_init_1);
-        {226}let ee_8: election_event = ee in
-        {229}let salt_17: salt_type = H((ee_8,credentialId)) in
-        {230}let credentialId_id_14: bitstring = Argon2id(SVK_id_5,salt_17) in
-        {231}let credentialId_id_15: bitstring = credentialId_id_14 in
-        {227}let authStep_3: bitstring = authenticateVoter in
-        {236}let salt_19: salt_type = H((ee_8,credentialId_id_15,derAuth,authStep_3)) in
-        {233}let k_7: bitstring = (EA_id_5,SVK_id_5) in
-        {232}let salt_18: salt_type = H((ee_8,hAuth)) in
-        {234}let hAuth_id_14: bitstring = Argon2id(k_7,salt_18) in
-        {235}let hAuth_id_15: bitstring = hAuth_id_14 in
-        {228}let T_3: timestamp = T_init_1 in
-        {237}let hhAuth_id_3: bitstring = Argon2id((hAuth_id_15,T_3),salt_19) in
-        {238}let (credentialId_id_init_1: bitstring,hhAuth_id_init_1: bitstring) = (credentialId_id_15,hhAuth_id_3) in
-        {239}out(c, (credentialId_id_init_1,hhAuth_id_init_1));
-        {240}in(c, (VCks_id_3: bitstring,pk_EL_4: public_ekey));
-        {241}let KSkey_id_1: symmetric_ekey = KSkey(SVK_id_5) in
-        {242}let Sk_id_4: private_ekey = catch-fail(Dec_s(KSkey_id_1,VCks_id_3,pk_EL_4)) in
-        {243}let v_2: bool = not-caught-fail(Sk_id_4) in
-        {244}let Sk_id_5: private_ekey = (if v_2 then Sk_id_4 else fail-any) in
-        {247}new R_1: num;
-        {252}new T_vote_1: timestamp;
-        {253}out(c, T_vote_1);
-        {254}let ee_9: election_event = ee in
-        {257}let salt_20: salt_type = H((ee_9,credentialId)) in
-        {258}let credentialId_id_16: bitstring = Argon2id(SVK_id_5,salt_20) in
-        {259}let credentialId_id_17: bitstring = credentialId_id_16 in
-        {255}let authStep_4: bitstring = authenticateVoter in
-        {264}let salt_22: salt_type = H((ee_9,credentialId_id_17,derAuth,authStep_4)) in
-        {261}let k_8: bitstring = (EA_id_5,SVK_id_5) in
-        {260}let salt_21: salt_type = H((ee_9,hAuth)) in
-        {262}let hAuth_id_16: bitstring = Argon2id(k_8,salt_21) in
-        {263}let hAuth_id_17: bitstring = hAuth_id_16 in
-        {256}let T_4: timestamp = T_vote_1 in
-        {265}let hhAuth_id_4: bitstring = Argon2id((hAuth_id_17,T_4),salt_22) in
-        {266}let (credentialId_id_vote_1: bitstring,hhAuth_id_vote_1: bitstring) = (credentialId_id_17,hhAuth_id_4) in
-        {249}let E2_1: bitstring = pCC(Sk_id_5,v(J1_1)) in
-        {246}let V_1: num = v(J1_1) in
-        {248}let E1_1: bitstring = Enc(pk_EL_4,V_1,R_1) in
-        {245}let Pk_id_1: public_ekey = pube(Sk_id_5) in
-        {250}let P_1: bitstring = ZKP(pk_EL_4,Pk_id_1,VC_id_1,E1_1,E2_1,R_1,Sk_id_5) in
-        {251}let ballot_1: bitstring = (E1_1,E2_1,tild(Sk_id_5,E1_1),Pk_id_1,P_1) in
-        {267}out(c, (ballot_1,credentialId_id_vote_1,hhAuth_id_vote_1));
-        {268}in(c, Rcv_CC: bitstring);
-        {269}if (Rcv_CC = CCid1_1) then
-        {270}new T_confirm_1: timestamp;
-        {271}out(c, T_confirm_1);
-        {272}let ee_10: election_event = ee in
-        {275}let salt_23: salt_type = H((ee_10,credentialId)) in
-        {276}let credentialId_id_18: bitstring = Argon2id(SVK_id_5,salt_23) in
-        {277}let credentialId_id_19: bitstring = credentialId_id_18 in
-        {273}let authStep_5: bitstring = authenticateVoter in
-        {282}let salt_25: salt_type = H((ee_10,credentialId_id_19,derAuth,authStep_5)) in
-        {279}let k_9: bitstring = (EA_id_5,SVK_id_5) in
-        {278}let salt_24: salt_type = H((ee_10,hAuth)) in
-        {280}let hAuth_id_18: bitstring = Argon2id(k_9,salt_24) in
-        {281}let hAuth_id_19: bitstring = hAuth_id_18 in
-        {274}let T_5: timestamp = T_confirm_1 in
-        {283}let hhAuth_id_5: bitstring = Argon2id((hAuth_id_19,T_5),salt_25) in
-        {284}let (credentialId_id_confirm_1: bitstring,hhAuth_id_confirm_1: bitstring) = (credentialId_id_19,hhAuth_id_5) in
-        {285}out(c, (tild(Sk_id_5,H(BCK_id_1)),credentialId_id_confirm_1,hhAuth_id_confirm_1));
-        {286}in(c, =VCCid_1)
+        {225}let J1_1: num = choice[jB1,jA1] in
+        {224}let InitData_1: bitstring = AliceData(idB) in
+        {226}let (SVK_id_5: password,EA_id_5: extended_auth,VC_id_1: bitstring,BCK_id_1: num,VCCid_1: bitstring,CCid1_1: bitstring) = GetAliceData(InitData_1,J1_1) in
+        {227}new T_init_1: timestamp;
+        {228}out(c, T_init_1);
+        {239}new nonce_3: Nonce;
+        {229}let ee_8: election_event = ee in
+        {232}let salt_17: salt_type = H((ee_8,credentialId)) in
+        {233}let credentialId_id_14: bitstring = Argon2id(SVK_id_5,salt_17) in
+        {234}let credentialId_id_15: bitstring = credentialId_id_14 in
+        {230}let authStep_3: bitstring = authenticateVoter in
+        {240}let salt_19: salt_type = H((ee_8,credentialId_id_15,dAuth,authStep_3,nonce_3)) in
+        {236}let k_7: bitstring = (EA_id_5,SVK_id_5) in
+        {235}let salt_18: salt_type = H((ee_8,hAuth)) in
+        {237}let hAuth_id_14: bitstring = Argon2id(k_7,salt_18) in
+        {238}let hAuth_id_15: bitstring = hAuth_id_14 in
+        {231}let T_3: timestamp = T_init_1 in
+        {241}let hhAuth_id_3: bitstring = Argon2id((hAuth_id_15,T_3),salt_19) in
+        {242}let (credentialId_id_init_1: bitstring,hhAuth_id_init_1: bitstring,nonce_init_1: Nonce) = (credentialId_id_15,hhAuth_id_3,nonce_3) in
+        {243}out(c, (credentialId_id_init_1,hhAuth_id_init_1,nonce_init_1));
+        {244}in(c, (VCks_id_3: bitstring,pk_EL_4: public_ekey));
+        {245}let KSkey_id_1: symmetric_ekey = KSkey(SVK_id_5) in
+        {246}let Sk_id_4: private_ekey = catch-fail(Dec_s(KSkey_id_1,VCks_id_3,pk_EL_4)) in
+        {247}let v_2: bool = not-caught-fail(Sk_id_4) in
+        {248}let Sk_id_5: private_ekey = (if v_2 then Sk_id_4 else fail-any) in
+        {251}new R_1: num;
+        {256}new T_vote_1: timestamp;
+        {257}out(c, T_vote_1);
+        {268}new nonce_4: Nonce;
+        {258}let ee_9: election_event = ee in
+        {261}let salt_20: salt_type = H((ee_9,credentialId)) in
+        {262}let credentialId_id_16: bitstring = Argon2id(SVK_id_5,salt_20) in
+        {263}let credentialId_id_17: bitstring = credentialId_id_16 in
+        {259}let authStep_4: bitstring = authenticateVoter in
+        {269}let salt_22: salt_type = H((ee_9,credentialId_id_17,dAuth,authStep_4,nonce_4)) in
+        {265}let k_8: bitstring = (EA_id_5,SVK_id_5) in
+        {264}let salt_21: salt_type = H((ee_9,hAuth)) in
+        {266}let hAuth_id_16: bitstring = Argon2id(k_8,salt_21) in
+        {267}let hAuth_id_17: bitstring = hAuth_id_16 in
+        {260}let T_4: timestamp = T_vote_1 in
+        {270}let hhAuth_id_4: bitstring = Argon2id((hAuth_id_17,T_4),salt_22) in
+        {271}let (credentialId_id_vote_1: bitstring,hhAuth_id_vote_1: bitstring,nonce_vote_1: Nonce) = (credentialId_id_17,hhAuth_id_4,nonce_4) in
+        {253}let E2_1: bitstring = pCC(Sk_id_5,v(J1_1)) in
+        {250}let V_1: num = v(J1_1) in
+        {252}let E1_1: bitstring = Enc(pk_EL_4,V_1,R_1) in
+        {249}let Pk_id_1: public_ekey = pube(Sk_id_5) in
+        {254}let P_1: bitstring = ZKP(pk_EL_4,Pk_id_1,VC_id_1,E1_1,E2_1,R_1,Sk_id_5) in
+        {255}let ballot_1: bitstring = (E1_1,E2_1,tild(Sk_id_5,E1_1),Pk_id_1,P_1) in
+        {272}out(c, (ballot_1,hhAuth_id_vote_1,nonce_vote_1));
+        {273}in(c, Rcv_CC: bitstring);
+        {274}if (Rcv_CC = CCid1_1) then
+        {275}new T_confirm_1: timestamp;
+        {276}out(c, T_confirm_1);
+        {287}new nonce_5: Nonce;
+        {277}let ee_10: election_event = ee in
+        {280}let salt_23: salt_type = H((ee_10,credentialId)) in
+        {281}let credentialId_id_18: bitstring = Argon2id(SVK_id_5,salt_23) in
+        {282}let credentialId_id_19: bitstring = credentialId_id_18 in
+        {278}let authStep_5: bitstring = authenticateVoter in
+        {288}let salt_25: salt_type = H((ee_10,credentialId_id_19,dAuth,authStep_5,nonce_5)) in
+        {284}let k_9: bitstring = (EA_id_5,SVK_id_5) in
+        {283}let salt_24: salt_type = H((ee_10,hAuth)) in
+        {285}let hAuth_id_18: bitstring = Argon2id(k_9,salt_24) in
+        {286}let hAuth_id_19: bitstring = hAuth_id_18 in
+        {279}let T_5: timestamp = T_confirm_1 in
+        {289}let hhAuth_id_5: bitstring = Argon2id((hAuth_id_19,T_5),salt_25) in
+        {290}let (credentialId_id_confirm_1: bitstring,hhAuth_id_confirm_1: bitstring,nonce_confirm_1: Nonce) = (credentialId_id_19,hhAuth_id_5,nonce_5) in
+        {291}out(c, (tild(Sk_id_5,H(BCK_id_1)),hhAuth_id_confirm_1,nonce_confirm_1));
+        {292}in(c, =VCCid_1)
     ) | (
-        {287}new idC: agent_id;
-        {288}out(c, AliceData(idC));
-        {290}let id_2: agent_id = idC in
-        {292}let Sk_id_6: private_ekey = ske(id_2) in
-        {289}let pk_EL_5: public_ekey = mergepk(pube(sk_EL_1)) in
-        {293}let VCks_id_4: bitstring = Enc_s(KSkey(SVK(id_2)),Sk_id_6,pk_EL_5) in
-        {294}out(c, VCks_id_4);
-        {291}let is_target_voter_2: bool = false in
-        {295}if is_target_voter_2 then
+        {293}new idC: agent_id;
+        {294}out(c, AliceData(idC));
+        {296}let id_2: agent_id = idC in
+        {298}let Sk_id_6: private_ekey = ske(id_2) in
+        {295}let pk_EL_5: public_ekey = mergepk(pube(sk_EL_1)) in
+        {299}let VCks_id_4: bitstring = Enc_s(KSkey(SVK(id_2)),Sk_id_6,pk_EL_5) in
+        {300}out(c, VCks_id_4);
+        {297}let is_target_voter_2: bool = false in
+        {301}if is_target_voter_2 then
         (
-            {296}let (hpCCA1_2: num,hpCCB1_2: num) = (H(pCC(Sk_id_6,v(jA1))),H(pCC(Sk_id_6,v(jB1)))) in
-            {297}let (lpCCA1_2: num,lpCCB1_2: num) = (H((hpCCA1_2,VC(id_2))),H((hpCCB1_2,VC(id_2)))) in
+            {302}let (hpCCA1_2: num,hpCCB1_2: num) = (H(pCC(Sk_id_6,v(jA1))),H(pCC(Sk_id_6,v(jB1)))) in
+            {303}let (lpCCA1_2: num,lpCCB1_2: num) = (H((hpCCA1_2,VC(id_2))),H((hpCCB1_2,VC(id_2)))) in
             (
-                {314}out(c, choice[lpCCA1_2,lpCCB1_2])
+                {320}out(c, choice[lpCCA1_2,lpCCB1_2])
             ) | (
-                {315}out(c, choice[lpCCB1_2,lpCCA1_2])
+                {321}out(c, choice[lpCCB1_2,lpCCA1_2])
             ) | (
-                {299}let pCB1_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_6,v(jB1)))) in
-                {301}let lCCB1_2: num = H(H((VC(id_2),pCB1_2))) in
-                {298}let pCA1_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_6,v(jA1)))) in
-                {300}let lCCA1_2: num = H(H((VC(id_2),pCA1_2))) in
+                {305}let pCB1_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_6,v(jB1)))) in
+                {307}let lCCB1_2: num = H(H((VC(id_2),pCB1_2))) in
+                {304}let pCA1_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_6,v(jA1)))) in
+                {306}let lCCA1_2: num = H(H((VC(id_2),pCA1_2))) in
                 (
-                    {316}out(c, choice[lCCA1_2,lCCB1_2])
+                    {322}out(c, choice[lCCA1_2,lCCB1_2])
                 ) | (
-                    {317}out(c, choice[lCCB1_2,lCCA1_2])
+                    {323}out(c, choice[lCCB1_2,lCCA1_2])
                 ) | (
-                    {306}let lVCC_23: num = tild(kCCR'(4,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-                    {310}let hlVCC_19: num = H((lVCC_23,VC(id_2))) in
-                    {305}let lVCC_22: num = tild(kCCR'(3,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-                    {309}let hlVCC_18: num = H((lVCC_22,VC(id_2))) in
-                    {304}let lVCC_21: num = tild(kCCR'(2,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-                    {308}let hlVCC_17: num = H((lVCC_21,VC(id_2))) in
-                    {303}let lVCC_20: num = tild(kCCR'(1,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-                    {307}let hlVCC_16: num = H((lVCC_20,VC(id_2))) in
-                    {311}let hhlVCC_4: num = H((hlVCC_16,hlVCC_17,hlVCC_18,hlVCC_19,VC(id_2))) in
-                    {318}out(c, (hlVCC_16,hlVCC_17,hlVCC_18,hlVCC_19,hhlVCC_4));
-                    {302}let kCCR_all_4: private_ekey = merge_keys(kCCR'(1,VC(id_2)),kCCR'(2,VC(id_2)),kCCR'(3,VC(id_2)),kCCR'(4,VC(id_2))) in
-                    {312}let pVCC_4: num = tild(kCCR_all_4,H(tild(Sk_id_6,H(BCK(id_2))))) in
-                    {313}let lVCC_24: num = H(H((VC(id_2),pVCC_4))) in
-                    {319}out(c, lVCC_24);
-                    {322}let EA_id_6: extended_auth = EA(id_2) in
-                    {321}let SVK_id_6: password = SVK(id_2) in
-                    {327}let k_10: bitstring = (EA_id_6,SVK_id_6) in
-                    {320}let ee_11: election_event = ee in
-                    {326}let salt_27: salt_type = H((ee_11,hAuth)) in
-                    {328}let hAuth_id_20: bitstring = Argon2id(k_10,salt_27) in
-                    {329}let hAuth_id_21: bitstring = hAuth_id_20 in
-                    {323}let salt_26: salt_type = H((ee_11,credentialId)) in
-                    {324}let credentialId_id_20: bitstring = Argon2id(SVK_id_6,salt_26) in
-                    {325}let credentialId_id_21: bitstring = credentialId_id_20 in
-                    {330}out(c, (credentialId_id_21,hAuth_id_21))
+                    {312}let lVCC_23: num = tild(kCCR'(4,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+                    {316}let hlVCC_19: num = H((lVCC_23,VC(id_2))) in
+                    {311}let lVCC_22: num = tild(kCCR'(3,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+                    {315}let hlVCC_18: num = H((lVCC_22,VC(id_2))) in
+                    {310}let lVCC_21: num = tild(kCCR'(2,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+                    {314}let hlVCC_17: num = H((lVCC_21,VC(id_2))) in
+                    {309}let lVCC_20: num = tild(kCCR'(1,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+                    {313}let hlVCC_16: num = H((lVCC_20,VC(id_2))) in
+                    {317}let hhlVCC_4: num = H((hlVCC_16,hlVCC_17,hlVCC_18,hlVCC_19,VC(id_2))) in
+                    {324}out(c, (hlVCC_16,hlVCC_17,hlVCC_18,hlVCC_19,hhlVCC_4));
+                    {308}let kCCR_all_4: private_ekey = merge_keys(kCCR'(1,VC(id_2)),kCCR'(2,VC(id_2)),kCCR'(3,VC(id_2)),kCCR'(4,VC(id_2))) in
+                    {318}let pVCC_4: num = tild(kCCR_all_4,H(tild(Sk_id_6,H(BCK(id_2))))) in
+                    {319}let lVCC_24: num = H(H((VC(id_2),pVCC_4))) in
+                    {325}out(c, lVCC_24);
+                    {328}let EA_id_6: extended_auth = EA(id_2) in
+                    {327}let SVK_id_6: password = SVK(id_2) in
+                    {333}let k_10: bitstring = (EA_id_6,SVK_id_6) in
+                    {326}let ee_11: election_event = ee in
+                    {332}let salt_27: salt_type = H((ee_11,hAuth)) in
+                    {334}let hAuth_id_20: bitstring = Argon2id(k_10,salt_27) in
+                    {335}let hAuth_id_21: bitstring = hAuth_id_20 in
+                    {329}let salt_26: salt_type = H((ee_11,credentialId)) in
+                    {330}let credentialId_id_20: bitstring = Argon2id(SVK_id_6,salt_26) in
+                    {331}let credentialId_id_21: bitstring = credentialId_id_20 in
+                    {336}out(c, (credentialId_id_21,hAuth_id_21))
                 )
             )
         ) | (
-            {331}!
-            {332}in(c, J_2: num);
-            {333}if (not(is_target_voter_2) || ((J_2 ≠ jA1) && (J_2 ≠ jB1))) then
-            {338}let kCCR_all_5: private_ekey = merge_keys(kCCR'(1,VC(id_2)),kCCR'(2,VC(id_2)),kCCR'(3,VC(id_2)),kCCR'(4,VC(id_2))) in
-            {348}let pVCC_5: num = tild(kCCR_all_5,H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {349}let lVCC_29: num = H(H((VC(id_2),pVCC_5))) in
-            {336}let pC_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_6,v(J_2)))) in
-            {337}let lCC_2: num = H(H((VC(id_2),pC_2))) in
-            {334}let hpCC_2: num = H(pCC(Sk_id_6,v(J_2))) in
-            {335}let lpCC_2: num = H((hpCC_2,VC(id_2))) in
-            {350}out(c, (lpCC_2,lCC_2,lVCC_29));
-            {342}let lVCC_28: num = tild(kCCR'(4,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {346}let hlVCC_23: num = H((lVCC_28,VC(id_2))) in
-            {341}let lVCC_27: num = tild(kCCR'(3,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {345}let hlVCC_22: num = H((lVCC_27,VC(id_2))) in
-            {340}let lVCC_26: num = tild(kCCR'(2,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {344}let hlVCC_21: num = H((lVCC_26,VC(id_2))) in
-            {339}let lVCC_25: num = tild(kCCR'(1,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {343}let hlVCC_20: num = H((lVCC_25,VC(id_2))) in
-            {347}let hhlVCC_5: num = H((hlVCC_20,hlVCC_21,hlVCC_22,hlVCC_23,VC(id_2))) in
-            {351}out(c, (hlVCC_20,hlVCC_21,hlVCC_22,hlVCC_23,hhlVCC_5));
-            {354}let EA_id_7: extended_auth = EA(id_2) in
-            {353}let SVK_id_7: password = SVK(id_2) in
-            {359}let k_11: bitstring = (EA_id_7,SVK_id_7) in
-            {352}let ee_12: election_event = ee in
-            {358}let salt_29: salt_type = H((ee_12,hAuth)) in
-            {360}let hAuth_id_22: bitstring = Argon2id(k_11,salt_29) in
-            {361}let hAuth_id_23: bitstring = hAuth_id_22 in
-            {355}let salt_28: salt_type = H((ee_12,credentialId)) in
-            {356}let credentialId_id_22: bitstring = Argon2id(SVK_id_7,salt_28) in
-            {357}let credentialId_id_23: bitstring = credentialId_id_22 in
-            {362}out(c, (credentialId_id_23,hAuth_id_23))
+            {337}!
+            {338}in(c, J_2: num);
+            {339}if (not(is_target_voter_2) || ((J_2 ≠ jA1) && (J_2 ≠ jB1))) then
+            {344}let kCCR_all_5: private_ekey = merge_keys(kCCR'(1,VC(id_2)),kCCR'(2,VC(id_2)),kCCR'(3,VC(id_2)),kCCR'(4,VC(id_2))) in
+            {354}let pVCC_5: num = tild(kCCR_all_5,H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {355}let lVCC_29: num = H(H((VC(id_2),pVCC_5))) in
+            {342}let pC_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_6,v(J_2)))) in
+            {343}let lCC_2: num = H(H((VC(id_2),pC_2))) in
+            {340}let hpCC_2: num = H(pCC(Sk_id_6,v(J_2))) in
+            {341}let lpCC_2: num = H((hpCC_2,VC(id_2))) in
+            {356}out(c, (lpCC_2,lCC_2,lVCC_29));
+            {348}let lVCC_28: num = tild(kCCR'(4,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {352}let hlVCC_23: num = H((lVCC_28,VC(id_2))) in
+            {347}let lVCC_27: num = tild(kCCR'(3,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {351}let hlVCC_22: num = H((lVCC_27,VC(id_2))) in
+            {346}let lVCC_26: num = tild(kCCR'(2,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {350}let hlVCC_21: num = H((lVCC_26,VC(id_2))) in
+            {345}let lVCC_25: num = tild(kCCR'(1,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {349}let hlVCC_20: num = H((lVCC_25,VC(id_2))) in
+            {353}let hhlVCC_5: num = H((hlVCC_20,hlVCC_21,hlVCC_22,hlVCC_23,VC(id_2))) in
+            {357}out(c, (hlVCC_20,hlVCC_21,hlVCC_22,hlVCC_23,hhlVCC_5));
+            {360}let EA_id_7: extended_auth = EA(id_2) in
+            {359}let SVK_id_7: password = SVK(id_2) in
+            {365}let k_11: bitstring = (EA_id_7,SVK_id_7) in
+            {358}let ee_12: election_event = ee in
+            {364}let salt_29: salt_type = H((ee_12,hAuth)) in
+            {366}let hAuth_id_22: bitstring = Argon2id(k_11,salt_29) in
+            {367}let hAuth_id_23: bitstring = hAuth_id_22 in
+            {361}let salt_28: salt_type = H((ee_12,credentialId)) in
+            {362}let credentialId_id_22: bitstring = Argon2id(SVK_id_7,salt_28) in
+            {363}let credentialId_id_23: bitstring = credentialId_id_22 in
+            {368}out(c, (credentialId_id_23,hAuth_id_23))
         )
     ) | (
-        {367}in(c, (VC_id1: bitstring,B1: bitstring,VCC1: bitstring));
-        {368}in(c, (VC_id2: bitstring,B2: bitstring,VCC2: bitstring));
-        {369}in(c, (VC_id3: bitstring,B3: bitstring,VCC3: bitstring));
-        {365}let idA_1: agent_id = idA in
-        {370}if (VC_id1 = VC(idA_1)) then
-        {366}let idB_1: agent_id = idB in
-        {371}if (VC_id2 = VC(idB_1)) then
-        {372}let v_3: bitstring = B1 in
-        {373}let v_4: bool = success?(1-proj-5-tuple(v_3)) in
-        {374}let P_2: bitstring = (if v_4 then 5-proj-5-tuple(v_3) else caught-fail) in
-        {375}let Pk_id_2: public_ekey = (if v_4 then 4-proj-5-tuple(v_3) else caught-fail) in
-        {376}let EC: num = (if v_4 then 3-proj-5-tuple(v_3) else caught-fail) in
-        {377}let E2_2: bitstring = (if v_4 then 2-proj-5-tuple(v_3) else caught-fail) in
-        {378}let E1_2: bitstring = (if v_4 then 1-proj-5-tuple(v_3) else caught-fail) in
-        {364}let pk_EL_6: public_ekey = mergepk(pube(sk_EL_1)) in
-        {379}let Ok: bool = (if v_4 then catch-fail(VerifP(pk_EL_6,Pk_id_2,VC_id1,E1_2,E2_2,P_2)) else caught-fail) in
-        {380}let v_5: bool = not-caught-fail(Ok) in
-        {381}let Ok1: bool = (if v_4 then (if v_5 then true else fail-any) else fail-any) in
-        {382}let v_6: bitstring = B2 in
-        {383}let v_7: bool = success?(1-proj-5-tuple(v_6)) in
-        {384}let P_3: bitstring = (if v_7 then 5-proj-5-tuple(v_6) else caught-fail) in
-        {385}let Pk_id_3: public_ekey = (if v_7 then 4-proj-5-tuple(v_6) else caught-fail) in
-        {386}let EC_1: num = (if v_7 then 3-proj-5-tuple(v_6) else caught-fail) in
-        {387}let E2_3: bitstring = (if v_7 then 2-proj-5-tuple(v_6) else caught-fail) in
-        {388}let E1_3: bitstring = (if v_7 then 1-proj-5-tuple(v_6) else caught-fail) in
-        {389}let Ok_1: bool = (if v_7 then catch-fail(VerifP(pk_EL_6,Pk_id_3,VC_id2,E1_3,E2_3,P_3)) else caught-fail) in
-        {390}let v_8: bool = not-caught-fail(Ok_1) in
-        {391}let Ok2: bool = (if v_7 then (if v_8 then true else fail-any) else fail-any) in
-        {392}let v_9: bitstring = B3 in
-        {393}let v_10: bool = success?(1-proj-5-tuple(v_9)) in
-        {394}let P_4: bitstring = (if v_10 then 5-proj-5-tuple(v_9) else caught-fail) in
-        {395}let Pk_id_4: public_ekey = (if v_10 then 4-proj-5-tuple(v_9) else caught-fail) in
-        {396}let EC_2: num = (if v_10 then 3-proj-5-tuple(v_9) else caught-fail) in
-        {397}let E2_4: bitstring = (if v_10 then 2-proj-5-tuple(v_9) else caught-fail) in
-        {398}let E1_4: bitstring = (if v_10 then 1-proj-5-tuple(v_9) else caught-fail) in
-        {399}let Ok_2: bool = (if v_10 then catch-fail(VerifP(pk_EL_6,Pk_id_4,VC_id3,E1_4,E2_4,P_4)) else caught-fail) in
-        {400}let v_11: bool = not-caught-fail(Ok_2) in
-        {401}let Ok3: bool = (if v_10 then (if v_11 then true else fail-any) else fail-any) in
-        {402}if ((VC_id1 ≠ VC_id2) && ((VC_id1 ≠ VC_id3) && (VC_id2 ≠ VC_id3))) then
-        {403}let (E1_5: bitstring,E2_5: bitstring,EC1: num,Pk_id1: public_ekey,P1: bitstring) = B1 in
-        {404}let (E1_6: bitstring,E2_6: bitstring,EC2: num,Pk_id2: public_ekey,P2: bitstring) = B2 in
-        {405}let (E1_7: bitstring,E2_7: bitstring,EC3: num,Pk_id3: public_ekey,P3: bitstring) = B3 in
-        {406}let L_0: bitstring = (E1_5,E1_6,E1_7) in
-        {407}let (E1_8: bitstring,E2_8: bitstring,E3: bitstring) = L_0 in
+        {373}in(c, (VC_id1: bitstring,B1: bitstring,VCC1: bitstring));
+        {374}in(c, (VC_id2: bitstring,B2: bitstring,VCC2: bitstring));
+        {375}in(c, (VC_id3: bitstring,B3: bitstring,VCC3: bitstring));
+        {371}let idA_1: agent_id = idA in
+        {376}if (VC_id1 = VC(idA_1)) then
+        {372}let idB_1: agent_id = idB in
+        {377}if (VC_id2 = VC(idB_1)) then
+        {378}let v_3: bitstring = B1 in
+        {379}let v_4: bool = success?(1-proj-5-tuple(v_3)) in
+        {380}let P_2: bitstring = (if v_4 then 5-proj-5-tuple(v_3) else caught-fail) in
+        {381}let Pk_id_2: public_ekey = (if v_4 then 4-proj-5-tuple(v_3) else caught-fail) in
+        {382}let EC: num = (if v_4 then 3-proj-5-tuple(v_3) else caught-fail) in
+        {383}let E2_2: bitstring = (if v_4 then 2-proj-5-tuple(v_3) else caught-fail) in
+        {384}let E1_2: bitstring = (if v_4 then 1-proj-5-tuple(v_3) else caught-fail) in
+        {370}let pk_EL_6: public_ekey = mergepk(pube(sk_EL_1)) in
+        {385}let Ok: bool = (if v_4 then catch-fail(VerifP(pk_EL_6,Pk_id_2,VC_id1,E1_2,E2_2,P_2)) else caught-fail) in
+        {386}let v_5: bool = not-caught-fail(Ok) in
+        {387}let Ok1: bool = (if v_4 then (if v_5 then true else fail-any) else fail-any) in
+        {388}let v_6: bitstring = B2 in
+        {389}let v_7: bool = success?(1-proj-5-tuple(v_6)) in
+        {390}let P_3: bitstring = (if v_7 then 5-proj-5-tuple(v_6) else caught-fail) in
+        {391}let Pk_id_3: public_ekey = (if v_7 then 4-proj-5-tuple(v_6) else caught-fail) in
+        {392}let EC_1: num = (if v_7 then 3-proj-5-tuple(v_6) else caught-fail) in
+        {393}let E2_3: bitstring = (if v_7 then 2-proj-5-tuple(v_6) else caught-fail) in
+        {394}let E1_3: bitstring = (if v_7 then 1-proj-5-tuple(v_6) else caught-fail) in
+        {395}let Ok_1: bool = (if v_7 then catch-fail(VerifP(pk_EL_6,Pk_id_3,VC_id2,E1_3,E2_3,P_3)) else caught-fail) in
+        {396}let v_8: bool = not-caught-fail(Ok_1) in
+        {397}let Ok2: bool = (if v_7 then (if v_8 then true else fail-any) else fail-any) in
+        {398}let v_9: bitstring = B3 in
+        {399}let v_10: bool = success?(1-proj-5-tuple(v_9)) in
+        {400}let P_4: bitstring = (if v_10 then 5-proj-5-tuple(v_9) else caught-fail) in
+        {401}let Pk_id_4: public_ekey = (if v_10 then 4-proj-5-tuple(v_9) else caught-fail) in
+        {402}let EC_2: num = (if v_10 then 3-proj-5-tuple(v_9) else caught-fail) in
+        {403}let E2_4: bitstring = (if v_10 then 2-proj-5-tuple(v_9) else caught-fail) in
+        {404}let E1_4: bitstring = (if v_10 then 1-proj-5-tuple(v_9) else caught-fail) in
+        {405}let Ok_2: bool = (if v_10 then catch-fail(VerifP(pk_EL_6,Pk_id_4,VC_id3,E1_4,E2_4,P_4)) else caught-fail) in
+        {406}let v_11: bool = not-caught-fail(Ok_2) in
+        {407}let Ok3: bool = (if v_10 then (if v_11 then true else fail-any) else fail-any) in
+        {408}if ((VC_id1 ≠ VC_id2) && ((VC_id1 ≠ VC_id3) && (VC_id2 ≠ VC_id3))) then
+        {409}let (E1_5: bitstring,E2_5: bitstring,EC1: num,Pk_id1: public_ekey,P1: bitstring) = B1 in
+        {410}let (E1_6: bitstring,E2_6: bitstring,EC2: num,Pk_id2: public_ekey,P2: bitstring) = B2 in
+        {411}let (E1_7: bitstring,E2_7: bitstring,EC3: num,Pk_id3: public_ekey,P3: bitstring) = B3 in
+        {412}let L_0: bitstring = (E1_5,E1_6,E1_7) in
+        {413}let (E1_8: bitstring,E2_8: bitstring,E3: bitstring) = L_0 in
         (
-            {408}out(mix, choice[E1_8,E2_8])
+            {414}out(mix, choice[E1_8,E2_8])
         ) | (
-            {409}out(mix, choice[E2_8,E1_8])
+            {415}out(mix, choice[E2_8,E1_8])
         ) | (
-            {410}in(mix, m1: bitstring);
-            {411}in(mix, m2: bitstring);
-            {412}let m3: bitstring = E3 in
-            {363}let sk_EL: private_ekey = sk_EL_1 in
-            {413}out(c, (PDec(sk_EL,m1),PDec(sk_EL,m2),PDec(sk_EL,m3)));
-            {414}out(c, PMix(sk_EL,(E1_8,E2_8,E3),(PDec(sk_EL,m1),PDec(sk_EL,m2),PDec(sk_EL,m3))))
+            {416}in(mix, m1: bitstring);
+            {417}in(mix, m2: bitstring);
+            {418}let m3: bitstring = E3 in
+            {369}let sk_EL: private_ekey = sk_EL_1 in
+            {419}out(c, (PDec(sk_EL,m1),PDec(sk_EL,m2),PDec(sk_EL,m3)));
+            {420}out(c, PMix(sk_EL,(E1_8,E2_8,E3),(PDec(sk_EL,m1),PDec(sk_EL,m2),PDec(sk_EL,m3))))
         )
     )
 )
@@ -928,14 +940,14 @@ Termination warning: v_12 ≠ v_13 && attacker2(v_14,v_12) && attacker2(v_14,v_1
 Selecting 0
 Termination warning: v_12 ≠ v_13 && attacker2(v_12,v_14) && attacker2(v_13,v_14) -> bad
 Selecting 0
-200 rules inserted. Base: 200 rules (82 with conclusion selected). Queue: 211 rules.
-400 rules inserted. Base: 399 rules (99 with conclusion selected). Queue: 251 rules.
-600 rules inserted. Base: 577 rules (105 with conclusion selected). Queue: 182 rules.
-800 rules inserted. Base: 751 rules (117 with conclusion selected). Queue: 127 rules.
-1000 rules inserted. Base: 938 rules (119 with conclusion selected). Queue: 84 rules.
-1200 rules inserted. Base: 1084 rules (122 with conclusion selected). Queue: 74 rules.
-1400 rules inserted. Base: 1252 rules (131 with conclusion selected). Queue: 53 rules.
-1600 rules inserted. Base: 1380 rules (135 with conclusion selected). Queue: 18 rules.
+200 rules inserted. Base: 200 rules (82 with conclusion selected). Queue: 217 rules.
+400 rules inserted. Base: 399 rules (101 with conclusion selected). Queue: 269 rules.
+600 rules inserted. Base: 575 rules (107 with conclusion selected). Queue: 189 rules.
+800 rules inserted. Base: 751 rules (121 with conclusion selected). Queue: 145 rules.
+1000 rules inserted. Base: 940 rules (123 with conclusion selected). Queue: 85 rules.
+1200 rules inserted. Base: 1092 rules (126 with conclusion selected). Queue: 100 rules.
+1400 rules inserted. Base: 1253 rules (134 with conclusion selected). Queue: 66 rules.
+1600 rules inserted. Base: 1392 rules (137 with conclusion selected). Queue: 21 rules.
 RESULT Observational equivalence is true.
 
 --------------------------------------------------------------

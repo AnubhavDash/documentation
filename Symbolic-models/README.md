@@ -213,6 +213,7 @@ E-Voting Community Program Material - please follow our [Code of Conduct](https:
 | 1.0     | Update to new protocol version                | OE | XM       | 2022-07-05 |
 | 1.1     | Minor update to incorporate experts' feedback | OE | AH       | 2022-12-09 |
 | 1.2     | Modeled voter authentication                  | OE | AH       | 2023-04-14 |
+| 1.2.1   | Small fix in the voter authentication         | OE | AH       | 2023-06-08 |
 
 ## References
 

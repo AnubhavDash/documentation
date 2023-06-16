@@ -1,5 +1,32 @@
 # Changelog
 
+## Update 2023-06-15
+
+### Added (1)
+
+- the [Security Whitepaper of the Swiss Post Voting System](Product/Security%20Whitepaper%20of%20the%20Swiss%20Post%20Voting%20System.md)
+
+### Updated (15)
+
+- the [e-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository
+- the [System specification](System)
+- the [Symbolic Analysis of the Swiss Post Voting System](Symbolic-models)
+- the [crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) repository
+- the [Crypto-primitives-specification](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives/-/blob/master/Crypto-Primitives-Specification.pdf)
+- the [crypto-primitives-domain](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-domain) repository
+- the [crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts) repository
+- the [verifier](https://gitlab.com/swisspost-evoting/verifier/verifier) repository
+- the [Verifier specification](System/Verifier_Specification.pdf)
+- the [E-voting-libraries](https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries) repository
+- the [Data-integration-service](https://gitlab.com/swisspost-evoting/e-voting/data-integration-service) repository
+- the [evoting-e2e-dev](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev) repository
+- the [Script for the Data Integration Service (DIS)](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Scripts/DIS/DIS.ps1)
+- the [Trusted Build of the Swiss Post Voting System](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Operations/Trusted%20Build%20of%20the%20Swiss%20Post%20Voting%20System.md)
+- the [Technical specifications of the main components of the e-voting system](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Operations/Technical%20specifications%20of%20the%20main%20components%20of%20the%20e-voting%20system.md)
+
+
+---
+
 ## Update 2023-05-04
 
 ### Added (2)
@@ -106,7 +133,7 @@
 
 ### Added (2)
 
-- a separate [changelog](System/CHANGELOG.md) for all the specifications under [System](Sytsem)
+- a separate [changelog](System/CHANGELOG.md) for all the specifications under [System](System)
 - the build and deployment protocols for the 1.0.0.2 [Release](Trusted-Build)
 
 ### Updated (9)

@@ -15,7 +15,7 @@
 Version 1.3.0 of the architecture document includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
 We want to thank the experts for their high-quality, constructive remarks:
 
-- Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
+- Thomas Edmund Haines (Australian National University), Olivier Pereira (Université catholique Louvain), Vanessa Teague (Thinking Cybersecurity)
 - Aleksander Essex (Western University Canada)
 - Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
 
@@ -46,18 +46,26 @@ Version 1.1.0 of the Architecture of the Swiss Post Voting System contains the f
 
 ---
 
-## Changelog for the Verifier specification of the Swiss Post Voting System
+## Changelog for the Verifier Specification of the Swiss Post Voting System
 
-### Changes in version 1.4.0
+### Changes in version 1.4.1
 
-Version 1.4.0 of the verifier specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+Version 1.4.1 of the verifier specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
 We want to thank the experts for their high-quality, constructive remarks:
 
-- Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
+- Thomas Edmund Haines (Australian National University), Olivier Pereira (Université catholique Louvain), Vanessa Teague (Thinking Cybersecurity)
 - Aleksander Essex (Western University Canada)
 - Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
 
-Version 1.4.0 of the Verifier specification contains the following changes and improvements:
+Version 1.4.1 of the verifier specification contains the following change:
+
+- Merged verifications VerifySignatureSetupComponentVerificationData, VerifySignatureControlComponentCodeShares, VerifyEncryptedPCCExponentiationProofs, VerifyEncryptedCKExponentiationProofs into one verification VerifySignatureVerificationDataAndCodeProofs.
+
+### Changes in version 1.4.0
+
+Version 1.4.0 of the verifier specification includes some feedback from the Federal Chancellery's mandated experts (see above) and other experts of the community.
+
+Version 1.4.0 of the verifier specification contains the following changes and improvements:
 
 - Added pseudo-code algorithms for the VerifySetupCompleteness and VerifyTallyCompleteness verifications (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
 - Added the semantic information of the voting options to the primes mapping table (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
@@ -71,7 +79,7 @@ Version 1.4.0 of the Verifier specification contains the following changes and i
 
 Version 1.3.1 of the verifier specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above)
 
-Version 1.3.1 of the Verifier specification contains the following changes and improvements:
+Version 1.3.1 of the verifier specification contains the following changes and improvements:
 
 - Elaborated on the auditors' manual checks (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis, Vanessa Teague, Olivier Pereira, and Thomas Haines).
 
@@ -81,7 +89,7 @@ Version 1.3.1 of the Verifier specification contains the following changes and i
 
 Version 1.3.0 of the verifier specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above)
 
-Version 1.3.0 of the Verifier specification contains the following changes and improvements:
+Version 1.3.0 of the verifier specification contains the following changes and improvements:
 
 - Clarified that all verifications of a certain phase must be executed (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
 - Specified the auditors' manual checks (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
@@ -95,7 +103,7 @@ Version 1.3.0 of the Verifier specification contains the following changes and i
 
 Version 1.2.0 of the verifier specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above)
 
-Version 1.2.0 of the Verifier specification contains the following changes and improvements:
+Version 1.2.0 of the verifier specification contains the following changes and improvements:
 
 - Added the verification of write-in decodings in the VerifyProcessPlaintexts algorithm (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
 - Added the verification of the eCH-0222 file to the algorithm VerifyTallyFiles and added the corresponding authenticity check.
@@ -114,7 +122,7 @@ Version 1.1.0 of the verifier specification incorporates some of the feedback fr
 
 ### Changes in version 1.0.1
 
-Version 1.0.1 of the Verifier specification contains the following changes and improvements:
+Version 1.0.1 of the verifier specification contains the following changes and improvements:
 
 - Detailed the tally verification algorithms.
 - Detailed the different consistency checks.
@@ -125,16 +133,28 @@ Version 1.0.1 of the Verifier specification contains the following changes and i
 
 ## Changelog for the System Specification of the Swiss Post Voting System
 
-## Changes in version 1.3.0
+## Changes in version 1.3.1
 
-Version 1.3.0 of the system specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+Version 1.3.1 of the system specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
 We want to thank the experts for their high-quality, constructive remarks:
 
-* Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
+* Thomas Edmund Haines (Australian National University), Olivier Pereira (Université catholique Louvain), Vanessa Teague (Thinking Cybersecurity)
 * Aleksander Essex (Western University Canada)
 * Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
 
-Version 1.3.0 of the system specification contains the following changes:
+Version 1.3.1 of the system specification includes the following changes and improvements:
+
+- Modified the voter authentication protocol by introducing a voting client generated nonce to allow authentications within a 30-seconds window.
+- Clarified the role of the base authentication challenge as the shared secret of the voter authentication protocol (feedback from Thomas Haines, Olivier Pereira, Vanessa Teague).
+- Clarified the reasons behind using an extended authentication factor in the voter authentication protocol (feedback from Thomas Haines, Olivier Pereira, Vanessa Teague, Alexander Essex, Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+- Clarified the minimum length requirement of the electoral board passwords.
+- Minor corrections and fixes (feedback from Thomas Haines, Olivier Pereira, Vanessa Teague, Alexander Essex, Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+
+---
+
+## Changes in version 1.3.0
+
+Version 1.3.0 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes and improvements:
 
 - Specified the new voter authentication protocol (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis, and Aleksander Essex).
 - Completed the sequence diagrams of the sub-protocols SendVote and ConfirmVote with the messages from the voter authentication protocol (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis, and Aleksander Essex).
@@ -150,8 +170,6 @@ Version 1.3.0 of the system specification contains the following changes:
 ## Changes in version 1.2.0
 
 Version 1.2.0 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes:
-
-Version 1.2.0 of the system specification contains the following changes:
 
 * Added a section about handling inconsistent views of confirmed votes (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
 * Explained how a voter can receive a proof of non-participation (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
@@ -203,10 +221,10 @@ Version 1.0.0 of the system specification incorporates some of the feedback from
 
 ### Changes in version 0.9.9
 
-Version 0.9.9 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts.
+Version 0.9.9 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above).
 Version 0.9.9 of the system specification strengthens the cryptographic protocol by shifting responsibilities from the auditors and the voting server to the control components. Namely, each control component verifies the correctness of a confirmation attempt, and each control component verifies the preceding shuffle and decryption proofs. Making the control components perform additional validations prevents attacks against privacy, as highlighted by Cortier, Gaudry, and Debant (see [Gitlab issue #11](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/11)) without relying on a trustworthy auditor and prevents inconsistent views across control components.
 
-Version 0.9.9 of the System Specification contains the following changes and improvements:
+Version 0.9.9 of the system specification contains the following changes and improvements:
 
 - Replaced the random value generation algorithms with crypto-primitive methods.
 - Explained operations on lists and key-value maps (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
