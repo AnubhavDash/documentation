@@ -10,16 +10,12 @@ RUN yum install glibc.i686 git bzip2 unzip xz openssl -y
 
 COPY ./certs/appl_proxy_ca /etc/pki/ca-trust/source/anchors/appl_proxy_ca.crt
 RUN update-ca-trust
-ARG VERSION
-ENV LIBVERSION=$VERSION
-ARG JAVA_URL=https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.5%2B8/OpenJDK17U-jdk_x64_linux_hotspot_17.0.5_8.tar.gz
-ARG MAVEN_URL=https://archive.apache.org/dist/maven/maven-3/3.8.6/binaries/apache-maven-3.8.6-bin.tar.gz
-ARG NODE_URL=https://nodejs.org/dist/v14.17.5/node-v14.17.5-linux-x64.tar.xz
-ARG WINE_BINARIES_CENTOS9_URL=https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/package_files/48045366/download
+ARG JAVA_URL=https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.7%2B7/OpenJDK17U-jdk_x64_linux_hotspot_17.0.7_7.tar.gz
+ARG MAVEN_URL=https://archive.apache.org/dist/maven/maven-3/3.9.1/binaries/apache-maven-3.9.1-bin.tar.gz
 
 #JAVA
 RUN mkdir -p /opt/customtools/java && curl -ksSL -o jdk.tar.gz $JAVA_URL && tar xvzf jdk.tar.gz -C /opt/customtools/java && rm jdk.tar.gz
-ENV JAVA_HOME="/opt/customtools/java/jdk-17.0.5+8/"
+ENV JAVA_HOME="/opt/customtools/java/jdk-17.0.7+7/"
 
 #UPDATE CERTIFICATES
 COPY ./certificates /certificates
@@ -29,32 +25,19 @@ RUN for c in `find /certificates -type f -name *.pem`; \
 
 #MAVEN
 RUN mkdir -p /opt/customtools/maven && curl -sSL -o maven.tar.gz $MAVEN_URL && tar xvzf maven.tar.gz -C /opt/customtools/maven && rm maven.tar.gz
-ENV MAVEN_HOME="/opt/customtools/maven/apache-maven-3.8.6/"
+ENV MAVEN_HOME="/opt/customtools/maven/apache-maven-3.9.1/"
 
-#NODE
-RUN mkdir -p /opt/customtools/node && curl -sSL -o node.tar.xz $NODE_URL && tar -xf node.tar.xz -C /opt/customtools/node && rm node.tar.xz
-ENV NODE_HOME="/opt/customtools/node/node-v14.17.5-linux-x64/"
-
-#WINE
-RUN if [[ -n "$WINE_BINARIES_CENTOS9_URL" ]]; then cd /usr && curl -ksSL -o wine-binaries.tar.gz $WINE_BINARIES_CENTOS9_URL \
-&& tar xvzf ./wine-binaries.tar.gz && rm wine-binaries.tar.gz; fi
-
-ENV PATH="${JAVA_HOME}bin/:${MAVEN_HOME}bin/:${NODE_HOME}bin:${PATH}"
+ENV PATH="${JAVA_HOME}bin/:${MAVEN_HOME}bin/:${PATH}"
 
 RUN useradd -m baseuser
 
 #COPY BUILD ENV AND SET RIGHT RIGHTS
 COPY ./settings.xml /home/baseuser
 COPY ./tools /home/baseuser/tools
-COPY ./libs /home/baseuser/libs
 COPY ./data-integration-service /home/baseuser/data-integration-service
-COPY ./npmrc  /home/baseuser/.npmrc
 RUN chown -R baseuser:baseuser /home/baseuser/
 
 USER baseuser
 WORKDIR /home/baseuser
 
-RUN if [[ -n "$WINE_BINARIES_CENTOS9_URL" ]]; then wineboot; fi
-RUN if [[ -n "$WINE_BINARIES_CENTOS9_URL" ]]; then wineserver -d; fi
-
-CMD ["sh", "-c", "tools/dis-tb-build.sh -t /home/baseuser/tools/ -s /home/baseuser/settings.xml -d /home/baseuser/export -v ${LIBVERSION}"]
+CMD ["sh", "-c", "tools/dis-tb-build.sh -t /home/baseuser/tools/ -s /home/baseuser/settings.xml -d /home/baseuser/export"]

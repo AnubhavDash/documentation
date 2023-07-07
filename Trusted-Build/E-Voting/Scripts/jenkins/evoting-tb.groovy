@@ -39,7 +39,7 @@ pipeline {
         string(name: 'url_docu', description: 'Repository for public documentation', defaultValue: '')
         string(name: 'branch_docu', description: 'Branch for public documentation', defaultValue: 'develop')
 
-        string(name: 'folder_to_remove', defaultValue: 'jenkins config-tools', description: 'Path of the folders to remove in both repositories before doing the check, separated by blank space')
+        string(name: 'folder_to_remove', defaultValue: 'jenkins', description: 'Path of the folders to remove in both repositories before doing the check, separated by blank space')
         string(name: 'path_to_artefacts', defaultValue: 'export', description: 'Export path of the artefacts files created by the docker image')
         
         separator(name: "Internal_Repository", sectionHeader: "Internal Repository (GITIT)",
@@ -59,7 +59,7 @@ pipeline {
         )
         credentials(name: 'credential_id_check', description: 'GITIT credential', credentialType: "Username with password")
         string(name: 'url_check', description: 'GITIT << e-voting master >> repository from which get the content to comparing the source', defaultValue: '')
-        text(name: 'url_repro_list', defaultValue: 'e-voting, \ncrypto-primitives, \ncrypto-primitives-domain, \ncrypto-primitives-ts, ', description: 'List of repros and tag version in form of << evoting,0.13.0.0 >> or << crypto-primitives,0.13.0.1 >>')
+        text(name: 'url_repro_list', defaultValue: 'e-voting, \ncrypto-primitives, \ncrypto-primitives-domain, \ncrypto-primitives-ts, \ne-voting-libraries, ', description: 'List of repros and tag version in form of << evoting,0.13.0.0 >> or << crypto-primitives,0.13.0.1 >>')
 
         separator(name: "External_Repository", sectionHeader: "Community Repository (GITLAB)",
             separatorStyle: "border-width: 0",
@@ -190,7 +190,7 @@ pipeline {
                               name: "jenkins-config"
                           containers:
                           - name: docker
-                            image: docker:dind
+                            image: docker:20.10.18-dind
                             args:
                             - --bip=192.168.200.1/24
                             volumeMounts:
@@ -422,11 +422,11 @@ void loadRepository(String _credential, String _action, String _url, String _tag
         if (_credential != null && _credential.length() > 0 ) {
             withCredentials([gitUsernamePassword(credentialsId: _credential,
                 gitToolName: 'git-tool')]) {
-                sh """git $_action $_tag $_url $_path"""
+                sh """git $_action $_tag --single-branch $_url $_path"""
             }        
         }    
         else {
-            sh """git $_action $_tag $_url $_path"""
+            sh """git $_action $_tag --single-branch $_url $_path"""
         }    
     }
     if (_newBranch.length() > 0) {
@@ -445,8 +445,8 @@ void loadRepositories(String credential, String base_url, String repositories, S
         
             // This is only for GitLab, because the names are different to the internal git
         if ( sub_repository != '' ) {
-            if ( path == 'e-voting') {
-                url = base_url + sub_repository + '/' + sub_repository + '.git'
+            if ( path == 'e-voting' || path == 'e-voting-libraries') {
+                url = base_url + sub_repository + '/' + name + '.git'
             } else {
                 url = base_url +  'crypto-primitives/' + name + '.git'
             }    

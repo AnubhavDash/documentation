@@ -9,7 +9,6 @@ POSTFIX=""
 OUTPUT_DIR="dis"
 TOOLS_DIR="/tools/"
 DATA_DIR="/data/"
-LIBS_DIR="/home/baseuser/libs/"
 
 usage() {
   printf "build.sh [-s <mvnsettingsFile>] [-f] [-b <branchName>] [-e <evoting-git-url>] [-c <crypto-primitives-url>] [-o <outputDirectoryName>] [-t <toolsDir>] [-d <dataDirectory>] [-n <npmrcFile> [-h]\n"
@@ -23,7 +22,7 @@ usage() {
   exit 0
 }
 
-while getopts ":s:f:o:ht:d:n:v:" arg; do
+while getopts ":s:f:o:ht:d:n:" arg; do
   case $arg in
     s) MVN_SETTINGS="-s ${OPTARG}"
       ;;
@@ -39,8 +38,6 @@ while getopts ":s:f:o:ht:d:n:v:" arg; do
     n) NPMRC_FILE=${OPTARG}
       cp ${NPMRC_FILE} ~/.npmrc
       ;;
-    v) VERSION=${OPTARG}
-      ;;
     h) usage
       ;;
     *) # Display help.
@@ -50,38 +47,29 @@ while getopts ":s:f:o:ht:d:n:v:" arg; do
   esac
 done
 
-echo ""
-echo "----------------------------------------------"
-echo ""
-echo "Installing jar artefacts with following hashes"
-find $LIBS_DIR -name "*.jar"  -exec sha256sum {} \;
-echo ""
-echo "----------------------------------------------"
-echo ""
-
 cd data-integration-service
 
 export DIS_HOME=$(pwd)
 
 cd crypto-primitives
-if ! mvn ${MVN_SETTINGS} clean install -DskipTests; then
+if ! mvn ${MVN_SETTINGS} clean install -DskipTests --no-transfer-progress; then
   exit 10
 fi
 
 cd ..
 cd crypto-primitives-domain
-if ! mvn ${MVN_SETTINGS} clean install -DskipTests; then
+if ! mvn ${MVN_SETTINGS} clean install -DskipTests --no-transfer-progress; then
   exit 10
 fi
 
-mvn ${MVN_SETTINGS} install:install-file -Dfile="$LIBS_DIR"/domain-"$VERSION".jar -DpomFile="$LIBS_DIR"/domain-"$VERSION".pom
-mvn ${MVN_SETTINGS} install:install-file -Dfile="$LIBS_DIR"/evoting-dependencies-"$VERSION".pom -DpomFile="$LIBS_DIR"/evoting-dependencies-"$VERSION".pom -Dpackaging=pom
-mvn ${MVN_SETTINGS} install:install-file -Dfile="$LIBS_DIR"/evoting-"$VERSION".pom -DpomFile="$LIBS_DIR"/evoting-"$VERSION".pom -Dpackaging=pom
-mvn ${MVN_SETTINGS} install:install-file -Dfile="$LIBS_DIR"/cryptolib-"$VERSION".jar -DpomFile="$LIBS_DIR"/cryptolib-"$VERSION".pom
+cd ..
+cd e-voting-libraries
+if ! mvn ${MVN_SETTINGS} clean install -DskipTests --no-transfer-progress; then
+  exit 10
+fi
 
 cd ..
-
-if ! mvn ${MVN_SETTINGS} -X clean install -DskipTests; then
+if ! mvn ${MVN_SETTINGS} clean install -DskipTests --no-transfer-progress; then
   exit 10
 fi
 

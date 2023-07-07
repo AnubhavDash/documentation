@@ -34,8 +34,6 @@ pipeline {
         string(name: 'root_ca', description: 'Repository for RootCA-Pem', defaultValue: '')
         string(name: 'intermediate_ca', description: 'Repository for IntermediateCA-PEM', defaultValue: '')
         string(name: 'search_url', description: 'Artifact search URL for hash values compare', defaultValue: '')
-        string(name: 'dependency_url', description: 'Artifact download URL for dependencies', defaultValue: '')
-        string(name: 'dependency_version', description: 'Dependency version of build', defaultValue: '')
 
         string(name: 'url_docu', description: 'Repository for public documentation', defaultValue: '')
         string(name: 'branch_docu', description: 'Branch for public documentation', defaultValue: 'develop')
@@ -60,7 +58,7 @@ pipeline {
         )
         credentials(name: 'credential_id_check', description: 'GITIT credential', credentialType: "Username with password")
         string(name: 'url_check', description: 'GITIT << data-integration-service master >> repository from which get the content to comparing the source', defaultValue: '')
-        text(name: 'url_repro_list', defaultValue: 'data-integration-service, \ncrypto-primitives, \ncrypto-primitives-domain, ', description: 'List of repros and tag version in form of << data-integration-service,1.2.0.0 >> or << crypto-primitives,1.1.0.0 >>')
+        text(name: 'url_repro_list', defaultValue: 'data-integration-service, \ncrypto-primitives, \ncrypto-primitives-domain, \ne-voting-libraries, ', description: 'List of repros and tag version in form of << data-integration-service,1.2.0.0 >> or << crypto-primitives,1.1.0.0 >>')
 
         separator(name: "External_Repository", sectionHeader: "Community Repository (GITLAB)",
             separatorStyle: "border-width: 0",
@@ -97,15 +95,12 @@ pipeline {
         WORKDIR           = "${env.WORKSPACE}/dis"
         PATH_SOURCE       = "${WORKDIR}/${DIR_SOURCE}"
         PATH_CHECK        = "${WORKDIR}/${DIR_CHECK}"
-        PATH_LIBS         = "${WORKDIR}/libs"
         PATH_DOCU         = "${WORKDIR}/docu"
         PATH_DOCU_TB_REL  = "${PATH_DOCU}/Trusted-Build/DIS/Release-${NO_RELEASE}"
         PATH_BUILD_SCRIPTS= "${PATH_DOCU}/Trusted-Build/DIS/Scripts"
         PATH_BUILD_TOOLS  = "${PATH_BUILD_SCRIPTS}/tools"
         PATH_RESOURCES    = "${WORKDIR}/${DIR_RESOURCES}"
         EXPORT_ARCTEFACTE = "${PATH_RESOURCES}/${params.path_to_artefacts}"
-        LIB_DOWNLOAD      = "${params.dependency_url}"
-        LIB_VERSION       = "${params.dependency_version}"
     }
 
     stages {
@@ -116,7 +111,6 @@ pipeline {
                 sh 'rm -Rf ${WORKDIR} || true \
                 && mkdir -p ${PATH_SOURCE}    \
                 && mkdir -p ${PATH_CHECK}     \
-                && mkdir -p ${PATH_LIBS}      \
                 && mkdir -p ${PATH_RESOURCES} \
                 && mkdir -p ${PATH_DOCU}      \
                 && mkdir -p ${EXPORT_ARCTEFACTE} \
@@ -126,7 +120,6 @@ pipeline {
                 printJobParameters()
                 checkCredentials()
                 extractCertificates("${WORKDIR}/certificates", "${params.root_ca}","${params.intermediate_ca}")
-                downloadlibs("${LIB_VERSION}")
             }
         }
         
@@ -201,9 +194,6 @@ pipeline {
                             - mountPath: "/maven_settings"
                               name: "jenkins-config-tb"
                               subPath: "maven_settings"
-                            - mountPath: "/npmrc"
-                              name: "jenkins-config-tb"
-                              subPath: "npmrc"
                             - mountPath: "/sed.txt"
                               name: "jenkins-config-tb"
                               subPath: "sed_txt"
@@ -239,15 +229,13 @@ pipeline {
                                 value: "$(http_proxy)"
                               - name: NO_PROXY
                                 value: "$(no_proxy)"
-                              - name: VERSION
-                                value: "${LIB_VERSION}"
                     ''') {
                          node(POD_LABEL) {
                             container('docker') {
                                sh("""cp /appl_proxy_ca /etc/ssl/certs/ca-certificates.crt \
                                    && cp /appl_proxy_ca $WORKDIR/certs/ && cp /maven_settings $WORKDIR/settings.xml \
-                                   && cp /sed.txt $WORKDIR/ && cp /npmrc $WORKDIR/npmrc && mkdir -p ~/.docker/ && cp /config.json ~/.docker/ && cd $WORKDIR \
-                                   && docker build --build-arg VERSION=${LIB_VERSION} -t dis-builder -f $PATH_BUILD_SCRIPTS/dis-tb-build-linux-base.Dockerfile . \
+                                   && cp /sed.txt $WORKDIR/ && mkdir -p ~/.docker/ && cp /config.json ~/.docker/ && cd $WORKDIR \
+                                   && docker build -t dis-builder -f $PATH_BUILD_SCRIPTS/dis-tb-build-linux-base.Dockerfile . \
                                    && docker run --user baseuser --name dis-builder -t dis-builder \
                                    && docker container cp dis-builder:/home/baseuser/export/dis $EXPORT_ARCTEFACTE \
                                    && chown -R 1000:1000 $EXPORT_ARCTEFACTE """)
@@ -423,11 +411,11 @@ void loadRepository(String _credential, String _action, String _url, String _tag
         if (_credential != null && _credential.length() > 0 ) {
             withCredentials([gitUsernamePassword(credentialsId: _credential,
                 gitToolName: 'git-tool')]) {
-                sh """git $_action $_tag $_url $_path"""
+                sh """git $_action $_tag --single-branch $_url $_path"""
             }        
         }    
         else {
-            sh """git $_action $_tag $_url $_path"""
+            sh """git $_action $_tag --single-branch $_url $_path"""
         }    
     }
     if (_newBranch.length() > 0) {
@@ -446,13 +434,13 @@ void loadRepositories(String credential, String base_url, String repositories, S
         
             // This is only for GitLab, because the names are different to the internal git
         if ( sub_repository != '' ) {
-            if ( path == 'data-integration-service') {
+            if ( path == 'data-integration-service' || path == 'e-voting-libraries') {
                 url = base_url + sub_repository + '/' + name + '.git'
             } else {
                 url = base_url +  'crypto-primitives/' + name + '.git'
             }    
         }
-            // Only dis must be checked out to the main folder, all other are sub folders of evonting
+            // Only dis must be checked out to the main folder, all other are sub folders of data-integration-service
         if ( path == 'data-integration-service') {
             path = '.'
         }
@@ -469,17 +457,6 @@ void removeUnwantedFiles(String path) {
             sh "for c in `find ${path} -type d -name ${it.trim()}`; do rm -rf " + '${c}; done'
         }
     }
-}
-
-void downloadlibs(String version) {
-    logInfo("Starting Download")
-    sh """ cd ${PATH_LIBS} \
-           && curl -ks -o domain-${version}.jar ${LIB_DOWNLOAD}/ch/post/it/evoting/domain/domain/${version}/domain-${version}.jar \
-           && curl -ks -o domain-${version}.pom ${LIB_DOWNLOAD}ch/post/it/evoting/domain/domain/${version}/domain-${version}.pom \
-           && curl -ks -o evoting-dependencies-${version}.pom ${LIB_DOWNLOAD}ch/post/it/evoting/evoting-dependencies/${version}/evoting-dependencies-${version}.pom \
-           && curl -ks -o evoting-${version}.pom ${LIB_DOWNLOAD}ch/post/it/evoting/evoting/${version}/evoting-${version}.pom \
-           && curl -ks -o cryptolib-${version}.jar ${LIB_DOWNLOAD}ch/post/it/evoting/cryptolib/cryptolib/${version}/cryptolib-${version}.jar \
-           && curl -ks -o cryptolib-${version}.pom ${LIB_DOWNLOAD}ch/post/it/evoting/cryptolib/cryptolib/${version}/cryptolib-${version}.pom """
 }
 
 void appendFile(String fileName, String line) {

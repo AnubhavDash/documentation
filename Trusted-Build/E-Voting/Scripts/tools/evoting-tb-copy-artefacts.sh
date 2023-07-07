@@ -2,7 +2,7 @@
 
 
 # 
-# (c) Copyright 2022 Swiss Post Ltd.
+# (c) Copyright 2023 Swiss Post Ltd.
 # 
 
 
@@ -10,12 +10,12 @@ set -o errexit
 
 FIND_FILE_SELECTION=" -not -path "*/.m2/*" -not -path "*/archive-tmp/*" -a
 (
--name "control-component-runnable*.jar"
--o -name "*-rest.war"
--o -name "*message-broker-orchestrator-*.jar"
--o -name "*secure-data-manager-*.zip"
+-name "control-component-runnable.jar"
+-o -name "*secure-data-manager-package-*.zip"
 -o -name "*voter-portal-*.zip"
 -o -name "xml-signature-*.jar"
+-o -name "config-cryptographic-parameters-tool-*.jar"
+-o -name "voting-server-*-runnable.jar"
 )"
 
 COPY_OPTION="--parents"

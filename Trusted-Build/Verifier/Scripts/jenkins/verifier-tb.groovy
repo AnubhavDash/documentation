@@ -1,7 +1,7 @@
 #!groovy
 
 /*
- * (c) Copyright 2022 Swiss Post Ltd.
+ * (c) Copyright 2023 Swiss Post Ltd.
  */
 
 
@@ -58,7 +58,7 @@ pipeline {
         )
         credentials(name: 'credential_id_check', description: 'GITIT credential', credentialType: "Username with password")
         string(name: 'url_check', description: 'GITIT << verifier master >> repository from which get the content to comparing the source', defaultValue: '')
-        text(name: 'url_repro_list', defaultValue: 'verifier, \ncrypto-primitives, \ncrypto-primitives-domain, ', description: 'List of repros and tag version in form of << verifier,1.2.0.0 >> or << crypto-primitives,1.1.0.0 >>')
+        text(name: 'url_repro_list', defaultValue: 'verifier, \ncrypto-primitives, \ncrypto-primitives-domain, \ne-voting-libraries, ', description: 'List of repros and tag version in form of << verifier,1.2.0.0 >> or << crypto-primitives,1.1.0.0 >>')
 
         separator(name: "External_Repository", sectionHeader: "Community Repository (GITLAB)",
             separatorStyle: "border-width: 0",
@@ -415,11 +415,11 @@ void loadRepository(String _credential, String _action, String _url, String _tag
         if (_credential != null && _credential.length() > 0 ) {
             withCredentials([gitUsernamePassword(credentialsId: _credential,
                 gitToolName: 'git-tool')]) {
-                sh """git $_action $_tag $_url $_path"""
+                sh """git $_action $_tag --single-branch $_url $_path"""
             }        
         }    
         else {
-            sh """git $_action $_tag $_url $_path"""
+            sh """git $_action $_tag --single-branch $_url $_path"""
         }    
     }
     if (_newBranch.length() > 0) {
@@ -438,13 +438,15 @@ void loadRepositories(String credential, String base_url, String repositories, S
         
             // This is only for GitLab, because the names are different to the internal git
         if ( sub_repository != '' ) {
-            if ( path == 'verifier') {
-                url = base_url + sub_repository + '/' + sub_repository + '.git'
+            if ( path == 'verifier' ) {
+                url = base_url + sub_repository + '/' + name + '.git'
+            } else if ( path == 'e-voting-libraries' ) {
+                url = base_url + 'e-voting/' + name + '.git'
             } else {
                 url = base_url +  'crypto-primitives/' + name + '.git'
             }    
         }
-            // Only verifier must be checked out to the main folder, all other are sub folders of evonting
+            // Only verifier must be checked out to the main folder, all other are sub folders of verifier
         if ( path == 'verifier') {
             path = '.'
         }

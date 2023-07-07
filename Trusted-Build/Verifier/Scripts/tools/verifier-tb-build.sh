@@ -1,7 +1,7 @@
 #!/bin/bash
 
 #
-# (c) Copyright 2022 Swiss Post Ltd.
+# (c) Copyright 2023 Swiss Post Ltd.
 #
 
 POSTFIX=""
@@ -51,18 +51,24 @@ cd verifier
 export VERIFIER_HOME=$(pwd)
 
 cd crypto-primitives
-if ! mvn ${MVN_SETTINGS} clean install -DskipTests; then
+if ! mvn ${MVN_SETTINGS} clean install -DskipTests --no-transfer-progress; then
   exit 10
 fi
 
 cd ..
 cd crypto-primitives-domain
-if ! mvn ${MVN_SETTINGS} clean install -DskipTests; then
+if ! mvn ${MVN_SETTINGS} clean install -DskipTests --no-transfer-progress; then
   exit 10
 fi
 
 cd ..
-if ! mvn ${MVN_SETTINGS} -X clean install -DskipTests; then
+cd e-voting-libraries
+if ! mvn ${MVN_SETTINGS} clean install -DskipTests --no-transfer-progress; then
+  exit 10
+fi
+
+cd ..
+if ! mvn ${MVN_SETTINGS} clean install -DskipTests --no-transfer-progress; then
   exit 10
 fi
 
