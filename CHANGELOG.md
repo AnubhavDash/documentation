@@ -1,5 +1,28 @@
 # Changelog
 
+## Update 2023-07-21
+
+### Updated (8)
+
+- the [e-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository
+- the [crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) repository
+- the [crypto-primitives-domain](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-domain) repository
+- the [crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts) repository
+- the [verifier](https://gitlab.com/swisspost-evoting/verifier/verifier) repository
+- the [E-voting-libraries](https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries) repository
+- the [Data-integration-service](https://gitlab.com/swisspost-evoting/e-voting/data-integration-service) repository
+- the [evoting-e2e-dev](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev) repository
+
+---
+
+## Update 2023-07-07
+
+### Updated (1)
+
+- the [Trusted Build protocols](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Trusted-Build/E-Voting/Release-1.3.1.1/Protocols) for the versions of the DIS, E-Voting and Verifier used for the public intrusion test 2023
+
+---
+
 ## Update 2023-06-15
 
 ### Added (1)
