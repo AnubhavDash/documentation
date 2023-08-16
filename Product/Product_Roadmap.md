@@ -21,11 +21,14 @@ The main features of the upcoming releases are listed below:
 
 ### E-voting System, Q1 2024, Release 1.4
 - The Secure Data Manager frontend is built using AngularJS. We will migrate this component from AngularJS to Angular ([link](https://gitlab.com/swisspost-evoting/e-voting/e-voting#known-issues))
-- Improvements from the independent examination [mandated by the Federal Chancellery](https://www.bk.admin.ch/bk/en/home/dokumentation/medienmitteilungen.msg-id-84337.html)
+- Improvements from the independent examination [mandated by the Federal Chancellery](https://www.bk.admin.ch/bk/en/home/dokumentation/medienmitteilungen.msg-id-84337.html)*
 
 ### E-voting System, Q1 2025, Release 1.5
-- Improvements from the independent examination [mandated by the Federal Chancellery](https://www.bk.admin.ch/bk/en/home/dokumentation/medienmitteilungen.msg-id-84337.html)
+- Improvements from the independent examination [mandated by the Federal Chancellery](https://www.bk.admin.ch/bk/en/home/dokumentation/medienmitteilungen.msg-id-84337.html)*
 
 ### E-voting System, Q1 2026, Release 2.0
-- Extension / Adaptation of the protocol ([measure A.5 from the Federal Chancellery](https://www.bk.admin.ch/dam/bk/en/dokumente/pore/Final%20report%20SC%20VE_November%202020.pdf.download.pdf/Final%20report%20SC%20VE_November%202020.pdf)): "Weaken trust assumptions in the printing process and in the software that generates cryptographic parameters"
-- Improvements from the independent examination [mandated by the Federal Chancellery](https://www.bk.admin.ch/bk/en/home/dokumentation/medienmitteilungen.msg-id-84337.html).
+- Extension / Adaptation of the protocol ([measure A.5 from the Federal Chancellery](https://www.bk.admin.ch/dam/bk/de/dokumente/pore/Vote--lectronique/Vote%20%C3%A9lectronique%20Massnahmenkatalog%20von%20Bund%20und%20Kantonen%20vom%2020.02.2023.pdf.download.pdf/Vote%20%C3%A9lectronique%20Massnahmenkatalog%20von%20Bund%20und%20Kantonen%20vom%2020.02.2023.pdf)): "Weaken trust assumptions in the printing process and in the software that generates cryptographic parameters"
+- Improvements from the independent examination [mandated by the Federal Chancellery](https://www.bk.admin.ch/bk/en/home/dokumentation/medienmitteilungen.msg-id-84337.html)*
+
+
+(*) the measures of the "[*Catalogue of measures by the Confederation and cantons*](https://www.bk.admin.ch/dam/bk/de/dokumente/pore/Vote--lectronique/Vote%20%C3%A9lectronique%20Massnahmenkatalog%20von%20Bund%20und%20Kantonen%20vom%2020.02.2023.pdf.download.pdf/Vote%20%C3%A9lectronique%20Massnahmenkatalog%20von%20Bund%20und%20Kantonen%20vom%2020.02.2023.pdf))" from the Federal Chancellery are currently not listed in detail.

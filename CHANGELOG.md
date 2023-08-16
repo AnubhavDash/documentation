@@ -1,5 +1,19 @@
 # Changelog
 
+## Update 2023-08-16
+
+### Added (2)
+
+- the final report of the [Public Intrusion Test 2023](Reports/PublicIntrusionTest)
+- the [Swiss Post’s response report to the expert's follow-up examination reports 2023](Reports/Examination2023)
+
+### Fixed (2)
+
+- images in [Infrastructure whitepaper of the Swiss Post voting system](Operations/Infrastructure%20whitepaper%20of%20the%20Swiss%20Post%20voting%20system.md)
+- the [Roadmap of Swiss Post's e-voting system](Product/Product_Roadmap.md)
+
+---
+
 ## Update 2023-07-21
 
 ### Updated (8)
