@@ -31,10 +31,8 @@ pipeline {
         )
 
         credentials(name: 'credential_artifactory', description: 'Artifactory credential', credentialType: "Username with password")
-        string(name: 'root_ca', description: 'Repository for RootCA-Pem', defaultValue: '')
-        string(name: 'intermediate_ca', description: 'Repository for IntermediateCA-PEM', defaultValue: '')
         string(name: 'search_url', description: 'Artifact search URL for hash values compare', defaultValue: '')
-
+        string(name: 'docker_image', description: 'Docker Image for building', defaultValue: '')
         string(name: 'url_docu', description: 'Repository for public documentation', defaultValue: '')
         string(name: 'branch_docu', description: 'Branch for public documentation', defaultValue: 'develop')
 
@@ -58,7 +56,7 @@ pipeline {
         )
         credentials(name: 'credential_id_check', description: 'GITIT credential', credentialType: "Username with password")
         string(name: 'url_check', description: 'GITIT << verifier master >> repository from which get the content to comparing the source', defaultValue: '')
-        text(name: 'url_repro_list', defaultValue: 'verifier, \ncrypto-primitives, \ncrypto-primitives-domain, \ne-voting-libraries, ', description: 'List of repros and tag version in form of << verifier,1.2.0.0 >> or << crypto-primitives,1.1.0.0 >>')
+        text(name: 'url_repro_list', defaultValue: 'verifier, \ncrypto-primitives, \ne-voting-libraries, ', description: 'List of repros and tag version in form of << verifier,1.2.0.0 >> or << crypto-primitives,1.1.0.0 >>')
 
         separator(name: "External_Repository", sectionHeader: "Community Repository (GITLAB)",
             separatorStyle: "border-width: 0",
@@ -91,6 +89,7 @@ pipeline {
        
         GIT_IT            = credentials("${params.credential_id_check}")
         PWDARTIFACTORY    = credentials("${params.credential_artifactory}")
+        DOCKER_IMAGE      = "${params.docker_image}"
         
         WORKDIR           = "${env.WORKSPACE}/verifier"
         PATH_SOURCE       = "${WORKDIR}/${DIR_SOURCE}"
@@ -113,13 +112,10 @@ pipeline {
                 && mkdir -p ${PATH_CHECK}     \
                 && mkdir -p ${PATH_RESOURCES} \
                 && mkdir -p ${PATH_DOCU}      \
-                && mkdir -p ${EXPORT_ARCTEFACTE} \
-                && mkdir -p ${WORKDIR}/certificates \
-                && mkdir -p ${WORKDIR}/certs'
+                && mkdir -p ${EXPORT_ARCTEFACTE}'
               
                 printJobParameters()
                 checkCredentials()
-                extractCertificates("${WORKDIR}/certificates", "${params.root_ca}","${params.intermediate_ca}")
 
             }
         }
@@ -156,13 +152,7 @@ pipeline {
         stage('STEP 8.0 Init builder') {
             steps {
                 logInfo("STEP 8.0 Init Maven Docker builder")
-                dir("${PATH_DOCU}") { loadRepository(params.credential_id_check, 'clone -qb', params.url_docu, params.branch_docu, ".", "${TAG_DOCU}") }
-				sh """ cp -r $PATH_BUILD_TOOLS $WORKDIR && chown -R 1000:1000 $WORKDIR/tools """
-
-                sh """chmod +x $WORKDIR/tools/*.sh \
-                    && sed -i -E -e "/^git /d" -e "/^mkdir /d" $WORKDIR/tools/verifier-tb-build.sh \
-                    && cat $WORKDIR/tools/verifier-tb-build.sh && echo ====== && cat $PATH_BUILD_SCRIPTS/verifier-tb-build-linux-base.Dockerfile """
-                
+                dir("${PATH_DOCU}") { loadRepository(params.credential_id_check, 'clone -qb', params.url_docu, params.branch_docu, ".", "${TAG_DOCU}") }   
             }
         }
 
@@ -237,10 +227,8 @@ pipeline {
                          node(POD_LABEL) {
                             container('docker') {
                                sh("""cp /appl_proxy_ca /etc/ssl/certs/ca-certificates.crt \
-                                   && cp /appl_proxy_ca $WORKDIR/certs/ && cp /maven_settings $WORKDIR/settings.xml \
-                                   && cp /sed.txt $WORKDIR/ && cp /npmrc $WORKDIR/npmrc && mkdir -p ~/.docker/ && cp /config.json ~/.docker/ && cd $WORKDIR \
-                                   && docker build -t verifier-builder -f $PATH_BUILD_SCRIPTS/verifier-tb-build-linux-base.Dockerfile . \
-                                   && docker run --user baseuser --name verifier-builder -t verifier-builder \
+                                   && cp /sed.txt $WORKDIR/ && mkdir -p ~/.docker/ && cp /config.json ~/.docker/ && cd $WORKDIR \
+                                   && docker run -v $PATH_SOURCE:/home/baseuser/verifier --user baseuser --name verifier-builder -t $DOCKER_IMAGE \
                                    && docker container cp verifier-builder:/home/baseuser/export/verifier $EXPORT_ARCTEFACTE \
                                    && chown -R 1000:1000 $EXPORT_ARCTEFACTE """)
                             }
@@ -393,16 +381,6 @@ void printJobParameters() {
 void checkCredentials() {
     if (!("${GIT_IT_USR}" ==~ /^[\w-.]+$/)) error("Username for git check contains forbidden charts")
     if (!("${GIT_IT_PSW}" ==~ /^[\w-.]+$/)) error("Token for git check contains forbidden charts")
-}
-
-void extractCertificates(String path, String rootCA, String interCA) {
-
-    if (rootCA.length() > 0 && interCA.length() > 0 ) {
-        sh """ cd ${path} && curl -ks -o RootCA-PEM.zip ${rootCA} && unzip RootCA-PEM.zip && rm RootCA-PEM.zip \
-               && curl -ks -o IntermediateCA-PEM.zip ${interCA} && unzip IntermediateCA-PEM.zip && rm IntermediateCA-PEM.zip """        
-    } else {
-        logInfo("No certificates are given to extract for.")
-    }
 }
 
 String getUrlWithCredential(String url, String user, String password) {

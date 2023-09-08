@@ -47,7 +47,8 @@ while getopts ":s:f:o:ht:d:n:" arg; do
   esac
 done
 
-cd data-integration-service
+cp -r data-integration-service building
+cd building
 
 export DIS_HOME=$(pwd)
 

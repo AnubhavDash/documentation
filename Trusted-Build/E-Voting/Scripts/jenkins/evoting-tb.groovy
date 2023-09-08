@@ -31,11 +31,8 @@ pipeline {
         )
 
         credentials(name: 'credential_artifactory', description: 'Artifactory credential', credentialType: "Username with password")
-        string(name: 'root_ca', description: 'Repository for RootCA-Pem', defaultValue: '')
-        string(name: 'intermediate_ca', description: 'Repository for IntermediateCA-PEM', defaultValue: '')
         string(name: 'search_url', description: 'Artifact search URL for hash values compare', defaultValue: '')
-        string(name: 'iaikPkcs_url', description: 'iaikPkcs11Wrapper Artifact URL', defaultValue: '')
-
+        string(name: 'docker_image', description: 'Docker Image for building', defaultValue: '')
         string(name: 'url_docu', description: 'Repository for public documentation', defaultValue: '')
         string(name: 'branch_docu', description: 'Branch for public documentation', defaultValue: 'develop')
 
@@ -92,6 +89,7 @@ pipeline {
        
         GIT_IT            = credentials("${params.credential_id_check}")
         PWDARTIFACTORY    = credentials("${params.credential_artifactory}")
+        DOCKER_IMAGE      = "${params.docker_image}"
         
         WORKDIR           = "${env.WORKSPACE}/tbp"
         PATH_SOURCE       = "${WORKDIR}/${DIR_SOURCE}"
@@ -102,9 +100,6 @@ pipeline {
         PATH_BUILD_TOOLS  = "${PATH_BUILD_SCRIPTS}/tools"
         PATH_RESOURCES    = "${WORKDIR}/${DIR_RESOURCES}"
         EXPORT_ARCTEFACTE = "${PATH_RESOURCES}/${params.path_to_artefacts}"
-        iaikPkcs          = "${params.iaikPkcs_url}"
-        iaikPkcsJar       = "${iaikPkcs}.jar"
-        iaikPkcsPom       = "${iaikPkcs}.pom"
     }
 
     stages {
@@ -117,13 +112,10 @@ pipeline {
                 && mkdir -p ${PATH_CHECK}     \
                 && mkdir -p ${PATH_RESOURCES} \
                 && mkdir -p ${PATH_DOCU}      \
-                && mkdir -p ${EXPORT_ARCTEFACTE} \
-                && mkdir -p ${WORKDIR}/certificates \
-                && mkdir -p ${WORKDIR}/certs'
+                && mkdir -p ${EXPORT_ARCTEFACTE}'
               
                 printJobParameters()
                 checkCredentials()
-                extractCertificates("${WORKDIR}/certificates", "${params.root_ca}","${params.intermediate_ca}")
 
             }
         }
@@ -161,15 +153,7 @@ pipeline {
             steps {
                 logInfo("STEP 8.0 Init Maven Docker builder")
                 dir("${PATH_DOCU}") { loadRepository(params.credential_id_check, 'clone -qb', params.url_docu, params.branch_docu, ".", "${TAG_DOCU}") }
-				sh """ cp -r $PATH_BUILD_TOOLS $WORKDIR && chown -R 1000:1000 $WORKDIR/tools """
-                dir("${WORKDIR}/tools") { 
-                    sh (script:"""curl -sSL -o iaikPkcs11Wrapper-1.6.2.jar '$iaikPkcsJar'  && curl -sSL -o iaikPkcs11Wrapper-1.6.2.pom '$iaikPkcsPom'""", returnStdout: false)
-                }
-
-                sh """chmod +x $WORKDIR/tools/*.sh \
-                    && sed -i -E -e "/^git /d" -e "/^mkdir /d" $WORKDIR/tools/evoting-tb-build.sh \
-                    && cat $WORKDIR/tools/evoting-tb-build.sh && echo ====== && cat $PATH_BUILD_SCRIPTS/evoting-tb-build-linux-base.Dockerfile """
-                
+				sh """ cp -r $PATH_BUILD_TOOLS $WORKDIR && chown -R 1000:1000 $WORKDIR/tools """                
             }
         }
 
@@ -244,10 +228,8 @@ pipeline {
                          node(POD_LABEL) {
                             container('docker') {
                                sh("""cp /appl_proxy_ca /etc/ssl/certs/ca-certificates.crt \
-                                   && cp /appl_proxy_ca $WORKDIR/certs/ && cp /maven_settings $WORKDIR/settings.xml \
-                                   && cp /sed.txt $WORKDIR/ && cp /npmrc $WORKDIR/npmrc && mkdir -p ~/.docker/ && cp /config.json ~/.docker/ && cd $WORKDIR \
-                                   && docker build -t evoting-builder -f $PATH_BUILD_SCRIPTS/evoting-tb-build-linux-base.Dockerfile . \
-                                   && docker run --user baseuser --name evoting-builder -t evoting-builder \
+                                   && cp /sed.txt $WORKDIR/ && mkdir -p ~/.docker/ && cp /config.json ~/.docker/ && cd $WORKDIR \
+                                   && docker run -v $PATH_SOURCE:/home/baseuser/evoting --user baseuser --name evoting-builder -t $DOCKER_IMAGE \
                                    && docker container cp evoting-builder:/home/baseuser/export/evoting $EXPORT_ARCTEFACTE \
                                    && chown -R 1000:1000 $EXPORT_ARCTEFACTE """)
                             }
@@ -402,16 +384,6 @@ void checkCredentials() {
     if (!("${GIT_IT_PSW}" ==~ /^[\w-.]+$/)) error("Token for git check contains forbidden charts")
 }
 
-void extractCertificates(String path, String rootCA, String interCA) {
-
-    if (rootCA.length() > 0 && interCA.length() > 0 ) {
-        sh """ cd ${path} && curl -ks -o RootCA-PEM.zip ${rootCA} && unzip RootCA-PEM.zip && rm RootCA-PEM.zip \
-               && curl -ks -o IntermediateCA-PEM.zip ${interCA} && unzip IntermediateCA-PEM.zip && rm IntermediateCA-PEM.zip """        
-    } else {
-        logInfo("No certificates are given to extract for.")
-    }
-}
-
 String getUrlWithCredential(String url, String user, String password) {
     String hostName = (url =~ /(?<=http[s]?:\/\/)[^\/]+/)[0]
     return url.replaceFirst("^https://${hostName}", "https://${user}:${password}@${hostName}")
@@ -560,12 +532,12 @@ void compareArtefacteHashes(String searchUrl, String hashfile, String docuFolder
                     unzip zipFile: fileName, dir: 'export'
 
                     def vp_root = "export/webapps/ROOT/"
-                    def vp_files = ["crypto.ov-api.min.js","main.js","polyfills.js","runtime.js"]
+                    def vp_files = ["crypto.ov-api.js","crypto.ov-worker.js","main.js","polyfills.js","runtime.js"]
                     vp_files.each {
                         def filename = it.trim()
                         def f = "${vp_root}"+"${filename}"
                         def hashvp = sha256 file: "${f}"
-                        def srihash = sh returnStdout: true, script: 'cat ${f} | openssl dgst -sha384 -binary | openssl base64 -A'
+                        def srihash = sh returnStdout: true, script: "cat ${f} | openssl dgst -sha384 -binary | openssl base64 -A"
                         appendFile(mdFile, "|    --> ${filename}  |  ${release_no}  |  ${hashvp} |")
                         appendFile(mdFile, "|    --> ${filename}  |  ${release_no}  |  sha384-${srihash} |")
                     }

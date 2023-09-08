@@ -50,7 +50,8 @@ while getopts ":s:fb:o:ht:d:n:" arg; do
   esac
 done
 
-cd evoting
+cp -r evoting building
+cd building
 
 export EVOTING_HOME=$(pwd)
 
@@ -78,9 +79,6 @@ if ! mvn ${MVN_SETTINGS} clean install -DskipTests --no-transfer-progress; then
 fi
 
 cd ..
-if ! mvn ${MVN_SETTINGS} install:install-file -Dfile=${TOOLS_DIR}/iaikPkcs11Wrapper-1.6.2.jar -DpomFile=${TOOLS_DIR}/iaikPkcs11Wrapper-1.6.2.pom --no-transfer-progress; then
-  exit 10
-fi
 
 if ! MAVEN_OPTS="-Xms1g -Xmx6g" mvn ${MVN_SETTINGS} clean install -DskipTests --no-transfer-progress; then
   exit 10

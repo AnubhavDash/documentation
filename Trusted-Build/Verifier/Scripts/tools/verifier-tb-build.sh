@@ -45,8 +45,8 @@ while getopts ":s:f:o:ht:d:n:" arg; do
       ;;
   esac
 done
-
-cd verifier
+cp -r verifier building
+cd building
 
 export VERIFIER_HOME=$(pwd)
 

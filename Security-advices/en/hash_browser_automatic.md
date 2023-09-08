@@ -5,6 +5,7 @@
 - If you would like to check that the JavaScript files used by the official e-voting portal have not been altered, you can verify the relevant hash values.
 - If you do this before you cast your e-vote, you can rule out the possibility of the JavaScript files being manipulated or falsified (replaced).
 - The following description is based on the JavaScript file **main.js**, though it may alo- be used for other JavaScript files.
+- Please ensure that no JavaScript files other than those listed in the protocol are loaded **(5 JavaScript files)**.
 
 ### Procedure with automatic calculation of the hash values by the browser (SHA384-Hash)
 

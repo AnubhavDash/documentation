@@ -31,4 +31,4 @@ The main features of the upcoming releases are listed below:
 - Improvements from the independent examination [mandated by the Federal Chancellery](https://www.bk.admin.ch/bk/en/home/dokumentation/medienmitteilungen.msg-id-84337.html)*
 
 
-(*) the measures of the "[*Catalogue of measures by the Confederation and cantons*](https://www.bk.admin.ch/dam/bk/de/dokumente/pore/Vote--lectronique/Vote%20%C3%A9lectronique%20Massnahmenkatalog%20von%20Bund%20und%20Kantonen%20vom%2020.02.2023.pdf.download.pdf/Vote%20%C3%A9lectronique%20Massnahmenkatalog%20von%20Bund%20und%20Kantonen%20vom%2020.02.2023.pdf))" from the Federal Chancellery are currently not listed in detail.
+(*) the measures of the "[*Catalogue of measures by the Confederation and cantons*](https://www.bk.admin.ch/dam/bk/de/dokumente/pore/Vote--lectronique/Vote%20%C3%A9lectronique%20Massnahmenkatalog%20von%20Bund%20und%20Kantonen%20vom%2020.02.2023.pdf.download.pdf/Vote%20%C3%A9lectronique%20Massnahmenkatalog%20von%20Bund%20und%20Kantonen%20vom%2020.02.2023.pdf)" from the Federal Chancellery are currently not listed in detail.

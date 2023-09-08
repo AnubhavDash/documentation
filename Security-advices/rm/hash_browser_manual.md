@@ -5,6 +5,7 @@
 - Sche Vus vulais controllar che las datotecas da Javascript utilisadas dal portal per la votaziun electronica uffizial na sajan betg vegnidas modifitgadas, pudais Vus verifitgar las valurs hash respectivas.
 - Sche Vus faschais questa controlla avant che vuschar electronicamain, pudais Vus excluder che las datotecas da Javascript èn vegnidas manipuladas u falsifitgadas (remplazzadas).
 - La descripziun sutvart vala per la datoteca da Javascript **main.js**. Ins po però era duvrar ella per autras datotecas da Javascript.
+- Sche Vus garantis, ultra da las datotecas JavaScript menziunadas en il protocol **(5 datotecas JavaScript)**, na vegnan betg chargiadas autras datotecas da JavaScript.
 
 ### Proceder cun la calculaziun manuala da las valurs hash (SHA256-Hash)
 

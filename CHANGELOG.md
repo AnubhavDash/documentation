@@ -4,6 +4,19 @@
 
 ### Added (2)
 
+- the final report in english of the [Public Intrusion Test 2023](Reports/PublicIntrusionTest)
+
+### Fixed (2)
+
+- wording inmprovements in the chapters §4.2 and §4.4.6 of the final report in german of the [Public Intrusion Test 2023](Reports/PublicIntrusionTest)
+- changes in chapter 6 in the [Swiss Post’s response report to the expert's follow-up examination reports 2023](Reports/Examination2023)
+
+---
+
+## Update 2023-08-16
+
+### Added (2)
+
 - the final report of the [Public Intrusion Test 2023](Reports/PublicIntrusionTest)
 - the [Swiss Post’s response report to the expert's follow-up examination reports 2023](Reports/Examination2023)
 

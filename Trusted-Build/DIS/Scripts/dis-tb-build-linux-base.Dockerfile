@@ -34,8 +34,8 @@ RUN useradd -m baseuser
 #COPY BUILD ENV AND SET RIGHT RIGHTS
 COPY ./settings.xml /home/baseuser
 COPY ./tools /home/baseuser/tools
-COPY ./data-integration-service /home/baseuser/data-integration-service
 RUN chown -R baseuser:baseuser /home/baseuser/
+RUN chmod -R +x /home/baseuser/tools/
 
 USER baseuser
 WORKDIR /home/baseuser

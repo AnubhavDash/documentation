@@ -5,6 +5,7 @@
 - Pour savoir si les fichiers JavaScript utilisés par le portail de vote électronique officiel n’ont pas été altérés, vous pouvez contrôler les valeurs hash correspondantes.
 - Si vous procédez à cette vérification avant le vote électronique, vous pouvez exclure toute manipulation ou une falsification (remplacement) des fichiers JavaScript.
 - La description suivante se base sur le fichier JavaScript **main.js**, mais elle peut être aussi utilisée pour d’autres fichiers JavaScript.
+- Veuillez vous assurer qu'aucun autre fichier JavaScript n'est chargé en dehors des fichiers JavaScript mentionnés dans le protocole **(5 fichiers JavaScript)**.
 
 ### Procédure de calcul automatique des valeurs hash par le navigateur (SHA384-Hash)
 
