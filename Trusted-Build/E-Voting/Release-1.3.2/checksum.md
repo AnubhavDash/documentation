@@ -1,4 +1,3 @@
-
 | Artefact     | Version    | Checksum    |
 | --------|---------|---------|
 | **secure-data-manager-package-1.3.2.1.zip**  |  1.3.2.1  |  6e41f46e086ea3dfa8808f616b522c867c9b80ada1d1bdae05908d14e5db448b |
@@ -16,4 +15,4 @@
 |    --> polyfills.js  |  1.3.2.1  |  sha384-ADkau9TRfRJgjPSietYkJtX6HXQO0rHfv3Grxl4mrWOXJStCoIp3NYVehF+jV2tb |
 |    --> runtime.js  |  1.3.2.1  |  12aabd163c442aae3e55119869e24e35654310fb3de1ced5aaf68f6400956ef1 |
 |    --> runtime.js  |  1.3.2.1  |  sha384-dl5N3uRQoV0Gvcn8R0Iwi5XWok4Hru2MaccA0GUVXpz+8KUybTBAJ88CJCSpQGiR |
-| **voting-server-1.3.2.1-runnable.jar**  |  1.3.2.1  |  12b8afec14b95990e81ec9dcc890371a208db2256d8555432d80bdb54b96b39b |
+| **voting-server-1.3.2.2-runnable.jar**  |  1.3.2.2  |  3921902cf1bfe4e564df648ac48b4a8b4f319f1be0f457dce612a604422db152 |

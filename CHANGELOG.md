@@ -5,7 +5,7 @@
 ### Added (2)
 
 - the final report in english of the [Public Intrusion Test 2023](Reports/PublicIntrusionTest)
-- the [Trusted Build protocols](Trusted-Build/E-Voting/Release-1.3.2.1/Protocols) for the versions of the DIS, E-Voting and Verifier used for the Federal elections 2023
+- the [Trusted Build protocols](Trusted-Build/E-Voting/Release-1.3.2/Protocols) for the versions of the DIS, E-Voting and Verifier used for the Federal elections 2023
 
 ### Fixed (2)
 
