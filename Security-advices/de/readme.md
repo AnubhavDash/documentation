@@ -45,3 +45,12 @@ Als weitere Vorsichtsmassnahme empfehlen wir Ihnen die Nutzung eines Browsermodu
 | [![google-chrome](../icons/google-chrome.png)](#) | [![Microsoft-Edge](../icons/microsoft-edge.png)](#) | [![firefox](../icons/firefox.png)](#) | [![apple-safari](../icons/apple-safari.png)](#) |
 | ----------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | [Google Chrome](incognito_chrome.md)           | [Edge](incognito_edge.md)                                         | [Firefox](incognito_firefox.md)                                   | [Safari](incognito_safari.md)                                    |
+
+
+## Anleitung zur Anzeige und Synchronisierung der Systemzeit
+
+Um die Stimmabgabe zu ermöglichen, empfehlen wir die Aktivierung der Zeitsynchronisierung auf Ihrem Gerät.
+
+| [![Microsoft-Edge](../icons/time.png)](#)
+| ------------------------------------------------------------ 
+| [Anleitung zur Anzeige und Synchronisierung der Systemzeit](timecheck.md)

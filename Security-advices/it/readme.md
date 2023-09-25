@@ -46,3 +46,11 @@ Quale altra misura di sicurezza consigliamo di utilizzare una modalità browser 
 | [![google-chrome](../icons/google-chrome.png)](#) | [![Microsoft-Edge](../icons/microsoft-edge.png)](#) | [![firefox](../icons/firefox.png)](#) | [![apple-safari](../icons/apple-safari.png)](#) |
 | ----------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | [Google Chrome](incognito_chrome.md)           | [Edge](incognito_edge.md)                                         | [Firefox](incognito_firefox.md)                                   | [Safari](incognito_safari.md)                                    |
+
+## Guida per visualizzare e sincronizzare l'orario di sistema
+
+Per consentire il voto, ti raccomandiamo di attivare la sincronizzazione dell'orario sul tuo dispositivo. 
+
+| [[![Microsoft-Edge](../icons/time.png)](#) |
+| ------------------------------------------------------------ |
+| [Guida per visualizzare e sincronizzare l'orario di sistema](timecheck.md)

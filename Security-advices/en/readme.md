@@ -46,3 +46,11 @@ As an additional precaution, we recommend that you use a browser mode which prev
 | [![google-chrome](../icons/google-chrome.png)](#) | [![Microsoft-Edge](../icons/microsoft-edge.png)](#) | [![firefox](../icons/firefox.png)](#) | [![apple-safari](../icons/apple-safari.png)](#) |
 | ----------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | [Google Chrome](incognito_chrome.md)           | [Edge](incognito_edge.md)                                         | [Firefox](incognito_firefox.md)                                   | [Safari](incognito_safari.md)                                    |
+
+## Guide to Displaying and Synchronizing System Time
+
+To enable voting, we recommend activating time synchronization on your device.
+
+| [![Microsoft-Edge](../icons/time.png)](#) |
+| ------------------------------------------------------------ |
+| [Guide to Displaying and Synchronizing System Time](timecheck.md)

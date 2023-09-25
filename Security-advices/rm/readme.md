@@ -46,3 +46,11 @@ Sco ulteriura mesira da segirezza recumandain nus a Vus d'utilisar in modus dal 
 | [![google-chrome](../icons/google-chrome.png)](#) | [![Microsoft-Edge](../icons/microsoft-edge.png)](#) | [![firefox](../icons/firefox.png)](#) | [![apple-safari](../icons/apple-safari.png)](#) |
 | ----------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | [Google Chrome](incognito_chrome.md)           | [Edge](incognito_edge.md)                                         | [Firefox](incognito_firefox.md)                                   | [Safari](incognito_safari.md)                                  |
+
+## Gida per mussar e sincronisar l'ura dal system
+
+Per pussibilitar il vot, nus recommendain d'activar la sincronisaziun da l'ura en tia apparecchiatura.
+
+| [![Microsoft-Edge](../icons/time.png)](#) |
+| ------------------------------------------------------------ |
+| [Gida per mussar e sincronisar l'ura dal system](timecheck.md)

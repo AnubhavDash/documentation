@@ -46,3 +46,11 @@ Par mesure de précaution supplémentaire, nous vous recommandons d’utiliser u
 | [![google-chrome](../icons/google-chrome.png)](#) | [![Microsoft-Edge](../icons/microsoft-edge.png)](#) | [![firefox](../icons/firefox.png)](#) | [![apple-safari](../icons/apple-safari.png)](#) |
 | ----------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | [Google Chrome](incognito_chrome.md)           | [Edge](incognito_edge.md)                                         | [Firefox](incognito_firefox.md)                                   | [Safari](incognito_safari.md)                                    |
+
+## Guide d'affichage et de synchronisation de l'heure système
+
+Pour permettre le vote, nous vous recommandons d'activer la synchronisation de l'heure sur votre appareil.
+
+| [![Microsoft-Edge](../icons/time.png)](#) |
+| ------------------------------------------------------------ |
+| [Guide d'affichage et de synchronisation de l'heure système](timecheck.md)

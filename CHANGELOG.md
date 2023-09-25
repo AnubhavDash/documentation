@@ -2,6 +2,14 @@
 
 ## Update 2023-09-08
 
+### Added (1)
+
+- Additional control added to the security advices: [Guide to Displaying and Synchronizing System Time](Security-advices/en/timecheck.md)
+
+---
+
+## Update 2023-09-08
+
 ### Added (2)
 
 - the final report in english of the [Public Intrusion Test 2023](Reports/PublicIntrusionTest)
