@@ -4,7 +4,7 @@
 To enable voting, we recommend activating time synchronization on your device. Below are brief instructions for various operating systems.
 
 ## Windows:
-- Click on the time at the bottom left > "Date and Time Settings."
+- Click on the time at the bottom right > "Date and Time Settings."
 - Set "Set time automatically" to "On."
 - If no time server is automatically configured, you can enter any server (e.g., ntp.metas.ch).
 - If needed, turn on "Set time zone automatically."

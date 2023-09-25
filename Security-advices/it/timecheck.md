@@ -4,7 +4,7 @@
 Per consentire il voto, ti raccomandiamo di attivare la sincronizzazione dell'orario sul tuo dispositivo. Di seguito sono riportate brevi istruzioni per vari sistemi operativi.
 
 ## Windows:
-- Clicca sull'orario in basso a sinistra > "Impostazioni data e ora."
+- Clicca sull'orario in basso a diritto > "Impostazioni data e ora."
 - Imposta "Imposta ora automaticamente" su "Attiva."
 - Se nessun server di ora è configurato automaticamente, puoi inserire un server qualsiasi (ad esempio, ntp.metas.ch).
 - Se necessario, attiva anche l'opzione "Imposta fuso orario automaticamente."

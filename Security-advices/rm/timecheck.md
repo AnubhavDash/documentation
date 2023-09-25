@@ -4,7 +4,7 @@
 Per pussibilitar il vot, nus recommendain d'activar la sincronisaziun da l'ura en tia apparecchiatura. Suttamessa èn instrucziuns curtas per differentas sistems d'exploitaziun.
 
 ## Windows:
-- Fai in clavuotscha sin l'ura sut a fin a sanester > "Configuraziun da data ed ura."
+- Fai in clavuotscha sin l'ura sut a fin a dretg > "Configuraziun da data ed ura."
 - Metti "Activar l'ura automaticamain" sin "Activà."
 - Sche nagut server da temp è chattà automaticamain, possas ti metter in zifer dals glistess (per exempel, ntp.metas.ch).
 - Sche necessari, activa er l'opziun "Activar l'uzanca da l'ura automaticamain."

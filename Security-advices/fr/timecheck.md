@@ -4,7 +4,7 @@
 Pour permettre le vote, nous vous recommandons d'activer la synchronisation de l'heure sur votre appareil. Ci-dessous, vous trouverez des instructions succinctes pour différents systèmes d'exploitation.
 
 ## Windows :
-- Cliquez sur l'heure en bas à gauche > "Paramètres de date et d'heure."
+- Cliquez sur l'heure en bas à droite > "Paramètres de date et d'heure."
 - Réglez "Définir l'heure automatiquement" sur "Activé."
 - Si aucun serveur de temps n'est configuré automatiquement, vous pouvez en ajouter un (par exemple, ntp.metas.ch).
 - Si nécessaire, activez également l'option "Définir le fuseau horaire automatiquement."
