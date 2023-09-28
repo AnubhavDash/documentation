@@ -10,7 +10,7 @@ To enable voting, we recommend activating time synchronization on your device. B
 - If needed, turn on "Set time zone automatically."
 - Click "Sync Now" afterward.
 
-Your time should now be synchronized.
+Your time should now be synchronized. Please restart your browser now.
 
 ## Mac:
 - Click on the "Apple symbol" at the top left > "System Preferences."
@@ -18,4 +18,4 @@ Your time should now be synchronized.
 - Enable "Set date and time automatically," then click "Set" and enter any time server (e.g., ntp.metas.ch).
 - If needed, activate the option "Set time zone automatically based on your location."
 
-Your time should now be synchronized.
+Your time should now be synchronized. Please restart your browser now.

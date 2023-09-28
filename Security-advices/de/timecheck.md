@@ -3,7 +3,7 @@
 
 ## Allgemein:
 Um die Stimmabgabe zu ermöglichen, empfehlen wir die Aktivierung der Zeitsynchronisierung auf Ihrem Gerät.
-Untenstehend finden Sie Kurzanleitungen für verschiedenen Betriebssysteme.
+Untenstehend finden Sie Kurzanleitungen für verschiedene Betriebssysteme.
 
 
 ## Windows:
@@ -14,7 +14,7 @@ Untenstehend finden Sie Kurzanleitungen für verschiedenen Betriebssysteme.
 - Bei Bedarf aktivieren Sie auch die Option "Zeitzone automatisch festlegen"
 - Klicken Sie abschliessend auf "Jetzt synchronisieren"
 
-Nun sollte die Uhrzeit synchronisiert sein.
+Nun sollte die Uhrzeit synchronisiert sein. Bitte starten Sie anschliessend Ihren Browser neu.
 
  
 
@@ -25,4 +25,4 @@ Nun sollte die Uhrzeit synchronisiert sein.
 - Aktivieren Sie die Option "Zeit und Datum automatisch einstellen" und klicken Sie anschliessend auf "Einstellen". Tragen Sie einen beliebigen Zeitserver ein (zum Beispiel ntp.metas.ch)
 - Bei Bedarf aktivieren Sie die Option "Zeitzone automatisch anhand deines Standorts einstellen"
 
-Nun sollte die Uhrzeit synchronisiert sein.
+Nun sollte die Uhrzeit synchronisiert sein. Bitte starten Sie anschliessend Ihren Browser neu.

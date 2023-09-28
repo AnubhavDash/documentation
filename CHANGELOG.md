@@ -1,6 +1,14 @@
 # Changelog
 
-## Update 2023-09-08
+## Update 2023-09-28
+
+### Updated (1)
+
+- the [document](Reports/E-Voting-Community%20und%20Bug-Bounty-Programm%20Post.pdf) providing information on the activities carried out by Swiss Post to ensure public scrutiny
+
+---
+
+## Update 2023-09-25
 
 ### Added (1)
 

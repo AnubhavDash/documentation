@@ -10,7 +10,7 @@ Pour permettre le vote, nous vous recommandons d'activer la synchronisation de l
 - Si nécessaire, activez également l'option "Définir le fuseau horaire automatiquement."
 - Cliquez ensuite sur "Synchroniser maintenant."
 
-Votre heure devrait maintenant être synchronisée.
+Votre heure devrait maintenant être synchronisée. Veuillez redémarrer votre navigateur maintenant.
 
 ## Mac :
 - Cliquez sur le "Symbole Apple" en haut à gauche > "Préférences Système."
@@ -18,4 +18,4 @@ Votre heure devrait maintenant être synchronisée.
 - Activez "Définir automatiquement la date et l'heure," puis cliquez sur "Définir" et entrez un serveur de temps quelconque (par exemple, ntp.metas.ch).
 - Si nécessaire, activez l'option "Définir automatiquement le fuseau horaire en fonction de votre emplacement."
 
-Votre heure devrait maintenant être synchronisée.
+Votre heure devrait maintenant être synchronisée. Veuillez redémarrer votre navigateur maintenant.

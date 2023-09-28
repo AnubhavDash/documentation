@@ -10,7 +10,7 @@ Per consentire il voto, ti raccomandiamo di attivare la sincronizzazione dell'or
 - Se necessario, attiva anche l'opzione "Imposta fuso orario automaticamente."
 - Fai clic su "Sincronizza ora" successivamente.
 
-Ora il tuo orario dovrebbe essere sincronizzato.
+Ora il tuo orario dovrebbe essere sincronizzato. Si prega di riavviare il browser ora.
 
 ## Mac:
 - Clicca sul "Simbolo Apple" in alto a sinistra > "Preferenze di Sistema."
@@ -18,4 +18,4 @@ Ora il tuo orario dovrebbe essere sincronizzato.
 - Attiva "Imposta data e ora automaticamente," quindi fai clic su "Imposta" ed inserisci un qualsiasi server di ora (ad esempio, ntp.metas.ch).
 - Se necessario, attiva l'opzione "Imposta fuso orario automaticamente in base alla tua posizione."
 
-Ora il tuo orario dovrebbe essere sincronizzato.
+Ora il tuo orario dovrebbe essere sincronizzato. Si prega di riavviare il browser ora.
