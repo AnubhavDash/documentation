@@ -1,5 +1,24 @@
 # Changelog
 
+## Update 2023-10-27
+
+### Updated (12)
+
+- the [e-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository
+- the [crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) repository
+- the [crypto-primitives-domain](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-domain) repository
+- the [crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts) repository
+- the [verifier](https://gitlab.com/swisspost-evoting/verifier/verifier) repository
+- the [E-voting-libraries](https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries) repository
+- the [Data-integration-service](https://gitlab.com/swisspost-evoting/e-voting/data-integration-service) repository
+- the [DIS script](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Scripts/DIS/DIS.ps1).
+- the [Security Advices](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Security-advices).
+- the [System specification](System)
+- the [technical specifications of the main components](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Operations/Technical%20specifications%20of%20the%20main%20components%20of%20the%20e-voting%20system.md)
+- the [Trusted Build protocols](Trusted-Build/E-Voting/Release-1.3.2/Protocols) used for the Federal elections 2023
+
+---
+
 ## Update 2023-09-28
 
 ### Updated (1)
@@ -25,7 +44,7 @@
 
 ### Fixed (2)
 
-- wording inmprovements in the chapters §4.2 and §4.4.6 of the final report in german of the [Public Intrusion Test 2023](Reports/PublicIntrusionTest)
+- wording improvements in the chapters §4.2 and §4.4.6 of the final report in german of the [Public Intrusion Test 2023](Reports/PublicIntrusionTest)
 - changes in chapter 6 in the [Swiss Post’s response report to the expert's follow-up examination reports 2023](Reports/Examination2023)
 
 ---

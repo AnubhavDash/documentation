@@ -133,6 +133,14 @@ Version 1.0.1 of the verifier specification contains the following changes and i
 
 ## Changelog for the System Specification of the Swiss Post Voting System
 
+## Changes in version 1.3.2
+
+Version 1.3.2 of the system specification includes the following changes and improvements:
+
+- Increased the voter authentication time step to 300 seconds, added a forward time step, and improved the error message for desynchronized clients.
+- Replaced two characters in the alphabet of the start voting key for increased usability by using the new GenRandomSVK algorithm.
+- Increased the maximum number of supported voting options from 3,000 to 5,000.
+
 ## Changes in version 1.3.1
 
 Version 1.3.1 of the system specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.

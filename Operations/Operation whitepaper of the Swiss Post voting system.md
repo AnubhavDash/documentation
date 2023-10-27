@@ -41,7 +41,7 @@ In the Swiss Post E-Voting solution, safety-critical and trusted components are 
 
 - each Control Component
 
-- SDM (Secure Data Manager) implementing the Setup Component and Tally Control Component functionality. The cantons operate the SDM in their own infrastructure, see [Recommendation Safetey Measures](../Operations)
+- SDM (Secure Data Manager) implementing the Setup Component and Tally Control Component functionality. The cantons operate the SDM in their own infrastructure, see [Recommendation Safetey Measures](../Operations/Recommendation_Safety_Measures_Cantonal_Infrastructure.md)
 
 Moreover, the Swiss Post has different dedicated E-Voting environments and network areas for the following other components:
 
@@ -276,7 +276,7 @@ General E-Voting information can be found on the following sites:
 | Information for cantons, municipalities and experts            | <https://www.post.ch/en/business-solutions/e-voting>   |
 | Blog for experts and interested parties                         | [https:/evoting-blog.ch/](https://www.evoting-blog.ch/) |
 | Community with news, insights etc.                              | <https://evoting-community.post.ch>                     |
-| Security advice, help for browser, certificate, hashcode etc. | <https://www.evoting.ch/>                               |
+| Security advice, help for browser, certificate, hashcode etc. | <https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Security-advices/en/readme.md>                               |
 
 ### Voter
 

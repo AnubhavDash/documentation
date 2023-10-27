@@ -25,96 +25,60 @@ Unless a version update fixes a critical vulnerability, we update OS versions in
 
 | Hardware                  | OS         | Version                                             | Dynamic | 
 |---------------------------|------------|-----------------------------------------------------|---------|
-| ProLiant BL460c Gen10     | Redhat     | 8.7                                                 | No      |
-| ProLiant BL460c Gen10     | Debian     | 11.6                                                | No      |
-| ProLiant BL460c Gen10     | Ubuntu     | 20.04.6                                             | No      |
+| ProLiant BL460c Gen10     | Redhat     | 8.8                                                 | No      |
+| ProLiant BL460c Gen10     | Debian     | 11.7                                                | No      |
+| ProLiant BL460c Gen10     | Ubuntu     | 20.04                                               | No      |
 | ProLiant DL385 Gen10      | Windows    | BASIS Server (Windows Server 2019 Standard Edition) | No      |
 
 | Software                               | Version    | Dynamic |
 |----------------------------------------|------------|---------|
-| Windows jdk                            | 17.0.7+7   | Yes     |
-| Windows NSSM                           | 2.24       | Yes     |
-| Windows Splunk UniversalForwarder      | 7.3        | Yes     |
-| Windows Flyway                         | 8.0        | Yes     |
+| Adoptium OpenJDK Temurium JRE          | 17.0.9     | Yes     |
 
 ## Software and Hardware components - Database Server
 
-| Hardware                  | OS        | Version                                                    | Dynamic |
-|---------------------------|-----------|------------------------------------------------------------|---------|
-| cisco UCS C240 M6         | RedHat    | 8.7                                                        | No      |
-| cisco UCS C240 M6         | Windows   | BASIS Server (Windows Server 2019 R2 Standard x64 Edition) | No      |
+| Hardware                  | OS          | Version                                                    | Dynamic |
+|---------------------------|-------------|------------------------------------------------------------|---------|
+| Cisco UCS C240 M6         | RedHat      | 8.8                                                        | No      |
+| Cisco UCS C240 M6         | Windows     | BASIS Server (Windows Server 2019 R2 Standard x64 Edition) | No      |
+| ODA X8-2S                 | Proprietary | -                                                          | No      |
 
 | Software                  | Version    | Dynamic |
 |---------------------------|------------|---------|
-| Oracle Enterprise         | 19.18      | Yes     |
+| Oracle Enterprise         | 19.20      | Yes     |
 
 ## Software and Hardware components - Reverse Proxy Server
 
 | Hardware                | OS      | Version | Dynamic |
 |-------------------------|---------|---------|-----------|
-| ProLiant BL460c Gen9    | RedHat  | 7.9     | No        |
+| ProLiant BL460c Gen10   | RedHat  | 8.8     | No        |
 
 | Software               | Version | Dynamic |
 |------------------------|---------|---------|
 | SE Linux               | 2.5     | Yes     |
-| SE Linux Policy        | 3.13    | Yes     |
-| SE Linux Util          | 2.5     | Yes     |
-| Google Auth            | 1.01    | Yes     |
-| Apache                 | 2.4     | Yes     |
-| OpenSSL                | 1.1     | Yes     |
-| ModSecurity            | 2.9     | Yes     |
+| Apache                 | 2.4.58  | Yes     |
+| OpenSSL                | 3.0.9   | Yes     |
+| ModSecurity            | 2.9.7   | Yes     |
 
 ## Software and Hardware components - K8S Kubernetes Cluster
 
 | Hardware                                          | OS      | Version   | Dynamic    |
 |---------------------------------------------------|---------|-----------|------------|
-| Virtual Machine                                   | RedHat  | 8.7       | No         |
+| Virtual Machine                                   | RedHat  | 8.8       | No         |
 
-| Software                                          | Version         | Dynamic |
-|---------------------------------------------------|-----------------|---------|
-| Kubernetes                                        | 1.20            | Yes     |
-| Rancher                                           | 2.6             | Yes     |
-| Google Auth                                       | latest          | Yes     |
-| Collector for Kubernetes                          | 5.16            | Yes     |
-| Helm                                              | 3.7             | Yes     |
-| Docker                                            | 20.10           | Yes     |
-| HAProxy                                           | HAProxyTech 1.7 | Yes     |
-| Grafana                                           | 7.1             | Yes     |
-| Prometheus                                        | 2.18            | Yes     |
+| Software                                          | Version          | Dynamic |
+|---------------------------------------------------|------------------|---------|
+| Kubernetes                                        | 1.26             | Yes     |
+| Rancher                                           | 2.7              | Yes     |
+| Docker                                            | 24.0.6           | Yes     |
+| HAProxy                                           | HAProxyTech 1.10 | Yes     |
 
 ## Software components of the e-voting software
 
 | Software components of the e-voting software            | Version | Dynamic    |
 |---------------------------------------------------------|---------|------------|
-| jdk                                                     | 17.0.7+7| Yes        |
-| Apache HTTPD                                            | 2.4.57  | Yes        |
-| RabbitMQ Message Broker                                 | 3.11.11     | Yes        |
+| Adoptium OpenJDK Temurium JRE                           | 17.0.9  | Yes        |
+| Apache HTTPD                                            | 2.4.58  | Yes        |
+| RabbitMQ Message Broker                                 | 3.12.7  | Yes        |
 
 **Note: The libraries used (from Maven Central) to create the e-voting software components are part of the publication and are not listed separately here.**
-
-## Software & Scripts - Trusted Build and Deployment
-
-| Software                     | Version    | Dynamic    |
-|------------------------------|------------|------------|
-| Jenkins                      | 2.338      | Yes        |
-| Jenkins Plugins              | diverse    | Yes        |
-| docker:dind                  | latest     | Yes        |
-| jdk                          | 17.0.5+8   | Yes        |
-
-**Note: The Jenkins plugin list is part of the publication and is not listed separately here.**
-
-| Script                                 | Version    | Dynamic    |
-|-----------------------------------------|------------|------------|
-| dis-tb.groovy                           | latest     | Yes        |
-| dis-tb-build-linux-base.Dockerfile      | latest     | Yes        |
-| dis-tb-build.sh                         | latest     | Yes        |
-| dis-tb-copy-artefacts.sh                | latest     | Yes        |
-| evoting-tb.groovy                       | latest     | Yes        |
-| evoting-tb-build-linux-base.Dockerfile  | latest     | Yes        |
-| evoting-tb-build.sh                     | latest     | Yes        |
-| evoting-tb-copy-artefacts.sh            | latest     | Yes        |
-| verifier-tb.groovy                      | latest     | Yes        | 
-| verifier-tb-build-linux-base.Dockerfile | latest     | Yes        |
-| verifier-tb-build.sh                    | latest     | Yes        |
-| verifier-tb-copy-artefacts.sh           | latest     | Yes        |
 	

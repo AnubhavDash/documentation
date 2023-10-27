@@ -16,7 +16,7 @@ titlepage-background: ".gitlab/media/swisspostbackground.png"
 
 ## Introduction
 
-The Trusted Build is a reliable and verifiable software compilation to ensure that the executable release is built from reviewed components. Procedural and organizational measures are implemented to meet the requirements of the [Federal Chancellery Ordinance on Electronic Voting (OEV)](https://www.fedlex.admin.ch/eli/cc/2013/859/en). Section "24.3 Reliable and verifiable compilation and deployment” sets out the requirements. This document provides an overview of the Trusted Build implementation, shows the process and contains information about the risk assessment regarding the software build.
+The Trusted Build is a reliable and verifiable software compilation to ensure that the executable release is built from reviewed components. Procedural and organizational measures are implemented to meet the requirements of the [Federal Chancellery Ordinance on Electronic Voting (OEV)](https://www.fedlex.admin.ch/eli/cc/2022/336/en). Section "24.3 Reliable and verifiable compilation and deployment” sets out the requirements. This document provides an overview of the Trusted Build implementation, shows the process and contains information about the risk assessment regarding the software build.
 
 The Swiss Post Voting System enables eligible voters to participate electronically in votes and elections. The vote is cast via the web browser on a computer, smartphone or tablet. The various software components and the system architecture are explained in the [system specification and system architecture documents](../System).
 
@@ -254,7 +254,9 @@ Artefacts:
 
 Content:
 
-- crypto.ov-api.min.js
+- index.html
+- crypto.ov-api.js
+- crypto.ov-worker.js
 - main.js
 - polyfills.js
 - runtime.js

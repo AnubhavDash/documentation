@@ -31,7 +31,8 @@ If you want to make sure that no conclusions can be drawn about your vote on you
 
 ## Verify hash values (extended check)
 
-To ensure the JavaScript code on the voter’s device carries out the intended operations and encodes the vote correctly, the voter can verify the integrity of the JavaScript code used. To do this, voters can compare the hash values of the JavaScript files in question with the values published in the protocols of the cantons and the external experts as well as on the e-voting portal.
+To ensure the HTML and JavaScript code on the voter’s device carries out the intended operations and encodes the vote correctly, the voter can verify the integrity of the HTML and JavaScript code used. To do this, voters can compare the hash values of the JavaScript files in question with the values published in the protocols of the cantons and the external experts as well as on the e-voting portal.
+Please note that the integrity of the HTML code can only be manually verified.
 
 | [![Microsoft-Edge](../icons/microsoft-edge.png)](#) |
 | ------------------------------------------------------------ |

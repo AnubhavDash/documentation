@@ -31,7 +31,7 @@ Sche Vus vulais far la segira ch'i n'è betg pussaivel da trair eventualas concl
 
 ## Controllar las valurs hash (verificaziun extendida)
 
-Per verifitgar ch'il code da Javascript sin l'apparat da la votanta u dal votant exequeschia l'operaziun previsa e codeschia endretg la vusch po la votanta resp. il votant controllar l'integritad dal code da Javascript utilisà. La persuna cun dretg da votar po cumparegliar las valurs hash da las datotecas da Javascript pertutgadas cun las valurs publitgadas en ils protocols publics dals chantuns e dals experts externs sco era sin il portal per la votaziun electronica.
+Per verifitgar ch'il code da HTML e Javascript sin l'apparat da la votanta u dal votant exequeschia l'operaziun previsa e codeschia endretg la vusch po la votanta resp. il votant controllar l'integritad dal code da HTML e Javascript utilisà. La persuna cun dretg da votar po cumparegliar las valurs hash da las datotecas da Javascript pertutgadas cun las valurs publitgadas en ils protocols publics dals chantuns e dals experts externs sco era sin il portal per la votaziun electronica. Vigilai che l'integritad dal code HTML po vegnir controllada be manualmain.
 
 | [![Microsoft-Edge](../icons/microsoft-edge.png)](#) |
 | ------------------------------------------------------------ |

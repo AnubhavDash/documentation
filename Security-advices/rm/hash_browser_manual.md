@@ -1,11 +1,11 @@
-# Instrucziun per controllar las datotecas da Javascript dal portal per la votaziun electronica en il navigatur
+# Instrucziun per controllar las datotecas da HTML e Javascript dal portal per la votaziun electronica en il navigatur
 
-## Controllar la valur hash da las datotecas da Javascript en il navigatur
+## Controllar la valur hash da las datotecas da HTML e Javascript en il navigatur
 
-- Sche Vus vulais controllar che las datotecas da Javascript utilisadas dal portal per la votaziun electronica uffizial na sajan betg vegnidas modifitgadas, pudais Vus verifitgar las valurs hash respectivas.
-- Sche Vus faschais questa controlla avant che vuschar electronicamain, pudais Vus excluder che las datotecas da Javascript èn vegnidas manipuladas u falsifitgadas (remplazzadas).
-- La descripziun sutvart vala per la datoteca da Javascript **main.js**. Ins po però era duvrar ella per autras datotecas da Javascript.
-- Sche Vus garantis, ultra da las datotecas JavaScript menziunadas en il protocol **(5 datotecas JavaScript)**, na vegnan betg chargiadas autras datotecas da JavaScript.
+- Sche Vus vulais controllar che las datotecas da HTML e Javascript utilisadas dal portal per la votaziun electronica uffizial na sajan betg vegnidas modifitgadas, pudais Vus verifitgar las valurs hash respectivas.
+- Sche Vus faschais questa controlla avant che vuschar electronicamain, pudais Vus excluder che las datotecas da HTML e Javascript èn vegnidas manipuladas u falsifitgadas (remplazzadas).
+- La descripziun suandanta è basada sin il datotec JavaScript main.js, ma po era vegnir applitgada ad auters datotec JavaScript. Per controllar il datotec HTML, pudais Vus mussar il code funtauna da la pagina cun in clic a dretg en il browser e cuntinuar directamain tar la fasa 5.
+- Sche Vus garantis, ultra da las datotecas JavaScript menziunads en il protocol (**5 datotec JavaScript**) ed il datotec index.html, nagins auters datotec JavaScript u HTML vegnan chargiads.
 
 ### Proceder cun la calculaziun manuala da las valurs hash (SHA256-Hash)
 

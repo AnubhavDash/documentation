@@ -1,11 +1,11 @@
-# Istruzioni per verificare nel browser i file JavaScript contenuti nel portale di voto elettronico
+# Istruzioni per verificare nel browser i file HTML e JavaScript contenuti nel portale di voto elettronico
 
-## Istruzioni per verificare nel browser i valori hash dei file JavaScript
+## Istruzioni per verificare nel browser i valori hash dei file HTML e JavaScript
 
-- Qualora vogliate accertarvi che i file JavaScript utilizzati dal portale ufficiale per il voto elettronico siano invariati, esiste la possibilità di verificare ogni valore hash.
-- Questo procedimento è da eseguire prima di esprimere il voto elettronico al fine di escludere la possibilità che i dati JavaScript vengano manipolati o falsificati (sostituiti).
-- La seguente descrizione fa riferimento al file JavaScript **main.js** ma può essere utilizzata anche per altri file JavaScript.
-- Assicurarsi che non vengano caricati file JavaScript diversi da quelli elencati nel protocollo **(5 file JavaScript)**.
+- Qualora vogliate accertarvi che i file HTML e JavaScript utilizzati dal portale ufficiale per il voto elettronico siano invariati, esiste la possibilità di verificare ogni valore hash.
+- Questo procedimento è da eseguire prima di esprimere il voto elettronico al fine di escludere la possibilità che i dati HTML e JavaScript vengano manipolati o falsificati (sostituiti).
+- La seguente descrizione fa riferimento al file JavaScript **main.js** ma può essere utilizzata anche per altri file JavaScript. Per controllare il file HTML, è possibile visualizzare il codice sorgente della pagina cliccando col tasto destro del mouse nel browser e procedere direttamente al passaggio 5.
+- Si prega di assicurarsi che, oltre ai file JavaScript elencati nel protocollo (**5 file JavaScript**) e al file index.html, nessun altro file JavaScript o HTML venga caricato.
 
 ### Procedura con calcolo manuale dei valori hash (SHA256-Hash)
 

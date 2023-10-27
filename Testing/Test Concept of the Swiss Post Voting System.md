@@ -872,7 +872,7 @@ Development is responsible for approving the release for deployment. Infrastruct
 #### Links and documents
 
 1. [ISTQB Glossary](https://glossary.istqb.org/en/search)
-2. [Ordinance of the FC on Electronic Voting (VEleS)](https://www.fedlex.admin.ch/eli/cc/2013/859/de)
+2. [Ordinance of the FC on Electronic Voting (VEleS)](https://www.fedlex.admin.ch/eli/cc/2022/336/en)
 3. [Technical and administrative requirements for electronic voting (TAF)](https://www.fedlex.admin.ch/eli/oc/2018/321/de)
 4. [Common Criteria Protection Profile for Basic Set of Security Requirements for Online Elective Products, Version 1.0](https://www.bsi.bund.de/SharedDocs/Zertifikate_CC/PP/Archiv/PP_0037.html)
 5. [Open Web Application Security Project OWASP Top 10, 2017](https://owasp.org/www-project-top-ten/)

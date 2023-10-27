@@ -1,11 +1,11 @@
-# Instructions relatives au contrôle des fichiers JavaScript du portail de vote électronique dans le navigateur
+# Instructions relatives au contrôle des fichiers HTML et JavaScript du portail de vote électronique dans le navigateur
 
-## Contrôle de la valeur hash des fichiers JavaScript dans le navigateur
+## Contrôle de la valeur hash des fichiers HTML et JavaScript dans le navigateur
 
-- Pour savoir si les fichiers JavaScript utilisés par le portail de vote électronique officiel n’ont pas été altérés, vous pouvez contrôler les valeurs hash correspondantes.
-- Si vous procédez à cette vérification avant le vote électronique, vous pouvez exclure toute manipulation ou une falsification (remplacement) des fichiers JavaScript.
-- La description suivante se base sur le fichier JavaScript **main.js**, mais elle peut être aussi utilisée pour d’autres fichiers JavaScript.
-- Veuillez vous assurer qu'aucun autre fichier JavaScript n'est chargé en dehors des fichiers JavaScript mentionnés dans le protocole **(5 fichiers JavaScript)**.
+- Pour savoir si les fichiers HTML et JavaScript utilisés par le portail de vote électronique officiel n’ont pas été altérés, vous pouvez contrôler les valeurs hash correspondantes.
+- Si vous procédez à cette vérification avant le vote électronique, vous pouvez exclure toute manipulation ou une falsification (remplacement) des fichiers HTML et JavaScript.
+- La description suivante se base sur le fichier JavaScript **main.js**, mais elle peut être aussi utilisée pour d’autres fichiers JavaScript. Pour vérifier le fichier HTML, vous pouvez afficher le code source de la page en faisant un clic droit dans le navigateur et passer directement à l'étape 5.
+- Veuillez vous assurer qu'aucun autre fichier HTML et JavaScript n'est chargé en dehors des fichiers HTML et JavaScript mentionnés dans le protocole **(5 fichiers JavaScript) et un fichier index.html**.
 
 ### Procédure de calcul manuel des valeurs hash (SHA256-Hash)
 

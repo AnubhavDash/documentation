@@ -2,7 +2,7 @@
 
 ## Prüfung des Hash-Wertes der JavaScript-Dateien im Browser
 
-- Wenn Sie überprüfen möchten, ob sich die vom offiziellen E-Voting-Portal verwendeten JavaScript-Dateien in unverändertem Zustand befinden, können Sie die jeweiligen Hash-Werte überprüfen.
+- Wenn Sie überprüfen möchten, ob sich die vom offiziellen E-Voting-Portal verwendeten JavaScript-Dateien in unverändertem Zustand befinden, können Sie die jeweiligen Hash-Werte überprüfen. Bitte beachten Sie, dass nur der JavaScript automatisch geprüft werden kann, aber nicht die Integrität der HTML Datei.
 - Tun Sie dies vor der elektronischen Stimmabgabe, können Sie ausschliessen, dass die JavaScript-Dateien manipuliert oder gefälscht (ersetzt) worden sind.
 - Die folgende Beschreibung erfolgt anhand der JavaScript-Datei **main.js**, kann aber auch für andere JavaScript-Dateien verwendet werden.
 - Bitte stellen Sie sicher, dass ausser den im Protokoll aufgeführten JavaScript Dateien **(5 JavaScript-Dateien)**, keine anderen JavaScript Dateien geladen werden.

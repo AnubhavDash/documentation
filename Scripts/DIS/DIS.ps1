@@ -1,5 +1,14 @@
+# Version August 2023
+# 
+# Changelog
+# Adding grace period setting
+# Improving handling of Yes / No
+#
 Write-Host "Choose an Option by typing the desired character (t or n) and pressing ENTER."
 $userprofile = $Env:userprofile
+$arryes = @('ja', 'y', 'yes', 'j')
+$arrno = @('nein', 'n', 'no')
+
 
 #Ask if the consistency date check should be overridden or not
 do {
@@ -9,8 +18,8 @@ switch ($mode) {
     "t" {
         Write-Host "Starting Testmode"
         $bypass = "true"
-        $bypass2 = Read-Host "Do you want to define all counting circles as test? [Y] for Yes, [N] for No"
-        if ($bypass2 -ne "y") { $bypass2 = "false" } else { $bypass2 = "true" }
+        do { $bypass2 = Read-Host "Do you want to define all counting circles as test? [Y] for Yes, [N] for No" } until ($arryes.Contains($bypass2.ToLower()) -OR $arrno.Contains($bypass2.ToLower()))
+        if ($arryes.Contains($bypass2.ToLower())) { $bypass2 = "true" } else { $bypass2 = "false" }
     }
     "n" {
         Write-Host "Starting Normal mode"
@@ -22,6 +31,16 @@ switch ($mode) {
         exit 1
     }
 }
+
+do {
+    $grace = Read-Host "Enter [Y] if you want to keep the default 900 seconds grace period. Otherwise, set the grace period by entering a number (seconds) between 1 and 3600"
+} until (($grace -In 1..3600) -OR ($arryes.Contains($grace.ToLower())))
+
+if ($arryes.Contains($grace.ToLower())) { $graceperiod = 900 }
+else { $graceperiod = $grace }
+
+Write-Host "Grace Period set to $graceperiod"
+
 #Set location to script root
 Set-Location $PSScriptRoot
 Write-Host
@@ -37,10 +56,10 @@ if ($Daten.Count -gt 1) {
 	foreach ($d in $Daten) {
 		$array += $d
 		$datum = $d.LastWriteTime
-		Write-Host "[$i] for $d - Change Date $datum"
+		Write-Host "[$i] for $d - Change Date $datum" 
 		$i++
 	}
-
+	
 	$version = Read-Host "Which Version do you want to start?"
     $ver = $array[$version]
 }
@@ -81,14 +100,21 @@ if ($param -ne 1) {
 
 if ($param -eq 1) {
     $ea = (cat ((Get-ChildItem src -Filter "*param*.xml").FullName) | Select-String "AuthenticationKey")
-    if ($ea -like "*Year*") { "Extended Authentication is set to year of birth" } else { "Extended Authentication is set to date of birth" }
-    $continue = Read-Host "Is this correct? If you want to stop, then enter [N]"
+    if ($ea -like "*Year*") { "Extended Authentication is set to year of birth" } 
+	elseif ($ea -like "*Date*") { "Extended Authentication is set to date of birth" }
+	else {
+		Read-Host "No Extended Authentication found. Fix the param.xml and restart the process. Press Enter to Exit"
+		exit 1
+	}
+	do {
+		$continue = Read-Host "Enter [Y] if the extended authentication factor is correct. Otherwise stop the process by entering [N] and correct the param.xml file"
+	} until ($arrno.Contains($continue.ToLower()) -OR $arryes.Contains($continue.ToLower()))	
 }
 
-if ($continue -eq "n") { exit 1 }
+if ($arrno.Contains($continue.ToLower())) { exit 1 }
 
 #Starting the DIS with the parameters
-Start-Process "java.exe" -ArgumentList "-Dbypass.checkConsistency.dates=$bypass -DcountingCircle.allTest=$bypass2 -Ddirect.trust.keystore.location.canton=cert\signing_keystore_canton.p12 -Ddirect.trust.keystore.password.location.canton=cert\signing_pw_canton.txt -Ddirectory.source=src -jar $ver" -NoNewWindow -Wait
+Start-Process "java.exe" -ArgumentList "-Dauthorization.gracePeriod=$graceperiod -Dbypass.checkConsistency.dates=$bypass -DcountingCircle.allTest=$bypass2 -Ddirect.trust.keystore.location.canton=cert\signing_keystore_canton.p12 -Ddirect.trust.keystore.password.location.canton=cert\signing_pw_canton.txt -Ddirectory.source=src -jar $ver" -NoNewWindow -Wait
 
 #Setting new variables of the SDM
 $sdm = "$PSScriptRoot\..\sdm"

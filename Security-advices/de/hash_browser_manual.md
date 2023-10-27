@@ -1,11 +1,11 @@
-# Anleitung zur manuellen Prüfung der JavaScript-Dateien des E-Voting Portals im Browser
+# Anleitung zur manuellen Prüfung der HTML und JavaScript-Dateien des E-Voting Portals im Browser
 
-## Prüfung des Hash-Wertes der JavaScript-Dateien im Browser
+## Prüfung des Hash-Wertes der HTML und JavaScript-Dateien im Browser
 
-- Wenn Sie überprüfen möchten, ob sich die vom offiziellen E-Voting-Portal verwendeten JavaScript-Dateien in unverändertem Zustand befinden, können Sie die jeweiligen Hash-Werte überprüfen.
-- Tun Sie dies vor der elektronischen Stimmabgabe, können Sie ausschliessen, dass die JavaScript-Dateien manipuliert oder gefälscht (ersetzt) worden sind.
-- Die folgende Beschreibung erfolgt anhand der JavaScript-Datei **main.js**, kann aber auch für andere JavaScript-Dateien verwendet werden.
-- Bitte stellen Sie sicher, dass ausser den im Protokoll aufgeführten JavaScript Dateien **(5 JavaScript-Dateien)**, keine anderen JavaScript Dateien geladen werden.
+- Wenn Sie überprüfen möchten, ob sich die vom offiziellen E-Voting-Portal verwendeten HTML und JavaScript-Dateien in unverändertem Zustand befinden, können Sie die jeweiligen Hash-Werte überprüfen.
+- Tun Sie dies vor der elektronischen Stimmabgabe, können Sie ausschliessen, dass die HTML und JavaScript-Dateien manipuliert oder gefälscht (ersetzt) worden sind.
+- Die folgende Beschreibung erfolgt anhand der JavaScript-Datei **main.js**, kann aber auch für andere JavaScript-Dateien verwendet werden. Um die HTML Datei zu prüfen, können Sie im Browser mittels Rechtsklick den Seitenquelltext anzeigen und direkt mit Schritt 5 beginnen.
+- Bitte stellen Sie sicher, dass ausser den im Protokoll aufgeführten JavaScript Dateien **(5 JavaScript-Dateien)** und der index.html Datei, keine anderen JavaScript und HTML Dateien geladen werden.
 
 ### Vorgehen mit manueller Berechnung der Hashwerte (SHA256-Hash)
 
