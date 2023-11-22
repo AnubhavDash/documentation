@@ -29,5 +29,5 @@
 
 En outre, vous pouvez vérifier les valeurs hash affichées sur le portail de vote.
 
-**Si les deux chaînes sont identiques, le fichier JavaScript n’a pas été modifié.**
+**Si les deux chaînes sont identiques, le fichier HTML ou JavaScript n’a pas été modifié.**
 

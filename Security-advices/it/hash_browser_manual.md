@@ -26,5 +26,5 @@
 
 6. Confrontate il **valore hash** visualizzato con il valore hash indicato nei protocolli pubblicati. Tenete presente che l’SHA-256 calcolato manualmente viene normalmente visualizzato in [formato Base16](https://www.rfc-editor.org/rfc/rfc4648#section-8), mentre il tag `Integrity` indica, conformemente alla [raccomandazione W3C](https://www.w3.org/TR/SRI/), il valore hash SHA-384 in [formato Base64](https://www.rfc-editor.org/rfc/rfc4648#section-4). Inoltre potete verificare anche i valori hash visualizzati sul portale di voto.
 
-**Se le due sequenze di caratteri sono identiche, il file JavaScript non è stato modificato.**
+**Se le due sequenze di caratteri sono identiche, il file HTML o JavaScript non è stato modificato.**
 

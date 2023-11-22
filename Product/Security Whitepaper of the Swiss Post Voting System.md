@@ -256,4 +256,4 @@ The Infrastructure Whitepaper [5] describes the various applied security measure
 - [7] [E-Voting Documentation](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/ABOUT.md).
 - [8] [E-Voting Swiss Post Community](https://evoting-community.post.ch).
 - [9] [E-Voting Security Advices](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Security-advices/en). 
-- [10] [Trusted Build of the Swiss Post Voting System](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Operations/Trusted%20Build%20of%20the%20Swiss%20Post%20Voting%20System.md?ref_type=heads).
+- [10] [Trusted Build of the Swiss Post Voting System](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Trusted-Build/Trusted%20Build%20of%20the%20Swiss%20Post%20Voting%20System.md?ref_type=heads).

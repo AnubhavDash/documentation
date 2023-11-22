@@ -20,4 +20,4 @@ Exemplaric:
 
 3. Cumparegliai **Hash-Wert** en l'Integrity Tag cun la valur hash che vegn mussada en ils protocols publitgads. Resguardai p.pl. che la valur da las avainas da la SHA-384 vegn inditgada tenor la [recumandaziun W3C](https://www.w3.org/TR/SRI/) dal di `integrity`-Tag en il [format base64](https://www.rfc-editor.org/rfc/rfc4648#section-4), entant che la SHA-256 calculada a maun vegn inditgada usitadamain en il format [base16](https://www.rfc-editor.org/rfc/rfc4648#section-8). En pli pudais Vus verifitgar las valurs hash che vegnan inditgadas en il portal d'elecziun e da votaziun.
 
-**Sche las duas successiuns da segns èn identicas, n'è la datoteca da Javascript betg vegnida midada.**
+**Sche las duas successiuns da segns èn identicas, n'è la datoteca da HTML u Javascript betg vegnida midada.**

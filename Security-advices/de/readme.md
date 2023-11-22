@@ -31,7 +31,7 @@ Wenn Sie sicher sein wollen, dass auf Ihrem Gerät (Computer, Tablet, Smartphone
 
 ## Hashwerte überprüfen (erweiterte Prüfung)
 
-Um sicherzustellen, dass der HTML und Javascript-Code auf dem Gerät des/der Stimmberechtigten die vorhergesehenen Operationen durchführt und die Stimme korrekt verschlüsselt, kann der/die Stimmberechtigte die Integrität des HTML und Javascript Codes prüfen. Dafür kann der/die Stimmberechtigte die Hashwerte der betroffenen HTML und Javascript-Dateien mit den Werten vergleichen, die in den publizierten Protokollen der Kantone und der externen Experten sowie auf dem Portal zur elektronischen Stimmabgabe publiziert sind. Bitte beachten Sie, dass die Integrität der HTML Code nur manuell geprüft werden kann.
+Um sicherzustellen, dass der HTML und Javascript-Code auf dem Gerät des/der Stimmberechtigten die vorhergesehenen Operationen durchführt und die Stimme korrekt verschlüsselt, kann der/die Stimmberechtigte die Integrität des HTML und Javascript Codes prüfen. Dafür kann der/die Stimmberechtigte die Hashwerte der betroffenen HTML und Javascript-Dateien mit den Werten vergleichen, die in den publizierten Protokollen der Kantone und der externen Experten sowie auf dem Portal zur elektronischen Stimmabgabe publiziert sind. Bitte beachten Sie, dass die Integrität des HTML Codes nur manuell geprüft werden kann.
 
 | [![Microsoft-Edge](../icons/microsoft-edge.png)](#)
 | ------------------------------------------------------------ 

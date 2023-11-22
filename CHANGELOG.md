@@ -1,5 +1,17 @@
 # Changelog
 
+## Update 2023-11-22
+
+### Added (2)
+
+- [Improving the Swiss Post Voting System: Practical Experiences from the Independent Examination and First Productive Election Event, E-Vote-ID 2023](Reports/e-vote-2023-Improving_the_SwissPostVotingSystem.pdf)
+- the [Swiss Post’s response report to the expert's examination on Release 1.3.3](Reports/Examinations)
+
+### Fixed (2)
+
+- Clarified a sentence in the security advice instructions for manually checking the hash values.
+- Moved the document about the trusted build to the appropriate directory.
+
 ## Update 2023-10-27
 
 ### Updated (12)

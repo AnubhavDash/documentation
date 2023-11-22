@@ -26,4 +26,4 @@
 
 6. Vergleichen Sie den angezeigten **Hash-Wert** mit dem Hash-Wert der in den publizierten Protokollen angezeigt wird. Bitte beachten Sie, dass der manuell berechnete SHA-256 üblicherweise im [Base16-Format](https://www.rfc-editor.org/rfc/rfc4648#section-8) angezeigt wird, während der `integrity`-Tag gemäss der [W3C-Empfehlung](https://www.w3.org/TR/SRI/) den SHA-384-Hashwert im [Base64-Format](https://www.rfc-editor.org/rfc/rfc4648#section-4) anzeigt. Zusätzlich können sie auch die Hashwerte überprüfen, die auf dem Wahl- und Abstimmungsportal angezeigt sind.
 
-**Sind die beide Zeichenfolgen identisch, ist die JavaScript-Datei nicht verändert worden.**
+**Sind die beide Zeichenfolgen identisch, ist die HTML oder JavaScript-Datei nicht verändert worden.**

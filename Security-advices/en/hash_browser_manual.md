@@ -27,5 +27,5 @@
 
 6. Compare the **hash value** displayed with the hash value displayed in the published protocols. Please check if the calculated value is displayed in hexadecimal or Base64 format. Please note that the manually calculated SHA–256 is usually displayed in [Base16 format](https://www.rfc-editor.org/rfc/rfc4648#section-8), while the `integrity` tag displays the SHA–384 hash value in [Base64 format](https://www.rfc-editor.org/rfc/rfc4648#section-4) in accordance with the [W3C recommendation](https://www.w3.org/TR/SRI/). You can also check the hash values displayed on the election and voting portal.
 
-**if both the strings are identical, the JavaScript file has not been altered.**
+**if both the strings are identical, the HTML or JavaScript file has not been altered.**
 
