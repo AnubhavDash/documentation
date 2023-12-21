@@ -176,7 +176,7 @@ Software security refers to the process of designing, developing, testing and de
 
 The following points show some of the security measures applied:
 
-- **Software Assurance Maturity Model, OWSP-SAMM** \
+- **Software Assurance Maturity Model, OWASP-SAMM** \
 Swiss Post uses the security framework “Software Assurance Maturity Model, SAMM” for secure software development lifecycle from the foundation “Open Web Application Security Project, OWASP”.  SAMM enables Swiss Post to analyse and improve the software security of ongoing developments. It measures and assesses security practices across five business functions in the software lifecycle. The assessment evaluates the maturity of security aspects and provides best practices and guidelines. 
 
 - **4-6 eyes principle and Separation of Duty** \

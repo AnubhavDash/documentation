@@ -1,7 +1,7 @@
 #!groovy
 
 /*
- * (c) Copyright 2022 Swiss Post Ltd.
+ * (c) Copyright 2023 Swiss Post Ltd.
  */
 
 
@@ -256,8 +256,9 @@ pipeline {
             steps {
                 logInfo("STEP 11 Publish hash values and build report to GitIT")
                 dir("${PATH_DOCU_TB_REL}") {
-                    sh "cat ${JENKINS_HOME}/jobs/${JOB_NAME}/builds/${BUILD_NUMBER}/log >> log.txt"                    
+                    sh "cat ${JENKINS_HOME}/jobs/${JOB_NAME}/builds/${BUILD_NUMBER}/log >> log.txt"
                     ansiLog2Html("${PATH_DOCU_TB_REL}","log.txt", "${WORKDIR}/sed.txt")
+					sh "cat ${EXPORT_ARCTEFACTE}/evoting/hashes_256.txt >> hashes.txt"
                 }
                 dir("${PATH_DOCU}") {
                     publishArtefacte("${PATH_DOCU}", "${TAG_DOCU}", "${NO_RELEASE}", "${PATH_DOCU_TB_REL}" )
@@ -479,8 +480,6 @@ void compareArtefacteHashes(String searchUrl, String hashfile, String docuFolder
     }
 
     if (fileExists(hashfile)) {
-        sh "sed -i 's/target/${release_no}/g' ${hashfile}"
-
         def hFile = new File("${hashfile}")
       
             // If the file exists but the length will be zero, throw an error
@@ -532,16 +531,20 @@ void compareArtefacteHashes(String searchUrl, String hashfile, String docuFolder
                     unzip zipFile: fileName, dir: 'export'
 
                     def vp_root = "export/webapps/ROOT/"
-                    def vp_files = ["crypto.ov-api.js","crypto.ov-worker.js","main.js","polyfills.js","runtime.js"]
+                    def vp_files = ["index.html","crypto.ov-api.js","crypto.ov-worker.js","main.js","polyfills.js","runtime.js"]
+					def hash_file = "${EXPORT_ARCTEFACTE}/evoting/hashes_256.txt"
                     vp_files.each {
                         def filename = it.trim()
                         def f = "${vp_root}"+"${filename}"
                         def hashvp = sha256 file: "${f}"
                         def srihash = sh returnStdout: true, script: "cat ${f} | openssl dgst -sha384 -binary | openssl base64 -A"
                         appendFile(mdFile, "|    --> ${filename}  |  ${release_no}  |  ${hashvp} |")
-                        appendFile(mdFile, "|    --> ${filename}  |  ${release_no}  |  sha384-${srihash} |")
+						appendFile(hash_file, "${hashvp}  ./voter-portal/target/dist/${filename}")
+                        if (filename != "index.html") {
+                            appendFile(mdFile, "|    --> ${filename}  |  ${release_no}  |  sha384-${srihash} |")
+							appendFile(hash_file, "sha384-${srihash}  ./voter-portal/target/dist/${filename}")
+                        }
                     }
-
                   }
 
               }

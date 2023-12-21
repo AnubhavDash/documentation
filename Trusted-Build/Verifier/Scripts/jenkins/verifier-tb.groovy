@@ -56,7 +56,7 @@ pipeline {
         )
         credentials(name: 'credential_id_check', description: 'GITIT credential', credentialType: "Username with password")
         string(name: 'url_check', description: 'GITIT << verifier master >> repository from which get the content to comparing the source', defaultValue: '')
-        text(name: 'url_repro_list', defaultValue: 'verifier, \ncrypto-primitives, \ne-voting-libraries, ', description: 'List of repros and tag version in form of << verifier,1.2.0.0 >> or << crypto-primitives,1.1.0.0 >>')
+        text(name: 'url_repro_list', defaultValue: 'verifier, \ncrypto-primitives, \ncrypto-primitives-domain, \ne-voting-libraries, ', description: 'List of repros and tag version in form of << verifier,1.2.0.0 >> or << crypto-primitives,1.1.0.0 >>')
 
         separator(name: "External_Repository", sectionHeader: "Community Repository (GITLAB)",
             separatorStyle: "border-width: 0",
@@ -257,6 +257,7 @@ pipeline {
                 dir("${PATH_DOCU_TB_REL}") {
                     sh "cat ${JENKINS_HOME}/jobs/${JOB_NAME}/builds/${BUILD_NUMBER}/log >> log.txt"                    
                     ansiLog2Html("${PATH_DOCU_TB_REL}","log.txt", "${WORKDIR}/sed.txt")
+					sh "cat ${EXPORT_ARCTEFACTE}/verifier/hashes_256.txt >> hashes.txt"
                 }
                 dir("${PATH_DOCU}") {
                     publishArtefacte("${PATH_DOCU}", "${TAG_DOCU}", "${NO_RELEASE}", "${PATH_DOCU_TB_REL}" )
@@ -480,8 +481,6 @@ void compareArtefacteHashes(String searchUrl, String hashfile, String docuFolder
     }
 
     if (fileExists(hashfile)) {
-        sh "sed -i 's/target/${release_no}/g' ${hashfile}"
-
         def hFile = new File("${hashfile}")
       
             // If the file exists but the length will be zero, throw an error

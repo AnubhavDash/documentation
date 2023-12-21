@@ -253,6 +253,7 @@ pipeline {
                 dir("${PATH_DOCU_TB_REL}") {
                     sh "cat ${JENKINS_HOME}/jobs/${JOB_NAME}/builds/${BUILD_NUMBER}/log >> log.txt"                    
                     ansiLog2Html("${PATH_DOCU_TB_REL}","log.txt", "${WORKDIR}/sed.txt")
+					sh "cat ${EXPORT_ARCTEFACTE}/dis/hashes_256.txt >> hashes.txt"
                 }
                 dir("${PATH_DOCU}") {
                     publishArtefacte("${PATH_DOCU}", "${TAG_DOCU}", "${NO_RELEASE}", "${PATH_DOCU_TB_REL}" )
@@ -474,8 +475,6 @@ void compareArtefacteHashes(String searchUrl, String hashfile, String docuFolder
     }
 
     if (fileExists(hashfile)) {
-        sh "sed -i 's/target/${release_no}/g' ${hashfile}"
-
         def hFile = new File("${hashfile}")
       
             // If the file exists but the length will be zero, throw an error
