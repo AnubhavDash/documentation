@@ -1,5 +1,20 @@
 # Changelog
 
+## Update 2024-02-09
+
+### Added (1)
+- the [Swiss Post’s response report to the expert's examination on Release 1.3.3](Reports/Examinations)
+
+### Updated (8)
+- the [e-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository
+- the [crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) repository
+- the [crypto-primitives-domain](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-domain) repository
+- the [crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts) repository
+- the [verifier](https://gitlab.com/swisspost-evoting/verifier/verifier) repository
+- the [E-voting-libraries](https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries) repository
+- the [Data-integration-service](https://gitlab.com/swisspost-evoting/e-voting/data-integration-service) repository
+- the [evoting-e2e-dev](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev) repository
+
 ## Update 2023-12-21
 
 ### Added (1)

@@ -17,6 +17,7 @@ Swiss Post conducts thorough analyses of each report and provides a written feed
 | **Date**| **Report**    |
 |--------------|--------------|
 |22.11.2023|[Examination-eVoting-System-Response-Swiss-Post_221123](Examination-eVoting-System-Response-Swiss-Post_221123.pdf)|
+|09.02.2024|[Examination-eVoting-System-Response-Swiss-Post_080224](Examination-eVoting-System-Response-Swiss-Post_090224.pdf)|
 
 
 ## Expert's reports
@@ -25,3 +26,6 @@ Swiss Post conducts thorough analyses of each report and provides a written feed
 |--------------|--------------|--------------|-----------------------------------------------|------------------------------------|
 |-| 03.11.2023|Scope 3|SCRT|[Examination of the Swiss Internet voting system, Version: 2.0 / Audit scope Infrastructure and operations (3) – Measures of the system provider – Round 3 & changes](https://www.bk.admin.ch/dam/bk/en/dokumente/pore/E_Voting/Examination_reports_November2023/Scope%203%20(Post)%20Final%20Report%20SCRT%2003.11.2023.pdf.download.pdf/Scope%203%20(Post)%20Final%20Report%20SCRT%2003.11.2023.pdf)|
 |Release 1.3.3|21.11.2023|Scopes 1 and 2|Bern University of Applied Sciences|[Examination of the Swiss Post Internet Voting System, 21.11.2023](https://www.bk.admin.ch/dam/bk/en/dokumente/pore/E_Voting/Examination_reports_November2023/Scope%201%20and%202%20Final%20Report%20BFH%2021.11.2023.pdf.download.pdf/Scope%201%20and%202%20Final%20Report%20BFH%2021.11.2023.pdf)|
+|Release 1.3.3.2|22.12.2023|Scope 2|Bern University of Applied Sciences|[Examination of the Swiss Post Internet Voting System, 22.12.2023](https://www.bk.admin.ch/dam/bk/en/dokumente/pore/E_Voting/Examination_Reports_February_2024/Scope%201%20and%202%20Final%20Report%20Addendum%20BFH%2022.12.2023.pdf.download.pdf/Scope%201%20and%202%20Final%20Report%20Addendum%20BFH%2022.12.2023.pdf)|
+||19.12.2023|Scope 2|Objectif Sécurité|[Code Review of Voting Card Print Service, added appendix regarding version 2.19.2, 19.12.2023](https://www.bk.admin.ch/dam/bk/en/dokumente/pore/E_Voting/Examination_Reports_February_2024/Scope%202%20(VCPS)%20Final%20Report%20Objectif%20S%C3%A9curit%C3%A9%2017.12.2023.pdf.download.pdf/Scope%202%20(VCPS)%20Final%20Report%20Objectif%20S%C3%A9curit%C3%A9%2017.12.2023.pdf)|
+|Release 1.3.3.2|29.01.2024|Scope 4|SCRT|[E-Voting Web Application 1.3.3.2, Security Audit Report, 29.01.2024](https://www.bk.admin.ch/dam/bk/en/dokumente/pore/E_Voting/Examination_Reports_February_2024/Scope%204%20Final%20Report%20SCRT%2029.01.2024.pdf.download.pdf/Scope%204%20Final%20Report%20SCRT%2029.01.2024.pdf)|
