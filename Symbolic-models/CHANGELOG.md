@@ -1,5 +1,18 @@
 # Changelog for the Symbolic Models of the Swiss Post Voting System
 
+## Changes in version 1.3.0
+
+Version 1.3.0 aligns the symbolic model to the improvements of the e-voting 1.4 release and models explicitly inconsistent view of control components when mixing and decrypting confirmed votes.
+
+* [Privacy] Added process CCR and set private its corresponding key kCCR’(j,vcid) (i.e. kc_{j,id} in the system specification).
+* [Privacy] Added process CCR_consensus to model that a CCR may be forced to include some ballots in list of confirmed ballots during the agreement/consensus protocol (Algorithms SendVoteAgreement and ConfirmVoteAgreement of the system specification).
+* [Privacy] Modified process CCM as described above: modeled communications corresponding to the sequence diagram of the MixOnline protocol and modified the input of the mix/dec process. The symbolic proof now models that the CCM does not necessarily tally 3 ballots.
+* [Privacy] Expand the proofs of correct mix and decryption to mixes of 1 and 2 ballots.
+* [Privacy] Defined in merge_exp only two keys since there are only two CCs in this model.
+* [Verifiability] let hpCC = H1(E2) in --> let hpCC = H1(pCC1) (* there E2 = pCC1 since there is no encryption, simplification to ease understanding *)
+* [Verifiability] out(c, (E2ExpoTag, i, (tild(kId,H1(pCC1))))); --> out(c, (E2ExpoTag, i, (tild(kId,hpCC)))); (* renaming to ease understanding - strict syntactic equality *)
+* Updated to ProVerif 2.05
+
 ## Changes in version 1.2.1
 
 Version 1.2.1 contains two small fixes in the voter authentication protocol.

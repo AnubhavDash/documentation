@@ -290,12 +290,12 @@ let CCR(i:num,k:private_ekey, k':private_ekey, SC_CCRChannel:channel, ABpk:publi
     if ProcessVoteCheck(ELpk, vcid, B) = true then
       (* the PartialDecryptPCCj and DecryptPCCj algorithms are not described since E2 is sent as a plaintext *)
       let (pCC1:bitstring) = E2 in
-      let hpCC = H1(E2) in
+      let hpCC = H1(pCC1) in
       let lpCC = H1((vcid,hpCC)) in
 
       if lpCC = LpCC1 || lpCC = LpCC2 || lpCC = LpCC3 || lpCC = LpCC4 then (
         event InsertBBCCR(vcid, B); (* The honest CCR stores in its internal log that it has proceeded the pair (vcid,B) *)
-        out(c, (E2ExpoTag, i, (tild(kId,H1(pCC1))))); (* output of lCCj *)
+        out(c, (E2ExpoTag, i, (tild(kId,hpCC)))); (* output of lCCj *)
 
         (* Process Confirm *)
         in(c, (=CMTag, pCM:bitstring));

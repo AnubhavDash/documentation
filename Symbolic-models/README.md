@@ -10,6 +10,10 @@ In addition to the symbolic models and proofs described here, we also provide a 
 
 We model the Swiss Post Voting System using ProVerif: a state-of-the-art tool for automated reasoning on symbolic models that has been used to model numerous cryptographic protocols [4].  ProVerif allows modeling cryptographic operators and proving security properties such as authentication, equivalence, and reachability.  You can find a list of publications as well as tutorials and an installation guide on the [ProVerif website](https://prosecco.gforge.inria.fr/personal/bblanche/proverif/).
 
+## Compatibility
+
+The symbolic models align to the [system specification](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/System) version 1.4.
+
 ## Security Objectives
 
 We derive the following security objectives from the Federal Chancellery's ordinance on electronic voting (VEleS - Verordnung über die elektronische Stimmabgabe) and its technical annex (VEleS annex):
@@ -158,7 +162,7 @@ Therefore, the symbolic model omits modelling the out-of-band channel and the co
 ## Results
 
 We demonstrate that the Swiss Post Voting System guarantees vote privacy and individual and universal verifiability within our symbolic model.
-While we encourage the reader to run the symbolic models in ProVerif by themselves, we provide the ProVerif (Using ProVerif 2.04) output here:
+While we encourage the reader to run the symbolic models in ProVerif by themselves, we provide the ProVerif (Using ProVerif 2.05) output here:
 
 * [Verifiability](./verifiability/results_verifiability)
 * [Privacy](./privacy/results_privacy)
@@ -194,7 +198,7 @@ The symbolic proofs implement the Swiss Post Voting System faithfully and accord
 
 ## Authorship and License
 
-(c) Copyright 2023 Swiss Post Ltd.
+(c) Copyright 2024 Swiss Post Ltd.
 
 Based on original work by Scytl Secure Electronic Voting S.A. (succeeded by Scytl Election Technologies S.L.U.), modified by Swiss Post. Scytl Election Technologies S.L.U. is not responsible for the information contained in this document.
 
@@ -214,6 +218,7 @@ E-Voting Community Program Material - please follow our [Code of Conduct](https:
 | 1.1     | Minor update to incorporate experts' feedback | OE | AH       | 2022-12-09 |
 | 1.2     | Modeled voter authentication                  | OE | AH       | 2023-04-14 |
 | 1.2.1   | Small fix in the voter authentication         | OE | AH       | 2023-06-08 |
+| 1.3     | Aligned models to system specification 1.4    | OE | AH       | 2024-02-14 |
 
 ## References
 

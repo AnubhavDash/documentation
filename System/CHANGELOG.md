@@ -1,23 +1,40 @@
 # Changelog
 
-|Tracked documents|
-|:---------------|
-| [Architecture of the Swiss Post Voting System](#changelog-for-the-architecture-documentation-of-the-swiss-post-voting-system) |
-| [Verifier specification of the Swiss Post Voting System](#changelog-for-the-verifier-specification-of-the-swiss-post-voting-system) |
-| [Specification of the Swiss Post Voting System](#changelog-for-the-specification-of-the-swiss-post-voting-system) |
+| Tracked documents                                                                  |
+|:-----------------------------------------------------------------------------------|
+| [Architecture of the Swiss Post Voting System](#changelog-architecture-doc)        |
+| [Verifier Specification of the Swiss Post Voting System](#changelog-verifier-spec) |
+| [System Specification of the Swiss Post Voting System](#changelog-system-spec)     |
 
 ---
 
+<a id="changelog-architecture-doc"></a>
 ## Changelog for the Architecture of the Swiss Post Voting System
 
-### Changes in version 1.3.0
+### Changes in version 1.4.0
 
-Version 1.3.0 of the architecture document includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+Version 1.4.0 of the architecture document includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
 We want to thank the experts for their high-quality, constructive remarks:
 
 - Thomas Edmund Haines (Australian National University), Olivier Pereira (Université catholique Louvain), Vanessa Teague (Thinking Cybersecurity)
 - Aleksander Essex (Western University Canada)
 - Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+
+Version 1.4.0 of the Architecture of the Swiss Post Voting System contains the following changes and improvements:
+
+- Removed the crypto-primitives-domain component, which is replaced by the e-voting-libraries.
+- Removed the command-messaging component, which is integrated now in the control-component.
+- Updated the description of the message broker usage which is migrated from RabbitMQ to Artemis.
+- Updated the description of the native code usage which is migrated from GMP to VMGJ.
+- Updated the description of the DEV database which is migrated from H2 to PostgreSQL.
+- Added explanation concerning the recursiveHash implementation and the Hashable interface.
+- Minor corrections and updates.
+
+---
+
+### Changes in version 1.3.0
+
+Version 1.3.0 of the architecture document incorporates some of the feedback from the Federal Chancellery's mandated experts (see above)
 
 Version 1.3.0 of the Architecture of the Swiss Post Voting System contains the following changes and improvements:
 
@@ -38,6 +55,8 @@ Version 1.2.0 of the Architecture of the Swiss Post Voting System contains the f
 - Explained the code structure of the crypto-primitives library (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
 - Elaborated on the defense-in-depth mechanism for sub-algorithms (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
 
+---
+
 ### Changes in version 1.1.0
 
 Version 1.1.0 of the Architecture of the Swiss Post Voting System contains the following changes and improvements:
@@ -46,20 +65,43 @@ Version 1.1.0 of the Architecture of the Swiss Post Voting System contains the f
 
 ---
 
+<a name="changelog-verifier-spec"></a>
 ## Changelog for the Verifier Specification of the Swiss Post Voting System
 
-### Changes in version 1.4.1
+### Changes in version 1.5.0
 
-Version 1.4.1 of the verifier specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+Version 1.5.0 of the verifier specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
 We want to thank the experts for their high-quality, constructive remarks:
 
 - Thomas Edmund Haines (Australian National University), Olivier Pereira (Université catholique Louvain), Vanessa Teague (Thinking Cybersecurity)
 - Aleksander Essex (Western University Canada)
 - Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
 
+Version 1.5.0 of the verifier specification contains the following changes and improvements:
+
+- Using the new concept of Context/Input variables - as described in the system specification - for all algorithms of the verifier specification.
+- Improved the structure and pseudo-code formalism of the VerifyTally verifications and algorithms.
+- Encryption Parameters removed from the table on the required elements for the setup verification since they are incorporated into the election event context.
+- Removed SetupComponentEncryptionParameters from the overview of the authenticity checks for the setup verification, corresponding verification VerifySignatureSetupComponentEncryptionParameters removed.
+- Updated the table with the overview of the different voting option types necessary to validate the pTable.
+- VerifyPrimesMappingTableConsistency now also checks the correctness information.
+- Added description of the verification of the seed in VerifyEncryptionParameters.
+- Renamed the verification VerifyKeyGenerationSchnorrProofs to VerifySchnorrProofs and use the centralized Schnorr proof verification algorithms from the system specification.
+- VerifyProcessPlaintexts now uses the algorithm ProcessPlaintexts from the system specification.
+- Clarified the declaring of invalid votes in the tally files generation.
+- Fixed minor error and inconsistencies and made the necessary alignments to the system specification.
+
+---
+
+### Changes in version 1.4.1
+
+Version 1.4.1 of the verifier specification includes some feedback from the Federal Chancellery's mandated experts (see above) and other experts of the community.
+
 Version 1.4.1 of the verifier specification contains the following change:
 
 - Merged verifications VerifySignatureSetupComponentVerificationData, VerifySignatureControlComponentCodeShares, VerifyEncryptedPCCExponentiationProofs, VerifyEncryptedCKExponentiationProofs into one verification VerifySignatureVerificationDataAndCodeProofs.
+
+---
 
 ### Changes in version 1.4.0
 
@@ -67,7 +109,7 @@ Version 1.4.0 of the verifier specification includes some feedback from the Fede
 
 Version 1.4.0 of the verifier specification contains the following changes and improvements:
 
-- Added pseudo-code algorithms for the VerifySetupCompleteness and VerifyTallyCompleteness verifications (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
+- Added pseudocode algorithms for the VerifySetupCompleteness and VerifyTallyCompleteness verifications (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
 - Added the semantic information of the voting options to the primes mapping table (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
 - Extended the VerifyPrimesMappingTableConsistency verification to check that the setup component's primes mapping table corresponds to the canton's configuration XML.
 - Modified the VerifyProcessPlaintexts verification to use the GetEncodedVotingOptions and GetActualVotingOptions algorithm.
@@ -77,9 +119,7 @@ Version 1.4.0 of the verifier specification contains the following changes and i
 
 ### Changes in version 1.3.1
 
-Version 1.3.1 of the verifier specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above)
-
-Version 1.3.1 of the verifier specification contains the following changes and improvements:
+Version 1.3.1 of the verifier specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following improvement:
 
 - Elaborated on the auditors' manual checks (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis, Vanessa Teague, Olivier Pereira, and Thomas Haines).
 
@@ -87,9 +127,7 @@ Version 1.3.1 of the verifier specification contains the following changes and i
 
 ### Changes in version 1.3.0
 
-Version 1.3.0 of the verifier specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above)
-
-Version 1.3.0 of the verifier specification contains the following changes and improvements:
+Version 1.3.0 of the verifier specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes and improvements:
 
 - Clarified that all verifications of a certain phase must be executed (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
 - Specified the auditors' manual checks (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
@@ -99,19 +137,21 @@ Version 1.3.0 of the verifier specification contains the following changes and i
 - Separated the setup component public keys and the election event context object.
 - Added some minor clarifications and corrections.
 
+---
+
 ### Changes in version 1.2.0
 
-Version 1.2.0 of the verifier specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above)
-
-Version 1.2.0 of the verifier specification contains the following changes and improvements:
+Version 1.2.0 of the verifier specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes and improvements:
 
 - Added the verification of write-in decodings in the VerifyProcessPlaintexts algorithm (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
 - Added the verification of the eCH-0222 file to the algorithm VerifyTallyFiles and added the corresponding authenticity check.
 - Added the missing truncation of the Electoral Board Public Key in the algorithm VerifyTallyControlComponentBallotBox.
 
+---
+
 ### Changes in version 1.1.0
 
-Version 1.1.0 of the verifier specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes:
+Version 1.1.0 of the verifier specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes and improvements:
 
 - Ensured that all protocol participants have a consistent view of the primes mapping table (pTable) by adding the actual and encoded voting options to the voting client proofs (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
 - Incorporated the algorithm VerifyTallyFiles to the verification VerifyTallyControlComponent (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
@@ -119,6 +159,8 @@ Version 1.1.0 of the verifier specification incorporates some of the feedback fr
 - Added a verification to the algorithm VerifyEncryptionParameters that we use the EXTENDED security level (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
 - Constrained the domain of the actual voting options.
 - Added a comment clarifying that the domain of input and context elements must be verified (feedback from Aleksander Essex).
+
+---
 
 ### Changes in version 1.0.1
 
@@ -131,9 +173,63 @@ Version 1.0.1 of the verifier specification contains the following changes and i
 
 ---
 
+<a name="changelog-system-spec"></a>
 ## Changelog for the System Specification of the Swiss Post Voting System
 
-## Changes in version 1.3.2
+### Changes in version 1.4.0
+
+Version 1.4.0 of the system specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+We want to thank the experts for their high-quality, constructive remarks:
+
+* Thomas Edmund Haines (Australian National University), Olivier Pereira (Université catholique Louvain), Vanessa Teague (Thinking Cybersecurity)
+* Aleksander Essex (Western University Canada)
+* Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+
+Version 1.4.0 of the system specification includes the following changes and improvements:
+
+- New concept for Context/Input variables - added detailed description of the concept and applied it to all algorithms of the system specification.
+- Defined key-value maps in Conventions.
+- Reduced the length of the election keys (ELpk, ELsk) and the CCR choice return codes encryption keys (pkCCR, skCCR) to the maximum length needed for the verification card set instead of the maximum supported values of the system.
+- Specified the format of the seed used for the encryption parameters.
+- Added a check in GetElectionEventEncryptionParameters that the product of the primes used as encoded voting options cannot be larger than the group modulus.
+- Renamed the old section Usability to Entropy of Keys and Codes and updated the description.
+- Added new section Electoral Model including a more complete description of the election event parameters and encoding of the voting options.
+- Extended the pTable with the correctness information. Specified new algorithms GetCorrectnessInformation and GetBlankCorrectnessInformation.
+- Refined the subsection about Valid Combinations of Voting Options. The algorithms GetCorrectnessIdForSelectionIndex and GetCorrectnessIdForVotingOptionIndex were removed.
+- Specified new algorithms GetWriteInEncodedVotingOptions, GetPsi and GetDelta.
+- Specified new algorithm GetHashContext and use it in several algorithms.
+- Improved the algorithm Factorize.
+- Added domain separation in DeriveBaseAuthenticationChallenge, GetAuthenticationChallenge and VerifyAuthenticationChallenge.
+- Removed the description of the write-in alphabet.
+- Use the extended Latin alphabet from the crypto primitives specification for the write-ins.
+- Improved the description of creating a vote with write-ins and specified the algorithm EncodeWriteIns.
+- Improved algorithm DecodeWriteIns by truncating the write-in values to prevent the creation of invalid eCH-files.
+- New algorithm VerifyKeyGenerationSchnorrProofs which was moved from the verifier specification.
+- Specified new algorithm VerifyCCSchnorrProofs and use it in VerifyKeyGenerationSchnorrProofs, GenVerCardSetKeys, SetupTallyEB.
+- Changed the SetupVoting protocol so that the algorithm GenKeysCCR is executed at a later point in the process.
+- Improved the sequence diagrams SetupVoting and SetupTally to adhere more closely to the actual process of the system.
+- Defined new algorithm GenSetupData which replaces the algorithm GenSetupEncryptionKeys and additionally executes the algorithm GetElectionEventEncryptionParameters and generates all the pTables of the election event.
+- Use the new algorithm GenRandomString from the crypto primitives specification to improve several algorithms.
+- Removed the algorithm GenRandomSVK.
+- Do not use subscript j in any algorithm names.
+- Small simplifications to the SetupTallyEB due to the removal of the key truncation operation.
+- CreateVote takes as input the actual voting options and write-ins instead of already encoded values.
+- CreateVote ensures that the selected actual voting options are all from the correct pTable.
+- CreateVote restricts the length of the write-ins and prevents usage of # within the write-in fields.
+- CreateVote now includes the contents of E2 in the auxiliary info of the proofs to avoid vote malleability (feedback from Ben Smyth).
+- PartialDecryptPCC now includes the contents of E2 in the auxiliary info of the proofs.
+- CreateLCCShare and CreateLVCCShare do not anymore create exponentiation proofs for the shares lCC and lVCC.
+- All 4 CCs agree on the initial ciphertexts by running GetMixnetInitialCiphertext and computing a hash of the confirmed votes.
+- MixDecOnline verifies the hash of all other control components before performing the mixing (and would stop the process otherwise).
+- Using consistent notation for the group G_q throughout the system specification (no use of H_l).
+- ProcessPlaintexts checks if any vote contains an invalid combination, and if so the algorithm aborts and returns nothing.
+- Removed the message SetupComponentEncryptionParameters from the overview of the authenticated messages in the setup phase.
+- Added the message ControlComponentVotesHash to the overview of the authenticated messages in the tally phase.
+- Minor corrections and improvements.
+
+---
+
+### Changes in version 1.3.2
 
 Version 1.3.2 of the system specification includes the following changes and improvements:
 
@@ -141,16 +237,11 @@ Version 1.3.2 of the system specification includes the following changes and imp
 - Replaced two characters in the alphabet of the start voting key for increased usability by using the new GenRandomSVK algorithm.
 - Increased the maximum number of supported voting options from 3,000 to 5,000.
 
-## Changes in version 1.3.1
+---
 
-Version 1.3.1 of the system specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
-We want to thank the experts for their high-quality, constructive remarks:
+### Changes in version 1.3.1
 
-* Thomas Edmund Haines (Australian National University), Olivier Pereira (Université catholique Louvain), Vanessa Teague (Thinking Cybersecurity)
-* Aleksander Essex (Western University Canada)
-* Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
-
-Version 1.3.1 of the system specification includes the following changes and improvements:
+Version 1.3.1 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes and improvements:
 
 - Modified the voter authentication protocol by introducing a voting client generated nonce to allow authentications within a 30-seconds window.
 - Clarified the role of the base authentication challenge as the shared secret of the voter authentication protocol (feedback from Thomas Haines, Olivier Pereira, Vanessa Teague).
@@ -160,7 +251,7 @@ Version 1.3.1 of the system specification includes the following changes and imp
 
 ---
 
-## Changes in version 1.3.0
+### Changes in version 1.3.0
 
 Version 1.3.0 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes and improvements:
 
@@ -175,9 +266,9 @@ Version 1.3.0 of the system specification incorporates some of the feedback from
 
 ---
 
-## Changes in version 1.2.0
+### Changes in version 1.2.0
 
-Version 1.2.0 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes:
+Version 1.2.0 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes and improvements:
 
 * Added a section about handling inconsistent views of confirmed votes (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
 * Explained how a voter can receive a proof of non-participation (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
@@ -191,9 +282,11 @@ Version 1.2.0 of the system specification incorporates some of the feedback from
 * Clarified the return value when the method GenUniqueDecimalStrings returns a single element (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
 * Clarified the nesting of lists in pseudo-code.
 
+---
+
 ### Changes in version 1.1.1
 
-Version 1.1.1 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes:
+Version 1.1.1 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes and improvements:
 
 - Added a section about the encoding and decoding of write-ins. Integrated the decoding of write-ins into the ProcessPlainTexts algorithm (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
 - Added the eCH-0222 file to the tally files and included the file in the Channel Security section.
@@ -201,9 +294,11 @@ Version 1.1.1 of the system specification incorporates some of the feedback from
 - Improved input validation by adding additional require statements (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis, Vanessa Teague, Olivier Pereira, and Thomas Haines).
 - Fixed the incomplete TallyComponentVotes message in the Channel Security section.
 
+---
+
 ### Changes in version 1.1.0
 
-Version 1.1.0 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes:
+Version 1.1.0 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes and improvements:
 
 - Ensured that all protocol participants have a consistent view of the primes mapping table (pTable) by adding the actual and encoded voting options to the voting client proofs (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
 - Incorporated the DecodeVotingOptions method into the ProcessPlaintexts algorithm (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
@@ -216,9 +311,11 @@ Version 1.1.0 of the system specification incorporates some of the feedback from
 - Constrained the domain of the actual voting options.
 - Added a comment clarifying that the domain of input and context elements must be verified (feedback from Aleksander Essex).
 
+---
+
 ### Changes in version 1.0.0
 
-Version 1.0.0 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes:
+Version 1.0.0 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes and improvements:
 
 - Specified the Tally control component's VerifyVotingClientProofs algorithm (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
 - Specified the derivation of the Electoral Board secret key from their passwords.
@@ -226,6 +323,8 @@ Version 1.0.0 of the system specification incorporates some of the feedback from
 - Renamed DecodePlaintexts to ProcessPlaintexts and GetMixnetInitialPayload to GetMixnetInitialCiphertexts.
 - Detailed some consistency checks.
 - Minor corrections.
+
+---
 
 ### Changes in version 0.9.9
 
@@ -245,16 +344,23 @@ Version 0.9.9 of the system specification contains the following changes and imp
 - Clarified minor points in the sequence diagrams.
 - Fixed minor mistakes in various algorithms.
 
+---
+
 ### Changes in version 0.9.8
 
-Version 0.9.8 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes:
+Version 0.9.8 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes and improvements:
 
 - Removed key compression in favor of dropping excess public keys (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
 - Replaced the KeyDerivationFunction and DeriveKey method with the KDF and KDFtoZq algorithms (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
 - Minor corrections in the DecryptPCC and MixDecOffline algorithm (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis).
 - Fixed minor mistakes and typos in multiple algorithms.
-- Changes in version 0.9.7
-- Version 0.9.7 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes:
+
+---
+
+### Changes in version 0.9.7
+
+Version 0.9.7 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes and improvements:
+
 - Updated the system specification to the new version of the Ordinance on Electronic Voting (feedback from Rolf Haenni, Reto Koenig, Philipp Locher, and Eric Dubuis).
 - Specified the generation of SecureLogs. Carsten Schürmann raised this issue in his maturity analysis of the system documentation ([see Gitlab issue #9](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/9)).
 - Added a HashAndSquare operation before exponentiating the Ballot Casting Key to facilitate the security reduction in the computational proof (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
@@ -267,9 +373,11 @@ Version 0.9.8 of the system specification incorporates some of the feedback from
 - Fixed minor mistakes and typos in the document.
 - Changes in version 0.9.6
 
+---
+
 ### Changes in version 0.9.6
 
-Version 0.9.6 of the System Specification contains the following changes and improvements:
+Version 0.9.6 of the system specification contains the following changes and improvements:
 
 - Strengthened the protocol to verify sent-as-intended properties and vote correctness online in the control components. See [Gitlab issue #7](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/7) for further explanations.
 - Specified a recovery scenario for incorrectly inserted or discarded votes (tally phase). See [Gitlab issue #8](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/8) for further explanations.

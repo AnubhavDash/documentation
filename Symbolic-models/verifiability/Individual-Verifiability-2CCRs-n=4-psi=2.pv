@@ -299,7 +299,7 @@ let CCR(i:num,k:private_ekey, k':private_ekey, SC_CCRChannel:channel, ABpk:publi
          && (lpCC2 = LpCC1 || lpCC2 = LpCC2 || lpCC2 = LpCC3 || lpCC2 = LpCC4) then (
 
         event InsertBBCCR(vcid, B); (* The honest CCR stores in its internal log that it has proceeded the pair (vcid,B) *)
-        out(c, (E2ExpoTag, i, (tild(kId,H1(pCC1)),tild(kId,H1(pCC2))))); (* output of lCCj *)
+        out(c, (E2ExpoTag, i, (tild(kId,hpCC1),tild(kId,hpCC2)))); (* output of lCCj *)
 
         (* Process Confirm *)
         in(c, (=CMTag, pCM:bitstring));
