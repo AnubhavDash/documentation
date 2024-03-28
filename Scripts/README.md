@@ -13,8 +13,3 @@ In the case of the e-voting system, PowerShell scripts are used to simplify the 
 This PowerShell script executes the Data Integration Service. 
 Moreover, the script provides a test mode where the data-integration-service does not check that the election event data is in the future.
 The Data Integration Service's description as well as its source code can be found [here](https://gitlab.com/swisspost-evoting/e-voting/data-integration-service).
-
-## [Script for the Config Crypto Parameters Tool](ConfigCryptoParameters)
-
-This PowerShell script executes the Config Cryptographic Parameters tool.
-The Config Cryptographic Parameters tool's description as well as its source code can be found [here](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/master/tools/config-cryptographic-parameters-tool).

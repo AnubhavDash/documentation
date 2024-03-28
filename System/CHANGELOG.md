@@ -68,16 +68,27 @@ Version 1.1.0 of the Architecture of the Swiss Post Voting System contains the f
 <a name="changelog-verifier-spec"></a>
 ## Changelog for the Verifier Specification of the Swiss Post Voting System
 
-### Changes in version 1.5.0
+### Changes in version 1.5.1
 
-Version 1.5.0 of the verifier specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+Version 1.5.1 of the verifier specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
 We want to thank the experts for their high-quality, constructive remarks:
 
 - Thomas Edmund Haines (Australian National University), Olivier Pereira (Université catholique Louvain), Vanessa Teague (Thinking Cybersecurity)
 - Aleksander Essex (Western University Canada)
 - Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
 
-Version 1.5.0 of the verifier specification contains the following changes and improvements:
+Version 1.5.1 of the verifier specification contains the following changes and improvements:
+
+- Separate the setup tally dataset into context, setup, and tally (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
+- Clarified in the manual checks by the auditors that the context dataset must remain constant between VerifyConfigPhase and VerifyTally (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
+- Clarified the VerifyConfirmedEncryptedVotesConsistency check (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
+- Changed the folder names to camel case for better consistency with the e-voting system.
+
+### Changes in version 1.5.0
+
+Version 1.5.0 of the verifier specification includes some feedback from the Federal Chancellery's mandated experts (see above) and other experts of the community.
+
+Version 1.5.0 of the verifier specification contains the following change:
 
 - Using the new concept of Context/Input variables - as described in the system specification - for all algorithms of the verifier specification.
 - Improved the structure and pseudo-code formalism of the VerifyTally verifications and algorithms.

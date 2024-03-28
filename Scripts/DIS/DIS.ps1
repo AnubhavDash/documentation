@@ -1,3 +1,8 @@
+# Version March 2024
+# 
+# Changelog
+# Add mandatory directory.target property
+#
 # Version August 2023
 # 
 # Changelog
@@ -114,7 +119,7 @@ if ($param -eq 1) {
 if ($arrno.Contains($continue.ToLower())) { exit 1 }
 
 #Starting the DIS with the parameters
-Start-Process "java.exe" -ArgumentList "-Dauthorization.gracePeriod=$graceperiod -Dbypass.checkConsistency.dates=$bypass -DcountingCircle.allTest=$bypass2 -Ddirect.trust.keystore.location.canton=cert\signing_keystore_canton.p12 -Ddirect.trust.keystore.password.location.canton=cert\signing_pw_canton.txt -Ddirectory.source=src -jar $ver" -NoNewWindow -Wait
+Start-Process "java.exe" -ArgumentList "-Dauthorization.gracePeriod=$graceperiod -Dbypass.checkConsistency.dates=$bypass -DcountingCircle.allTest=$bypass2 -Ddirect.trust.keystore.location.canton=cert\signing_keystore_canton.p12 -Ddirect.trust.keystore.password.location.canton=cert\signing_pw_canton.txt -Ddirectory.source=src -Ddirectory.target=target -jar $ver" -NoNewWindow -Wait
 
 #Setting new variables of the SDM
 $sdm = "$PSScriptRoot\..\sdm"

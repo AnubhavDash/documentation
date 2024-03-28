@@ -1,7 +1,7 @@
 #!groovy
 
 /*
- * (c) Copyright 2023 Swiss Post Ltd.
+ * (c) Copyright 2024 Swiss Post Ltd.
  */
 
 
@@ -14,21 +14,6 @@ pipeline {
     agent any
     
     parameters {
-        separator(name: "BUILD_ENVIRONMENT", sectionHeader: "Basic Build Environment",
-            separatorStyle: "border-width: 0",
-            sectionHeaderStyle: """
-                background-color: #7ea6d3;
-                text-align: center;
-                padding: 4px;
-                color: #343434;
-                font-size: 22px;
-                font-weight: normal;
-                text-transform: uppercase;
-                font-family: 'Orienta', sans-serif;
-                letter-spacing: 1px;
-                font-style: italic;
-            """
-        )
 
         credentials(name: 'credential_artifactory', description: 'Artifactory credential', credentialType: "Username with password")
         string(name: 'search_url', description: 'Artifact search URL for hash values compare', defaultValue: '')
@@ -39,40 +24,10 @@ pipeline {
         string(name: 'folder_to_remove', defaultValue: 'jenkins', description: 'Path of the folders to remove in both repositories before doing the check, separated by blank space')
         string(name: 'path_to_artefacts', defaultValue: 'export', description: 'Export path of the artefacts files created by the docker image')
         
-        separator(name: "Internal_Repository", sectionHeader: "Internal Repository (GITIT)",
-            separatorStyle: "border-width: 0",
-            sectionHeaderStyle: """
-                background-color: #ffcc00;
-                text-align: center;
-                padding: 4px;
-                color: #343434;
-                font-size: 22px;
-                font-weight: normal;
-                text-transform: uppercase;
-                font-family: 'Orienta', sans-serif;
-                letter-spacing: 1px;
-                font-style: italic;
-            """
-        )
         credentials(name: 'credential_id_check', description: 'GITIT credential', credentialType: "Username with password")
         string(name: 'url_check', description: 'GITIT << e-voting master >> repository from which get the content to comparing the source', defaultValue: '')
         text(name: 'url_repro_list', defaultValue: 'e-voting, \ncrypto-primitives, \ncrypto-primitives-domain, \ncrypto-primitives-ts, \ne-voting-libraries, ', description: 'List of repros and tag version in form of << evoting,0.13.0.0 >> or << crypto-primitives,0.13.0.1 >>')
 
-        separator(name: "External_Repository", sectionHeader: "Community Repository (GITLAB)",
-            separatorStyle: "border-width: 0",
-            sectionHeaderStyle: """
-                background-color: #fc6d26;
-                text-align: center;
-                padding: 4px;
-                color: #343434;
-                font-size: 22px;
-                font-weight: normal;
-                text-transform: uppercase;
-                font-family: 'Orienta', sans-serif;
-                letter-spacing: 1px;
-                font-style: italic;
-            """
-        )
         credentials(name: 'credential_id_source', description: 'GITLAB credential', credentialType: "Username with password")
         string(name: 'url_source', description: 'GITLAB << evoting >> repository from which the build will be done', defaultValue: 'https://gitlab.com/swisspost-evoting/')
                

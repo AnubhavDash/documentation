@@ -32,7 +32,10 @@ we have created a series of GitLab groups and projects. For you to quickly retri
 | [Verifier](https://gitlab.com/swisspost-evoting/verifier/verifier) | Source code and documentation of the independent verification software, which checks whether elections held by means of e-voting have been conducted free of fraud. | Disclosed |
 | [Crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) | Source code and documentation of the cryptographic primitives library containing key cryptographic algorithms. Used in both the e-voting system and the separate verification software.| Disclosed |
 | [Crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts) | Source code in typescript of the cryptographic primitives library containing key cryptographic algorithms. Used in the e-voting system. | Disclosed |
-| [Crypto-primitives-domain](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-domain) | The Crypto-primitives-domain library encapsulates the data objects that are produced by the e-voting system and consumed by a verifier. It acts as a documentation of the interface between these two systems. | Disclosed |
+| [E-voting-libraries](https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries) | The e-voting libraries serve as a central repository for implementing the data objects, methods, and algorithms utilized by various components of the Swiss Post Voting System. | Disclosed |
+| [Data-integration-service](https://gitlab.com/swisspost-evoting/e-voting/data-integration-service) | The Data Integration Service is a tool designed to process XML files describing the electoral roll and the configuration of election events. | Disclosed |
+| [Voting Card Print Service](https://gitlab.com/swisspost-evoting/e-voting/data-integration-service) | The Voting Card Print Service is a tool designed for generating PDF files for printing. | not yet disclosed |
+
   
 **Note:** The e-voting system is being disclosed in stages. We will subsequently publish further elements of the system as we move along.  
 
