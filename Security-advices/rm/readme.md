@@ -8,10 +8,10 @@ Sutvart èn descrittas las differentas mesiras.
 
 ## Examinar l'impronta dal certificat
 
-Sche Vus vulais controllar che Vus sajas sin il portal dad e-voting correct ed uffizial, pudais Vus examinar l'impronta dal certificat. Uschia pudais Vus excluder dad esser sin ina pagina manipulada u falsifitgada. Ils certificats vegnan utilisads per garantir l'autenticitad dal webserver adressà e per codar la colliaziun da communicaziun cun il server. Uschia pon ins differenziar paginas-web vardaivlas da falsifitgadas, era sch'ellas vesan or a prima vista sumegliant u tuttina.
+Sche Vus vulais controllar che Vus sajas sin il portal dad e-voting correct ed uffizial, pudais Vus examinar l'impronta dal certificat. Uschia pudais Vus excluder dad esser sin ina pagina manipulada u falsifitgada. Ils certificats vegnan utilisads per garantir l'autenticitad dal webserver adressà e per codar la colliaziun da communicaziun cun il server. Uschia pon ins differenziar paginas-web vardaivlas da falsifitgadas, era sch'ellas vesan or a prima vista sumegliant u tuttina. **Vus plaschair da savair che dispositivs iOS actualmain n’adattan betg questa funcziun.**
 
-| [![google-chrome](../icons/google-chrome.png)](#) | [![Internet-Explorer](../icons/microsoft-internet-explorer.png)](#) | [![Microsoft-Edge](../icons/microsoft-edge.png)](#) | [![firefox](../icons/firefox.png)](#) | [![apple-safari](../icons/apple-safari.png)](#) |
-| ----------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| [![google-chrome](../icons/google-chrome.png)](zert_chrome.md) | [![Internet-Explorer](../icons/microsoft-internet-explorer.png)](zert_internetexplorer.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](zert_edge.md) | [![firefox](../icons/firefox.png)](zert_firefox.md) | [![apple-safari](../icons/apple-safari.png)](zert_safari.md) |
+|----------------------------------------------------------------| ------------------------------------------------------------ | ----------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | [Google Chrome](zert_chrome.md)           | [Internet Explorer](zert_internetexplorer.md)                | [Edge](zert_edge.md)                                         | [Firefox](zert_firefox.md)                                   | [Safari](zert_safari.md)                                    |
 
 ### Tge fatsch jau, sche mes navigatur inditgescha in'impronta dal certificat fallada?
@@ -24,7 +24,7 @@ Sch'il navigatur inditgescha in'impronta dal certificat fallada, n'èn il naviga
 
 Sche Vus vulais far la segira ch'i n'è betg pussaivel da trair eventualas conclusiuns davart Vossas votaziuns ed elecziuns sin l'apparat che Vus avais utilisà (computer, tablet, smartphone), cussegliain nus a Vus da svidar il cache dal navigatur suenter mintga votaziun/elecziun. Cliccai sutvart sin il navigatur che Vus utilisais per vegnir a l'instrucziun co stizzar la cronologia dal navigatur.
 
-| [![google-chrome](../icons/google-chrome.png)](#) | [![Internet-Explorer](../icons/microsoft-internet-explorer.png)](#) | [![Microsoft-Edge](../icons/microsoft-edge.png)](#) | [![firefox](../icons/firefox.png)](#) | [![apple-safari](../icons/apple-safari.png)](#) |
+| [![google-chrome](../icons/google-chrome.png)](del_chrome.md) | [![Internet-Explorer](../icons/microsoft-internet-explorer.png)](del_internetexplorer.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](del_edge.md) | [![firefox](../icons/firefox.png)](del_firefox.md) | [![apple-safari](../icons/apple-safari.png)](del_safari.md) |
 | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | [Google Chrome](del_chrome.md)                               | [Internet Explorer](del_internetexplorer.md)                 | [Edge](del_edge.md)                                          | [Firefox](del_firefox.md)                                    | [Safari](del_safari.md)                                      |
 | [Chrome Mobile](del_chromemobile.md)                         |                                                              | [Edge Mobile](del_edgemobile.md)                             |                                                              | [Safari Mobile](del_safarimobile.md)                         |
@@ -33,7 +33,7 @@ Sche Vus vulais far la segira ch'i n'è betg pussaivel da trair eventualas concl
 
 Per verifitgar ch'il code da HTML e Javascript sin l'apparat da la votanta u dal votant exequeschia l'operaziun previsa e codeschia endretg la vusch po la votanta resp. il votant controllar l'integritad dal code da HTML e Javascript utilisà. La persuna cun dretg da votar po cumparegliar las valurs hash da las datotecas da Javascript pertutgadas cun las valurs publitgadas en ils protocols publics dals chantuns e dals experts externs sco era sin il portal per la votaziun electronica. Vigilai che l'integritad dal code HTML po vegnir controllada be manualmain.
 
-| [![Microsoft-Edge](../icons/microsoft-edge.png)](#) |
+| [![Microsoft-Edge](../icons/microsoft-edge.png)](hash_browser_automatic.md) |
 | ------------------------------------------------------------ |
 | [Controllar automatica (SHA384-Hash)](hash_browser_automatic.md)
 | [Controllar manuala (SHA256-Hash)](hash_browser_manual.md)   
@@ -43,7 +43,7 @@ Per verifitgar ch'il code da HTML e Javascript sin l'apparat da la votanta u dal
 Sco ulteriura mesira da segirezza recumandain nus a Vus d'utilisar in modus dal navigatur che supprima sco standard add-ons. Tar Chrome e Microsoft Edge è quai il modus "Inkognito", tar l'Internet Explorer "InPrivate" e tar Safari il modus da navigar privat. Vus pudais era verifitgar ed eventualmain deactivar manualmain ils add-ons e las extensiuns dal navigatur.
 
 
-| [![google-chrome](../icons/google-chrome.png)](#) | [![Microsoft-Edge](../icons/microsoft-edge.png)](#) | [![firefox](../icons/firefox.png)](#) | [![apple-safari](../icons/apple-safari.png)](#) |
+| [![google-chrome](../icons/google-chrome.png)](incognito_chrome.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](incognito_edge.md) | [![firefox](../icons/firefox.png)](incognito_firefox.md) | [![apple-safari](../icons/apple-safari.png)](incognito_safari.md) |
 | ----------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | [Google Chrome](incognito_chrome.md)           | [Edge](incognito_edge.md)                                         | [Firefox](incognito_firefox.md)                                   | [Safari](incognito_safari.md)                                  |
 
@@ -51,6 +51,6 @@ Sco ulteriura mesira da segirezza recumandain nus a Vus d'utilisar in modus dal 
 
 Per pussibilitar il vot, nus recommendain d'activar la sincronisaziun da l'ura en tia apparecchiatura.
 
-| [![Microsoft-Edge](../icons/time.png)](#) |
+| [![Microsoft-Edge](../icons/time.png)](timecheck.md) |
 | ------------------------------------------------------------ |
 | [Gida per mussar e sincronisar l'ura dal system](timecheck.md)

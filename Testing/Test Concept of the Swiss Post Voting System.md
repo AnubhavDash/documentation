@@ -1,8 +1,8 @@
 ---
 layout: article
 title: Test concept of the Swiss Post voting system
-author: © 2023 Swiss Post Ltd.
-date: "2022-07-29"
+author: © 2024 Swiss Post Ltd.
+date: "2024-05-02"
 
 toc-own-page: true
 titlepage: true
@@ -455,14 +455,14 @@ Implementation by Development (external) after specific releases*
 
 The following chapters shows which test type is to be applied to which test object at which test level. The quality features specified above must be covered in this table by corresponding test types.
 
-#### Test object - Admin Portal (AP)
+#### Test object - Voter Portal (VP)
 
-##### Component test- Admin Portal (AP)
+##### Component test - Voter Portal (VP)
 
 - Smoke tests
 - Unit tests
 
-##### Integration test- Admin Portal (AP)
+##### Integration test - Voter Portal (VP)
 
 - Smoke tests
 - Installation tests
@@ -470,7 +470,7 @@ The following chapters shows which test type is to be applied to which test obje
 - End-to-end tests
 - Auditability
 
-##### System test- Admin Portal (AP)
+##### System test - Voter Portal (VP)
 
 - Smoke tests
 - Regression tests
@@ -478,36 +478,7 @@ The following chapters shows which test type is to be applied to which test obje
 - Load and performance tests
 - Security tests
 
-##### Acceptance test- Admin Portal (AP)
-
-- Smoke tests
-- Regression tests
-- End-to-end tests
-
-#### Test object - Voting Portal (VP)
-
-##### Component test - Voting Portal (VP)
-
-- Smoke tests
-- Unit tests
-
-##### Integration test - Voting Portal (VP)
-
-- Smoke tests
-- Installation tests
-- Integration tests
-- End-to-end tests
-- Auditability
-
-##### System test - Voting Portal (VP)
-
-- Smoke tests
-- Regression tests
-- Functional / non-functional tests
-- Load and performance tests
-- Security tests
-
-##### Acceptance test - Voting Portal (VP)
+##### Acceptance test - Voter Portal (VP)
 
 - Smoke tests
 - Regression tests
@@ -607,15 +578,15 @@ The tests are carried out by Software Development and Test Management. In additi
 
 | **Software**                          | **Description**                                              | **Test objectives**                                          | **Test scope**                  |
 | ------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------- |
-| TOSCA                                 | Software tool for the automated execution of functional and regression tests with integrated test management by TRICENTIS Technology & Consultirng GmbH | Perform automated tests on VP. (Regression tests)            | Voting Portal                   |
+| TOSCA                                 | Software tool for the automated execution of functional and regression tests with integrated test management by TRICENTIS Technology & Consultirng GmbH | Perform automated tests on VP. (Regression tests)            | Voter Portal                   |
 | Xray Test Management for Jira         | Test management add-on for Jira.  Used for test design, test orders and test execution | Manual end-to-end tests                                      | All components                  |
 | HP Performance Center SaaS            | Set of software tools for application development and testing from Micro Focus | Check load and performance                                   | All components                  |
-| [saucelabs.com](http://saucelabs.com) | A web-based cloud application for test runs on various simulated web and mobile platforms | Cross-browser testing                                        | Voting Portal                   |
+| [saucelabs.com](http://saucelabs.com) | A web-based cloud application for test runs on various simulated web and mobile platforms | Cross-browser testing                                        | Voter Portal                   |
 | Jenkins                               | Web-based software system based on Java for the continuous integration of individual software components into an Oracle application program | The software is needed for the execution of the automated tests | End-to-end tests All components |
 
 ## Defect management
 
-If defects are found during a test, the defect and all relevant information is documented as a bug in Jira in the [Vote Electronique](https://jira.post.ch/secure/RapidBoard.jspa?rapidView=8563&projectKey=VE) project.
+If defects are found during a test, the defect and all relevant information is documented as a bug in Jira.
 
 Relevant information when recording a defect:
 

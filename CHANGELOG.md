@@ -1,5 +1,20 @@
 # Changelog
 
+## Update 2024-05-03
+
+### Updated (11)
+- the [E-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository
+- the [Crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) repository
+- the [Crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts) repository
+- the [Verifier](https://gitlab.com/swisspost-evoting/verifier/verifier) repository
+- the [E-voting-libraries](https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries) repository
+- the [Data-integration-service](https://gitlab.com/swisspost-evoting/e-voting/data-integration-service) repository
+- the [DIS script](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Scripts/DIS/DIS.ps1).
+- the [Security Advices](Security-advices).
+- the [evoting-e2e-dev](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev) repository
+- the [Test Concept](Testing/Test%20Concept%20of%20the%20Swiss%20Post%20Voting%20System.md)
+- the [Technical Specifications of the Main Components](Operations/Technical%20specifications%20of%20the%20main%20components%20of%20the%20e-voting%20system.md)
+
 ## Update 2024-03-28
 
 ### Added (1)

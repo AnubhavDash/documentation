@@ -3,7 +3,7 @@
 layout: article  
 title: Technical specifications of the main components of the e-voting system  
 author: © 2024 Swiss Post Ltd.  
-date: "2024-03-21"  
+date: "2024-05-03"  
 
 toc-own-page: true  
 titlepage: true  
@@ -30,7 +30,7 @@ Unless a version update fixes a critical vulnerability, we update OS versions in
 | ProLiant BL460c Gen10     | Redhat     | RHEL 8.9                      | No      |
 | ProLiant BL460c Gen10     | Debian     | 11.9                          | No      |
 | ProLiant BL460c Gen10     | Ubuntu     | 20.04                         | No      |
-| ProLiant DL385 Gen10      | Windows    | Server 2019 Standard          | No      |
+| ProLiant DL385 Gen10      | Windows    | Server 2022 Standard          | No      |
 
 | Software                           | Version                      | Dynamic |
 |------------------------------------|------------------------------|---------|
@@ -41,23 +41,23 @@ Unless a version update fixes a critical vulnerability, we update OS versions in
 | Hardware                  | OS          | Version                      | Dynamic |
 |---------------------------|-------------|------------------------------|---------|
 | Cisco UCS C240 M6         | RedHat      | RHEL 8.9                     | No      |
-| Cisco UCS C240 M6         | Windows     | Server 2019 Standard         | No      |
+| Cisco UCS C240 M6         | Windows     | Server 2022 Standard         | No      |
 | ODA X8-2S                 | Proprietary | -                            | No      |
 
 | Software                           | Version                      | Dynamic |
 |------------------------------------|------------------------------|---------|
-| Oracle Enterprise                  | 19.20                        | Yes     |
+| Oracle Enterprise                  | 19.22                        | Yes     |
 
 ## Software and Hardware Components – Reverse Proxy Server
 
 | Hardware                  | OS          | Version                      | Dynamic |
 |---------------------------|-------------|------------------------------|---------|
-| ProLiant BL460c Gen10     | RedHat      | RHEL 8.9                     | No      |
+| UCS B200 M6               | RedHat      | RHEL 8.9                     | No      |
 
 | Software                           | Version                      | Dynamic |
 |------------------------------------|------------------------------|---------|
 | SE Linux                           | 2.9                          | Yes     |
-| Apache                             | 2.4.58                       | Yes     |
+| Apache                             | 2.4.59                       | Yes     |
 | └ OpenSSL                          | 3.0.13                       | Yes     |
 | └ mod_qos                          | 11.74                        | Yes     |
 | ModSecurity                        | 2.9.7                        | Yes     |
@@ -80,8 +80,8 @@ Unless a version update fixes a critical vulnerability, we update OS versions in
 | Software                           | Version                      | Dynamic |
 |------------------------------------|------------------------------|---------|
 | Adoptium Temurin OpenJDK JRE       | 21.0.2                       | Yes     |
-| Apache HTTPD                       | 2.4.58                       | Yes     |
-| Apache ActiveMQ Artemis            | 2.32.0                       | Yes     |
+| Apache HTTPD                       | 2.4.59                       | Yes     |
+| Apache ActiveMQ Artemis            | 2.33.0                       | Yes     |
 
 **Note: The libraries used (from Maven Central) to create the e-voting software components are part of the publication and are not listed separately here.**
  
