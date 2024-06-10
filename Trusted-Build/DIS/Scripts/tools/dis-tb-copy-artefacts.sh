@@ -10,7 +10,7 @@ set -o errexit
 
 FIND_FILE_SELECTION=" -not -path "*/.m2/*" -not -path ".*/archive-tmp/*" -a
 (
--name "data-integration-service-*.jar"
+-name "data-integration-service-*.zip"
 )"
 
 COPY_OPTION="--parents"

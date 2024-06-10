@@ -58,12 +58,6 @@ if ! mvn ${MVN_SETTINGS} clean install -DskipTests --no-transfer-progress; then
 fi
 
 cd ..
-cd crypto-primitives-domain
-if ! mvn ${MVN_SETTINGS} clean install -DskipTests --no-transfer-progress; then
-  exit 10
-fi
-
-cd ..
 cd e-voting-libraries
 if ! mvn ${MVN_SETTINGS} clean install -DskipTests --no-transfer-progress; then
   exit 10

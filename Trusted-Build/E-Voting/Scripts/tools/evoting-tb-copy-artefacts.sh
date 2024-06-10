@@ -14,7 +14,8 @@ FIND_FILE_SELECTION=" -not -path "*/.m2/*" -not -path "*/archive-tmp/*" -a
 -o -name "*secure-data-manager-package-*.zip"
 -o -name "*voter-portal-*.zip"
 -o -name "xml-signature-*.jar"
--o -name "config-cryptographic-parameters-tool-*.jar"
+-o -name "direct-trust-tool*.zip"
+-o -name "file-cryptor*runnable.jar"
 -o -name "voting-server-*-runnable.jar"
 )"
 

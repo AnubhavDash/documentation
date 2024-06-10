@@ -61,12 +61,6 @@ if ! mvn ${MVN_SETTINGS} clean install -DskipTests --no-transfer-progress; then
 fi
 
 cd ..
-cd crypto-primitives-domain
-if ! mvn ${MVN_SETTINGS} clean install -DskipTests --no-transfer-progress; then
-  exit 10
-fi
-
-cd ..
 cd crypto-primitives-ts
 if ! mvn ${MVN_SETTINGS} clean install -DskipTests --no-transfer-progress; then
   exit 10

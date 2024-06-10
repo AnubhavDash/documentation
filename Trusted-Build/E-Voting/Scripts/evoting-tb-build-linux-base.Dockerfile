@@ -10,15 +10,15 @@ RUN yum install glibc.i686 git bzip2 unzip xz openssl -y
 
 COPY ./certs/appl_proxy_ca /etc/pki/ca-trust/source/anchors/appl_proxy_ca.crt
 RUN update-ca-trust
-ARG JAVA_URL=https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.10%2B7/OpenJDK17U-jdk_x64_linux_hotspot_17.0.10_7.tar.gz
-ARG MAVEN_URL=https://archive.apache.org/dist/maven/maven-3/3.9.1/binaries/apache-maven-3.9.1-bin.tar.gz
-ARG NODE_URL=https://nodejs.org/dist/v16.20.2/node-v16.20.2-linux-x64.tar.xz
+ARG JAVA_URL=https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.2%2B13/OpenJDK21U-jdk_x64_linux_hotspot_21.0.2_13.tar.gz
+ARG MAVEN_URL=https://archive.apache.org/dist/maven/maven-3/3.9.6/binaries/apache-maven-3.9.6-bin.tar.gz
+ARG NODE_URL=https://nodejs.org/dist/v18.19.0/node-v18.19.0-linux-x64.tar.xz
 ARG CHROMIUM_URL=https://dl.google.com/linux/direct/google-chrome-stable_current_x86_64.rpm
 ARG WINE_BINARIES_CENTOS9_URL=https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/package_files/48045366/download
 
 #JAVA
 RUN mkdir -p /opt/customtools/java && curl -ksSL -o jdk.tar.gz $JAVA_URL && tar xvzf jdk.tar.gz -C /opt/customtools/java && rm jdk.tar.gz
-ENV JAVA_HOME="/opt/customtools/java/jdk-17.0.10+7/"
+ENV JAVA_HOME="/opt/customtools/java/jdk-21.0.2+13/"
 
 #UPDATE CERTIFICATES
 COPY ./certificates /certificates
@@ -28,11 +28,11 @@ RUN for c in `find /certificates -type f -name *.pem`; \
 
 #MAVEN
 RUN mkdir -p /opt/customtools/maven && curl -sSL -o maven.tar.gz $MAVEN_URL && tar xvzf maven.tar.gz -C /opt/customtools/maven && rm maven.tar.gz
-ENV MAVEN_HOME="/opt/customtools/maven/apache-maven-3.9.1/"
+ENV MAVEN_HOME="/opt/customtools/maven/apache-maven-3.9.6/"
 
 #NODE
 RUN mkdir -p /opt/customtools/node && curl -sSL -o node.tar.xz $NODE_URL && tar -xf node.tar.xz -C /opt/customtools/node && rm node.tar.xz
-ENV NODE_HOME="/opt/customtools/node/node-v16.20.2-linux-x64/"
+ENV NODE_HOME="/opt/customtools/node/node-v18.19.0-linux-x64/"
 
 #CHROMIUM
 RUN curl -sSL -o google-chrome.rpm $CHROMIUM_URL && yum install google-chrome.rpm -y && rm google-chrome.rpm

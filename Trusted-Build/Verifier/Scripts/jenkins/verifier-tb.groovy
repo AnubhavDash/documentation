@@ -12,7 +12,7 @@ String DIR_TARGET = "target"
 
 pipeline {
     agent any
-    
+
     parameters {
 
         credentials(name: 'credential_artifactory', description: 'Artifactory credential', credentialType: "Username with password")
@@ -23,14 +23,14 @@ pipeline {
 
         string(name: 'folder_to_remove', defaultValue: 'jenkins', description: 'Path of the folders to remove in both repositories before doing the check, separated by blank space')
         string(name: 'path_to_artefacts', defaultValue: 'export', description: 'Export path of the artefacts files created by the docker image')
-        
+
         credentials(name: 'credential_id_check', description: 'GITIT credential', credentialType: "Username with password")
         string(name: 'url_check', description: 'GITIT << verifier master >> repository from which get the content to comparing the source', defaultValue: '')
-        text(name: 'url_repro_list', defaultValue: 'verifier, \ncrypto-primitives, \ncrypto-primitives-domain, \ne-voting-libraries, ', description: 'List of repros and tag version in form of << verifier,1.2.0.0 >> or << crypto-primitives,1.1.0.0 >>')
+        text(name: 'url_repro_list', defaultValue: 'verifier, \ncrypto-primitives, \ne-voting-libraries, ', description: 'List of repros and tag version in form of << verifier,1.2.0.0 >> or << crypto-primitives,1.1.0.0 >>')
 
         credentials(name: 'credential_id_source', description: 'GITLAB credential', credentialType: "Username with password")
         string(name: 'url_source', description: 'GITLAB << verifier >> repository from which the build will be done', defaultValue: 'https://gitlab.com/swisspost-evoting/')
-               
+
     }
 
     options {
@@ -41,11 +41,11 @@ pipeline {
     environment {
         NO_RELEASE        = getReleaseTag("${params.url_repro_list}")
         TAG_DOCU          = 'feature/trusted_build_verifier_${NO_RELEASE}'
-       
+
         GIT_IT            = credentials("${params.credential_id_check}")
         PWDARTIFACTORY    = credentials("${params.credential_artifactory}")
         DOCKER_IMAGE      = "${params.docker_image}"
-        
+
         WORKDIR           = "${env.WORKSPACE}/verifier"
         PATH_SOURCE       = "${WORKDIR}/${DIR_SOURCE}"
         PATH_CHECK        = "${WORKDIR}/${DIR_CHECK}"
@@ -58,7 +58,7 @@ pipeline {
     }
 
     stages {
-        
+
         stage('Initialization and Workspace cleanup') {
             steps {
                 logInfo("Initialization and Workspace cleanup")
@@ -68,13 +68,13 @@ pipeline {
                 && mkdir -p ${PATH_RESOURCES} \
                 && mkdir -p ${PATH_DOCU}      \
                 && mkdir -p ${EXPORT_ARCTEFACTE}'
-              
+
                 printJobParameters()
                 checkCredentials()
 
             }
         }
-        
+
         stage('STEP 7.0 Clone GITIT repository source') {
             steps {
                 logInfo("STEP 7.0 Clone GITIT repository source")
@@ -94,8 +94,8 @@ pipeline {
                 }
             }
         }
-  
-        stage('STEP 7.2 Compare GITLAB <=> GITIT') {            
+
+        stage('STEP 7.2 Compare GITLAB <=> GITIT') {
             steps {
                 logInfo("STEP 7.2 Compare GITLAB <=> GITIT")
                 dir("${WORKDIR}") {
@@ -103,11 +103,11 @@ pipeline {
                 }
             }
         }
-        
+
         stage('STEP 8.0 Init builder') {
             steps {
                 logInfo("STEP 8.0 Init Maven Docker builder")
-                dir("${PATH_DOCU}") { loadRepository(params.credential_id_check, 'clone -qb', params.url_docu, params.branch_docu, ".", "${TAG_DOCU}") }   
+                dir("${PATH_DOCU}") { loadRepository(params.credential_id_check, 'clone -qb', params.url_docu, params.branch_docu, ".", "${TAG_DOCU}") }
             }
         }
 
@@ -190,7 +190,7 @@ pipeline {
                          }
                     }
                 }
-                
+
             }
         }
 
@@ -210,7 +210,7 @@ pipeline {
             steps {
                 logInfo("STEP 11 Publish hash values and build report to GitIT")
                 dir("${PATH_DOCU_TB_REL}") {
-                    sh "cat ${JENKINS_HOME}/jobs/${JOB_NAME}/builds/${BUILD_NUMBER}/log >> log.txt"                    
+                    sh "cat ${JENKINS_HOME}/jobs/${JOB_NAME}/builds/${BUILD_NUMBER}/log >> log.txt"
                     ansiLog2Html("${PATH_DOCU_TB_REL}","log.txt", "${WORKDIR}/sed.txt")
 					sh "cat ${EXPORT_ARCTEFACTE}/verifier/hashes_256.txt >> hashes.txt"
                 }
@@ -267,7 +267,7 @@ def ansiLog2Html(String path, String logFile, String sedTxt) {
 
     loadColors()
     loadColorsDict()
-    
+
     def HTML_TEMPLATE = "<!DOCTYPE html><html><head></head><body style='font-family:arial;font-size:1rem;color:#333f48'><p>%1</p></body></html>"
     def SPAN_TEMPLATE = '<span style="%1">'
 
@@ -278,8 +278,8 @@ def ansiLog2Html(String path, String logFile, String sedTxt) {
         def lines = ''
         lines = readFile sedTxt
         sh """sed ${lines} ${fileName}"""
-    } 
-    
+    }
+
     htext = readFile fileName
     htext = htext.replace("[20", '<p style="font-weight:normal; color:#333f48">[20')
     htext = htext.replace("\n", '</p>')
@@ -297,7 +297,7 @@ def ansiLog2Html(String path, String logFile, String sedTxt) {
     htext = htext.replace("${BLUE_BL}", SPAN_TEMPLATE.replace('%1',"${BL_BLUE}" ) )
     htext = htext.replace("${GREEN_BL}", SPAN_TEMPLATE.replace('%1',"${BL_GREEN}" ) )
     htext = htext.replace("${YELLOW_BL}", SPAN_TEMPLATE.replace('%1',"${BL_YELLOW}" ) )
-    
+
     writeFile file: htmlFile, text: HTML_TEMPLATE.replace('%1', htext)
 }
 
@@ -350,11 +350,11 @@ void loadRepository(String _credential, String _action, String _url, String _tag
             withCredentials([gitUsernamePassword(credentialsId: _credential,
                 gitToolName: 'git-tool')]) {
                 sh """git $_action $_tag --single-branch $_url $_path"""
-            }        
-        }    
+            }
+        }
         else {
             sh """git $_action $_tag --single-branch $_url $_path"""
-        }    
+        }
     }
     if (_newBranch.length() > 0) {
         sh("""git branch $_newBranch && git checkout $_newBranch""")
@@ -369,7 +369,7 @@ void loadRepositories(String credential, String base_url, String repositories, S
         String tag = name + '-' + values[1].trim()
         String path = name
         String url = base_url + name + '.git'
-        
+
             // This is only for GitLab, because the names are different to the internal git
         if ( sub_repository != '' ) {
             if ( path == 'verifier' ) {
@@ -378,16 +378,16 @@ void loadRepositories(String credential, String base_url, String repositories, S
                 url = base_url + 'e-voting/' + name + '.git'
             } else {
                 url = base_url +  'crypto-primitives/' + name + '.git'
-            }    
+            }
         }
             // Only verifier must be checked out to the main folder, all other are sub folders of verifier
         if ( path == 'verifier') {
             path = '.'
         }
-        
+
         loadRepository(credential, 'clone -qb', url, tag, path, "")
     }
-                            
+
 }
 
 void removeUnwantedFiles(String path) {
@@ -406,7 +406,7 @@ void appendFile(String fileName, String line) {
     }
     writeFile file: fileName, text: current + "\n" + line
 }
-    
+
 void createMDFile(String fileName) {
     if (fileExists(fileName)) {
         sh """rm ${fileName}"""
@@ -415,9 +415,9 @@ void createMDFile(String fileName) {
     appendFile(fileName, "| Artefact     | Version    | Checksum    |")
     appendFile(fileName, "| --------|---------|---------|")
 }
-    
+
 void compareArtefacteHashes(String searchUrl, String hashfile, String docuFolder,  String release_no, String excludes) {
-    
+
     loadColors()
 
     String fileName = ""
@@ -427,25 +427,25 @@ void compareArtefacteHashes(String searchUrl, String hashfile, String docuFolder
     def lines = []
     def fitems = ""
     def mdFile = "${docuFolder}/checksum.md"
-    
+
     def folder = new File( "${docuFolder}" )
         // If it doesn't exist
     if( !folder.exists() ) {
-            // Create all folders up-to 
+            // Create all folders up-to
         folder.mkdirs()
     }
 
     if (fileExists(hashfile)) {
         def hFile = new File("${hashfile}")
-      
+
             // If the file exists but the length will be zero, throw an error
         if (hFile.length() > 0 ) {
             lines = hFile.readLines()
             createMDFile(mdFile)
         } else {
             error ("No builded artefact found.")
-        }  
-        
+        }
+
     } else {
         error ("No builded artefact found.")
     }
@@ -458,7 +458,7 @@ void compareArtefacteHashes(String searchUrl, String hashfile, String docuFolder
 
         def artefactName = aName.split("/")
         fileName = artefactName[artefactName.length-1]
-        
+
         if (fileName != excludes) {
 
             logInfo("Check hash value::${BLUE}$hashValue${NC}, for artifact::${BLUE}$fileName${NC}")
@@ -470,9 +470,9 @@ void compareArtefacteHashes(String searchUrl, String hashfile, String docuFolder
         passwordVariable: 'PWDARTIFACTORY_PSW']]) {
             url = """-u$PWDARTIFACTORY_USR:$PWDARTIFACTORY_PSW -X POST ${searchUrl} -H 'Content-Type: text/plain' -d '${fitems}'"""
             compareValue = sh(script:"""set +xe; curl $url""", returnStdout: true).trim() as String
-        }    
+        }
             def jObject = readJSON text: compareValue;
-        
+
             if (jObject.range.total == 0 ) {
                 logError("The Artefact << ${RED}${fileName}${NC} >> could not be found in artifactory via the checksum ${hashValue}")
                 error ("Error: The Artefact checksum of '${fileName}' is not as expected << ${hashValue}>> get <<${jObject.results[0].sha256}>>.")
@@ -490,7 +490,7 @@ void compareArtefacteHashes(String searchUrl, String hashfile, String docuFolder
 void publishArtefacte(String pathDocu, String branch, String releaseTag, String newDocuDir) {
     logInfo("Adding new branch:: ${branch} to repository.")
     withCredentials([gitUsernamePassword(credentialsId: "${params.credential_id_check}",
-            gitToolName: 'git')]) {    
+            gitToolName: 'git')]) {
             sh 'git config --global user.email "infopevoting@post.ch" && git config --global user.name "jenkinsevoting"'
             sh "cd ${pathDocu} && git add -A && git commit -m 'Verifier Trusted Build release ${releaseTag}' && git push origin ${branch} && git status "
 
