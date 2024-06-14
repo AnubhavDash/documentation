@@ -1,6 +1,13 @@
 # Changelog
 
+## Update 2024-06-13
+
+### Added (1)
+- the [Trusted Deployment Acceptance protocols](Trusted-Build/E-Voting/Release-1.4.2.1/Protocols) for the versions used for the public intrusion test 2024.
+
 ## Update 2024-06-06
+
+### Added (2)
 - the [Trusted Build protocols](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Trusted-Build/E-Voting/Release-1.4.2.1/Protocols) for the versions of the DIS, E-Voting and Verifier used for the public intrusion test 2024
 
 ## Update 2024-05-03
@@ -21,7 +28,7 @@
 ## Update 2024-03-28
 
 ### Added (1)
-- the [Trusted Build and Deployement Acceptance protocols](Trusted-Build/E-Voting/Release-1.3.4.0/Protocols) for the latest productive versions of the DIS, E-Voting and Verifier.
+- the [Trusted Build and Deployment Acceptance protocols](Trusted-Build/E-Voting/Release-1.3.4.0/Protocols) for the latest productive versions of the DIS, E-Voting and Verifier.
 
 ### Updated (12)
 - the [E-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository

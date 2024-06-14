@@ -37,22 +37,22 @@ This security whitepaper describes the security features and mechanisms of the e
 ## Scope
 ### Business Context
 
-The  architecture document [[3]](#references) outlines the Swiss Post Voting System's business context in chapter 3.
+The  architecture document [[3](#references)] outlines the Swiss Post Voting System's business context in chapter 3.
 
 ### Solution Strategy
 
-The  architecture document [[3]](#references) outlines the Swiss Post Voting System's solution strategy in chapter 4.
+The  architecture document [[3](#references)] outlines the Swiss Post Voting System's solution strategy in chapter 4.
 
 ## Cryptographic Protocol
 
 We publish multiple documents explaining the Swiss Post Voting system's cryptographic protocol,
-demonstrating that we fulfil the legal requirements for electronic voting in Switzerland (Federal Chancellery Ordinance on Electronic Voting - OEV [[6]](#references)):
+demonstrating that we fulfil the legal requirements for electronic voting in Switzerland (Federal Chancellery Ordinance on Electronic Voting - OEV [[6](#references)]):
 
-- Computational proof [[2]](#references)
-- Symbolic proof [[11]](#references)
-- System specification [[1]](#references)
-- Verifier specification [[12]](#references)
-- Crypto primitives specification [[13]](#references)
+- Computational proof [[2](#references)]
+- Symbolic proof [[11](#references)]
+- System specification [[1](#references)]
+- Verifier specification [[12](#references)]
+- Crypto primitives specification [[13](#references)]
 
 ## Data Protection
 Data protection describes the use of various tools and techniques to safeguard digital information from unauthorized access, modification, theft, or destruction. 
@@ -102,10 +102,10 @@ Scrutiny refers to the process of analyzing and examining specification, softwar
 Since the beginning of 2021, Swiss Post has been disclosing its new e-voting system in stages, as part of a community programme. The source code and key documents are continuously, iteratively and openly published. This iterative approach is central: we regularly update the published artefacts and continuously improve our publication, based on feedback and learning from the e-voting community and IT experts. 
 
 - **Source code publication** \
-The source code of the e-voting system is published on GITLab [[7]](#references) and publicly accessible. No registration with acceptance of terms and conditions is required. We took a collaborative approach of defining a code of conduct with experts from the community. The code of conduct governs access to the e-voting material within the framework of the Swiss Post e-voting community programme
+The source code of the e-voting system is published on GITLab [[7](#references)] and publicly accessible. No registration with acceptance of terms and conditions is required. We took a collaborative approach of defining a code of conduct with experts from the community. The code of conduct governs access to the e-voting material within the framework of the Swiss Post e-voting community programme
 
 - **System documentation publication** \
-Besides the source code, all relevant documents on the system are fully published on GitLab [[7]](#references): protocol, specification, architecture, operation and infrastructure as well as the software development process. 
+Besides the source code, all relevant documents on the system are fully published on GitLab [[7](#references)]: protocol, specification, architecture, operation and infrastructure as well as the software development process. 
 
 Below, we explain the most important aspects of our community programme in greater depth:
 
@@ -133,12 +133,12 @@ We provide researchers with a docker environment to run the whole e-voting syste
         - Dynamic tests (search for errors by analysing the executable system in a private infrastructure)
         - Internet tests (attacks on the provider's infrastructure, fixed term annual test)
     - We see the bug bounty programme as a programme within the community programme. This means that researchers do not have to register for the bug bounty programme in order to be able to scrutinize the system if they do not wish to. All system artefacts and documents which are disclosed can be accessed on GitLab without signing up to the bug bounty programme.
-    - Our aim is to provide the highest possible level of transparency. All accepted findings of the bug bounty programme are also published on our Gitlab [[7]](#references).
+    - Our aim is to provide the highest possible level of transparency. All accepted findings of the bug bounty programme are also published on our Gitlab [[7](#references)].
 
 - **Communication**
     - Communication tailored to the target audience is important and needs to be addressed on an ongoing basis. For the expert audience, we publish a blog for each milestone (disclosed objects) and send an e-mail with information.
     - In order to explain our system and approach in depth, we conduct expert webinars on a regular basis. 
-    - We have built a dedicated community website[[8]](#references) where access to all information and to all disclosed system items can be found. The platform is updated step-by-step and is written in a language that non-experts can also understand. 
+    - We have built a dedicated community website[[8](#references)] where access to all information and to all disclosed system items can be found. The platform is updated step-by-step and is written in a language that non-experts can also understand. 
 
 ### Penetration Tests and Audits
 These tests are carried out by mandated companies:
@@ -161,7 +161,7 @@ Swiss Post uses the security framework “Software Assurance Maturity Model, SAM
 These principles are applied throughout the software development. See chapter [Organization](#organization).
 
 - **Tool chain** \
-Software tools are used for safety and quality assurance and various stages of the processes. The entire tool chain is described in the Software Development Process[[4]](#references).
+Software tools are used for safety and quality assurance and various stages of the processes. The entire tool chain is described in the Software Development Process[[4](#references)].
 
 - **In-house software development in Switzerland** \
 The software is developed exclusively by Swiss Post in Switzerland.
@@ -193,7 +193,7 @@ The control components and resources in Kubernetes are deployed via Ansible plai
 The following components are deployed on hardened bare metal hardware on the canton’s infrastructure: Secure Data Manager (SDM) instances and Verifier.
 All sensitive operations are carried out on the offline SDM with no network interfaces, and it transfers data to the connected online SDM via data storage devices (typically USB sticks).
 
-See the “e-Voting Architecture Document”[[3]](#references) chapter 7 for more information.
+See the “e-Voting Architecture Document”[[3](#references)] chapter 7 for more information.
 
 ### Security 
 **Encrypted connections**
@@ -203,12 +203,12 @@ All network connections are encrypted.
 
 **Voting Portal hashes / security advices**
 
-Security advice for the use of e-voting is available on GitLab [[9]](#references).  Voters can carry out various checks on the device used for voting to ensure their vote has not been manipulated.
+Security advice for the use of e-voting is available on GitLab [[9](#references)].  Voters can carry out various checks on the device used for voting to ensure their vote has not been manipulated.
 
 ## Operation Security
 Software Operation Security (OpSec) refers to the measures and practices put in place to ensure the secure and reliable operation of software systems. OpSec involves implementing controls and procedures to protect against both intentional and unintentional security threats that may arise during the operation of software. Some common OpSec measures include access controls, data encryption, intrusion detection, and incident response plans. Access controls ensure that only authorized users can access the software and its data. Data encryption protects sensitive information by converting it into a format that can only be read with the proper decryption key. Intrusion detection systems monitor the software for any attempts to breach its security and alert the appropriate parties if any suspicious activity is detected. Incident response plans provide guidelines and procedures for responding to security incidents, including identifying and containing the incident, assessing its impact, and taking steps to prevent similar incidents in the future. OpSec is critical for maintaining the security and integrity of software systems, particularly in industries such as finance, healthcare, and government, where the consequences of a security breach can be severe. By implementing strong OpSec practices, organizations can reduce the risk of security incidents and protect their sensitive data and assets.
 
-- **Trusted build and deployment** [[10]](#references) \
+- **Trusted build and deployment** [[10](#references)] \
 A "trusted build" refers to a software build process that can be verified to produce an executable or library that is free from any malicious code or security vulnerabilities. A trusted build process involves using secure development practices, such as code reviews, static code analysis, and vulnerability scanning, to ensure that the resulting binary is safe to deploy. A "trusted deployment," on the other hand, refers to the process of deploying software in a secure and controlled manner. This involves using secure protocols and encryption to protect data in transit and at rest, as well as implementing access controls and other security measures to prevent unauthorized access. In summary, both trusted builds and trusted deployments are important aspects of software development that help ensure the security and reliability of software systems. The Trusted Build and Trusted Deployment is used for each production software release.  Trusted Build of the Swiss Post Voting System
 Direct Trust Certificates
 In the PKI (Public Key Infrastructure), there are various models for trusting the public key of an owner. One of the models is called Direct Trust. Only the owner of the private key is trusted. The public key is handed over directly or checked with the help of the owner using the fingerprint. The required public keys are personally handed over and verified in a Direct Trust Ceremony between the representatives of the cantons and Swiss Post. The certificate and key management of the system components of the Swiss Post Voting System and in particular the verification of the digital signatures is based on Direct Trust. 
@@ -222,7 +222,7 @@ All Swiss Post employees are subject to a recruitment vetting process by the HR 
 ## Infrastructure Security
 Software infrastructure security refers to the protection of the underlying software systems and components that support an organization's IT infrastructure. It involves a range of measures aimed at ensuring the confidentiality, integrity, and availability of critical software components such as operating systems, databases, middle-ware, and network protocols. Effective software infrastructure security is essential for protecting against a wide range of cyber threats, including malware, ransomware, data breaches, and other types of cyber attacks. Overall, software infrastructure security is a critical aspect of IT security and requires a proactive and holistic approach to ensure that an organization's systems and data remain secure.
 
-The Infrastructure Whitepaper [[5]](#references) describes the various applied security measures in detail.
+The Infrastructure Whitepaper [[5](#references)] describes the various applied security measures in detail.
 
 <a id="references"></a>
 ## References
