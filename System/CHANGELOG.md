@@ -68,14 +68,27 @@ Version 1.1.0 of the Architecture of the Swiss Post Voting System contains the f
 <a name="changelog-verifier-spec"></a>
 ## Changelog for the Verifier Specification of the Swiss Post Voting System
 
-### Changes in version 1.5.1
+### Changes in version 1.5.2
 
-Version 1.5.1 of the verifier specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+Version 1.5.2 of the verifier specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
 We want to thank the experts for their high-quality, constructive remarks:
 
 - Thomas Edmund Haines (Australian National University), Olivier Pereira (Université catholique Louvain), Vanessa Teague (Thinking Cybersecurity)
 - Aleksander Essex (Western University Canada)
 - Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
+
+Version 1.5.2 of the verifier specification contains the following changes and improvements:
+
+- Include the entire Election Event Context in Verification 5.04 VerifySchnorrProofs, thereby ensuring that the Control Components and the Verifier agree on the Election Event Context (feedback from Thomas Haines).
+- Clarified the origin of the context variables in the auditors' manual checks (feedback from Thomas Haines).
+- For the completeness checks, defined notation for placeholders used in tables 2, 3 and 6 (feedback from Thomas Haines).
+- Minor corrections and clarifications.
+
+---
+
+### Changes in version 1.5.1
+
+Version 1.5.1 of the verifier specification includes some feedback from the Federal Chancellery's mandated experts (see above) and other experts of the community.
 
 Version 1.5.1 of the verifier specification contains the following changes and improvements:
 
@@ -84,11 +97,13 @@ Version 1.5.1 of the verifier specification contains the following changes and i
 - Clarified the VerifyConfirmedEncryptedVotesConsistency check (feedback from Vanessa Teague, Olivier Pereira, and Thomas Haines).
 - Changed the folder names to camel case for better consistency with the e-voting system.
 
+---
+
 ### Changes in version 1.5.0
 
 Version 1.5.0 of the verifier specification includes some feedback from the Federal Chancellery's mandated experts (see above) and other experts of the community.
 
-Version 1.5.0 of the verifier specification contains the following change:
+Version 1.5.0 of the verifier specification contains the following changes and improvements:
 
 - Using the new concept of Context/Input variables - as described in the system specification - for all algorithms of the verifier specification.
 - Improved the structure and pseudo-code formalism of the VerifyTally verifications and algorithms.
@@ -187,16 +202,32 @@ Version 1.0.1 of the verifier specification contains the following changes and i
 <a name="changelog-system-spec"></a>
 ## Changelog for the System Specification of the Swiss Post Voting System
 
-### Changes in version 1.4.0
+### Changes in version 1.4.1
 
-Version 1.4.0 of the system specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+Version 1.4.1 of the system specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
 We want to thank the experts for their high-quality, constructive remarks:
 
 * Thomas Edmund Haines (Australian National University), Olivier Pereira (Université catholique Louvain), Vanessa Teague (Thinking Cybersecurity)
 * Aleksander Essex (Western University Canada)
 * Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
 
-Version 1.4.0 of the system specification includes the following changes and improvements:
+Version 1.4.1 of the system specification includes the following changes and improvements:
+
+- Define new algorithm GetHashElectionEventContext which hashes the global Election Event Context (feedback from Thomas Haines).
+- Use the new algorithm in the Configuration Phase by algorithms SetupTallyCCM and SetupTallyEB to integrate the Election Event Context in the challenges of the zero-knowledge proofs, thereby ensuring consensus of the Election Event Context between the Control Components and the Setup Component (feedback from Thomas Haines).
+- Necessary corresponding changes in algorithms VerifyKeyGenerationSchnorrProofs and VerifyCCSchnorrProofs for verification of the proofs.
+- Improved auditability of algorithm VerifyCCSchnorrProofs by streamlining the structure of auxilary information included in the proofs (feedback from Rolf Haenni, Reto Koenig, Philipp Locher).
+- Clarifications on what the election event configuration defines (feedback from Rolf Haenni, Reto Koenig, Philipp Locher).
+- Clarification in algorithm 6.10 RequestProofNonParticipation that the list of confirmed voting cards contains the voting cards from all ballot boxes of the election event (feedback from Thomas Haines).
+- Modification of the explanation in section 3.3 Keys and Codes of the Voting Card (feedback from Rolf Haenni, Reto Koenig, Philipp Locher).
+- Fixed a mistake in the GenVerDat algorithm, GetEncodedVotingOptions instead of GetActualVotingOptions.
+- Minor corrections and clarifications (feedback from Rolf Haenni, Reto Koenig, Philipp Locher).
+
+---
+
+### Changes in version 1.4.0
+
+Version 1.4.0 of the system specification incorporates some of the feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes and improvements:
 
 - New concept for Context/Input variables - added detailed description of the concept and applied it to all algorithms of the system specification.
 - Defined key-value maps in Conventions.

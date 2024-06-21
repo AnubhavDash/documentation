@@ -99,15 +99,16 @@ Further information can be found here: <https://evoting-community.post.ch/>
 
 Security is an integral part of development. Swiss Post relies on the Open Web Application Security Project®, OWASP, a non-profit organisation with a large community, as its security standard and framework. One of the OWASP projects or frameworks is the Software Assurance Maturity Model, SAMM. It considers the different areas from requirements, design and architecture to testing, build and deployment. Best practices and guidelines exist for all areas and are integrated into the development process. With SAMM, the maturity level can be determined. The assessments are carried out regularly, enabling benchmarking and continuous improvements. 
 
-Further information on OWSP and SAMM can be found here "https://owasp.org/www-project-samm/"
+Further information on OWASP and SAMM can be found here "https://owasp.org/www-project-samm/"
 
+<a name="trusted-software-build"></a>
 ## Trusted Software Build
 
 The Trusted Software Build is an organisational approach that describes procedural and organisational measures to prove that the code running on the production system corresponds to the published source code. To this end, a traceable method is applied for making the system available from the source code through to its installation in production (build and deployment). The Trusted Bild implementation for the voting system is based on a "Reproducible Build" approach.
 
 The reproducible build is understood to be a process for deterministic compilation of the source code. The reproducible build is important for cooperation with the community. The public can use it to check and be sure that the published version is the same as the one created. For this purpose, hash values generated during the compilation are compared. To make a reproducible build possible, it is ensured during development that no non-determinism elements are used (e.g. time stamps in a manifest file). More information on reproducible builds can be found here: <https://reproducible-builds.org/>
 
-For more information on the Trusted Build, see the document “[Trusted Build of the Swiss Post Voting System”](../Operations).
+For more information on the Trusted Build, see the document “[Trusted Build of the Swiss Post Voting System”](../Trusted-Build).
 
 ## Quality aspects in software development
 
@@ -175,7 +176,7 @@ Another quality aspect is the retrospective ceremonies. The retrospective enable
 
 For software development, quality control is implemented according to the dual control principle. Every code change is checked by other developers and/or architects. The checks take place during the commits to the development environment. This ensures that every change is checked and released before synchronisation.
 
-Another quality and security control is the segregation of duties between the development team, test management and the infrastructure. Developers do not have access to the test and production system environments. All changes are checked before they are synchronised with these environments.
+Another quality and security control is the segregation of duties between the development team, test management and the infrastructure. All changes are checked before they are synchronised with these environments.
 
 #### Source code quality and auditability
 
@@ -211,9 +212,6 @@ The quality of the source code is ensured through the use of various software to
 
   - Identified issues are resolved.
 
-An overview of the analyses carried out with the above-mentioned software tools is published regularly for the community. The overview provides information on software quality. An example can be found at the following link.
-Link: [Example -- overview of software quality](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives/-/blob/master/README.md#code-quality)
-
 ###### Source code auditability
 
 One requirement from the e-voting regulation is: "The source code must be created and documented according to best practices". This concept is known as auditability. To ensure auditability, the source code is audited by external firms. The companies SIG [(](https://www.softwareimprovementgroup.com/)<https://www.softwareimprovementgroup.com/>) and S&P [(https://www.sieberpartners.com/)](https://www.sieberpartners.com/) have a model in place for this purpose. The source code, test artefacts and documents to be published are analysed and checked according to this model. The results of the audit are listed in an auditability report. The auditability report is available [here](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Reports).
@@ -224,9 +222,7 @@ Testing of the e-voting system is carried out by the development team and by a d
 
 #### Reproducible build and deployment
 
-The reproducible build is understood to be a process for deterministic compilation of the source code. The reproducible build is important for cooperation with the community. The public can use it to check and be sure that the published version is the same as the one created. For this purpose, hash values generated during the compilation are compared. To make a reproducible build possible, it is ensured during development that no non-determinism elements are used (e.g. time stamps in a manifest file).
-
-More information on reproducible builds can be found here: <https://reproducible-builds.org/>
+As mentionned [above](#trusted-software-build).
 
 ## E-voting system toolchain
 
