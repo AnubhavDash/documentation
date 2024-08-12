@@ -1,5 +1,19 @@
 # Changelog
 
+## Update 2024-08-12
+
+### Added (3)
+- the final report of the [Public Intrusion Test 2024](Reports/PublicIntrusionTest)
+- the [Swiss Post’s response report to the expert's examination on Release 1.4](Reports/Examinations)
+- the [Trusted Build and Deployment Acceptance protocols](Trusted-Build/E-Voting/Release-1.4.3.2/Protocols) for the latest productive versions of the DIS, E-Voting and Verifier.
+
+## Update 2024-07-30
+
+### Updated (3)
+- the [E-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository
+- the [E-voting-libraries](https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries) repository
+- the [System specification](System)
+
 ## Update 2024-07-09
 
 ### Added (1)

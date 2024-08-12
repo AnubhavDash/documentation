@@ -202,6 +202,14 @@ Version 1.0.1 of the verifier specification contains the following changes and i
 <a name="changelog-system-spec"></a>
 ## Changelog for the System Specification of the Swiss Post Voting System
 
+### Changes in version 1.4.1.1
+
+Version 1.4.1.1 of the system specification includes the following change:
+
+- Increased the maximum number of write-ins from 15 to 30.
+
+---
+
 ### Changes in version 1.4.1
 
 Version 1.4.1 of the system specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
