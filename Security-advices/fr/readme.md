@@ -42,6 +42,8 @@ Pour s’assurer que le code HTML et JavaScript sur l’appareil de l’électeu
 
 Par mesure de précaution supplémentaire, nous vous recommandons d’utiliser un mode de navigation bloquant par défaut les add-on du navigateur. Sur Chrome ou Microsoft Edge, il s’agit du mode Incognito, sur Internet Explorer du mode InPrivate, et sur Safari du mode Navigation privée. Vous pouvez également contrôler manuellement les add-on et les extensions du navigateur, et les désactiver le cas échéant.
 
+**Veuillez désactiver la fonction de traduction automatique de votre navigateur afin de garantir que les contenus du portail de vote électronique soient affichés correctement.**
+
 
 | [![google-chrome](../icons/google-chrome.png)](incognito_chrome.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](incognito_edge.md) | [![firefox](../icons/firefox.png)](incognito_firefox.md) | [![apple-safari](../icons/apple-safari.png)](incognito_safari.md) |
 | ----------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |

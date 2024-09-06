@@ -42,6 +42,7 @@ Per assicurarsi che il codice HTML e JavaScript sul dispositivo dell’elettore 
 
 Quale altra misura di sicurezza consigliamo di utilizzare una modalità browser che blocca gli add-on per default. In Chrome o Microsoft Edge si tratta della modalità Inkognito, in Internet Explorer della modalità InPrivate e in Safari della modalità di navigazione privata. Potete anche verificare e se necessario disattivare gli add-on e le estensioni del browser anche manualmente.
 
+**Si prega di disattivare la funzione di traduzione automatica del browser per garantire che i contenuti del portale di voto elettronico vengano visualizzati correttamente.**
 
 | [![google-chrome](../icons/google-chrome.png)](incognito_chrome.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](incognito_edge.md) | [![firefox](../icons/firefox.png)](incognito_firefox.md) | [![apple-safari](../icons/apple-safari.png)](incognito_safari.md) |
 | ----------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |

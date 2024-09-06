@@ -42,6 +42,7 @@ Per verifitgar ch'il code da HTML e Javascript sin l'apparat da la votanta u dal
 
 Sco ulteriura mesira da segirezza recumandain nus a Vus d'utilisar in modus dal navigatur che supprima sco standard add-ons. Tar Chrome e Microsoft Edge è quai il modus "Inkognito", tar l'Internet Explorer "InPrivate" e tar Safari il modus da navigar privat. Vus pudais era verifitgar ed eventualmain deactivar manualmain ils add-ons e las extensiuns dal navigatur.
 
+**Per plaschair deactivai la funcziun da translaziun automatica da Voss navigatur per garantir che il cuntegn dal portal per la votaziun electronica vegnia mussà correctamain.**
 
 | [![google-chrome](../icons/google-chrome.png)](incognito_chrome.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](incognito_edge.md) | [![firefox](../icons/firefox.png)](incognito_firefox.md) | [![apple-safari](../icons/apple-safari.png)](incognito_safari.md) |
 | ----------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
