@@ -1,5 +1,10 @@
 # Changelog
 
+## Update 2024-09-11
+
+### Added (1)
+- the [Trusted Build and Deployment Acceptance protocols](Trusted-Build/E-Voting/Release-1.4.3.3/Protocols) for the latest productive version of the E-Voting.
+
 ## Update 2024-08-28
 
 ### Added (1)
