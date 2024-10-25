@@ -1,5 +1,27 @@
 # Changelog
 
+## Update 2024-10-25
+
+### Updated (13)
+- the [E-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository
+- the [Crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) repository
+- the [Crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts) repository
+- the [Verifier](https://gitlab.com/swisspost-evoting/verifier/verifier) repository
+- the [E-voting-libraries](https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries) repository
+- the [Data-integration-service](https://gitlab.com/swisspost-evoting/e-voting/data-integration-service) repository
+- the [evoting-e2e-dev](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev) repository
+- the [Security Advices](Security-advices).
+- the [Software development process](Product/Software%20development%20process%20of%20the%20Swiss%20Post%20voting%20system.md)
+- the [Roadmap Swiss Post's e-voting system](Product/Product_Roadmap.md)
+- the [Operation whitepaper](Operations/Operation%20whitepaper%20of%20the%20Swiss%20Post%20voting%20system.md)
+- the [Technical Specifications of the Main Components](Operations/Technical%20specifications%20of%20the%20main%20components%20of%20the%20e-voting%20system.md)
+- the [Recommendation safety measures (cantonal infrastructure)](Operations/Recommendation_Safety_Measures_Cantonal_Infrastructure.md)
+
+## Update 2024-10-02
+
+### Added (1)
+- the [Deployment Acceptance protocols](Trusted-Build/E-Voting/Release-1.4.3.3/Protocols) for the latest productive version of the E-Voting.
+
 ## Update 2024-09-11
 
 ### Added (1)

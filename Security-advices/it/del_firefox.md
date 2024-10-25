@@ -2,12 +2,13 @@
 
 ## Cancellare la cronologia di navigazione in Firefox
 
-![Printscreen della cancellazione della cronologia di navigazione in Firefox passo 1 e 2](../img/rules/firefox/it/1.png)
-![Printscreen della cancellazione della cronologia di navigazione in Firefox passo 3](../img/rules/firefox/it/2.png)
-![Printscreen della cancellazione della cronologia di navigazione in Firefox passo 4 e 5](../img/rules/firefox/it/3.png)
 
-1. Cliccare sul pulsante del menu di Firefox.
-2. Selezionare il punto del menu**Cronologia**.
-3. Cliccare sul punto del menu **»Cancella la cronologia recente»**. (Combinazione di tasti: Ctrl + Shift + Del)
-4. Selezionare nel menu a tendina almeno l’intervallo di tempo che comprende il processo del vostro voto elettronico. Selezionare per esempio la voce **«Ultima ora»**.
-5. Cliccare sul pulsante del menu **«Cancella adesso»**.
+1. Fare un clic sulle **"tre linee orizzontali”** in alto a destra, contrassegnate da una freccia nell'immagine.
+2. Selezionare la voce di menu **Cronologia**.
+3. Fare un clic sulla voce di menu **"Cancella la cronologia più recente”**. (combinazione di tasti: Ctrl + Maiusc + Canc).
+4. Nell'elenco a discesa, selezionare almeno il periodo di tempo che comprende il processo del voto elettronico. Ad esempio, selezionare la voce **"Ultima ora”**.
+5. Fare un clic sul pulsante di menu **"Elimina ora”**.
+
+**Screenshot Passo: 1**
+
+![Screenshot Passo: 1](../img/rules/firefox/de/1.png)

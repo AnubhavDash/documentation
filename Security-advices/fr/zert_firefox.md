@@ -2,12 +2,16 @@
 
 ## Vérification du certificat
 
-![Capture d’écran de la vérification du certificat dans Firefox Explorer, étape 1](../img/rules/firefox/fr/z1.png)
-![Capture d’écran de la vérification du certificat dans Firefox Explorer, étape 2](../img/rules/firefox/fr/z2.png)
-![Capture d’écran de la vérification du certificat dans Firefox Explorer, étape 3](../img/rules/firefox/fr/z3.png)
-![Capture d’écran de la vérification du certificat dans Firefox Explorer, étape 4](../img/rules/firefox/fr/z4.png)
 
-1. Cliquez sur le cadenas vert près de la ligne de l’adresse puis sur la flèche.
-2. Sélectionnez **«Plus d’informations»**.
-3. Dans le menu **Sécurité**, cliquez sur **«Afficher le certificat»**.
-4. Veuillez comparer cette empreinte digitale avec celle qui figure sur votre carte de vote. Elles **doivent être identiques**.
+1. Cliquez sur le **symbole de verrouillage** à côté de la ligne d'adresse, marqué ici par une flèche sur la capture d'écran.
+2. Cliquez ensuite sur **"Connexion sécurisée"**.
+3. Cliquez sur **"Autres informations"**.
+4. Cliquez sur **"Afficher le certificat"** dans le menu **Sécurité**.
+5. Comparez la valeur SHA-256 sous le paragraphe **Empreintes digitales** avec celle de votre carte de vote. Elle **doit être identique**.
+
+**Screenshot Étape: 1**
+
+![Screenshot Étape: 1](../img/rules/edge/de/edge_zert1.PNG)
+
+
+**Remarque:** L'adresse web se compose toujours de la manière suivante: ct.evoting.ch, «ct» étant l'abréviation du canton en question.

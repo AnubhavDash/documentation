@@ -2,11 +2,14 @@
 
 ## Stizzar la cronologia dal navigatur en Microsoft Edge
 
-![Printscreen co stizzar la cronologia dal navigatur en Microsoft Edge pass 1 e 2](../img/rules/internetexplorer/em/de/1.png)
-![Printscreen co stizzar la cronologia dal navigatur en Microsoft Edge pass 3](../img/rules/internetexplorer/em/de/2.png)
-![Printscreen co stizzar la cronologia dal navigatur en Microsoft Edge pass 4](../img/rules/internetexplorer/em/de/3.png)
 
-1. Cliccai sin il menu da l'Edge.
-2. Elegiai las **configuraziuns.**
-3. Cliccai sin **elements ch'èn da stizzar**.
-4. Selecziunai las chaschettas da controlla "Cookies und gespeicherte Websitedaten" sco era "Zwischengespeicherte Daten und Dateien" e cliccai sin **stizzar**.
+1. Cliccar sin la **"trais lingias orizontalas"** dal tuttafatg sut a dretga, qua cun ina pitga en il monitur.
+2. Tscherni il punct da menu **Pretaziuns.**
+3. Cliccai ussa en questa mascra sut **"Protecziun da datas, segirezza e servetschs"** sin **"Stizzar datas da navigatur"**.
+4. Tscherni en la glista da Dropdown almain quella perioda che cumpiglia il proceder da Vossa votaziun electronica. Tscherni per exempel l'inscripziun **"L'ultima ura"**.
+5. Tscherni las chaschettas da controlla "Cookies ed autras datas da la pagina d'internet" sco er "Maletgs e datotecas ch'èn memorisadas en moda intermediara".
+6. Cliccar sin il punct da menu **Stizzar las datas**.
+
+**Screenshot Pass: 1**
+
+![Screenshot Pass: 1](../img/rules/edge/de/edge_mobile1.png)

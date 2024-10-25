@@ -2,13 +2,18 @@
 
 ## Activer le mode "navigation privée" dans Google Chrome
 
-![Activer le mode d'impression de l'écran d'incognito dans Google Chrome, étapes 1 et 2](../img/rules/chrome/fr/p1.png)
-<br>
-![Activer le mode d'impression de l'écran d'incognito dans Google Chrome Étape 3](../img/rules/chrome/fr/p2.png)
 
-1. Cliquez sur les **trois points** pour ouvrir les **options**.
-2. Cliquez sur **nouvelle fenêtre de navigation privée**.
-3. Continuez à travailler dans la nouvelle **de navigation privée** que vous reconnaissez à son **fond foncé**.
+1. Cliquez sur les **"trois points“** ”Personnaliser et gérer Google Chrome", indiqués ici par la flèche sur la capture d'écran.
+2. Sélectionnez l'option de menu **"Nouvelle fenêtre d'incognito"**.
+3. Continuez à travailler dans la nouvelle **fenêtre d'incognito**, que vous reconnaissez à son **fond sombre**.
+
+**Screenshot Étape: 1**
+
+![](../img/rules/chrome/de/1.png)
+
+**Screenshot Étape: 3**
+
+![Screenshot Étape: 3](../img/rules/chrome/de/incognito_chrome.PNG)
 
 
 

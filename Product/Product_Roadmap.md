@@ -18,10 +18,10 @@ In addition, the information on GitLab is always up to date:
 ## Upcoming Releases
 The main features of the upcoming releases are listed below:
 
-### E-voting System, Q1 2025, Release 1.5
+### E-voting System, 2025, Release 1.5
 - Improvements from the independent examination [mandated by the Federal Chancellery](https://www.bk.admin.ch/bk/en/home/dokumentation/medienmitteilungen.msg-id-84337.html)*
 
-### E-voting System, Q1 2026, Release 1.6
+### E-voting System, 2026, Release 1.6
 - Improvements from the independent examination [mandated by the Federal Chancellery](https://www.bk.admin.ch/bk/en/home/dokumentation/medienmitteilungen.msg-id-84337.html)*
 
 

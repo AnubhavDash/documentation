@@ -2,13 +2,16 @@
 
 ## Activate incognito mode in Google Chrome
 
-![Activate Print Screen Incognito Mode in Google Chrome Step 1 and 2](../img/rules/chrome/en/p1.png)
+1. Click on the **three dots** "Customise and manage Google Chrome", **marked with the arrow in the screenshot**.
+2. Select the menu item **New incognito window**.
+3. Continue working in the new **Incognito window**, which you can recognise by the **dark background**.
+
+**Screenshot Step: 1**
+
+![](../img/rules/chrome/de/1.png)
+
+**Screenshot Step: 3**
+
+![Screenshot Step: 3](../img/rules/chrome/de/incognito_chrome.PNG)
 <br>
-![Activate print screen incognito mode in Google Chrome Step 3](../img/rules/chrome/en/p2.png)
-
-1. Click on the **three dots** to open the **options**.
-2. Click on **New Incognito Window**.
-3. Continue working in the new **incognito window**, which you can recognise by the **dark background**.
-
-
 

@@ -2,13 +2,18 @@
 
 ## Activar il modus navigaziun privata en Google Chrome
 
-![Il model da print screen inkognito activescha en Google Chrome Pass 1 e 2](../img/rules/chrome/en/p1.png)
-<br>
-![Il model da print screen inkognito activescha en Google Chrome pass 3](../img/rules/chrome/en/p2.png)
 
-1. Cliccai sin ils **trais** puncts per avrir las **opziuns**.
-2. Cliccai sin la **nova fanestra navigaziun privata**.
-3. Lavai vinavant en la nova **fanestra navigaziun privata** che vus vesais en il **fund stgir**.
+1. Cliccar sin la **"trais puncts"** "Adattar ed administrar la crome" qua segna il monitur cun la pitga.
+2. Tscherna il punct da menu **"Fanestra da l'incognito"*.
+3. Vus lavurais vinavant en la nova **"fanestra d' incognito"** che Vus enconuschais vi da la cuverta stgira.
+
+**Screenshot Pass: 1**
+
+![Screenshot Pass: 1](../img/rules/chrome/de/1.png)
+
+**Screenshot Pass: 3**
+
+![Screenshot Pass: 3](../img/rules/chrome/de/incognito_chrome.PNG)
 
 
 

@@ -2,10 +2,16 @@
 
 ## En il modus privat activeschan en Microsoft Edge
 
-![En Edge Pass 1 e 2 activeschan il modus da Print Screen in modus privat.](../img/rules/edge/en/p1.png)
-<br>
-![En Edge Pass 3 activeschan il modus da Print Screen In Private](../img/rules/edge/en/p2.png)
 
-1. Cliccai sin ils **trais** puncts per avrir las **opziuns**.
-2. Cliccai sin la **nova fanestra InPrivate**.
-3. Lavai vinavant en la nova **fanestra InPrivate** che vus vesais en il **fund stgir**.
+1. Cliccai sin ils **"trais puncts"**, "prestaziuns e dapli" che marcà qua cun in pal en il monitur.
+2. Cliccai sin **"Novas fanestras d'inprivata"**.
+3. Vus lavurais en la **fanestra inprivata** che Vus enconuschais ils fundaments stgirs.
+
+**Screenshot Pass: 1**
+
+![Screenshot Pass: 1](../img/rules/edge/de/p1.png)
+<br>
+
+**Screenshot Pass: 3**
+
+![Screenshot Pass: 3](../img/rules/edge/de/p2.png)

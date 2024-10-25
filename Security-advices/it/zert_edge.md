@@ -2,22 +2,16 @@
 
 Verifica dell'impronta digitale nel browser
 
-- Se vuoi verificare di essere sul portale di voto elettronico corretto e ufficiale, puoi controllare l'impronta digitale nel browser.
-- Se lo fai prima di esprimere il tuo voto elettronicamente, puoi escludere la possibilità di trovarti su un sito web manipolato o falsificato.
 
 ## Microsoft Edge
 
-![img](../img/rules/edge/it/01.png)
-![img](../img/rules/edge/it/11.png)
-![img](../img/rules/edge/it/12.png)
-![img](../img/rules/edge/it/13.png)
-![img](../img/rules/edge/it/14.png)
-![img](../img/rules/edge/it/15.png)
-![img](../img/rules/edge/it/16.png)
+1. Fare un clic sul **simbolo del lucchetto** accanto all'URL per visualizzare le informazioni sul sito web, contrassegnate dalla freccia nell'immagine.
+2. Fare un clic su **"La connessione è sicura”** nel menu aperto.
+3. Fare un clic su **Icona del certificato** in alto a destra del menu.
+4. Ora si vedranno le impronte digitali SHA-256 nel nuovo menu sotto la scheda **"Generale”**. L'impronta digitale del certificato è importante per l'utente. Confrontate questo valore con quello indicato sulla vostra scheda di voto (potete ignorare i punti). Deve essere identico.
 
-1. Prendi la tua scheda di voto e cerca l'impronta digitale.
-2. Apri il browser, fai clic sul lucchetto nella barra degli indirizzi, quindi fai clic su La connessione è sicura.
-3. Fare clic sull'icona del certificato.
-4. Fare clic sulla scheda Dettagli.
-5. Scorri fino alla voce Identificazione personale e fai clic su di essa.
-6. Confronta l'impronta digitale visualizzata con l'impronta sulla scheda di voto. **Se le due stringhe di caratteri sono identiche, sei sul portale di voto elettronico corretto** (puoi ignorare i due punti).
+**Screenshot Passo: 1**
+
+![Screenshot Passo: 1](../img/rules/edge/de/edge_zert1.PNG)
+
+**Nota:** L'indirizzo web si compone sempre come segue: ct.evoting.ch, dove "ct" sta per l'abbreviazione del rispettivo Cantone.

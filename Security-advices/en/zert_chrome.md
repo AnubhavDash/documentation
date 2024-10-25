@@ -2,10 +2,13 @@
 
 ## Certificate authentication
 
-![Print screen for certificate authentication in Chrome steps 1 and 2](../img/rules/chrome/en/z1.png)
-![Print screen for certificate authentication in Chrome step 3](../img/rules/chrome/en/z2.png)
+1. Click on the button "Show website information" **marked with the arrow in the screenshot.**
+2. Now click on **"Connection is secure"** in the open menu.
+3. Click on **"Certificate is valid"**.
+4. You will now see the SHA-256 fingerprints in the new window under the category **"General"**. The fingerprint of the certificate is important for you. Please compare this value with the value stated on your voting card.
 
-1. Click on the **“View site information”** icon.
-2. Click on **“Valid”** underneath the certificate.
-3. Select the **“Details”** tab.
-4. Click on the **“Thumbprint”** field and compare the value with the one on your voting card. It must be identical.
+**Screenshot Step: 1**
+
+![Screenshot Step: 1](../img/rules/chrome/de/z1.png)
+
+**Hinweis:** The web address is always composed as follows: ct.evoting.ch, where ‘ct’ stands for the abbreviation of the respective canton.

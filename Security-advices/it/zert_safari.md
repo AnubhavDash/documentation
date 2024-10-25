@@ -2,10 +2,14 @@
 
 ## Controllo del certificato
 
-![Printscreen del controllo del certificato in Safari Explorer passo 1](../img/rules/safari/it/z1.png)
-![Printscreen del controllo del certificato in Safari Explorer passo 2](../img/rules/safari/it/z2.png)
-![Printscreen del controllo del certificato in Safari Explorer passo 3](../img/rules/safari/it/z3.png)
 
-1. Cliccare sul simbolo del lucchetto nel browser **nella riga dell’indirizzo**.
-2. Selezionare **«Visualizza certificato»**.
-3. Scorrere fino alla fine della finestra finché appaiono le **impronte** e confrontare questo codice con quello presente sul vostro certificato elettorale.
+1. Fare un clic sul **simbolo del lucchetto** del browser nella barra degli indirizzi, contrassegnato da una freccia nella schermata.
+2. Selezionare **"Mostra certificato”**.
+3. Scorrere in fondo alla finestra fino a visualizzare **Impronte digitali** e confrontare questo codice con quello riportato sulla tessera elettorale. Deve essere identico.
+
+**Screenshot Passo: 1**
+
+![Screenshot Passo: 1](../img/rules/edge/de/edge_zert1.PNG)
+
+
+**Nota:** L'indirizzo web si compone sempre come segue: ct.evoting.ch, dove "ct" sta per l'abbreviazione del rispettivo Cantone.

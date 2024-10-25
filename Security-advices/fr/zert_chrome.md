@@ -2,10 +2,14 @@
 
 ## Vérification du certificat
 
-![Capture d’écran de la vérification du certificat dans Chrome, étapes 1 et 2](../img/rules/chrome/fr/z1.png)
-![Capture d’écran de la vérification du certificat dans Chrome, étape 3](../img/rules/chrome/fr/z2.png)
 
-1. Cliquez sur l’icône **«Sécurisé»**.
-2. Cliquez sur **«Valide»** sous Certificat.
-3. Sélectionnez l’onglet **«Détails»**
-4. Cliquez sur le champ **«Empreinte numérique»** et comparez la valeur indiquée avec celle figurant sur votre carte de vote. Elles doivent être identiques.
+1. Cliquez sur le bouton **"Afficher les informations du site web"**, indiqué par la flèche sur la capture d'écran.
+2. Cliquez maintenant sur **"Connexion sécurisée"** dans le menu ouvert.
+3. Cliquez sur **"Le certificat est valide"**.
+4. Vous voyez maintenant dans la nouvelle fenêtre sous l'onglet **"Généralités"** les empreintes digitales SHA-256. L'empreinte digitale du certificat est importante pour vous. Veuillez comparer cette valeur avec celle indiquée sur votre certificat de vote. Elle doit être identique.
+
+**Screenshot Étape: 1**
+
+![Screenshot Étape: 1](../img/rules/chrome/de/z1.png)
+
+**Remarque:** L'adresse web se compose toujours de la manière suivante: ct.evoting.ch, «ct» étant l'abréviation du canton en question.

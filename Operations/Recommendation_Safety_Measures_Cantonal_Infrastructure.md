@@ -1,8 +1,8 @@
 ---
 layout: article
 title: Recommendation Safety Measures (Cantonal infrastructure)
-author: © 2023 Swiss Post Ltd.
-date: "2022-06-24"
+author: © 2024 Swiss Post Ltd.
+date: "2024-10-22"
 
 toc-own-page: true
 titlepage: true
@@ -39,6 +39,7 @@ The cantons operate some components of the Swiss Post Voting System (see [system
 ## Procedure and scope
 
 The [system specification](../System/System_Specification.pdf) describes the configuration, voting, and tally phase of an election event. The cantonal infrastructure comprises the following:
+
 - 1 online Computer
 - multiple offline Computers
 - external storage media
@@ -59,18 +60,13 @@ The Online Computer establishes communication relations with the remote servers 
 - Activate BitLocker (with TPM) and encrypt hard disk (additional PIN authentication if necessary)- Activate Secure Boot
 - Block access to BIOS/UEFI for the user (password)
 - Hardening OS
-  - Basis CIS Benchmark (www.cisecurity.org)
+  - Basis CIS Benchmark (<www.cisecurity.org>)
   - Disable unneeded interfaces (if not already disabled in BIOS)
-  - Block execution of USB sticks (.exe and scripts)
   - Disable unneeded devices (e.g. CD drive, smart card, camera, microphone)
-  - Disable unneeded services
-  - Disable Windows + R (Run)
-  - Activate OS Update (message when patches are available)
-  - Do not allow Java updates
+  - Have a defined process to to ensure OS Update (for instance when installing the image)
   - Disable/block mobile hotspot
   - Ensure that NTFS is used on all volumes
   - Enable Windows Firewall (no inbound traffic for all profiles, outbound whitelist approach)
-  - Whitelist-allowed external devices (device driver installation), do not allow others
   - Enable UAC (User Account Control)
   - Enable DEP (Data Execution Prevention)
   - Prevent ICMP tunnels
@@ -85,17 +81,13 @@ The Online Computer establishes communication relations with the remote servers 
   - Configure Policy Change audit policy
   - Configure Privilege Use audit policy
   - Prevent the creation or use of Microsoft Accounts
-  - Automatically lock Computer when inactive (possibly via screen saver)
   - Prevent sending of unencrypted passwords to SMB shares
-  - Configure security settings when connecting to a domain
   - Block remote registry access
   - Prevent RDP access
   - Prevent automatic administrative logon to Recovery Console
 - Configure Windows Defender (Windows Defender Advanced Threat Protection if applicable)
 - Defender: Turn off cloud-based protection and automatic submission of samples
-- Implement application whitelisting
-- Implement secure deletion of files and directories
-- Synchronize time/date with trusted time servers (e.g. ntp.pool.org)
+- Manually set the correct system time
 - Implement the appropriate authorization concept (least privilege principle)
   - Restrict access to the Computer to authenticated users and administrators
   - Deactivate guest accounts
@@ -112,13 +104,10 @@ The Online Computer establishes communication relations with the remote servers 
 - Activate Secure Boot
 - Block access to BIOS/UEFI for the user (password)
 - Hardening OS
-  - Basis CIS Benchmark (www.cisecurity.org)
+  - Basis CIS Benchmark (<www.cisecurity.org>)
   - Deactivate all interfaces (except USB)
   - Disable unnecessary devices (e.g. CD drive, smart card, camera, microphone)
-  - Disable Windows + R (Run)
-  - Block execution of USB sticks
   - Disable network devices
-  - Deactivate unneeded services
   - Disable/block mobile hotspot
   - Disable OS Update
   - Ensure NTFS is used on all volumes
@@ -135,15 +124,12 @@ The Online Computer establishes communication relations with the remote servers 
     - Configure Policy Change audit policy
     - Configure Privilege Use audit policy
   - Prevent the creation or use of Microsoft Account
-  - Automatically lock Computer when inactive (possibly via screen saver)
   - Prevent sending of unencrypted passwords to SMB shares
   - Block remote registry access
   - Prevent RDP access
   - Prevent automatic administrative logon to Recovery Console
 - Configure Windows Defender (Windows Defender Advanced Threat Protection if applicable).
 - Defender: turn off cloud-based protection and automatic submission of samples
-- Implement application whitelisting
-- Implement secure deletion of files and directories
 - Implement the appropriate authorisation concept (least privilege principle)
   - Restrict access to the Computer to authenticated users and administrators
   - Deactivate guest accounts
@@ -157,23 +143,13 @@ The Online Computer establishes communication relations with the remote servers 
 - Use a USB stick with hardware encryption
 - Use a USB stick that is protected against the malware BadUSB (e.g. SafeToGo, Ironkey, datAshur)
 
-## Recommendation by SwissPost
-
-There are now many encrypted USB sticks on the market. These sticks are completely monitored from conception, through production, to delivery. The BSI has issued additional recommendations for the use of USB sticks. Even these sticks recommended by the BSI only meet the security requirements to a limited extent if a keylogger has been installed in the background.
-
-For this reason, SwissPost recommends that the cantons use a USB stick with an independent power supply and keyboard, from datAshur. These can be encrypted and decrypted independently of the SDM hardware and thus further increase security.
-
 ## Organizational measures
 
 - Limit the physical access of laptops and storage media to authorized employees only
 - Set up the device only in a secure environment behind IPS and/or proxy
 - Carry out a security check of the fully configured device (once)
-- Update the OS and the installed programs (SDM, Java) only in a secure environment behind IPS and/or proxy
-  Special case: no OS update for the offline Computer (all network connections are deactivated)
-- Deactivate Java update
-- Do not install Office programs
-- Do not install a mail client
-- Do not install any additional programs
+- Ensure that the operating system is up to date when installing a new image.
+- Install the machines via an image that ensures that only the necessary applications are installed.
 - Mark devices physically and unambiguously (e.g. seal adhesive)
 - Use devices (Computer, USB sticks) only for the intended SDM applications
 - Do not leave devices (Computer, USB sticks) unattended (if you do, secure them with sealing glue)

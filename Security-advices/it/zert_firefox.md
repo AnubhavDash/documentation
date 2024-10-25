@@ -2,12 +2,16 @@
 
 ## Controllo del certificato
 
-![Printscreen del controllo del certificato in Firefox Explorer passo 1](../img/rules/firefox/it/z1.png)
-![Printscreen del controllo del certificato in Firefox Explorer passo 2](../img/rules/firefox/it/z2.png)
-![Printscreen del controllo del certificato in Firefox Explorer passo 3](../img/rules/firefox/it/z3.png)
-![Printscreen del controllo del certificato in Firefox Explorer passo 4](../img/rules/firefox/it/z4.png)
 
-1. Cliccare sul lucchetto verde accanto alla barra dell’indirizzo e poi sulla freccia.
-2. Selezionare **«Ulteriori informazioni»**.
-3. Cliccare nel menu **Sicurezza** su **«Visualizza certificato»**.
-4. Confrontare questa impronta con quella presente sul vostro certificato elettorale. Deve **essere identica**.
+1. Fare un clic sul **simbolo del lucchetto** accanto alla barra degli indirizzi, contrassegnato da una freccia nell'immagine.
+2. Fare un clic su **"Connessione sicura”**.
+2. Fare un clic su **"Ulteriori informazioni”**.
+3. Nel menu **Sicurezza**, fare clic su **"Mostra certificato”**.
+4. Nella sezione **Impronte digitali**, confrontare il valore SHA-256 con quello della tessera elettorale. Deve **essere identico**.
+
+**Screenshot Passo: 1**
+
+![Screenshot Passo: 1](../img/rules/edge/de/edge_zert1.PNG)
+
+
+**Nota:** L'indirizzo web si compone sempre come segue: ct.evoting.ch, dove "ct" sta per l'abbreviazione del rispettivo Cantone.

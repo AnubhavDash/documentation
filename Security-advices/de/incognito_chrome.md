@@ -2,13 +2,19 @@
 
 ## Inkognito-Modus aktivieren in Google Chrome
 
-![Print Screen Inkognito-Modus aktivieren in Google Chrome Schritt 1 und 2](../img/rules/chrome/de/p1.png)
-<br>
-![Print Screen Inkognito-Modus aktivieren in Google Chrome Schritt 3](../img/rules/chrome/de/p2.png)
 
-1. Klicken Sie auf die **drei Punkte** um die **Optionen** zu öffnen.
-2. Klicken Sie auf **Neues Inkognitofenster**.
+
+1. Klicken Sie auf die **"drei Punkte"** "Google Chrome anpassen und verwalten", hier im Screenshot mit dem Pfeil markiert.
+2. Wählen Sie den Menüpunkt **"Neues Inkognitofenster"**.
 3. Arbeiten Sie im neuen **Inkognitofenster** weiter, welches Sie am **dunklen Hintergrund** erkennen.
 
+**Screenshot Schritt: 1**
+
+![Screenshot Schritt: 1](../img/rules/chrome/de/1.png)
+
+**Screenshot Schritt: 3**
+
+![Screenshot Schritt: 3](../img/rules/chrome/de/incognito_chrome.PNG)
+<br>
 
 

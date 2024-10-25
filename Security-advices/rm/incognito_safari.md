@@ -2,11 +2,16 @@
 
 ## Modus da navigar privat a Safari
 
-![Print Screen fanestras privatas activeschan a Safari pass 1 e 2](../img/rules/safari/en/p1.png)
+
+1. Cliccar sin il deposit** per avrir las **opziuns**.
+2. Cliccai sin ** Nova fanestra privata**.
+3. Vus lavurais vinavant en la nova **Fanestra** che Vus percorschais per la marcaziun **Privat**.
+
+**Screenshot Pass: 1 + 2**
+
+![Screenshot Pass: 1 + 2](../img/rules/safari/it/p1.png)
 <br>
-![Print Screen fanestras privatas activeschan a Safari pass 3](../img/rules/safari/de/en.png)
 
+**Screenshot Pass: 3**
 
-1. Cliccai sin **l’archiv** per avrir las **opziuns**.
-2. Cliccai sin la **nova fanestra d’incognit**.
-3. Lavai vinavant en la nova **fanestra d’incognito** che vus vesais en il **fund stgir**.
+![Screenshot Pass: 3](../img/rules/safari/it/p2.png)

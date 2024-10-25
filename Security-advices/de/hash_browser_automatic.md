@@ -11,8 +11,8 @@
 
 1. Suchen Sie in den publizierten Protokollen der Kantone und der Experten den **SHA384-Hash** der JavaScript-Dateien **main.js**. Sie finden den Link zu den Protokollen auf dem Abstimmungsportal unter der Überschrift **Trusted Build**.
 
-2. Öffnen Sie mit einem Rechtsklick im Abstimmungsportal den Quelltext der HTML Seite.
-- Am Ende der Datei index.html finden Sie die relevanten ```<script>``` Tags mit den Hash-Werten als "integrity" attribut. Das integrity Attribut instruiert den Browser zu prüfen, dass der Hashwerte im Integrity Tag mit dem Hashwert der Javascript Datei übereinstimmt.
+2. Öffnen Sie mit einem Rechtsklick, dann auf den Menüpunkt **"Seitenquelltext anzeigen"** im Abstimmungsportal den Quelltext der HTML Seite.
+- Am Ende der Datei index.html finden Sie die relevanten ```<script>``` Tags mit den Hash-Werten als "integrity" attribut. Das integrity Attribut instruiert den Browser zu prüfen, dass der Hashwert im Integrity Tag mit dem Hashwert der Javascript Datei übereinstimmt.
 
 Beispiel:
 

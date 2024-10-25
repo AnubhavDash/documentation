@@ -2,22 +2,16 @@
 
 Examinar l'impronta digitala (fingerprint) en il navigatur
 
-- Sche Vus vulais controllar che Vus sajas sin il portal dad e-voting correct ed uffizial, pudais Vus examinar l'impronta digitala en il navigatur.
-- Sche Vus faschais questa controlla avant che vuschar electronicamain, pudais Vus excluder dad esser sin ina website manipulada u falsifitgada.
-
 ## Microsoft Edge
 
-![img](../img/rules/edge/de/01.png)
-![img](../img/rules/edge/de/11.png)
-![img](../img/rules/edge/de/12.png)
-![img](../img/rules/edge/de/13.png)
-![img](../img/rules/edge/de/14.png)
-![img](../img/rules/edge/de/15.png)
-![img](../img/rules/edge/de/16.png)
+1. Cliccai sin il simbol dal chastè sper l'URL per mussar las infurmaziuns da la pagina d'internet ch'èn marcadas qua cun la pitga en il monitur.
+2. Cliccai ussa sin il menu avert sin "colliaziun è segira".
+3. Cliccai sin **Simbol dal certificat** sisum a dretga en la carta da menu.
+4. Ussa vesais Vus en il nov menu sut il chavalier "Allgemeine" las improntas da SHA-256. Impurtanta per Vus è l'impronta dal certificat. Cumparegliai per plaschair questa valur cun la valur inditgada sin Voss attest da votar (puncts dubels pon Vus ignorar). El sto esser identic.
 
-1. Prendai Voss **attest da votar** e tschertgai **l'impronta digitala (fingerprint)**.
-2. Avri il **navigatur**, cliccai sin il **marschlos** en la lingia d'adressa e lura sin **"Verbindung ist sicher"**:.
-3. Cliccai sin il simbol dal **certificat**.
-4. Cliccai sin il register dals **detagls**.
-5. Scrollai engiu fin tar **l'impronta** e cliccai sin quella.
-6. Cumparegliai **l'impronta** visualisada cun l'impronta sin l'attest da votar: **Sche las duas successiuns da segns èn identicas, essas Vus sin il dretg portal dad e-voting** (puncts dubels pudais Vus ignorar).
+**Screenshot Pass: 1**
+
+![Screenshot Pass: 1](../img/rules/edge/de/edge_zert1.PNG)
+
+
+**Indicaziun:** L’adressa-web sa cumpona adina uschia: ct.evoting.ch, «ct» stat per l’abreviaziun dal chantun correspundent. 

@@ -2,11 +2,13 @@
 
 ## Supprimer l’historique du navigateur dans Microsoft Edge
 
-![Capture d’écran de la suppression de l’historique du navigateur dans Microsoft Edge, étapes 1 et 2](../img/rules/internetexplorer/e/fr/1.png)
-![Capture d’écran de la suppression de l’historique du navigateur dans Microsoft Edge, étape 3](../img/rules/internetexplorer/e/fr/2.png)
-![Capture d’écran de la suppression de l’historique du navigateur dans Microsoft Edge, étape 4](../img/rules/internetexplorer/e/fr/3.png)
 
-1. Cliquez sur Edge.
-2. Sélectionnez l’option **Paramètres.**
-3. Cliquez sur **Choisir les éléments à effacer**.
-4. Cochez les cases «Cookies et données du site web enregistrées» et «Fichiers et données en cache» puis cliquez sur le bouton **Effacer**.
+1. Cliquez sur les **"trois points“** ”Paramètres et plus", marqués ici par la flèche dans la capture d'écran.
+2. Choisissez l'option de menu **Paramètres**.
+3. Cliquez maintenant sur **"Effacer les données de navigation“** ou sur **”Sélectionner les éléments à effacer“** dans la rubrique **”Confidentialité, recherche et services"**.
+5) Dans la liste déroulante, sélectionnez au moins la période qui couvre le processus de vote électronique. Sélectionnez par exemple l'entrée **"Dernière heure"**.
+6) Cochez les cases "Cookies et autres données du site web" et "Images et fichiers mis en cache" et cliquez sur l'option de menu **Effacer maintenant**.
+
+**Screenshot Étape: 1**
+
+![Screenshot Étape: 1](../img/rules/edge/de/p1.png)

@@ -2,12 +2,16 @@
 
 ## Verifitgar il certificat
 
-![Printscreen co verifitgar il certificat en Mozilla Firefox pass 1](../img/rules/firefox/de/z1.png)
-![Printscreen co verifitgar il certificat en Mozilla Firefox pass 2](../img/rules/firefox/de/z2.png)
-![Printscreen co verifitgar il certificat en Mozilla Firefox pass 3](../img/rules/firefox/de/z3.png)
-![Printscreen co verifitgar il certificat en Mozilla Firefox pass 4](../img/rules/firefox/de/z4.png)
 
-1. Cliccai sin il marschlos verd dasper la lingia d'adressa e lura sin il paliet **>** .
-2. Elegiai **"Weitere Informationen"**.
-3. Cliccai sut **segirezza** sin **"Zertifikat anzeigen"**.
-4. Cumparegliai l'impronta dal det cun quella sin Voss attest da votar. Ellas **ston esser identicas**.
+1. Cliccai sin il **"sicona dal chastè"** sper la lingia d'adressat, qua vegn marcà cun la pitga en il monitur.
+2. Lura cliccai sin **"Segirar la colliaziun"**.
+2. Cliccai sin  **"Ulteriuras infurmaziuns"**.
+3. Cliccai sin **"Mussar certificat"** sut il menu **"Segirtad"**.
+4. Cumparegliai sut l'alinea **"Fingerabdruck"** la valur SHA-256, cun quella sin Voss attest da votar. **El sto esser identic**.
+
+**Screenshot Pass: 1**
+
+![Screenshot Pass: 1](../img/rules/edge/de/edge_zert1.PNG)
+
+
+**Indicaziun:** L’adressa-web sa cumpona adina uschia: ct.evoting.ch, «ct» stat per l’abreviaziun dal chantun correspundent. 

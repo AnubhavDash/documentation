@@ -2,10 +2,14 @@
 
 ## Verifitgar il certificat
 
-![Printscreen co verifitgar il certificat en Apple Safari pass 1](../img/rules/safari/de/z1.png)
-![Printscreen co verifitgar il certificat en Apple Safari pass 2](../img/rules/safari/de/z2.png)
-![Printscreen co verifitgar il certificat en Apple Safari pass 3](../img/rules/safari/de/z3.png)
 
-1. Cliccai sin il marschlos dal navigatur **en la lingia d'adressa**.
-2. Elegiai **"Zertifikat einblenden"**.
-3. Scrollai enfin il pli giudim, nua che Vus vesais **l'impronta dal det** e cumparegliai quel code cun il code notà sin Voss attest da votar.
+1. Cliccai sin il **simbol dal chastè** en il browser en la lingia d'adressa, marcai cun in pal en il maletg dal monitur.
+2. Eleger **In tschertificat**.
+3. Scrollar fin a la fin da la fanestra fin che Vus vesais e cumparegliais quest code cun quel sin Voss attest da votar. **El sto esser identic**.
+
+**Screenshot Pass: 1**
+
+![Screenshot Pass: 1](../img/rules/edge/de/edge_zert1.PNG)
+
+
+**Indicaziun:** L’adressa-web sa cumpona adina uschia: ct.evoting.ch, «ct» stat per l’abreviaziun dal chantun correspundent. 

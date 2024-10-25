@@ -2,14 +2,17 @@
 
 ## Deleting the browser history in Google Chrome
 
-![Print screen for deleting browser history in Google Chrome steps 1, 2 and 3](../img/rules/chrome/en/1.png)
 
-1. Click on the button in the Google Chrome menu.
-2. Select the **More tools** menu item.
-3. Select the **Delete browser data** menu item. Shortcut: Ctrl + Alt + Del
+1. Click on the **"three dots"**, "Customise and manage Google Chrome", marked with the arrow in the screenshot.
+2. Select the menu item **"Settings"**.
+3. Select the menu item **"Privacy and security"**.
 
-![Print screen for deleting browser history in Google Chrome steps 4, 5 and 6](../img/rules/chrome/en/2.png)
 
-4. Select in the dropdown list at least the period that includes the process of your electronic voting. For instance, select the **Last hour** entry.
-5. Tick all the checkboxes.
-6. Click on the **Delete browser data** menu item.
+4. Now click on **"Delete browser data“** in this screen under **”Privacy and security"**.
+5. In the drop-down list, select at least the time period that covers your electronic voting process. For example, select the entry **"Last hour"**.
+6. Select the checkboxes **"Cookies and other website data"** and **"Cached images and files"**.
+7. Click on the menu button **"Delete data"**.
+
+**Screenshot Step: 1**
+
+![Screenshot Step: 1](../img/rules/chrome/de/1.png)

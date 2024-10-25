@@ -2,22 +2,17 @@
 
 Vérification de l'empreinte numérique dans le navigateur
 
-- Si vous souhaitez vérifier que vous êtes sur le bon portail officiel de vote électronique, vous pouvez vérifier l'empreinte numérique dans le navigateur.
-- Si vous le faites avant de voter par voie électronique, vous pouvez exclure la possibilité que vous vous trouviez sur un site Web manipulé ou falsifié.
 
 ## Microsoft Edge
 
-![img](../img/rules/edge/fr/01.png)
-![img](../img/rules/edge/fr/11.png)
-![img](../img/rules/edge/fr/12.png)
-![img](../img/rules/edge/fr/13.png)
-![img](../img/rules/edge/fr/14.png)
-![img](../img/rules/edge/fr/15.png)
-![img](../img/rules/edge/fr/16.png)
+1. Cliquez sur le **symbole de verrouillage** à côté de l'URL pour afficher les informations du site web, marquées ici par la flèche sur la capture d'écran.
+2. Cliquez maintenant sur **"Connexion sécurisée"** dans le menu ouvert.
+3. Cliquez sur **Symbole de certificat** en haut à droite du menu.
+4. Dans le nouveau menu, sous l'onglet **"Généralités"**, vous voyez maintenant les empreintes digitales SHA-256. Ce qui est important pour vous, c'est l'empreinte digitale du certificat. Veuillez comparer cette valeur avec celle indiquée sur votre certificat de vote (vous pouvez ignorer les deux points). Elle doit être identique.
 
-1. Prenez votre **carte d'électeur** et recherchez l'**empreinte numérique**.
-2. Ouvrez le **navigateur**, cliquez sur le **cadenas** dans la barre d'adresse, puis cliquez sur **La connexion est sécurisée**.
-3. Cliquez sur l'icône du **certificat**
-4. Cliquez sur l'onglet **Détails**.
-5. Faites défiler jusqu'à l'entrée d'**Empreinte numérique** et cliquez dessus.
-6. Comparez l'**empreinte numérique** affichée avec l'empreinte numérique sur la carte de vote. **Si les deux chaînes de caractères sont identiques, vous êtes sur le bon portail de vote électronique** (vous pouvez ignorer les deux-points).
+**Screenshot Étape: 1**
+
+![Screenshot Étape: 1](../img/rules/edge/de/edge_zert1.PNG)
+
+
+**Remarque:** L'adresse web se compose toujours de la manière suivante: ct.evoting.ch, «ct» étant l'abréviation du canton en question.

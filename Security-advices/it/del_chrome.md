@@ -2,14 +2,21 @@
 
 ## Cancellare la cronologia di navigazione in Google Chrome
 
-![Printscreen della cancellazione della cronologia di navigazione in Google Chrome passo 1, 2 e 3](../img/rules/chrome/it/1.png)
 
-1. Cliccare sul simbolo nel menu di Google Chrome.
-2. Selezionare il punto del menu **«Altri strumenti»**.
-3. Selezionare il punto del menu **«Cancella i dati di navigazione»**. Combinazione di tasti: Ctrl + Shift + Del
 
-![Printscreen della cancellazione della cronologia di navigazione in Google Chrome passo 4, 5 e 6](../img/rules/chrome/it/2.png)
 
-4. Selezionare nel menu a tendina almeno l’intervallo di tempo che comprende il processo del vostro voto elettronico. Selezionare per esempio la voce **«Ultima ora»**.
-5. Selezionare tutte le caselle di controllo.
-6. Cliccare sul tasto del menu **«Cancella cronologia di navigazione»**.
+
+
+1. Fare un clic sui **"tre punti"** "Personalizza e gestisci Google Chrome", contrassegnati dalla freccia nell'immagine.
+2. Selezionare la voce di menu **"Impostazioni”**.
+3. Selezionare la voce di menu **"Privacy e sicurezza”**.
+
+
+4. Ora fare un clic su **"Elimina dati del browser"** in questa schermata sotto **"Privacy e sicurezza"**.
+5. Nell'elenco a discesa, selezionare almeno il periodo di tempo che copre il processo di voto elettronico. Ad esempio, selezionare la voce **"Ultima ora”**.
+6. Selezionare le caselle di controllo **"Cookie e altri dati del sito web"** e **"Immagini e file nella cache”**.
+7. Fare un clic sul pulsante di menu **"Cancella dati”**.
+
+**Screenshot Passo: 1**
+
+![Screenshot Passo: 1](../img/rules/chrome/de/1.png)

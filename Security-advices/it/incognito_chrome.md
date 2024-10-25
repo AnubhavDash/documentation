@@ -2,13 +2,19 @@
 
 ## Attivare la modalità navigazione privata in Google Chrome
 
-![Attivare la modalità Stampa schermo in incognito in Google Chrome Passaggio 1 e 2](../img/rules/chrome/it/p1.png)
-<br>
-![Attivare la modalità di stampa in incognito in Google Chrome Passo 3](../img/rules/chrome/it/p2.png)
 
-1. Cliccare sui **tre puntini** per aprire le **opzioni**.
-2. Fare clic su **Nuova finestra navigazione privata**.
-3. Continuare a lavorare nella nuova **finestra navigazione privata**, riconoscibile dallo **sfondo scuro**.
+1. Fare un clic sui **“tre punti"** "Personalizza e gestisci Google Chrome”, contrassegnati dalla freccia nell'immagine.
+2. Selezionare la voce di menu **"Nuova finestra in incognito”**.
+3. Continuare a lavorare nella nuova **finestra in incognito**, riconoscibile dallo **sfondo scuro**.
+
+
+**Screenshot Passo: 1**
+
+![Screenshot Passo: 1](../img/rules/chrome/de/1.png)
+
+**Screenshot Passo: 3**
+
+![Screenshot Passo: 3](../img/rules/chrome/de/incognito_chrome.PNG)
 
 
 

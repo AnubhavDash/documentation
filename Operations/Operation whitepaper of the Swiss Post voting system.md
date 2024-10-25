@@ -1,8 +1,8 @@
 ---
 layout: article
 title: Operation whitepaper of the Swiss Post e-voting system
-author: © 2023 Swiss Post Ltd.
-date: "2022-06-24"
+author: © 2024 Swiss Post Ltd.
+date: "2024-10-22"
 
 toc-own-page: true
 titlepage: true
@@ -84,6 +84,10 @@ All critical operations on the Control Components (”CC's, CC1, CC2, CC3, CC4�
 All critical knowledge such as administrator passwords etc. are kept apart and secret.
 
 - For example, the first person in a first group knows the administrator password but has no system access rights and the second person in a second group does not know the administrator password but has system access rights.
+
+Each access to the control components is routed through a dedicated jump host, which serves as an intermediary that enhances security by controlling and monitoring all connections to the control components.
+
+- The jump host securely logs all user actions and commands executed on the control components. The user does not have root access on the jump host, and each control component is assigned its own jump host for added security.
 
 ![Teams](../.gitlab/media/operation_whitepaper/image2.png)
 
@@ -273,10 +277,10 @@ General E-Voting information can be found on the following sites:
 
 | **Content**                                                     | **URL**                                                 |
 | --------------------------------------------------------------- | ------------------------------------------------------- |
-| Information for cantons, municipalities and experts            | <https://www.post.ch/en/business-solutions/e-voting>   |
-| Blog for experts and interested parties                         | [https:/evoting-blog.ch/](https://www.evoting-blog.ch/) |
+| Information for cantons, municipalities and experts            | <https://www.post.ch/evoting>   |
+| Blog for experts and interested parties                         | <https://digital-solutions.post.ch/en/e-government/blog> |
 | Community with news, insights etc.                              | <https://evoting-community.post.ch>                     |
-| Security advice, help for browser, certificate, hashcode etc. | <https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Security-advices/en/readme.md>                               |
+| Security advice, help for browser, certificate, hashcode etc. | <https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Security-advices>                               |
 
 ### Voter
 

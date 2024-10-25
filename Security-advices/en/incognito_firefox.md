@@ -2,11 +2,16 @@
 
 ## Enable private mode in Firefox
 
-![Enable Print Screen private window in Firefox Step 1 and 2](../img/rules/firefox/en/p1.png)
-<br>
-![Activate Print Screen private window in Firefox Step 3](../img/rules/firefox/en/p2.png)
 
-
-1. Click on the **three dashes** to open the **options**.
-2. Click on **New Private Window**.
+1. Click on the **three horizontal lines** at the top right, **marked with an arrow in the screenshot**.
+2. Click on **New private window**.
 3. Continue working in the new **private window**, which you can recognise by the **dark background**.
+
+**Screenshot Step: 1**
+
+![Screenshot Step: 1](../img/rules/firefox/de/1.png)
+
+**Screenshot Step: 3**
+
+![Screenshot Step: 3](../img/rules/firefox/de/incognito_firefox.png)
+<br>

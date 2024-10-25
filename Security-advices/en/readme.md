@@ -10,9 +10,10 @@ The various measures are laid out below.
 
 If you want to check that you are on the correct official E-voting portal, you can check the certificate’s fingerprint. That way you can make sure that you are not on a manipulated or fake website. Certificates are used to guarantee the authenticity of the web server that you are using and to encrypt the communication connection with the server. This enables you to distinguish between genuine and fake websites, even if they may superficially look similar or the same. **Please be aware that IOS device do not support it for the moment.** 
 
-| [![google-chrome](../icons/google-chrome.png)](zert_chrome.md) | [![Internet-Explorer](../icons/microsoft-internet-explorer.png)](zert_internetexplorer.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](zert_edge.md) | [![firefox](../icons/firefox.png)](zert_firefox.md) | [![apple-safari](../icons/apple-safari.png)](zert_safari.md) |
-|---------------------------------------------------|---------------------------------------------------------------------|-----------------------------------------------------|---------------------------------------|-------------------------------------------------|
-| [Google Chrome](zert_chrome.md)                   | [Internet Explorer](zert_internetexplorer.md)                       | [Edge](zert_edge.md)                                | [Firefox](zert_firefox.md)            | [Safari](zert_safari.md)                        |
+| [![google-chrome](../icons/google-chrome.png)](zert_chrome.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](zert_edge.md) | [![firefox](../icons/firefox.png)](zert_firefox.md) | [![apple-safari](../icons/apple-safari.png)](zert_safari.md) |
+| ----------------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |-------------------------------------------------------------|
+| [Google Chrome](zert_chrome.md)           | [Edge](zert_edge.md)                                         | [Firefox](zert_firefox.md)               | [Safari](zert_safari.md)                                     |       |
+
 
 ### What do I do if my browser displays an incorrect fingerprint?
 
@@ -24,10 +25,10 @@ An incorrectly displayed web page certificate fingerprint means that there is no
 
 If you want to make sure that no conclusions can be drawn about your vote on your device (computer, tablet, smartphone), we recommend clearing the browser cache after every vote. For instructions on how to delete browsing history, click on the browser that you use below.
 
-| [![google-chrome](../icons/google-chrome.png)](del_chrome.md) | [![Internet-Explorer](../icons/microsoft-internet-explorer.png)](del_internetexplorer.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](del_edge.md) | [![firefox](../icons/firefox.png)](del_firefox.md) | [![apple-safari](../icons/apple-safari.png)](del_safari.md) |
-|---------------------------------------------------|---------------------------------------------------------------------|-----------------------------------------------------|---------------------------------------|-------------------------------------------------|
-| [Google Chrome](del_chrome.md)                    | [Internet Explorer](del_internetexplorer.md)                        | [Edge](del_edge.md)                                 | [Firefox](del_firefox.md)             | [Safari](del_safari.md)                         |
-| [Chrome Mobile](del_chromemobile.md)              |                                                                     | [Edge Mobile](del_edgemobile.md)                    |                                       | [Safari Mobile](del_safarimobile.md)            |
+| [![google-chrome](../icons/google-chrome.png)](del_chrome.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](del_edge.md) | [![firefox](../icons/firefox.png)](del_firefox.md) | [![apple-safari](../icons/apple-safari.png)](del_safari.md) |
+| ----------------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |-------------------------------------------------------------|
+| [Google Chrome](del_chrome.md)           | [Edge](del_edge.md)                                         | [Firefox](del_firefox.md)               | [Safari](del_safari.md)                                     |       |
+| [Chrome Mobile](del_chromemobile.md)              |           [Edge Mobile](del_edgemobile.md)                                                           |                    |   [Safari Mobile](del_safarimobile.md)                                     |            |
 
 ## Verify hash values (extended check)
 

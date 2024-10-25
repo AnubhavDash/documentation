@@ -12,7 +12,7 @@
 1. Recherchez dans les protocoles publiés par les cantons et les experts le **SHA384-Hash** des fichiers JavaScript **main.js**. Vous trouverez le lien vers les protocoles sur le portail de vote dans la rubrique **Trusted Build**.
 
 2. Faites un clic droit sur le portail de vote pour ouvrir le code source de la page HTML.
-- À la fin du fichier index.html, vous trouverez les balises <script> correspondantes avec les valeurs hash comme attribut integrity. L’attribut integrity indique au navigateur de vérifier que la valeur hash dans la balise integrity correspond à celle du fichier Javascript.
+- À la fin du fichier index.html, vous trouverez les balises ``<script>`` correspondantes avec les valeurs hash comme attribut integrity. L’attribut integrity indique au navigateur de vérifier que la valeur hash dans la balise integrity correspond à celle du fichier Javascript.
 
 Example:
 

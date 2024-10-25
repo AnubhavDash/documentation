@@ -2,12 +2,17 @@
 
 ## Stizzar la cronologia dal navigatur en Google Chrome
 
-![Printscreen co stizzar la cronologia dal navigatur en Google Chrome pass 1, 2 e 3](../img/rules/chrome/de/1.png)
 
-1. Cliccai sin il menu da Google Chrome.
-2. Elegiai **"Weitere Toolss"**.
-3. Selecziunai **"Browserdaten löschen"**. Cumbinaziun da tastas: Strg + Umschalt + Entf
-![Printscreen co stizzar la cronologia dal navigatur en Google Chrome pass 4, 5 e 6](../img/rules/chrome/de/2.png)
-4. Elegiai en la glista da defilar almain il spazi da temp che cumpiglia il mument, cura che Vus avais votà electronicamain. Tscherni per exempel l'endataziun **"Letzte Stunde"**.
-5. Selecziunai tut las chaschettas da controlla.
-6. Cliccai sin **"Browserdaten löschen"**.
+1. Cliccar sin la **"trais puncts"* "Adattar ed administrar la crome" qua segna il monitur cun la pitga.
+2. Tscherni il punct da menu **"Pretaziuns"**.
+3. Tscherna il punct da menu **"Protecziun da datas e segirezza"**.
+
+
+4. Cliccai ussa en questa mascra sut **"Protecziun da datas e segirezza"** sin **"Stizzar datas da navigatur"**.
+5. Tscherni en la glista da drropdown almain quella perioda che cumpiglia il proceder da Vossa votaziun electronica. Tscherni per exempel l'inscripziun **"L'ultima ura"**.
+6. Tscherner las chaschas da controlla **"Cookies ed autras paginas d'internet"** sco er **"Maletgs e datotecas ch'èn arcunadas tranteren"**.
+7. Cliccar sin la tasta da menu **"Stizzar datas"**
+
+**Screenshot Pass: 1**
+
+![Screenshot Pass: 1](../img/rules/chrome/de/1.png)
