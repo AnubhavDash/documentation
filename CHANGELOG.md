@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 2024-11-25
+
+### Added (1)
+- the [Trusted Build protocols](Trusted-Build/E-Voting/Release-1.4.4.4/Protocols) for the latest productive version of the DIS, E-Voting and Verifier.
+
+
 ## Update 2024-10-25
 
 ### Updated (13)
