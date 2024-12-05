@@ -1,6 +1,6 @@
-# E-Voting ISO/IEC 27001:2013 Certification
+# E-Voting ISO/IEC 27001:2022 Certification
 
-This folder contains documents related to the ISO/IEC 27001:2013 certification of Swiss Post
+This folder contains documents related to the ISO/IEC 27001:2022 certification of Swiss Post
 
 | Document | Content |
 |:-------|:--------|
