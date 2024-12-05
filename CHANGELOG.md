@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 2024-12-05
+
+### Updated (1)
+- the [ISO/IEC 27001:2020 certificates](Product/ISO/README.md) of Swiss Post.
+
+
 ## Update 2024-11-25
 
 ### Added (1)
@@ -70,7 +76,7 @@
 - the [System specification](System)
 - the [Crypto primitives specification](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives/-/blob/master/Crypto-Primitives-Specification.pdf)
 - the [Verifier specification](System/Verifier_Specification.pdf)
-- the [Trusted Build protocols for E-Voting 1.4.3.0](Trusted-Build/E-Voting/Release-1.4.3.0/Protocols) 
+- the [Trusted Build protocols for E-Voting 1.4.3.0](Trusted-Build/E-Voting/Release-1.4.3.0/Protocols)
 - the [Technical Specifications of the Main Components](Operations/Technical%20specifications%20of%20the%20main%20components%20of%20the%20e-voting%20system.md)
 
 ## Update 2024-06-13
@@ -673,8 +679,8 @@
 ### Added (5 Changes)
 
 - new directory [System](/System) in /Documentation
-  - [Readme](/System/README.md) as accompanying document for the System specifications
-    - [System specification](/System/System_Specification.pdf)
+    - [Readme](/System/README.md) as accompanying document for the System specifications
+        - [System specification](/System/System_Specification.pdf)
 - new file [ElectoralModel](/Product/ElectoralModel.md)
 - added a changelog-section for the crypto-primitives in the [crypto-primitives readme](https://gitlab.com/swisspost-evoting/crypto-primitives/-/blob/master/README.md)
 
@@ -693,12 +699,12 @@
 ### Added (7 changes)
 
 - new repository [crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives)
-  - [README.md](https://gitlab.com/swisspost-evoting/crypto-primitives/readme.md) as accompanying document for the crypto-primitives
-    - [Specification](https://gitlab.com/swisspost-evoting/crypto-primitives/-/blob/master/cryptographic_primitives_specification.pdf) of the crypto-primitives
+    - [README.md](https://gitlab.com/swisspost-evoting/crypto-primitives/readme.md) as accompanying document for the crypto-primitives
+        - [Specification](https://gitlab.com/swisspost-evoting/crypto-primitives/-/blob/master/cryptographic_primitives_specification.pdf) of the crypto-primitives
 - new directory [src](https://gitlab.com/swisspost-evoting/crypto-primitives/src) in /crypto-primitives
-  - [Crypto-primitives sourcecode](https://gitlab.com/swisspost-evoting/crypto-primitives/src)
+    - [Crypto-primitives sourcecode](https://gitlab.com/swisspost-evoting/crypto-primitives/src)
 - new directory [product](Product)
-  - new File [overview](Product/Overview.md)
+    - new File [overview](Product/Overview.md)
 
 ### Fixed (4 changes)
 
