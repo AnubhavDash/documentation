@@ -4,9 +4,9 @@ This folder contains all the relevant information needed to perform your own tru
 
 | Folder | Content | Type of file |
 |:-------|:--------|:-------------|
-|[DIS](DIS) | Includes hash values, protocols, scripts and log files of the trusted build run of each release of the Data Integration Service. | .md, .html, .txt, .pdf |
-|[E-Voting](E-Voting) | Includes hash values, protocols, scripts and log files of the trusted build run of each release of E-Voting. | .md, .html, .txt, .pdf |
-|[Verifier](Verifier) | Includes hash values, protocols, scripts and log files of the trusted build run of each release of Verifier. | .md, .html, .txt, .pdf |
+|[DIS](DIS) | Includes hash values, scripts and log files of the trusted build run of each release of the Data Integration Service. | .md, .html, .txt, .pdf |
+|[E-Voting](E-Voting) | Includes hash values, scripts and log files of the trusted build run of each release of E-Voting. All protocols for the Trusted Build and Trusted Deployement are published in the corresponding releases within this folder. | .md, .html, .txt, .pdf |
+|[Verifier](Verifier) | Includes hash values, scripts and log files of the trusted build run of each release of Verifier. | .md, .html, .txt, .pdf |
 
 | Document | Content | Download |
 |:---------|:--------|:---------|

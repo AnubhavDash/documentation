@@ -1,10 +1,17 @@
 # Changelog
 
+## Update 2024-12-19
+
+### Added (1)
+- the [Deployment Acceptance protocols](Trusted-Build/E-Voting/Release-1.4.4.4/Protocols) for the latest productive version of the E-Voting.
+
+### Updated (1)
+- the Statement of applicability (SOA) of the [certification ISO/IEC 27001:2022 for Post CH](Product/ISO/README.md).
+
 ## Update 2024-12-05
 
 ### Updated (1)
 - the [ISO/IEC 27001:2020 certificates](Product/ISO/README.md) of Swiss Post.
-
 
 ## Update 2024-11-25
 

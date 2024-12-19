@@ -1,7 +1,8 @@
 # DIS Trusted Build - Scripts
 
 This folder contains all the relevant information needed to perform your own trusted build and compare your hash results with the once from Swiss Post.
-Related documentation can be found [here](../../Operations/Trusted%20Build%20of%20the%20Swiss%20Post%20Voting%20System.md).
+
+Related documentation can be found [here](../Trusted%20Build%20of%20the%20Swiss%20Post%20Voting%20System.md).
 
 | Folder | Content | Type of file |
 |:-------|:--------|:-------------|
