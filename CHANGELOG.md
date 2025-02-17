@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 2025-02-14
+
+### Added (2)
+- the [Swiss Post’s response report to the expert's examination on Release 1.4 (Scope 1&2)](Reports/Examinations)
+- [White Paper on the Auditability of E-Voting Software](Reports/Whitepaper-Sieberpartners-SwissPost-Evoting-2025.pdf)
+
 ## Update 2024-12-19
 
 ### Added (1)

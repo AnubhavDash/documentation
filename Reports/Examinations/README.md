@@ -20,6 +20,7 @@ Swiss Post conducts thorough analyses of each report and provides a written feed
 |09.02.2024|[Examination-eVoting-System-Response-Swiss-Post_090224](Examination-eVoting-System-Response-Swiss-Post_090224.pdf)|
 |12.08.2024|[Examination-eVoting-System-Response-Swiss-Post_120824](Examination-eVoting-System-Response-Swiss-Post_120824.pdf)|
 |23.08.2024|[SwissPost_Response_August2024_Scope_3.pdf](SwissPost_Response_August2024_Scope_3.pdf)|
+|14.02.2025|[SwissPost_Response_February2025_Scope_1&2.pdf](SwissPost_Response_February2025_Scope_1&2.pdf)|
 
 
 ## Expert's reports
@@ -39,3 +40,5 @@ Swiss Post conducts thorough analyses of each report and provides a written feed
 |Release 1.4.2|26.07.2024|Scope 2|Objectif Sécurité|[Code review of the Data Integration Service v2.8.3.1](https://www.bk.admin.ch/dam/bk/en/dokumente/pore/E_Voting/Examination_reports_August2024/Scope%202%20(DIS)%20Final%20Report%20Objectif%20Securit%C3%A9%2026.07.2024.pdf.download.pdf/Scope%202%20(DIS)%20Final%20Report%20Objectif%20Securit%C3%A9%2026.07.2024.pdf)|
 |Release 1.4.2|22.07.2024|Scope 4|Orange Cyberdefense|[Evoting Web Application 1.4.2.1 – Security Audit Report](https://www.bk.admin.ch/dam/bk/en/dokumente/pore/E_Voting/Examination_reports_August2024/Scope%204%20Final%20Report%20Orange%20Cyberdefense%20(SCRT)%2022.07.2024.pdf.download.pdf/Scope%204%20Final%20Report%20Orange%20Cyberdefense%20(SCRT)%2022.07.2024.pdf)|
 |Release 1.4.3|19.08.2024|Scope 3|Orange Cyberdefense|[Examination of the Swiss Internet voting system Version: 1.1 / Audit scope: Infrastructure and operations (3) – Measures of the system provider](https://www.bk.admin.ch/dam/bk/en/dokumente/pore/E_Voting/Examination_reports_August2024/Scope%203%20(Post)%20Final%20Report%20Orange%20Cyberdefense%20(SCRT)%2019.08.2024.pdf.download.pdf/Scope%203%20(Post)%20Final%20Report%20Orange%20Cyberdefense%20(SCRT)%2019.08.2024.pdf)|
+|Release 1.4.4|07.01.2025|Scope 4|Orange Cyberdefense|[E-voting Web Application 1.4.4.4](https://www.bk.admin.ch/dam/bk/en/dokumente/pore/E_Voting/Examination_reports_January_2025/Scope%204%20Final%20Report%20Orange%20Cyberdefense%20(SCRT)%2007.01.2025.pdf.download.pdf/Scope%204%20Final%20Report%20Orange%20Cyberdefense%20(SCRT)%2007.01.2025.pdf)|
+|Release 1.4.1|10.01.2025|Scope 1 and 2|Johannes Müller|[A Review of the Swiss Post Voting System](https://www.bk.admin.ch/dam/bk/en/dokumente/pore/E_Voting/Examination_reports_January_2025/Scopes%201%20and%202%20Final%20Report%20Johannes%20M%C3%BCller%2010.01.2025.pdf.download.pdf/Scopes%201%20and%202%20Final%20Report%20Johannes%20M%C3%BCller%2010.01.2025.pdf)|
