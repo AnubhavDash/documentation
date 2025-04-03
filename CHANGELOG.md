@@ -1,5 +1,13 @@
 # Changelog
 
+## Update 2025-04-03
+
+### Updated (4)
+- the [Secure software development process of the Swiss Post voting system](Product/Software%20development%20process%20of%20the%20Swiss%20Post%20voting%20system.md).
+- the [Security Whitepaper of the Swiss Post Voting System](Product/Security%20Whitepaper%20of%20the%20Swiss%20Post%20Voting%20System.md)
+- the [Trusted build of the Swiss Post Voting System](Trusted-Build/Trusted%20Build%20of%20the%20Swiss%20Post%20Voting%20System.md)
+- the [Test Concept of the Swiss Post Voting System](Testing/Test%20Concept%20of%20the%20Swiss%20Post%20Voting%20System.md)
+
 ## Update 2025-02-14
 
 ### Added (2)

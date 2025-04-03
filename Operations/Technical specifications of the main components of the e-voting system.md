@@ -1,5 +1,4 @@
 ---
-
 layout: article  
 title: Technical specifications of the main components of the e-voting system  
 author: © 2024 Swiss Post Ltd.  
@@ -11,8 +10,7 @@ titlepage-rule-color: "ffcc00"
 titlepage-text-color: "ffffff"  
 footer-left: "Swiss Post"  
 titlepage-background: ".gitlab/media/swisspostbackground.png"  
-
----
+...
 
 # Technical Specifications of the Main Components of the E-Voting System
 

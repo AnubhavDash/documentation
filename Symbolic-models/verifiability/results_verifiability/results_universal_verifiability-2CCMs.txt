@@ -200,15 +200,15 @@ Process 0 (that is, the initial process):
         {181}out(c, c_expCK_1);
         {182}in(c, (=ExpoBCK,=CCRId2,(K'_id_2: bitstring,c_expCK_2: bitstring,x_zkpExp_9: bitstring)));
         {183}if (verifyZKPexp((G,c_CK),(K'_id_1,c_expCK_1),x_zkpExp_8,VCId) && verifyZKPexp((G,c_CK),(K'_id_2,c_expCK_2),x_zkpExp_9,VCId)) then
-        {184}let lVCC_id_1: bitstring = Dec_after_exp(setupSecretKey,c_expCK_1) in
-        {185}let hlVCC_id_1: bitstring = H1((VCId,lVCC_id_1)) in
-        {186}let lVCC_id_2: bitstring = Dec_after_exp(setupSecretKey,c_expCK_2) in
-        {187}let hlVCC_id_2: bitstring = H1((VCId,lVCC_id_2)) in
-        {188}let lvCC_id: bitstring = mergeExpo(lVCC_id_1,lVCC_id_2) in
-        {189}let hhlVCC_id: bitstring = H1((hlVCC_id_1,hlVCC_id_2)) in
+        {184}let lVCC_1_id: bitstring = Dec_after_exp(setupSecretKey,c_expCK_1) in
+        {185}let hlVCC_1_id: bitstring = H1((VCId,lVCC_1_id)) in
+        {186}let lVCC_2_id: bitstring = Dec_after_exp(setupSecretKey,c_expCK_2) in
+        {187}let hlVCC_2_id: bitstring = H1((VCId,lVCC_2_id)) in
+        {188}let lvCC_id: bitstring = mergeExpo(lVCC_1_id,lVCC_2_id) in
+        {189}let hhlVCC_id: bitstring = H1((hlVCC_1_id,hlVCC_2_id)) in
         {190}out(c, hhlVCC_id);
         {191}insert L_lVCC(hhlVCC_id);
-        {192}let CMId: bitstring = mergeExpo(lVCC_id_1,lVCC_id_2) in
+        {192}let CMId: bitstring = mergeExpo(lVCC_1_id,lVCC_2_id) in
         {193}let (lCCId1: symmetric_ekey,lCCId2: symmetric_ekey,lCCId3: symmetric_ekey,lCCId4: symmetric_ekey) = (delta(H1((VCId,pCId1))),delta(H1((VCId,pCId2))),delta(H1((VCId,pCId3))),delta(H1((VCId,pCId4)))) in
         {194}let CCMtable: bitstring = (CCM_table(Enc_s(lCCId1,CC(VCId,v(J1_2)),empty_data)),CCM_table(Enc_s(lCCId2,CC(VCId,v(J2_2)),empty_data)),CCM_table(Enc_s(lCCId3,CC(VCId,v(J3)),empty_data)),CCM_table(Enc_s(lCCId4,CC(VCId,v(J4)),empty_data))) in
         {195}let lvCCId: symmetric_ekey = delta(H1((VCId,CMId))) in
@@ -252,23 +252,23 @@ Process 0 (that is, the initial process):
         {233}event InsertBBCCR(vcid,B);
         {234}out(c, (E2ExpoTag,i,(tild(kId,hpCC1_1),tild(kId,hpCC2_1))));
         {235}in(c, (=CMTag,pCM: bitstring));
-        {236}let lVCC_id: bitstring = tild(kId',H1(pCM)) in
-        {237}let hlVCC_id: bitstring = H1((vcid,lVCC_id)) in
-        {238}event BallotPreConfirmationProcessed(vcid,B,hlVCC_id);
-        {239}out(c, hlVCC_id);
-        {240}in(c, hlVCC_id_3: bitstring);
-        {241}let hhlVCC_id_1: bitstring = H1((hlVCC_id,hlVCC_id_3)) in
+        {236}let lVCC_1_id_1: bitstring = tild(kId',H1(pCM)) in
+        {237}let hlVCC_1_id_1: bitstring = H1((vcid,lVCC_1_id_1)) in
+        {238}event BallotPreConfirmationProcessed(vcid,B,hlVCC_1_id_1);
+        {239}out(c, hlVCC_1_id_1);
+        {240}in(c, hlVCC_2_id_1: bitstring);
+        {241}let hhlVCC_id_1: bitstring = H1((hlVCC_1_id_1,hlVCC_2_id_1)) in
         {244}get L_lVCC(=hhlVCC_id_1) in
         {242}event BallotConfirmationProcessed(vcid,B,hhlVCC_id_1);
-        {243}out(c, lVCC_id)
+        {243}out(c, lVCC_1_id_1)
     ) | (
         {245}!
         {246}in(c, vcid_1: vc_id);
         {247}in(c, B_1: bitstring);
-        {248}in(c, hlVCC_id_4: bitstring);
-        {249}in(c, hlVCC_id_5: bitstring);
-        {251}get L_lVCC(=H1((hlVCC_id_4,hlVCC_id_5))) in
-        {250}event BallotConfirmationProcessed(vcid_1,B_1,H1((hlVCC_id_4,hlVCC_id_5)))
+        {248}in(c, hlVCC_1_id_2: bitstring);
+        {249}in(c, hlVCC_2_id_2: bitstring);
+        {251}get L_lVCC(=H1((hlVCC_1_id_2,hlVCC_2_id_2))) in
+        {250}event BallotConfirmationProcessed(vcid_1,B_1,H1((hlVCC_1_id_2,hlVCC_2_id_2)))
     ) | (
         {252}!
         {253}in(CCM2Channel, ((E1_1: bitstring,(E11: bitstring,E12: bitstring)),(Mix1E1: bitstring,Mix1E11: bitstring,Mix1E12: bitstring),MixProof1: bitstring));
@@ -484,11 +484,11 @@ Process 0 (that is, the initial process):
         {181}out(c, c_expCK_1);
         {182}in(c, (=ExpoBCK,=CCRId2,(K'_id_2: bitstring,c_expCK_2: bitstring,x_zkpExp_9: bitstring)));
         {183}if (verifyZKPexp((G,c_CK),(K'_id_1,c_expCK_1),x_zkpExp_8,VCId) && verifyZKPexp((G,c_CK),(K'_id_2,c_expCK_2),x_zkpExp_9,VCId)) then
-        {184}let lVCC_id_1: bitstring = Dec_after_exp(setupSecretKey,c_expCK_1) in
-        {186}let lVCC_id_2: bitstring = Dec_after_exp(setupSecretKey,c_expCK_2) in
-        {187}let hlVCC_id_2: bitstring = H1((VCId,lVCC_id_2)) in
-        {185}let hlVCC_id_1: bitstring = H1((VCId,lVCC_id_1)) in
-        {189}let hhlVCC_id: bitstring = H1((hlVCC_id_1,hlVCC_id_2)) in
+        {184}let lVCC_1_id: bitstring = Dec_after_exp(setupSecretKey,c_expCK_1) in
+        {186}let lVCC_2_id: bitstring = Dec_after_exp(setupSecretKey,c_expCK_2) in
+        {187}let hlVCC_2_id: bitstring = H1((VCId,lVCC_2_id)) in
+        {185}let hlVCC_1_id: bitstring = H1((VCId,lVCC_1_id)) in
+        {189}let hhlVCC_id: bitstring = H1((hlVCC_1_id,hlVCC_2_id)) in
         {190}out(c, hhlVCC_id);
         {191}insert L_lVCC(hhlVCC_id);
         {177}let pCId4: bitstring = mergeExpo(c_expPCC_1_4_dec,c_expPCC_2_4_dec) in
@@ -496,7 +496,7 @@ Process 0 (that is, the initial process):
         {175}let pCId2: bitstring = mergeExpo(c_expPCC_1_2_dec,c_expPCC_2_2_dec) in
         {174}let pCId1: bitstring = mergeExpo(c_expPCC_1_1_dec,c_expPCC_2_1_dec) in
         {193}let (lCCId1: symmetric_ekey,lCCId2: symmetric_ekey,lCCId3: symmetric_ekey,lCCId4: symmetric_ekey) = (delta(H1((VCId,pCId1))),delta(H1((VCId,pCId2))),delta(H1((VCId,pCId3))),delta(H1((VCId,pCId4)))) in
-        {192}let CMId: bitstring = mergeExpo(lVCC_id_1,lVCC_id_2) in
+        {192}let CMId: bitstring = mergeExpo(lVCC_1_id,lVCC_2_id) in
         {199}let VCCkey: bitstring = H1(H1((VCId,CMId))) in
         {198}let CCkeys: bitstring = (H1(H1((VCId,pCId1))),H1(H1((VCId,pCId2))),H1(H1((VCId,pCId3))),H1(H1((VCId,pCId4)))) in
         {200}out(c, (KeyMapping,(CCkeys,VCCkey)));
@@ -539,23 +539,23 @@ Process 0 (that is, the initial process):
         {205}let i: num = CCRId1 in
         {234}out(c, (E2ExpoTag,i,(tild(kId,hpCC1_1),tild(kId,hpCC2_1))));
         {235}in(c, (=CMTag,pCM: bitstring));
-        {236}let lVCC_id: bitstring = tild(kId',H1(pCM)) in
-        {237}let hlVCC_id: bitstring = H1((vcid,lVCC_id)) in
-        {238}event BallotPreConfirmationProcessed(vcid,B,hlVCC_id);
-        {239}out(c, hlVCC_id);
-        {240}in(c, hlVCC_id_3: bitstring);
-        {241}let hhlVCC_id_1: bitstring = H1((hlVCC_id,hlVCC_id_3)) in
+        {236}let lVCC_1_id_1: bitstring = tild(kId',H1(pCM)) in
+        {237}let hlVCC_1_id_1: bitstring = H1((vcid,lVCC_1_id_1)) in
+        {238}event BallotPreConfirmationProcessed(vcid,B,hlVCC_1_id_1);
+        {239}out(c, hlVCC_1_id_1);
+        {240}in(c, hlVCC_2_id_1: bitstring);
+        {241}let hhlVCC_id_1: bitstring = H1((hlVCC_1_id_1,hlVCC_2_id_1)) in
         {244}get L_lVCC(=hhlVCC_id_1) in
         {242}event BallotConfirmationProcessed(vcid,B,hhlVCC_id_1);
-        {243}out(c, lVCC_id)
+        {243}out(c, lVCC_1_id_1)
     ) | (
         {245}!
         {246}in(c, vcid_1: vc_id);
         {247}in(c, B_1: bitstring);
-        {248}in(c, hlVCC_id_4: bitstring);
-        {249}in(c, hlVCC_id_5: bitstring);
-        {251}get L_lVCC(=H1((hlVCC_id_4,hlVCC_id_5))) in
-        {250}event BallotConfirmationProcessed(vcid_1,B_1,H1((hlVCC_id_4,hlVCC_id_5)))
+        {248}in(c, hlVCC_1_id_2: bitstring);
+        {249}in(c, hlVCC_2_id_2: bitstring);
+        {251}get L_lVCC(=H1((hlVCC_1_id_2,hlVCC_2_id_2))) in
+        {250}event BallotConfirmationProcessed(vcid_1,B_1,H1((hlVCC_1_id_2,hlVCC_2_id_2)))
     ) | (
         {252}!
         {253}in(CCM2Channel, ((E1_1: bitstring,(E11: bitstring,E12: bitstring)),(Mix1E1: bitstring,Mix1E11: bitstring,Mix1E12: bitstring),MixProof1: bitstring));

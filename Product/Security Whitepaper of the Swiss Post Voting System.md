@@ -1,8 +1,8 @@
 ---
 layout: article
 title: Security Whitepaper of the Swiss Post Voting System
-author: © 2024 Swiss Post Ltd.
-date: "2024-03-05"
+author: © 2025 Swiss Post Ltd.
+date: "2025-04-03"
 
 toc-own-page: true
 titlepage: true
@@ -12,230 +12,481 @@ footer-left: "Swiss Post"
 titlepage-background: ".gitlab/media/swisspostbackground.png"
 ...
 
-
 # Security Whitepaper of the Swiss Post Voting System
 
 ## Introduction
-Switzerland has a longstanding tradition of direct democracy, allowing Swiss citizens to vote approximately four times a year on elections and referendums. However, in recent years, voter turnout has hovered below 40 percent.
 
-The vast majority of voters in Switzerland fill out their paper ballots at home and send them back to the municipality by post, usually days or weeks before the election date. Therefore, remote online voting (referred to as e-voting in this document) would give voters some advantages. First, it would eliminate the possibility of an invalid ballot when inadvertently filling out the ballot incorrectly. Second, it would improve accessibility for people with disabilities. Third, it would ensure the timely casting of votes (especially for Swiss citizens living abroad).
+The Security Whitepaper outlines the core high-level mechanisms that collectively ensure the security of the Swiss Post Voting System.
+Recognizing the critical importance of trust in democratic processes, the document highlights several fundamental security pillars:
 
-In the past, multiple cantons offered e-voting to a part of their electorate. Many voters would welcome the option to vote online - provided the e-voting system protects the integrity and privacy of their vote.
+- the cryptographic protocol,
+- threat modelling,
+- compliance with the ordinance,
+- data protection,
+- organization measures,
+- public scrutiny,
+- development security,
+- deployment security,
+- infrastructure security
 
-State-of-the-art e-voting systems alleviate the practical concerns of mail-in voting and, at the same time, provide a high level of security. Above all, they must have the following three properties:
-
-- Individual verifiability: allow voters to be certain that the system correctly registered their vote
-- Universal verifiability: allow an auditor to check that the election outcome corresponds to the registered votes
-- Vote secrecy: do not reveal a voter’s vote to anyone
-
-Based on these principles, the Federal Chancellery defined stringent requirements for e-voting systems. The Ordinance on Electronic Voting (OEV) and its technical annex (OEV annex) set out these requirements.
-
-Swiss democracy deserves an e-voting system with excellent security properties. In response to the release of an earlier version of the documentation and the source code of the e-voting system, multiple researchers published attacks, highlighted vulnerabilities and suggested improvements. Swiss Post is thankful to all security researchers for their contributions and the opportunity to improve the system’s security guarantees. We also enjoy engaging with academic experts and the hacker community to maximize public scrutiny of the e-voting system.
-
-This security whitepaper describes the security features and mechanisms of the e-voting system in order to achieve compliance with the Ordinance on Electronic Voting. The whitepaper includes detailed explanations of the security features such as authentication, access control, data encryption and intrusion detection. It also discusses any vulnerabilities or threats that the system may be susceptible to, as well as any mitigations that are in place to address these issues. A list of key documents is available in the annex. 
-
-## Scope
-### Business Context
-
-The  architecture document [[3](#references)] outlines the Swiss Post Voting System's business context in chapter 3.
-
-### Solution Strategy
-
-The  architecture document [[3](#references)] outlines the Swiss Post Voting System's solution strategy in chapter 4.
+Together, these integrated layers of protection ensure the system operates securely, transparently, and resiliently, thereby guaranteeing verifiability, vote secrecy, and system availability, while maintaining voter confidence.
 
 ## Cryptographic Protocol
 
-We publish multiple documents explaining the Swiss Post Voting system's cryptographic protocol,
-demonstrating that we fulfil the legal requirements for electronic voting in Switzerland (Federal Chancellery Ordinance on Electronic Voting - OEV [[6](#references)]):
+The cryptographic protocol details essential building blocks such as encryption, which collectively ensure the fulfillment of critical security properties, including voter privacy and verifiability.
+Ensuring the correctness of both the cryptographic protocol and its implementation is paramount to maintaining the overall security of the Swiss Post Voting System
 
-- Computational proof [[2](#references)]
-- Symbolic proof [[11](#references)]
-- System specification [[1](#references)]
-- Verifier specification [[12](#references)]
-- Crypto primitives specification [[13](#references)]
+We publish multiple documents explaining the Swiss Post Voting system's cryptographic protocol,
+demonstrating that we fulfil the legal requirements for electronic voting in Switzerland (Federal Chancellery Ordinance on Electronic Voting - OEV <sup>[[6](#references)]</sup>):
+
+- Computational proof <sup>[[2](#references)]</sup>
+- Symbolic proof <sup>[[11](#references)]</sup>
+- System specification <sup>[[1](#references)]</sup>
+- Verifier specification <sup>[[12](#references)]</sup>
+- Crypto primitives specification <sup>[[13](#references)]</sup>
+
+## Threat Modelling
+
+Threat modeling is a structured process used to identify, analyze, and mitigate potential security threats within a system.
+It involves understanding the system's architecture, identifying potential attack vectors, and assessing the impact of various threats.
+By anticipating potential risks, Swiss Post can implement effective security controls to reduce vulnerabilities and enhance overall security of the Swiss Post Voting System.
+
+The Federal Chancellery's explanatory report <sup>[[14](#references)]</sup> to Ordinance mandates a comprehensive methodology for identifying threats and risks:
+
+> The risk assessments must be carried out according to a methodology that ensures all risks are identified, analysed and evaluated.
+
+STRIDE is a widely used threat modeling framework developed by Microsoft that categorizes potential security threats into six distinct types.
+Each category highlights a specific class of attack that could compromise the system's security.
+
+### **S - Spoofing**
+
+- **Definition:** Spoofing occurs when an attacker impersonates another user, system, or device to gain unauthorized access.
+- **Example:** An attacker creates a phishing website that mimics the official voter portal, tricking voters into entering their credentials and casting their votes on the fake platform.
+
+---
+
+### **T - Tampering**
+
+- **Definition:** Tampering refers to the unauthorized modification of data, either in transit or at rest, to manipulate information.
+- **Example:** A voter claims they never submitted their vote, despite evidence to the contrary. Weak audit trails or insufficient logging could prevent the system from proving the true origin of the vote.
+
+---
+
+### **R - Repudiation**
+
+- **Definition:** Repudiation occurs when a user or attacker performs an action and denies having done so, making it difficult to trace or prove their involvement.
+- **Example:** A malicious control component fails to store confirmed votes claiming that it never received such a vote.
+
+---
+
+### **I - Information Disclosure**
+
+- **Definition:** Information disclosure refers to the unauthorized access or exposure of sensitive information.
+- **Example:** An attacker exploits a misconfiguration to infiltrate the Swiss Post Voting System's access layer, revealing IP addresses of voters.
+
+---
+
+### **D - Denial of Service (DoS)**
+
+- **Definition:** A Denial of Service attack aims to overload system resources, making the service unavailable to legitimate users.
+- **Example:** An attacker floods the voter portal with a massive number of requests, overwhelming the system and causing it to crash.
+
+---
+
+### **E - Elevation of Privilege**
+
+- **Definition:** Elevation of privilege occurs when an attacker gains higher access rights than they are entitled to, often by exploiting vulnerabilities.
+- **Example:** An internal attacker exploits a weakness in the access management of the Swiss Post internal infrastructure, granting him access to multiple control components.
+
+---
+
+STRIDE allows Swiss Post to analyze the system for potential vulnerabilities.
+This structured approach allows for proactive identification of threats and the implementation of appropriate countermeasures at every stage of development, deployment, and operation.
+
+To account for e-voting specific threats, the Federal Chancellery's Ordinance requires the careful analysis of risks regarding the following categories:
+
+### **a. Accuracy of the Result**
+
+- **Example:** An attacker exploits a flaw in a cryptographic primitive to falsify proofs of correct decryption.
+
+---
+
+### **b. Preserving Voting Secrecy and Excluding Premature Partial Results**
+
+- **Example:** A flaw in the implementation of the cryptographic protocol leaks information about cryptographic keys.
+
+---
+
+### **c. Availability and Operability of the Voting System**
+
+- **Example:** A misconfiguration of the system prevents the system from tallying the votes.
+
+---
+
+### **d. Protecting Personal Information Relating to Voters**
+
+- **Example:** A flaw in the authentication protocol reveals the voter's date of birth in the Swiss Post infrastructure.
+
+---
+
+### **e. Protecting Information Intended for Voters from Manipulation**
+
+- **Example:** An internal attacker manipulates the voter portal, attempting to persuade the voter that checking the return codes is unnecessary.
+
+---
+
+### **f. Ensuring That Evidence of Voting Behaviour Is Not Maliciously Exploited**
+
+- **Example:** A hostile organization starts a vote-buying scheme that exploits the fact that a voter can prove that she voted for a particular candidate.
+
+---
+
+Moreover, the Federal Chancellery's Ordinance <sup>[[6](#references)]</sup> defines a non-exhaustive list of threats that must be considered when doing threat analysis.
+
+>     13.1 The threats listed in Numbers 13.3-13.40 are of a general nature and form a basis; this must be added to. 
+>     They relate to the security objectives and must be taken into account when identifying risks. 
+
+Swiss Post extends this list if necessary as a basis for their risk assessment.
+
+Therefore, we follow a threat modelling methodology that combines STRIDE with e-voting specific risk categories as outlined above.
+
+## OWASP SAMM (Quality Assurance)
+
+The Federal Chancellery's Ordinance <sup>[[6](#references)]</sup> mandates to perform a rigorous quality assurance.
+
+>     24.5 Quality Assurance: Regular and objective checks are carried out to ensure that the processes carried out 
+>     and the associated work products comply with the description of the processes, standards and procedures to be implemented. 
+>     Deviations are followed up until they are corrected.
+
+For quality assurance, we employ the OWASP Software Assurance Maturity Model.
+The OWASP Software Assurance Maturity Model (SAMM) is a structured framework designed to help organizations formulate and implement a strategy for software security improvement.
+Developed by the Open Web Application Security Project (OWASP), SAMM provides practical, measurable guidance that assists in evaluating an organization’s existing security posture, identifying gaps, and prioritizing improvements.
+It breaks down software security into distinct practices grouped into five key business functions: Governance, Design, Implementation, Verification, and Operations. Concretely, the model looks like this:
+
+| Governance                 | Design                  | Implementation         | Verification                 | Operations                 |
+|----------------------------|-------------------------|------------------------|------------------------------|----------------------------|
+| Strategy and Metrics       | Threat Assessment       | Secure Build           | Architecture Assessment      | Incident Management        |
+| Policy and Compliance      | Security Requirements   | Secure Deployment      | Requirements-driven Testing  | Environment Management     |
+| Education and Guidance     | Secure Architecture     | Defect Management      | Security Testing             | Operational Management     |
+
+We conduct an OWASP SAMM assessment as part of our internal audit activities.
+Security architects perform structured interviews and review supporting evidence to evaluate our software security maturity.
+The results of this assessment help us to analyze our current software security practices, show progressive improvements in secure practices, and define and measure our security-related activities.
+
+## Compliance with Ordinance
+
+The Federal Chancellery's Ordinance <sup>[[6](#references)]</sup> outlines comprehensive technical and administrative requirements for a remote electronic voting system.
+The Ordinance specifies the technical and organizational security measures that a system must meet
+and defines a precise threat model for the cryptographic protocol.
+This model details the required security objectives and identifies untrustworthy protocol participants, such as the voter's device and untrustworthy communication channels.
+
+The Federal Chancellery mandates comprehensive audits across four key scopes to ensure the compliance of e-voting system.
+
+**Art. 10 – Requirements for Examination:**
+
+> 1. Independent entities commissioned by the Federal Chancellery shall examine:
+>
+> - a. the cryptographic protocol (Annex No 26.1);
+> - b. the system software (Annex No 26.2);
+> - c. security of infrastructure and operations (Annex No 26.3);
+> - d. protection against infiltration attempts (Annex No 26.4).
+>
+> 2. The canton must ensure that the system operator maintains an Information Security Management System (ISMS), audited by independent entities (Annex No 26.5). The ISMS must cover processes and infrastructure relevant to achieving security objectives.
+>
+> 3. The canton must provide the Federal Chancellery and its commissioned independent examiners access to the system and necessary documentation.
+>
+> 4. Authorities responsible for examinations must publish evidence and certificates. Additional documents that aid understanding must also be published, excluding those exempted by laws related to freedom of information or data protection.
+
+All reports from the mandated audits are made public <sup>[[22](#references)]</sup>.
+Below is a detailed explanation of each scope according to the audit concept <sup>[[15](#references)]</sup>.
+
+### **Scope 1: Cryptographic Protocol**
+
+This scope focuses on evaluating the cryptographic protocol to ensure it meets the ordinance’s stringent security requirements. Key aspects include:
+
+- **Protocol Participants and Communication Channels:** The protocol must define the abstract protocol participants (e.g., voter's device, control components) and their communication channels.
+- **Security Goals:** The protocol must fulfill security objectives such as verifiability, voting secrecy, and effective authentication.
+- **Trust Assumptions:** Each security goal must outline the strongest permissible assumptions about the trustworthiness of system participants and communication channels.
+- **Proof of Security:** The protocol must include both cryptographic and symbolic proofs demonstrating compliance with security goals. These cryptographic proof should rely on well-established assumptions and models such as:
+  - **Random Oracle Model**
+  - **Decisional Diffie-Hellman assumption**
+  - **Fiat-Shamir heuristic**
+
+The audit involves reviewing the protocol specification, assessing the correctness of the cryptographic and symbolic proofs,
+and identifying potential weaknesses or areas for improvement.
+
+**Key documents:**
+
+- System Specification <sup>[[1](#references)]</sup>
+- Protocol of the Swiss Post Voting System <sup>[[2](#references)]</sup>
+- Symbolic models <sup>[[11](#references)]</sup>
+- Verifier specification <sup>[[12](#references)]</sup>
+- Crypto primitives specification <sup>[[13](#references)]</sup>
+
+---
+
+### **Scope 2: Software**
+
+This scope examines the software that implements the electronic voting system to ensure it meets technical requirements and effectively supports the cryptographic protocol. Key aspects include:
+
+- **Development Process:** The audit evaluates the development methodology, code management, and adherence to secure development practices.
+- **Code Quality and Security:** Examiners inspect the source code for security flaws, code quality, and adherence to secure coding standards.
+- **Documentation Quality:** The audit verifies the clarity, accuracy, and completeness of system documentation.
+- **Software-Protocol Alignment:** Examiners assess how the cryptographic protocol is implemented within the software to ensure correctness and completeness.
+- **Functionality Testing:** Examiners re-execute a sample of the documented functional tests to validate system behavior, with a focus on security functions and risk mitigation.
+
+**Key Documents:**
+
+- System Specification <sup>[[1](#references)]</sup>
+- E-Voting Architecture <sup>[[3](#references)]</sup>
+- Secure Software development process <sup>[[4](#references)]</sup>
+- Verifier specification <sup>[[12](#references)]</sup>
+- Crypto primitives specification <sup>[[13](#references)]</sup>
+- Source code <sup>[[16](#references)]</sup>
+- Test Concept of the Swiss Post Voting System <sup>[[17](#references)]</sup>
+
+---
+
+### **Scope 3: Infrastructure and Operation**
+
+This scope assesses the physical, organizational, and operational security measures of the system’s infrastructure. Key areas include:
+
+- **ISO 27001 Compliance:** The system infrastructure must be certified under ISO 27001, ensuring it follows recognized security best practices.
+- **System Provider's Security Measures:** The system provider must demonstrate secure operational practices, including network architecture, data flow controls, and incident response.
+- **Cantonal Security Controls:** Cantonal authorities must implement proper safeguards for managing voter data and setting up election events.
+- **Printing Office Security:** The printing office responsible for printing and sending the printed voting cards must adhere to stringent security measures.
+
+**Key Documents:**
+
+- Infrastructure whitepaper <sup>[[5](#references)]</sup>
+- Trusted Build of the Swiss Post Voting System <sup>[[10](#references)]</sup>
+- ISO 27001 certification <sup>[[18](#references)]</sup>
+
+---
+
+### **Scope 4: Penetration Test**
+
+This scope involves actively testing the system’s security by simulating real-world attacks. The objective is to assess the effectiveness of security controls and identify exploitable vulnerabilities. Key steps include:
+
+- **Information Gathering:** Testers analyze publicly available system information to identify potential entry points.
+- **Vulnerability Analysis:** The system’s architecture, design documentation, and source code are examined to identify security weaknesses.
+- **Penetration Testing:** Examiners attempt to exploit identified vulnerabilities to evaluate the system’s resilience against attackers with moderate attack potential.
+
+**Key Documents:**
+
+- System Specification <sup>[[1](#references)]</sup>
+- E-Voting Architecture <sup>[[3](#references)]</sup>
+- E-Voting Swiss Post Community Website <sup>[[8](#references)]</sup>
 
 ## Data Protection
-Data protection describes the use of various tools and techniques to safeguard digital information from unauthorized access, modification, theft, or destruction. 
 
-### Core Principles
-By design, the architecture of the Swiss Post E-Voting solution ensures data protection, following three core principles:
+Data protection encompasses the principles for securing digital information against unauthorized access or theft.
+While the cryptographic protocol ensures data integrity by preventing unauthorized modifications
+(thereby guaranteeing the verifiability of the election event result),
+organizational and infrastructure-level measures are implemented to prevent data loss.
+
+By design, the architecture of the Swiss Post E-Voting solution ensures data protection, with the following core principles in mind.
+Please note that these core principles are complementary — even if one element fails, the others continue to support data protection.
 
 - **No personal data in the Swiss Post environment** \
-All personal information (mainly found in the electoral register) remains in the cantons. It can be handled by Swiss Post software components, but only within the infrastructure of the cantons.
+  All personal information (mainly found in the electoral register) remains in the cantons. It can be handled by Swiss Post software components, but only within the infrastructure of the cantons.
 
+- **End-2-End Encryption** \
+  The voter's device encrypts the vote before transmitting it to Swiss Post's servers.
+  The final decryption occurs offline at the canton's premises during the tallying of the election results.
+  Consequently, the component within Swiss Post's infrastructure only processes encrypted votes and cannot compromise vote secrecy or obtain premature results at any stage.
 
-- **Encryption** \
-All sensitive data (mainly the ballots) in the Swiss Post infrastructure is encrypted. Moreover, the private key to decrypt this information is held by the cantons.
+- **Split Trust** \
+  Split trust ensures data protection by implementing control components that are managed by separate teams and
+  designed to maximize diversity in hardware, operating systems, and software.
+  For the tally process, one control component is within the cantonal infrastructure and is managed by the canton.
+  The cryptographic protocol requires an internal attacker to gain control over **all** control components to compromise the system's security objectives.
+  Consequently, split trust makes it significantly more challenging for an attacker to compromise the system.
 
+- **Deletion of  data** \
+  As with voting on paper, once the result of the vote is beyond dispute, the encrypted data is deleted from the cantonal and Swiss Post infrastructure.
 
-- **Deletion of vote data** \
-As with voting on paper, once the result of the vote is beyond dispute, the data is deleted from the cantonal and Swiss Post infrastructure.
+## Organizational Measures
 
-### Organization
-Below are some of organizational measures stated regarding data protection. 
+Additionally, Swiss Post implements organizational measures to enhance security, compliance, and risk management of the e-voting system.
+These measures include clearly defining roles and responsibilities for personnel involved in developing and maintaining the system, and providing comprehensive,
+role-specific training focused on security aspects.
 
-- **Information Security and Data Protection (ISDP) concept** \
-Information security is the practice of protecting information from unauthorized access, use, disclosure, disruption, modification, or destruction. It involves implementing various security measures to safeguard digital and physical data against threats, such as hackers, malware, and natural disasters. Data protection security, on the other hand, is the practice of safeguarding personal information that is stored or processed by an organization. This includes information such as names, addresses, social security numbers, and financial information. Data protection security is necessary to comply with regulations and to maintain the trust of customers and partners. Both information security and data protection security are essential to ensure the confidentiality, integrity, and availability of data. Confidentiality ensures that only authorized individuals have access to data. Integrity ensures that data is accurate, complete, and reliable. Availability ensures that data is accessible to authorized individuals when needed.
+Swiss Post conducts thorough vetting of personnel to ensure adherence to high standards of human-resource security,
+and similarly applies rigorous assessments to third-party suppliers.
+By establishing stringent security requirements, we mitigate risks associated with ethics, culture, data protection, corruption, and coercion.
 
-
-- **Separation of duty** \
-Separation of duty is an important principle and is applied in the entire e-voting area. The responsibilities are divided organizationally in such a way that no one can carry out a task themselves. This means, for example, that a software developer cannot write source code, test it and then put it into production. The separation of duties is a principle in which different tasks and responsibilities related to a specific process or system are divided among multiple individuals or groups. The goal of this principle is to minimize the risk of fraud, errors and other undesirable events by ensuring that no single person has complete control over a critical function or task. The separation of duties is particularly important in industries that handle sensitive information or financial transactions, such as banking, healthcare and government. In these industries, it is common to require multiple levels of approval or verification before sensitive information is accessed or transactions are executed
-
-
-- **Access and permissions concepts** \
-An access concept refers to the way in which users are granted permissions to perform certain actions or operations within a system or application. Access control is the process of managing access to resources and ensuring that users only have access to the resources they are authorized to access. In computer security, access control is the selective restriction of access to a resource or information. Access control mechanisms can be used to implement various security policies, such as mandatory access control, discretionary access control, role-based access control, and attribute-based access control. Permissions, on the other hand, are rules that define the level of access that a user or group of users has to a particular resource or information. Permissions can be granted or denied to users or groups, depending on their roles or levels of authority. In general, access control and permissions are used to protect sensitive data, prevent unauthorized access, and maintain the integrity of a system or application. Access control and permissions are critical components of any security architecture, and their implementation is essential for ensuring the security of an organization's assets.
-
-
-- **4-6 eyes principle** \
-The four-eye principle, also known as the two-person rule, is a management and security principle that requires at least two individuals to authorize a particular action, decision, or transaction before it is carried out. This principle is commonly used in organizations to ensure that critical or sensitive activities are reviewed by more than one person, thus reducing the risk of errors, fraud, or other types of misconduct. For changes to the cryptographic part of the system we apply a six-eyes principle.
-
+Furthermore, third-party suppliers undergo careful evaluation to ensure compliance with Swiss Post's stringent security standards.
+These organizational practices collectively ensure adherence to legal obligations and significantly reduce the likelihood of security incidents or non-compliance.
 
 ## Public Scrutiny
-Transparency and public scrutiny are necessary in order to gain the trust of voters and the authorities when it comes to electronic voting. Public scrutiny of an IT system has two aims:
 
-- Independent experts can critically examine the system and report potential vulnerabilities to the system developer.
-- Establishing trust
+The Federal Chancellery's Ordinance <sup>[[6](#references)]</sup> sets specific requirements regarding transparency, bug bounty programs and public intrusion tesets. Relevant excerpts include:
 
-Scrutiny refers to the process of analyzing and examining specification, software code or applications to ensure that they meet certain standards or criteria. Scrutiny can be done manually by human reviewers or through the use of automated tools that scan the code for issues or potential vulnerabilities. The goal of scrutiny is to identify any problems or weaknesses in the system that could lead to errors, crashes, or security breaches.
+**Art. 11 – Disclosure of the source code and documentation:**
 
-### Swiss Post E-Voting Community Programme
-Since the beginning of 2021, Swiss Post has been disclosing its new e-voting system in stages, as part of a community programme. The source code and key documents are continuously, iteratively and openly published. This iterative approach is central: we regularly update the published artefacts and continuously improve our publication, based on feedback and learning from the e-voting community and IT experts. 
+> 1. The canton shall ensure publication of:
+>
+> - a. the source code of the system software including relevant parameter files;
+> - b. evidence of machine-readable programs derived from published source code;
+> - c. software documentation;
+> - d. development process documentation;
+> - e. instructions and other documents enabling experts to compile, execute, and analyze the system;
+> - f. technical specifications of key system components;
+> - g. documentation for operating, maintaining, and securing the system;
+> - h. information and descriptions of known flaws.
+>
+> 2. Exempt from publication are:
+>
+> - a. source code for widely-used, regularly updated third-party components (e.g., operating systems, databases, web servers);
+> - b. source code for governmental portals connected to the system;
+> - c. documents protected by freedom of information or data protection regulations.
 
-- **Source code publication** \
-The source code of the e-voting system is published on GITLab [[7](#references)] and publicly accessible. No registration with acceptance of terms and conditions is required. We took a collaborative approach of defining a code of conduct with experts from the community. The code of conduct governs access to the e-voting material within the framework of the Swiss Post e-voting community programme
+**Art. 12 – Disclosure modalities:**
 
-- **System documentation publication** \
-Besides the source code, all relevant documents on the system are fully published on GitLab [[7](#references)]: protocol, specification, architecture, operation and infrastructure as well as the software development process. 
+> 1. Documents must be clear and analyzable.
+>
+> 2. To facilitate public examination, documents must be:
+>
+> - a. freely available online without registration;
+> - b. published well in advance of system deployment.
+>
+> 3. Anyone may analyze, modify, compile, and execute the source code for ideational purposes, publish findings on flaws, and discuss findings publicly.
+>
+> 4. The proprietor may:
+>
+> - a. authorize use of source code for other purposes;
+> - b. establish conditions for flaw-reporting, specifying timelines for disclosure.
+>
+> 5. Legal action for violations of usage conditions may only occur if there is commercial or productive misuse of source code or documentation.
 
-Below, we explain the most important aspects of our community programme in greater depth:
+**Art. 13 – Public involvement:**
 
-- **Key parts of the code under an open source licence** \
-Key parts of the code are published under an open source licence: key cryptographic algorithms, known as crypto-primitives, are available in a library provided by Swiss Post. The Swiss Post verifier, an open verifier software to verify the Swiss Post Voting Protocol, is also available under an open source licence.
-We have chosen the permissive open-source licence (Apache 2) to facilitate and encourage further development and reuse by third parties. This allows Swiss Post to gain from the experience of the reuse of this code.
-- **Transparent development** \
-Transparent development is Swiss Post’s approach to software development for its evoting service. The transparent development approach supports disclosure on the following points:
-    - Swiss Post permanently discloses software releases.
-    - Software increments are published between releases and are made available on a designated branch. An increment is a defined feature or /task designed to make it easier to understand the changes in the source code.
-    - The commits history for the software increments and releases are published. For all files, the commit history can be examined either per release or per increment.
-    - The contributions from the community (e.g. pull requests) are reviewed, and if accepted, integrated into the e-voting source code. This means that changes or improvements from the community can be included in the source code.
+> 1. The canton shall establish a body to receive suggestions, including:
+>
+> - a. recommendations on flaws identified in published documents;
+> - b. insights from public security testing.
+>
+> 2. This body evaluates suggestions, informs contributors of assessments and measures, and publishes the information.
+>
+> 3. The canton ensures financial rewards for security-related suggestions that improve the system.
 
-- **Publication of a compilable system** \
-The building of the whole e-voting system has been made much easier and uses standard tools only. The maven build can be called in a standard environment with only one command.
+To comply with these regulations, Swiss Post maintains an **E-Voting Community Programme** that actively engages in public scrutiny measures and facilitates transparency and continuous improvement through structured disclosure, public involvement, and incentivized feedback mechanisms.
 
-- **Opportunities to simulate contests** \
-We provide researchers with a docker environment to run the whole e-voting system and simulate election events on their own infrastructure – i.e. they can run a ballot with productive data and also carry out attacks (including adjustments to the source code).
+The E-Voting Community Programme comprises three main elements:
 
-- **Permanent bug bounty programme**
-    - In order to continuously improve the security of its digital products, Information Security at Swiss Post operates a Group-wide bug bounty programme and e-voting is also part of it.
-    - For the bug bounty, we defined a grid combining for the different scopes, an evaluation based on the industry standard common vulnerability scoring system (CVSS), plus specific scenarios taking into consideration the e-voting’s specificities.
-    - The public programme covers three aspects:
-        - Static tests (search for errors in the disclosed documentation or source code)
-        - Dynamic tests (search for errors by analysing the executable system in a private infrastructure)
-        - Internet tests (attacks on the provider's infrastructure, fixed term annual test)
-    - We see the bug bounty programme as a programme within the community programme. This means that researchers do not have to register for the bug bounty programme in order to be able to scrutinize the system if they do not wish to. All system artefacts and documents which are disclosed can be accessed on GitLab without signing up to the bug bounty programme.
-    - Our aim is to provide the highest possible level of transparency. All accepted findings of the bug bounty programme are also published on our Gitlab [[7](#references)].
+- Source Code Disclosure
+- Bug Bounty Programme
+- Public Intrusion Test
 
-- **Communication**
-    - Communication tailored to the target audience is important and needs to be addressed on an ongoing basis. For the expert audience, we publish a blog for each milestone (disclosed objects) and send an e-mail with information.
-    - In order to explain our system and approach in depth, we conduct expert webinars on a regular basis. 
-    - We have built a dedicated community website[[8](#references)] where access to all information and to all disclosed system items can be found. The platform is updated step-by-step and is written in a language that non-experts can also understand. 
+We accompany the E-Voting Community Programme with tailored communications to foster an active and engaged community. For experts, we regularly publish detailed blogs for each milestone and distribute informational emails. Additionally, we conduct expert webinars to explain our system in-depth. To further raise awareness of the programme, we actively participate in conferences. For broader accessibility, we maintain a dedicated community website <sup>[[8](#references)]</sup>, providing step-by-step updates in clear, understandable language for non-experts.
 
-### Penetration Tests and Audits
-These tests are carried out by mandated companies:
+### Source Code Disclosure
 
-- **Penetration tests** \
-With penetration tests, the system is attacked by independent companies and then checked for vulnerabilities. The tests are carried out with every new system release.
+Swiss Post permanently and openly discloses the source code and key documentation of its e-voting system through a structured community programme.
+This disclosure follows an iterative, transparent process: artefacts are regularly updated, incorporating feedback from the e-voting community to ensure continuous improvement.
 
-- **Audits** \
-Audits are carried out by independent companies, universities and technical colleges to check the source code and the documentation.
+The source code disclosure encompasses the following elements:
 
-## Software Security - Secure Development Software Lifecycle
-Software security refers to the process of designing, developing, testing and deploying software applications that are resistant to attacks and protect the data they handle. Software security involves a range of practices such as secure coding, threat modelling, code review, penetration testing and vulnerability scanning. It also includes the use of security tools and technologies such as firewalls, intrusion detection and prevention systems and encryption. A secure software development lifecycle (SDLC) is a structured approach to building software applications that are designed with security in mind from the very beginning of the development process. The SDLC encompasses all phases of software development, from planning and design to testing and deployment, and involves the integration of security practices and controls throughout each stage of the process. The secure SDLC is designed to ensure that software applications are developed in a secure and resilient manner, with security integrated throughout the development process. By adopting a secure SDLC approach, organizations can reduce the risk of security breaches and data loss, protect their critical assets and enhance their overall security posture.
+- Source Code
+- System Documentation
+- End-2-End Test
 
-The following points show some of the security measures applied:
+The Secure Software Development Process document <sup>[[4](#references)]</sup> outlines processes that reinforce security mechanisms, including commit anonymization and the four-eyes principle, as applied to the disclosure of the source code, documentation, and end-2-end tests.
 
-- **Software Assurance Maturity Model, OWASP-SAMM** \
-Swiss Post uses the security framework “Software Assurance Maturity Model, SAMM” for secure software development lifecycle from the foundation “Open Web Application Security Project, OWASP”. SAMM enables Swiss Post to analyse and improve the software security of ongoing developments. It measures and assesses security practices across five business functions in the software lifecycle. The assessment evaluates the maturity of security aspects and provides best practices and guidelines. 
+**Source Code Publication**
 
-- **4-6 eyes principle and separation of duty** \
-These principles are applied throughout the software development. See chapter [Organization](#organization).
+The e-voting system's source code is publicly accessible on GitLab <sup>[[7](#references)]</sup>, with no requirement for registration or acceptance of specific terms and conditions. Access to the e-voting materials is governed by a collaboratively developed code of conduct, defined with input from security researchers within the Swiss Post e-voting community programme.
 
-- **Tool chain** \
-Software tools are used for safety and quality assurance and various stages of the processes. The entire tool chain is described in the Software Development Process[[4](#references)].
+The published source code, together with its complete configuration, is fully disclosed to facilitate auditing and ensure clarity.
+The code is structured to be easily understandable and auditable, with straightforward, reproducible compilation processes.
+Transparent software development practices are maintained throughout; further details are provided in document <sup>[[4](#references)]</sup>.
 
-- **In-house software development in Switzerland** \
-The software is developed exclusively by Swiss Post in Switzerland.
+Important components of the source code, including core cryptographic algorithms (crypto-primitives) and the Swiss Post verifier, are published under the permissive Apache 2 open-source license.
+This encourages reuse, collaboration, and further development by third parties.
 
-- **Threat modelling**  \
-Threat modelling refers to a structured approach of identifying and prioritizing potential threats to a system. The Federal Chancellery’s Ordinance defines the threat model and the desired security objectives. The system must provide verifiability and privacy even in the presence of a malicious voting client, voting server and three out of four malicious control components. Our threat modelling technique is currently based on the threat model that the Ordinance prescribes. The further implementation of the STRIDE methodology in the software development process started in Q4 2022. Accordingly, Swiss Post focuses on threat analysis in the event of further developments or vulnerability remediation. Threat analysis is based on threat modelling, in which all threats are analysed and presented on a visualized model of the software or partial component. The development department of the e-voting system works according to agile methods with sprints. A sprint a is an achievement of an intermediate goal within a defined time frame, usually two weeks. Threat modelling is carried out in each sprint for the next sprint work, which may involve the further development of components, sub-components or new components. Threat modelling is performed using the STRIDE method during the e-voting software development cycle. The STRIDE method works through five different phases, with the actual STRIDE method taking place effectively in identifying threats.
-The underlying goal is to establish a reference threat model for the Swiss Post Voting System.
+**System Documentation Publication**
 
-- **Security Champion** \
-The Security Champion Program is used for communication, knowledge sharing and collaboration between the security and development team. A Security Champion is a defined role. As part of this, a member of the development team acquires knowledge of security issues and is able to implement it as an authority in development. This member also serves as an interface between the development and security experts. In addition, as a member of the development team, the Security Champion is closer to the ongoing development lifecycle, allowing optimization of security measures (e.g. code review) at an early stage in continuous development.
+Alongside the source code, comprehensive documentation for the system—including security proofs, specifications, architecture, test concept, operational guidelines, infrastructure details, and the software development process—are fully available on the publication source code repository.
 
-## Network Security
-Network security is the practice of protecting computer networks and their associated systems, devices, and data from unauthorized access, use, disclosure, modification, or destruction. It involves a combination of technologies, processes, and policies designed to secure networks from a wide range of threats, such as viruses, malware, phishing attacks, hacking, and data breaches. The main goal of network security is to ensure the confidentiality, integrity, and availability of network resources and data. Confidentiality refers to the protection of sensitive information from unauthorized disclosure or access, such as personal or financial data. Integrity ensures that data is accurate, complete, and uncorrupted, and has not been tampered with. Availability means that network resources and services are accessible to authorized users and are not disrupted or disabled by external attacks or system failures.
+**End-2-End Test**
 
-### Deployment View
-The voting system is a distributed system deployed in three main network zones.
+Researchers and interested parties are provided with resources to independently deploy and operate the complete e-voting system on their own infrastructure. This allows for simulation of realistic  scenarios, including running election events with authentic data and conducting security tests, as well as making modifications to the source code for research purposes. The possibility of running end-to-end tests provides researchers with a better understanding of the cryptographic protocol and facilitates public scrutiny. Swiss Post publishes tools for performing end-2-end tests as well as instructions in a dedicated repository <sup>[[20](#references)]</sup>.
 
-- Swiss Post’s internal network
-- Cantonal network
-- Internet
+### Bug Bounty Programme
 
-**Swiss Post**
+Swiss Post conducts an ongoing bug bounty programme for the Swiss Post Voting System <sup>[[21](#references)]</sup>. The programme evaluates submissions using a structured grid that integrates the industry-standard Common Vulnerability Scoring System (CVSS) with specific scenarios relevant to e-voting systems.
 
-The control components execute sensitive, intensive mathematical operations and are deployed on separate bare-metal machines. Each machine is bootstrapped with a different hardened operating system (OS) to mitigate against OS-level exploits.
-The Voting server, Voter Portal, and message broker components are deployed to a Kubernetes platform to maximize flexibility and scalability. Infrastructure as code is used for the deployment.
-The control components and resources in Kubernetes are deployed via Ansible plain YAML.
+Swiss Post aims to maximize the programme’s scope, accepting reports not only related to source code issues but also conceptual errors in the cryptographic protocol and documentation inaccuracies. However, in alignment with standard practices, specific categories such as distributed denial of service (DDoS) and social engineering attacks are excluded from consideration.
 
-**Canton**
-The following components are deployed on hardened bare metal hardware on the canton’s infrastructure: Secure Data Manager (SDM) instances and Verifier.
-All sensitive operations are carried out on the offline SDM with no network interfaces, and it transfers data to the connected online SDM via data storage devices (typically USB sticks).
+The bug bounty programme is operated by YesWeHack, an industry-leading platform specializing in bug bounty management. YesWeHack assists with the initial triage and fair evaluation of submissions. Participation in the programme requires registration through YesWeHack, and participants are expected to adhere to the Code of Conduct. Participants are free to publish their findings, but Swiss Post requests a maximum period of 90 days to respond as part of the coordinated vulnerability disclosure policy.
 
-See the “e-Voting Architecture Document”[[3](#references)] chapter 7 for more information.
+Accepted findings from the bug bounty programme are published quarterly in the public source code repository <sup>[[7](#references)]</sup>.
 
-### Security 
-**Encrypted connections**
+### Public Intrusion Test
 
-All network connections are encrypted.
+Swiss Post periodically conducts public intrusion tests, where ethical hackers assess an exact replica of the e-voting system’s production environment, attempting to identify potential security vulnerabilities. This ensures that testing occurs under realistic conditions, mirroring actual scenarios encountered during votes and elections.
 
+Swiss Post actively promotes the public intrusion test to encourage broad participation and offers special incentives for valuable findings. This initiative enables Swiss Post to rigorously evaluate the system under real-world conditions, enhancing overall security and resilience.
 
-**Voting Portal hashes / security advices**
+## Development Security
 
-Security advice for the use of e-voting is available on GitLab [[9](#references)].  Voters can carry out various checks on the device used for voting to ensure their vote has not been manipulated.
+The guidelines and tools for the Secure Software Development lifecycle are described here <sup>[[4](#references)]</sup>.
 
-## Operation Security
-Software Operation Security (OpSec) refers to the measures and practices put in place to ensure the secure and reliable operation of software systems. OpSec involves implementing controls and procedures to protect against both intentional and unintentional security threats that may arise during the operation of software. Some common OpSec measures include access controls, data encryption, intrusion detection, and incident response plans. Access controls ensure that only authorized users can access the software and its data. Data encryption protects sensitive information by converting it into a format that can only be read with the proper decryption key. Intrusion detection systems monitor the software for any attempts to breach its security and alert the appropriate parties if any suspicious activity is detected. Incident response plans provide guidelines and procedures for responding to security incidents, including identifying and containing the incident, assessing its impact, and taking steps to prevent similar incidents in the future. OpSec is critical for maintaining the security and integrity of software systems, particularly in industries such as finance, healthcare, and government, where the consequences of a security breach can be severe. By implementing strong OpSec practices, organizations can reduce the risk of security incidents and protect their sensitive data and assets.
+### Business Context
 
-- **Trusted build and deployment** [[10](#references)] \
-A "trusted build" refers to a software build process that can be verified to produce an executable or library that is free from any malicious code or security vulnerabilities. A trusted build process involves using secure development practices, such as code reviews, static code analysis, and vulnerability scanning, to ensure that the resulting binary is safe to deploy. A "trusted deployment," on the other hand, refers to the process of deploying software in a secure and controlled manner. This involves using secure protocols and encryption to protect data in transit and at rest, as well as implementing access controls and other security measures to prevent unauthorized access. In summary, both trusted builds and trusted deployments are important aspects of software development that help ensure the security and reliability of software systems. The Trusted Build and Trusted Deployment is used for each production software release.  Trusted Build of the Swiss Post Voting System
-Direct Trust Certificates
-In the PKI (Public Key Infrastructure), there are various models for trusting the public key of an owner. One of the models is called Direct Trust. Only the owner of the private key is trusted. The public key is handed over directly or checked with the help of the owner using the fingerprint. The required public keys are personally handed over and verified in a Direct Trust Ceremony between the representatives of the cantons and Swiss Post. The certificate and key management of the system components of the Swiss Post Voting System and in particular the verification of the digital signatures is based on Direct Trust. 
+The  architecture document <sup>[[3](#references)]</sup> outlines the Swiss Post Voting System's business context in chapter 3.
 
-- **Security scans** \
-Components are scanned with automated security testing tools. The tools Fortify and Sonar (for SAST) and Xray (for SCA) are used for security testing. DAST tests are covered by the manual or half -automated execution of penetration tests for major releases. The software Xray is to detect and to track violations in the components. New vulnerabilities are tracked in JIRA Tickets. 
+### Solution Strategy
 
-- **Staff review - vetting process** \
-All Swiss Post employees are subject to a recruitment vetting process by the HR unit. Among other things, the following criteria of a Swiss Post employee are checked on the Debt collection register (credit information), Confirmation of employment history and empty times and Authentication of education certificates, diplomas, professional licenses. In addition to general requirements, e-voting employees have other requirements that they must fulfil, such as, Criminal records extract (criminal offences, prison sentences and Non-disclosure agreement (NDA). Depending on the department and function within Swiss Post, further contracts or information about the employee's private life may become necessary. This is to protect the public, as Swiss Post has various sensitive data in its possession (e.g. address data of private individuals, used for mail and parcel carriers). All employees must also comply with Swiss Post’s compliance regulations, which cover various areas relating to ethics, culture, data protection, corruption, customer relations and interactions with other people. 
+The  architecture document <sup>[[3](#references)]</sup> outlines the Swiss Post Voting System's solution strategy in chapter 4.
+
+## Deployment Security
+
+Swiss Post implements multiple practices and measures to ensure the integrity and security of applications upon deployment to production environments.
+
+First, Swiss Post employs a trusted build and deployment process, ensuring that deployed artifacts faithfully represent the published and examined source code.
+Further details are provided in the trusted build concept <sup>[[10](#references)]</sup> .
+
+Moreover, Swiss Post implements operational and procedural safeguards during election events.
+For example, after deploying the productive infrastructure, Swiss Post initiates a so-called "red phase,"
+during which system modifications are prohibited and infrastructure access is strictly controlled.
+his red phase continues until the election event concludes.
+
+Additionally, special attention is dedicated to components deployed on cantonal premises.
+Although these systems remain under cantonal control, Swiss Post defines recommendations <sup>[[19](#references)]</sup>  to harden the cantonal infrastructure.
+By hardening the cantonal infrastructure, such as disabling unused functionalities and restricting network access,
+we significantly reduce potential vulnerabilities, minimizing the risk of unauthorized access or attacks.
+
+Lastly, Swiss Post's test concept <sup>[[17](#references)]</sup> ensures that security functions are thoroughly verified, providing clear evidence of testing coverage and depth.
 
 ## Infrastructure Security
-Software infrastructure security refers to the protection of the underlying software systems and components that support an organization's IT infrastructure. It involves a range of measures aimed at ensuring the confidentiality, integrity, and availability of critical software components such as operating systems, databases, middle-ware, and network protocols. Effective software infrastructure security is essential for protecting against a wide range of cyber threats, including malware, ransomware, data breaches, and other types of cyber attacks. Overall, software infrastructure security is a critical aspect of IT security and requires a proactive and holistic approach to ensure that an organization's systems and data remain secure.
 
-The Infrastructure Whitepaper [[5](#references)] describes the various applied security measures in detail.
+The Infrastructure Whitepaper <sup>[[5](#references)]</sup> describes the measures to secure the e-voting infrastructure.
 
 <a id="references"></a>
+
 ## References
-- [1] [System specification](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/System/System_Specification.pdf). 
+
+- [1] [System specification](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/System/System_Specification.pdf).
 - [2] [Protocol of the Swiss Post Voting System](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Protocol/Swiss_Post_Voting_Protocol_Computational_proof.pdf).
 - [3] [E-Voting Architecture](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/System/SwissPost_Voting_System_architecture_document.pdf).
-- [4] [Software development process](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Product/Software%20development%20process%20of%20the%20Swiss%20Post%20voting%20system.md).
+- [4] [Secure Software development process](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Product/Software%20development%20process%20of%20the%20Swiss%20Post%20voting%20system.md).
 - [5] [Infrastructure whitepaper](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Operations/Infrastructure%20whitepaper%20of%20the%20Swiss%20Post%20voting%20system.md).
 - [6] [The Federal Chancellery’s Ordinance on Electronic Voting](https://www.fedlex.admin.ch/eli/cc/2022/336/en).
 - [7] [E-Voting Documentation Landing Page](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/ABOUT.md).
 - [8] [E-Voting Swiss Post Community Website](https://evoting-community.post.ch).
-- [9] [E-Voting Security Advices Website](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Security-advices/en). 
+- [9] [E-Voting Security Advices Website](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Security-advices/en).
 - [10] [Trusted Build of the Swiss Post Voting System](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Trusted-Build/Trusted%20Build%20of%20the%20Swiss%20Post%20Voting%20System.md?ref_type=heads).
 - [11] [Symbolic models](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Symbolic-models).
 - [12] [Verifier specification](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/System/Verifier_Specification.pdf).
 - [13] [Crypto primitives specification](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives/-/blob/master/Crypto-Primitives-Specification.pdf).
+- [14] [Explanatory report to the Federal Chancellery’s Ordinance on Electronic Voting](https://www.bk.admin.ch/dam/bk/en/dokumente/pore/E_Voting/Explanatory%20report%20PoRO%20and%20OEV%202022.pdf.download.pdf/Explanatory%20report%20PoRO%20and%20OEV%202022.pdf).
+- [15] [Audit Concept](https://www.bk.admin.ch/bk/en/home/politische-rechte/e-voting/ueberpruefung_systeme.html).
+- [16] [E-Voting Source Code](https://gitlab.com/swisspost-evoting/e-voting/e-voting).
+- [17] [Test Concept of the Swiss Post Voting System](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Testing/Test%20Concept%20of%20the%20Swiss%20Post%20Voting%20System.md?ref_type=heads).
+- [18] [ISO certification](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Product/ISO?ref_type=heads).
+- [19] [Recommendation Safety Measures Cantonal Infrastructure](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Operations/Recommendation_Safety_Measures_Cantonal_Infrastructure.md?ref_type=heads).
+- [20] [E-Voting End-2-End Repository](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev).
+- [21] [Swiss Post Public Bug Bounty Programme](https://yeswehack.com/programs/swiss-post-evoting).
+- [22] [Audit reports](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Reports).

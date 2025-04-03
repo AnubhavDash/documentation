@@ -1,5 +1,12 @@
 # Changelog for the Symbolic Models of the Swiss Post Voting System
 
+## Changes in version 1.4.0
+
+Version 1.4.0 aligns the symbolic model to small adaptions of the e-voting 1.5 release.
+
+* [Privacy, Verifiability] Fixed a minor misalignment of variable names: lVCC_j_id instead of lVCC_id_j and hlVCC_j_id instead of hlVCC_id_j.
+* [Privacy, Verifiability] No modification was necessary to incorporate the verification of the ZKP by the setup component (instead of the verifier). The symbolic models already checked the proofs in the setup component, hence the specification and the symbolic models are now better aligned.
+
 ## Changes in version 1.3.0
 
 Version 1.3.0 aligns the symbolic model to the improvements of the e-voting 1.4 release and models explicitly inconsistent view of control components when mixing and decrypting confirmed votes.
