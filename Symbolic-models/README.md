@@ -198,7 +198,7 @@ The symbolic proofs implement the Swiss Post Voting System faithfully and accord
 
 ## Authorship and License
 
-(c) Copyright 2025 Swiss Post Ltd.
+(c) Copyright 2024 Swiss Post Ltd.
 
 Based on original work by Scytl Secure Electronic Voting S.A. (succeeded by Scytl Election Technologies S.L.U.), modified by Swiss Post. Scytl Election Technologies S.L.U. is not responsible for the information contained in this document.
 
@@ -219,7 +219,6 @@ E-Voting Community Program Material - please follow our [Code of Conduct](https:
 | 1.2     | Modeled voter authentication                  | OE | AH       | 2023-04-14 |
 | 1.2.1   | Small fix in the voter authentication         | OE | AH       | 2023-06-08 |
 | 1.3     | Aligned models to system specification 1.4    | OE | AH       | 2024-02-14 |
-| 1.4     | Aligned models to system specification 1.5    | OE | AH       | 2025-06-27 |
 
 ## References
 

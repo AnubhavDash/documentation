@@ -1,5 +1,23 @@
 # Changelog
 
+## Update 2025-05-16
+
+### Updated (11)
+- the [E-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository
+- the [Crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) repository
+- the [Crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts) repository
+- the [Verifier](https://gitlab.com/swisspost-evoting/verifier/verifier) repository
+- the [E-voting-libraries](https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries) repository
+- the [Data-integration-service](https://gitlab.com/swisspost-evoting/e-voting/data-integration-service) repository
+- the [evoting-e2e-dev](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev) repository
+- the [System specification](System)
+- the [Crypto primitives specification](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives/-/blob/master/Crypto-Primitives-Specification.pdf)
+- the [Technical Specifications of the Main Components](Operations/Technical%20specifications%20of%20the%20main%20components%20of%20the%20e-voting%20system.md)
+- the [Secure software development process of the Swiss Post voting system](Product/Software%20development%20process%20of%20the%20Swiss%20Post%20voting%20system.md).
+
+### Added (1)
+- the [Voting Card Print Service](https://gitlab.com/swisspost-evoting/e-voting/voting-card-print-service) repository
+
 ## Update 2025-04-03
 
 ### Updated (4)

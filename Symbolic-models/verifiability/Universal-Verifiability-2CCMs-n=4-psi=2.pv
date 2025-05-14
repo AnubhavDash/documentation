@@ -143,7 +143,7 @@ event HappyUser(bitstring, num,num). (* Issued by the voter when he/she terminat
 event SetupComponentCompleted(vc_id).
 event InsertBBCCR(vc_id, bitstring). (* Issued by the CCR when it adds something into the ballot box (BB). *)
 event BallotConfirmationProcessed(vc_id, bitstring, bitstring). (* Issued by the CCR when it confirms a ballot in the ballot box (BB). *)
- event BallotPreConfirmationProcessed(vc_id, bitstring, bitstring). (* Issued by the CCR when it commits to the confirmation of a ballot, i.e. outputs hlVCC_j_id *)
+event BallotPreConfirmationProcessed(vc_id, bitstring, bitstring). (* Issued by the CCR when it commits to the confirmation of a ballot, i.e. outputs hlVCC_j *)
 
 (* 5. Methods and Agents processes *)
 
@@ -304,15 +304,15 @@ let CCR(i:num,k:private_ekey, k':private_ekey, SC_CCRChannel:channel, ABpk:publi
         (* Process Confirm *)
         in(c, (=CMTag, pCM:bitstring));
         (* W.l.o.g. in what follows, the names of variables are as if the process is executed by CCR1 and waits for data from CCR2 *)
-        let lVCC_1_id = tild(kId', H1(pCM)) in
-        let hlVCC_1_id = H1((vcid,lVCC_1_id)) in
-        event BallotPreConfirmationProcessed(vcid, B, hlVCC_1_id);
-        out(c, hlVCC_1_id);  (* output of the hlVCC_j_id term *)
-        in(c, (hlVCC_2_id:bitstring));  (* input hlVCC_j_id of other CCRs, that is, CCR2 since there are only 2 CCRs in the model *)
-        let hhlVCC_id = H1((hlVCC_1_id,hlVCC_2_id)) in
+        let lVCC_id_1 = tild(kId', H1(pCM)) in
+        let hlVCC_id_1 = H1((vcid,lVCC_id_1)) in
+        event BallotPreConfirmationProcessed(vcid, B, hlVCC_id_1);
+        out(c, hlVCC_id_1);  (* output of the hlVCC_j,id term *)
+        in(c, (hlVCC_id_2:bitstring));  (* input hlVCC_id_j of other CCRs, that is, CCR2 since there are only 2 CCRs in the model *)
+        let hhlVCC_id = H1((hlVCC_id_1,hlVCC_id_2)) in
         get L_lVCC(=hhlVCC_id) in (
           event BallotConfirmationProcessed(vcid, B, hhlVCC_id); (* The honest CCR stores in its internal log that it has contributed to the confirmation of the pair (vcid,B) using the hhlVCC "commitment" *)
-          out(c, lVCC_1_id)
+          out(c, lVCC_id_1)
         ) else 0
       ) else 0
     .
@@ -323,10 +323,10 @@ by the Setup Component *)
 let dishonest_CCR_log() =
   in(c, vcid:vc_id);
   in(c, B:bitstring);
-  in(c, hlVCC_1_id:bitstring);
-  in(c, hlVCC_2_id:bitstring);
-  get L_lVCC(=H1((hlVCC_1_id,hlVCC_2_id))) in
-    event BallotConfirmationProcessed(vcid, B, H1((hlVCC_1_id,hlVCC_2_id)))
+  in(c, hlVCC_id_1:bitstring);
+  in(c, hlVCC_id_2:bitstring);
+  get L_lVCC(=H1((hlVCC_id_1,hlVCC_id_2))) in
+    event BallotConfirmationProcessed(vcid, B, H1((hlVCC_id_1,hlVCC_id_2)))
   else 0.
 
 
@@ -394,16 +394,16 @@ let SetupComponent(SC_CCRChannel:channel, J1:num,J2:num,J3:num,J4:num) =
 
     if verifyZKPexp((G,c_CK),(K'_id_1,c_expCK_1),x_zkpExp_1,VCId) (* check the correct exponentiation proofs produced by the CCRs *)
       && verifyZKPexp((G,c_CK),(K'_id_2,c_expCK_2),x_zkpExp_2,VCId) then
-    let lVCC_1_id = Dec_after_exp(setupSecretKey, c_expCK_1) in
-    let hlVCC_1_id = H1((VCId,lVCC_1_id)) in
-    let lVCC_2_id = Dec_after_exp(setupSecretKey, c_expCK_2) in
-    let hlVCC_2_id = H1((VCId,lVCC_2_id)) in
-    let lvCC_id = mergeExpo(lVCC_1_id,lVCC_2_id) in
-    let hhlVCC_id = H1((hlVCC_1_id,hlVCC_2_id)) in
+    let lVCC_id_1 = Dec_after_exp(setupSecretKey, c_expCK_1) in
+    let hlVCC_id_1 = H1((VCId,lVCC_id_1)) in
+    let lVCC_id_2 = Dec_after_exp(setupSecretKey, c_expCK_2) in
+    let hlVCC_id_2 = H1((VCId,lVCC_id_2)) in
+    let lvCC_id = mergeExpo(lVCC_id_1,lVCC_id_2) in
+    let hhlVCC_id = H1((hlVCC_id_1,hlVCC_id_2)) in
     out(c,hhlVCC_id); (* reveal it to the attacker before sending it (i.e. insert in the table) to the CCRs *)
     insert L_lVCC(hhlVCC_id);
 
-    let CMId = mergeExpo(lVCC_1_id, lVCC_2_id) in
+    let CMId = mergeExpo(lVCC_id_1, lVCC_id_2) in
 
     (* Main steps of algorithm GenCMTable in the system specification  *)
     let (lCCId1:symmetric_ekey,lCCId2:symmetric_ekey,lCCId3:symmetric_ekey,lCCId4:symmetric_ekey) = (delta( H1((VCId, pCId1)) ) ,delta( H1((VCId, pCId2)) ) ,delta( H1((VCId, pCId3)) ) ,delta( H1((VCId, pCId4)) ) ) in

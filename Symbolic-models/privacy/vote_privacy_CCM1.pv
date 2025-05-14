@@ -149,7 +149,7 @@ associated to a given key, as defined in the system specification *)
 (* kCCR(vcid) is the CCR private key associated to the voting card 'vcid' used to manipulate choice return codes (CC) *)
 (* kCCR'(vcid) is the CCR private key associated to the voting card 'vcid' used to manipulate vote cast return code (VCC) *)
 fun kCCR(bitstring) : private_ekey [data].
-fun kCCR'(nat,bitstring) : private_ekey [private]. (* unlike kCCR which models the keys of the four CCRs as a whole (they are all malicious), kCCR'(i,_) models the key of the i-th CCR. This is necessary to model hlVCC_j_id and hhlVCC *)
+fun kCCR'(nat,bitstring) : private_ekey [private]. (* unlike kCCR which models the keys of the four CCRs as a whole (they are all malicious), kCCR'(i,_) models the key of the i-th CCR. This is necessary to model hlVCC_j and hhlVCC *)
 
 (* - Reductions to retrieve the choice return codes (CC) and the vote cast return code (VCC) *)
 
@@ -274,12 +274,12 @@ let Publish_setup(pk_EL:public_ekey, id:agent_id, is_target_voter:bool) =
     let lCCB1 = H(t_num(H((VC(id),pCB1)))) in
     (* Intermediate computations for lVCC *)
     let kCCR_all = merge_keys(kCCR'(1,VC(id)),kCCR'(2,VC(id))) in
-    let lVCC_1_id = tild(kCCR'(1,VC(id)),t_num(H(t_num(tild(Sk_id, t_num(H(t_num(BCK(id))))))))) in
-    let lVCC_2_id = tild(kCCR'(2,VC(id)),t_num(H(t_num(tild(Sk_id, t_num(H(t_num(BCK(id))))))))) in
+    let lVCC_1 = tild(kCCR'(1,VC(id)),t_num(H(t_num(tild(Sk_id, t_num(H(t_num(BCK(id))))))))) in
+    let lVCC_2 = tild(kCCR'(2,VC(id)),t_num(H(t_num(tild(Sk_id, t_num(H(t_num(BCK(id))))))))) in
 
-    let hlVCC_1_id = H((lVCC_1_id,VC(id))) in
-    let hlVCC_2_id = H((lVCC_2_id,VC(id))) in
-    let hhlVCC = H((hlVCC_1_id,hlVCC_2_id,VC(id))) in
+    let hlVCC_1 = H((lVCC_1,VC(id))) in
+    let hlVCC_2 = H((lVCC_2,VC(id))) in
+    let hhlVCC = H((hlVCC_1,hlVCC_2,VC(id))) in
     insert L_lVCC(hhlVCC); 
 
     let pVCC = tild(kCCR_all,t_num(H(t_num(tild(Sk_id, t_num(H(t_num(BCK(id))))))))) in
@@ -287,7 +287,7 @@ let Publish_setup(pk_EL:public_ekey, id:agent_id, is_target_voter:bool) =
     (* ouput of all the data *)
     out(c, choice[lpCCA1,lpCCB1]) | out(c, choice[lpCCB1,lpCCA1]) |
     out(c, choice[lCCA1,lCCB1]) | out(c, choice[lCCB1,lCCA1]) |
-    out(c, (hlVCC_2_id,hhlVCC)); (* only CCR2 is dishonest *)
+    out(c, (hlVCC_2,hhlVCC)); (* only CCR2 is dishonest *)
     out(c, lVCC);
     out(c, GetVoterAuthenticationData(ee,id,SVK(id),EA(id)))
   )) | 
@@ -302,12 +302,12 @@ let Publish_setup(pk_EL:public_ekey, id:agent_id, is_target_voter:bool) =
     let lCC = H(t_num(H((VC(id),pC)))) in
     (* Intermediate computations for lVCC *)
     let kCCR_all = merge_keys(kCCR'(1,VC(id)),kCCR'(2,VC(id))) in
-    let lVCC_1_id = tild(kCCR'(1,VC(id)),t_num(H(t_num(tild(Sk_id, t_num(H(t_num(BCK(id))))))))) in
-    let lVCC_2_id = tild(kCCR'(2,VC(id)),t_num(H(t_num(tild(Sk_id, t_num(H(t_num(BCK(id))))))))) in
+    let lVCC_1 = tild(kCCR'(1,VC(id)),t_num(H(t_num(tild(Sk_id, t_num(H(t_num(BCK(id))))))))) in
+    let lVCC_2 = tild(kCCR'(2,VC(id)),t_num(H(t_num(tild(Sk_id, t_num(H(t_num(BCK(id))))))))) in
 
-    let hlVCC_1_id = H((lVCC_1_id,VC(id))) in
-    let hlVCC_2_id = H((lVCC_2_id,VC(id))) in
-    let hhlVCC = H((hlVCC_1_id,hlVCC_2_id,VC(id))) in
+    let hlVCC_1 = H((lVCC_1,VC(id))) in
+    let hlVCC_2 = H((lVCC_2,VC(id))) in
+    let hhlVCC = H((hlVCC_1,hlVCC_2,VC(id))) in
     insert L_lVCC(hhlVCC); 
     
 
@@ -315,7 +315,7 @@ let Publish_setup(pk_EL:public_ekey, id:agent_id, is_target_voter:bool) =
     let lVCC = H(t_num(H((VC(id),pVCC)))) in
     (* ouput of all the data *)
     out(c, (lpCC,lCC,lVCC));
-    out(c, (hlVCC_2_id,hhlVCC)); (* only CCR2 is dishonest *)
+    out(c, (hlVCC_2,hhlVCC)); (* only CCR2 is dishonest *)
     out(c, GetVoterAuthenticationData(ee,id,SVK(id),EA(id)))
   ).
 
@@ -373,14 +373,14 @@ let CCR(i:nat, pk_EL:public_ekey) =
         (* Process Confirm *)
         in(c, (=CMTag, pCM:bitstring)); 
         (* W.l.o.g. in what follows, the names of variables are as if the process is executed by CCR1 and waits for data from CCR2 *)
-        let lVCC_1_id = tild(kCCR'(i,vcid), t_num(H(pCM))) in
-        let hlVCC_1_id = H((lVCC_1_id,vcid)) in
-        out(c, hlVCC_1_id);  (* output of the hlVCC_j,id term *)
-        in(c, (hlVCC_2_id:bitstring));  (* input hlVCC_id_j of other CCRs, that is, CCR2 since there are only 2 CCRs in the model *)
-        let hhlVCC_id = H((hlVCC_1_id,hlVCC_2_id,vcid)) in 
+        let lVCC_id_1 = tild(kCCR'(i,vcid), t_num(H(pCM))) in
+        let hlVCC_id_1 = H((lVCC_id_1,vcid)) in
+        out(c, hlVCC_id_1);  (* output of the hlVCC_j,id term *)
+        in(c, (hlVCC_id_2:bitstring));  (* input hlVCC_id_j of other CCRs, that is, CCR2 since there are only 2 CCRs in the model *)
+        let hhlVCC_id = H((hlVCC_id_1,hlVCC_id_2,vcid)) in 
         get L_lVCC(=hhlVCC_id) in ( 
           insert ConfirmedVotes(i,vcid,B); (* The honest CCR stores in its internal log that it has contributed to the confirmation of the pair (vcid,B) using the hhlVCC "commitment" *)
-          out(c, lVCC_1_id)
+          out(c, lVCC_id_1)
         ) else 0
       ) else 0
     .
@@ -388,9 +388,9 @@ let CCR(i:nat, pk_EL:public_ekey) =
 (* After the voting phase and before the tally, a control component may claim that a ballot has been missed by another CC. 
 In this case, it can provide all the "proofs of acceptance" to force it to add the ballot in the table of confirmed votes (see Alg. ) *)
 let CCR_consensus(i:nat,pk_EL:public_ekey) = 
-  in(c,(vcid:bitstring,B:bitstring,hlVCC_1_id:num,hlVCC_2_id:num)); 
+  in(c,(vcid:bitstring,B:bitstring,hlVCC_id_1:num,hlVCC_id_2:num)); 
   if ProcessVote(pk_EL, vcid, B) then 
-    get L_lVCC(=H((hlVCC_1_id,hlVCC_2_id,vcid))) in
+    get L_lVCC(=H((hlVCC_id_1,hlVCC_id_2,vcid))) in
         insert ConfirmedVotes(i,vcid,B).
 
 (* We better model the local view of each control component.  *)
@@ -425,15 +425,15 @@ restriction vcids,vcids',x,y:bitstring;
 It may accept to tally any ballots for which it can prove that the ballot must be counted (Alg. 6.4, Alg. 6.5 - System Specification) *)
 let CCM2_3_4(pk_EL:public_ekey) =
   (
-    in(c, (vcid_1:bitstring,B_1:bitstring,(hlVCC_1_id1:bitstring,hlVCC_2_id1:bitstring))) ;
-    in(c, (vcid_2:bitstring,B_2:bitstring,(hlVCC_1_id2:bitstring,hlVCC_2_id2:bitstring))) ;
-    in(c, (vcid_3:bitstring,B_3:bitstring,(hlVCC_1_id3:bitstring,hlVCC_2_id3:bitstring))) ;
+    in(c, (vcid_1:bitstring,B_1:bitstring,(hlVCC_1_1:bitstring,hlVCC_1_2:bitstring))) ;
+    in(c, (vcid_2:bitstring,B_2:bitstring,(hlVCC_2_1:bitstring,hlVCC_2_2:bitstring))) ;
+    in(c, (vcid_3:bitstring,B_3:bitstring,(hlVCC_3_1:bitstring,hlVCC_3_2:bitstring))) ;
     let Ok1 = ProcessVote(pk_EL,vcid_1,B_1) in
     let Ok2 = ProcessVote(pk_EL,vcid_2,B_2) in
     let Ok3 = ProcessVote(pk_EL,vcid_3,B_3) in
-    get L_lVCC(=H((hlVCC_1_id1,hlVCC_2_id1,vcid_1))) in
-    get L_lVCC(=H((hlVCC_1_id2,hlVCC_2_id2,vcid_2))) in
-    get L_lVCC(=H((hlVCC_1_id3,hlVCC_2_id3,vcid_3))) in
+    get L_lVCC(=H((hlVCC_1_1,hlVCC_1_2,vcid_1))) in
+    get L_lVCC(=H((hlVCC_2_1,hlVCC_2_2,vcid_2))) in
+    get L_lVCC(=H((hlVCC_3_1,hlVCC_3_2,vcid_3))) in
     event CommitOnVCIDs(2,(vcid_1,vcid_2)); 
     !out(c_toCCM1, H((vcid_1,B_1,vcid_2,B_2,vcid_3,B_3))) |
     in(c_toCCMs, =H((vcid_1,B_1,vcid_2,B_2,vcid_3,B_3)));
@@ -441,12 +441,12 @@ let CCM2_3_4(pk_EL:public_ekey) =
     0 
   ) | 
   (
-    in(c, (vcid_1:bitstring,B_1:bitstring,(hlVCC_1_id1:bitstring,hlVCC_2_id1:bitstring))) ;
-    in(c, (vcid_2:bitstring,B_2:bitstring,(hlVCC_1_id2:bitstring,hlVCC_2_id2:bitstring))) ;
+    in(c, (vcid_1:bitstring,B_1:bitstring,(hlVCC_1_1:bitstring,hlVCC_1_2:bitstring))) ;
+    in(c, (vcid_2:bitstring,B_2:bitstring,(hlVCC_2_1:bitstring,hlVCC_2_2:bitstring))) ;
     let Ok1 = ProcessVote(pk_EL,vcid_1,B_1) in
     let Ok2 = ProcessVote(pk_EL,vcid_2,B_2) in
-    get L_lVCC(=H((hlVCC_1_id1,hlVCC_2_id1,vcid_1))) in
-    get L_lVCC(=H((hlVCC_1_id2,hlVCC_2_id2,vcid_2))) in
+    get L_lVCC(=H((hlVCC_1_1,hlVCC_1_2,vcid_1))) in
+    get L_lVCC(=H((hlVCC_2_1,hlVCC_2_2,vcid_2))) in
     event CommitOnVCIDs(2,(vcid_1,vcid_2)); 
     !out(c_toCCM1, H((vcid_1,B_1,vcid_2,B_2))) |
     in(c_toCCMs, =H((vcid_1,B_1,vcid_2,B_2)));
@@ -454,9 +454,9 @@ let CCM2_3_4(pk_EL:public_ekey) =
     0
   ) | 
   (
-    in(c, (vcid_1:bitstring,B_1:bitstring,(hlVCC_1_id1:bitstring,hlVCC_2_id1:bitstring))) ;
+    in(c, (vcid_1:bitstring,B_1:bitstring,(hlVCC_1_1:bitstring,hlVCC_1_2:bitstring))) ;
     let Ok1 = ProcessVote(pk_EL,vcid_1,B_1) in
-    get L_lVCC(=H((hlVCC_1_id1,hlVCC_2_id1,vcid_1))) in
+    get L_lVCC(=H((hlVCC_1_1,hlVCC_1_2,vcid_1))) in
     event CommitOnVCIDs(2,(vcid_1)); 
     !out(c_toCCM1, H((vcid_1,B_1))) |
     in(c_toCCMs, =H((vcid_1,B_1)));

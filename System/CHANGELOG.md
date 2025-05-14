@@ -202,6 +202,14 @@ Version 1.0.1 of the verifier specification contains the following changes and i
 <a name="changelog-system-spec"></a>
 ## Changelog for the System Specification of the Swiss Post Voting System
 
+### Changes in version 1.4.2
+
+Version 1.4.2 of the system specification includes the following change:
+
+-  Ensure in the algorithm GenCredDat that the verification card keystore is of constant size, by ensuring constant length of the plaintext representing k_id before encryption, using padding of the plaintext when necessary. This resolves [Gitlab issue #66](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/66).
+
+---
+
 ### Changes in version 1.4.1.1
 
 Version 1.4.1.1 of the system specification includes the following change:

@@ -15,11 +15,11 @@ Biprocess 0 (that is, the initial process):
         {12}let lCCA1: num = H(H((VC(id),pCA1))) in
         {13}let lCCB1: num = H(H((VC(id),pCB1))) in
         {14}let kCCR_all: private_ekey = merge_keys(kCCR'(1,VC(id)),kCCR'(2,VC(id))) in
-        {15}let lVCC_1_id: num = tild(kCCR'(1,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
-        {16}let lVCC_2_id: num = tild(kCCR'(2,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
-        {17}let hlVCC_1_id: num = H((lVCC_1_id,VC(id))) in
-        {18}let hlVCC_2_id: num = H((lVCC_2_id,VC(id))) in
-        {19}let hhlVCC: num = H((hlVCC_1_id,hlVCC_2_id,VC(id))) in
+        {15}let lVCC_1: num = tild(kCCR'(1,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+        {16}let lVCC_2: num = tild(kCCR'(2,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+        {17}let hlVCC_1: num = H((lVCC_1,VC(id))) in
+        {18}let hlVCC_2: num = H((lVCC_2,VC(id))) in
+        {19}let hhlVCC: num = H((hlVCC_1,hlVCC_2,VC(id))) in
         {20}insert L_lVCC(hhlVCC);
         {21}let pVCC: num = tild(kCCR_all,H(tild(Sk_id,H(BCK(id))))) in
         {22}let lVCC: num = H(H((VC(id),pVCC))) in
@@ -32,7 +32,7 @@ Biprocess 0 (that is, the initial process):
         ) | (
             {26}out(c, choice[lCCB1,lCCA1])
         ) | (
-            {27}out(c, (hlVCC_2_id,hhlVCC));
+            {27}out(c, (hlVCC_2,hhlVCC));
             {28}out(c, lVCC);
             {29}let ee_1: election_event = ee in
             {30}let SVK_id: password = SVK(id) in
@@ -55,16 +55,16 @@ Biprocess 0 (that is, the initial process):
         {45}let pC: num = tild(kCCR(VC(id)),H(pCC(Sk_id,v(J)))) in
         {46}let lCC: num = H(H((VC(id),pC))) in
         {47}let kCCR_all_1: private_ekey = merge_keys(kCCR'(1,VC(id)),kCCR'(2,VC(id))) in
-        {48}let lVCC_1_id_1: num = tild(kCCR'(1,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
-        {49}let lVCC_2_id_1: num = tild(kCCR'(2,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
-        {50}let hlVCC_1_id_1: num = H((lVCC_1_id_1,VC(id))) in
-        {51}let hlVCC_2_id_1: num = H((lVCC_2_id_1,VC(id))) in
-        {52}let hhlVCC_1: num = H((hlVCC_1_id_1,hlVCC_2_id_1,VC(id))) in
+        {48}let lVCC_3: num = tild(kCCR'(1,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+        {49}let lVCC_4: num = tild(kCCR'(2,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+        {50}let hlVCC: num = H((lVCC_3,VC(id))) in
+        {51}let hlVCC_3: num = H((lVCC_4,VC(id))) in
+        {52}let hhlVCC_1: num = H((hlVCC,hlVCC_3,VC(id))) in
         {53}insert L_lVCC(hhlVCC_1);
         {54}let pVCC_1: num = tild(kCCR_all_1,H(tild(Sk_id,H(BCK(id))))) in
-        {55}let lVCC_1: num = H(H((VC(id),pVCC_1))) in
-        {56}out(c, (lpCC,lCC,lVCC_1));
-        {57}out(c, (hlVCC_2_id_1,hhlVCC_1));
+        {55}let lVCC_5: num = H(H((VC(id),pVCC_1))) in
+        {56}out(c, (lpCC,lCC,lVCC_5));
+        {57}out(c, (hlVCC_3,hhlVCC_1));
         {58}let ee_2: election_event = ee in
         {59}let SVK_id_1: password = SVK(id) in
         {60}let EA_id_1: extended_auth = EA(id) in
@@ -92,14 +92,14 @@ Biprocess 0 (that is, the initial process):
         {79}let lCCA1_1: num = H(H((VC(id_1),pCA1_1))) in
         {80}let lCCB1_1: num = H(H((VC(id_1),pCB1_1))) in
         {81}let kCCR_all_2: private_ekey = merge_keys(kCCR'(1,VC(id_1)),kCCR'(2,VC(id_1))) in
-        {82}let lVCC_1_id_2: num = tild(kCCR'(1,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
-        {83}let lVCC_2_id_2: num = tild(kCCR'(2,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
-        {84}let hlVCC_1_id_2: num = H((lVCC_1_id_2,VC(id_1))) in
-        {85}let hlVCC_2_id_2: num = H((lVCC_2_id_2,VC(id_1))) in
-        {86}let hhlVCC_2: num = H((hlVCC_1_id_2,hlVCC_2_id_2,VC(id_1))) in
+        {82}let lVCC_6: num = tild(kCCR'(1,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {83}let lVCC_7: num = tild(kCCR'(2,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {84}let hlVCC_4: num = H((lVCC_6,VC(id_1))) in
+        {85}let hlVCC_5: num = H((lVCC_7,VC(id_1))) in
+        {86}let hhlVCC_2: num = H((hlVCC_4,hlVCC_5,VC(id_1))) in
         {87}insert L_lVCC(hhlVCC_2);
         {88}let pVCC_2: num = tild(kCCR_all_2,H(tild(Sk_id_1,H(BCK(id_1))))) in
-        {89}let lVCC_2: num = H(H((VC(id_1),pVCC_2))) in
+        {89}let lVCC_8: num = H(H((VC(id_1),pVCC_2))) in
         (
             {90}out(c, choice[lpCCA1_1,lpCCB1_1])
         ) | (
@@ -109,8 +109,8 @@ Biprocess 0 (that is, the initial process):
         ) | (
             {93}out(c, choice[lCCB1_1,lCCA1_1])
         ) | (
-            {94}out(c, (hlVCC_2_id_2,hhlVCC_2));
-            {95}out(c, lVCC_2);
+            {94}out(c, (hlVCC_5,hhlVCC_2));
+            {95}out(c, lVCC_8);
             {96}let ee_3: election_event = ee in
             {97}let SVK_id_2: password = SVK(id_1) in
             {98}let EA_id_2: extended_auth = EA(id_1) in
@@ -132,16 +132,16 @@ Biprocess 0 (that is, the initial process):
         {112}let pC_1: num = tild(kCCR(VC(id_1)),H(pCC(Sk_id_1,v(J_1)))) in
         {113}let lCC_1: num = H(H((VC(id_1),pC_1))) in
         {114}let kCCR_all_3: private_ekey = merge_keys(kCCR'(1,VC(id_1)),kCCR'(2,VC(id_1))) in
-        {115}let lVCC_1_id_3: num = tild(kCCR'(1,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
-        {116}let lVCC_2_id_3: num = tild(kCCR'(2,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
-        {117}let hlVCC_1_id_3: num = H((lVCC_1_id_3,VC(id_1))) in
-        {118}let hlVCC_2_id_3: num = H((lVCC_2_id_3,VC(id_1))) in
-        {119}let hhlVCC_3: num = H((hlVCC_1_id_3,hlVCC_2_id_3,VC(id_1))) in
+        {115}let lVCC_9: num = tild(kCCR'(1,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {116}let lVCC_10: num = tild(kCCR'(2,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {117}let hlVCC_6: num = H((lVCC_9,VC(id_1))) in
+        {118}let hlVCC_7: num = H((lVCC_10,VC(id_1))) in
+        {119}let hhlVCC_3: num = H((hlVCC_6,hlVCC_7,VC(id_1))) in
         {120}insert L_lVCC(hhlVCC_3);
         {121}let pVCC_3: num = tild(kCCR_all_3,H(tild(Sk_id_1,H(BCK(id_1))))) in
-        {122}let lVCC_3: num = H(H((VC(id_1),pVCC_3))) in
-        {123}out(c, (lpCC_1,lCC_1,lVCC_3));
-        {124}out(c, (hlVCC_2_id_3,hhlVCC_3));
+        {122}let lVCC_11: num = H(H((VC(id_1),pVCC_3))) in
+        {123}out(c, (lpCC_1,lCC_1,lVCC_11));
+        {124}out(c, (hlVCC_7,hhlVCC_3));
         {125}let ee_4: election_event = ee in
         {126}let SVK_id_3: password = SVK(id_1) in
         {127}let EA_id_3: extended_auth = EA(id_1) in
@@ -318,14 +318,14 @@ Biprocess 0 (that is, the initial process):
             {292}let lCCA1_2: num = H(H((VC(id_2),pCA1_2))) in
             {293}let lCCB1_2: num = H(H((VC(id_2),pCB1_2))) in
             {294}let kCCR_all_4: private_ekey = merge_keys(kCCR'(1,VC(id_2)),kCCR'(2,VC(id_2))) in
-            {295}let lVCC_1_id_4: num = tild(kCCR'(1,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {296}let lVCC_2_id_4: num = tild(kCCR'(2,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {297}let hlVCC_1_id_4: num = H((lVCC_1_id_4,VC(id_2))) in
-            {298}let hlVCC_2_id_4: num = H((lVCC_2_id_4,VC(id_2))) in
-            {299}let hhlVCC_4: num = H((hlVCC_1_id_4,hlVCC_2_id_4,VC(id_2))) in
+            {295}let lVCC_12: num = tild(kCCR'(1,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {296}let lVCC_13: num = tild(kCCR'(2,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {297}let hlVCC_8: num = H((lVCC_12,VC(id_2))) in
+            {298}let hlVCC_9: num = H((lVCC_13,VC(id_2))) in
+            {299}let hhlVCC_4: num = H((hlVCC_8,hlVCC_9,VC(id_2))) in
             {300}insert L_lVCC(hhlVCC_4);
             {301}let pVCC_4: num = tild(kCCR_all_4,H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {302}let lVCC_4: num = H(H((VC(id_2),pVCC_4))) in
+            {302}let lVCC_14: num = H(H((VC(id_2),pVCC_4))) in
             (
                 {303}out(c, choice[lpCCA1_2,lpCCB1_2])
             ) | (
@@ -335,8 +335,8 @@ Biprocess 0 (that is, the initial process):
             ) | (
                 {306}out(c, choice[lCCB1_2,lCCA1_2])
             ) | (
-                {307}out(c, (hlVCC_2_id_4,hhlVCC_4));
-                {308}out(c, lVCC_4);
+                {307}out(c, (hlVCC_9,hhlVCC_4));
+                {308}out(c, lVCC_14);
                 {309}let ee_11: election_event = ee in
                 {310}let SVK_id_6: password = SVK(id_2) in
                 {311}let EA_id_6: extended_auth = EA(id_2) in
@@ -358,16 +358,16 @@ Biprocess 0 (that is, the initial process):
             {325}let pC_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_6,v(J_2)))) in
             {326}let lCC_2: num = H(H((VC(id_2),pC_2))) in
             {327}let kCCR_all_5: private_ekey = merge_keys(kCCR'(1,VC(id_2)),kCCR'(2,VC(id_2))) in
-            {328}let lVCC_1_id_5: num = tild(kCCR'(1,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {329}let lVCC_2_id_5: num = tild(kCCR'(2,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {330}let hlVCC_1_id_5: num = H((lVCC_1_id_5,VC(id_2))) in
-            {331}let hlVCC_2_id_5: num = H((lVCC_2_id_5,VC(id_2))) in
-            {332}let hhlVCC_5: num = H((hlVCC_1_id_5,hlVCC_2_id_5,VC(id_2))) in
+            {328}let lVCC_15: num = tild(kCCR'(1,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {329}let lVCC_16: num = tild(kCCR'(2,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {330}let hlVCC_10: num = H((lVCC_15,VC(id_2))) in
+            {331}let hlVCC_11: num = H((lVCC_16,VC(id_2))) in
+            {332}let hhlVCC_5: num = H((hlVCC_10,hlVCC_11,VC(id_2))) in
             {333}insert L_lVCC(hhlVCC_5);
             {334}let pVCC_5: num = tild(kCCR_all_5,H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {335}let lVCC_5: num = H(H((VC(id_2),pVCC_5))) in
-            {336}out(c, (lpCC_2,lCC_2,lVCC_5));
-            {337}out(c, (hlVCC_2_id_5,hhlVCC_5));
+            {335}let lVCC_17: num = H(H((VC(id_2),pVCC_5))) in
+            {336}out(c, (lpCC_2,lCC_2,lVCC_17));
+            {337}out(c, (hlVCC_11,hhlVCC_5));
             {338}let ee_12: election_event = ee in
             {339}let SVK_id_7: password = SVK(id_2) in
             {340}let EA_id_7: extended_auth = EA(id_2) in
@@ -396,18 +396,18 @@ Biprocess 0 (that is, the initial process):
         {361}let v_5: bool = not-caught-fail(Ok) in
         {362}if (if v_4 then (if v_5 then true else fail-any_type) else fail-any_type) then
         {363}in(c, (=CMTag,pCM: bitstring));
-        {364}let lVCC_1_id_6: num = tild(kCCR'(i,vcid),H(pCM)) in
-        {365}let hlVCC_1_id_6: num = H((lVCC_1_id_6,vcid)) in
-        {366}out(c, hlVCC_1_id_6);
-        {367}in(c, hlVCC_2_id_6: bitstring);
-        {368}let hhlVCC_id: num = H((hlVCC_1_id_6,hlVCC_2_id_6,vcid)) in
+        {364}let lVCC_id_1: num = tild(kCCR'(i,vcid),H(pCM)) in
+        {365}let hlVCC_id_1: num = H((lVCC_id_1,vcid)) in
+        {366}out(c, hlVCC_id_1);
+        {367}in(c, hlVCC_id_2: bitstring);
+        {368}let hhlVCC_id: num = H((hlVCC_id_1,hlVCC_id_2,vcid)) in
         {371}get L_lVCC(=hhlVCC_id) in
         {369}insert ConfirmedVotes(i,vcid,B);
-        {370}out(c, lVCC_1_id_6)
+        {370}out(c, lVCC_id_1)
     ) | (
         {372}!
         {373}let i_1: nat = 1 in
-        {374}in(c, (vcid_1: bitstring,B_1: bitstring,hlVCC_1_id_7: num,hlVCC_2_id_7: num));
+        {374}in(c, (vcid_1: bitstring,B_1: bitstring,hlVCC_id: num,hlVCC_id_3: num));
         {375}let v_6: bitstring = B_1 in
         {376}let v_7: bool = success?(1-proj-5-tuple(v_6)) in
         {377}let P_4: bitstring = (if v_7 then 5-proj-5-tuple(v_6) else caught-fail) in
@@ -418,7 +418,7 @@ Biprocess 0 (that is, the initial process):
         {382}let Ok_1: bool = (if v_7 then catch-fail(VerifP(pk_EL,Pk_id_3,vcid_1,E1_4,E2_4,P_4)) else caught-fail) in
         {383}let v_8: bool = not-caught-fail(Ok_1) in
         {384}if (if v_7 then (if v_8 then true else fail-any_type) else fail-any_type) then
-        {386}get L_lVCC(=H((hlVCC_1_id_7,hlVCC_2_id_7,vcid_1))) in
+        {386}get L_lVCC(=H((hlVCC_id,hlVCC_id_3,vcid_1))) in
         {385}insert ConfirmedVotes(i_1,vcid_1,B_1)
     ) | (
         {387}!
@@ -542,9 +542,9 @@ Biprocess 0 (that is, the initial process):
     ) | (
         {482}!
         (
-            {483}in(c, (vcid_3: bitstring,B_2: bitstring,(hlVCC_1_id1: bitstring,hlVCC_2_id1: bitstring)));
-            {484}in(c, (vcid_4: bitstring,B_3: bitstring,(hlVCC_1_id2: bitstring,hlVCC_2_id2: bitstring)));
-            {485}in(c, (vcid_5: bitstring,B_4: bitstring,(hlVCC_1_id3: bitstring,hlVCC_2_id3: bitstring)));
+            {483}in(c, (vcid_3: bitstring,B_2: bitstring,(hlVCC_1_1: bitstring,hlVCC_1_2: bitstring)));
+            {484}in(c, (vcid_4: bitstring,B_3: bitstring,(hlVCC_2_1: bitstring,hlVCC_2_2: bitstring)));
+            {485}in(c, (vcid_5: bitstring,B_4: bitstring,(hlVCC_3_1: bitstring,hlVCC_3_2: bitstring)));
             {486}let v_18: bitstring = B_2 in
             {487}let v_19: bool = success?(1-proj-5-tuple(v_18)) in
             {488}let P_8: bitstring = (if v_19 then 5-proj-5-tuple(v_18) else caught-fail) in
@@ -575,9 +575,9 @@ Biprocess 0 (that is, the initial process):
             {513}let Ok_7: bool = (if v_25 then catch-fail(VerifP(pk_EL,Pk_id_9,vcid_5,E1_20,E2_20,P_10)) else caught-fail) in
             {514}let v_26: bool = not-caught-fail(Ok_7) in
             {515}let Ok3_1: bool = (if v_25 then (if v_26 then true else fail-any_type) else fail-any_type) in
-            {523}get L_lVCC(=H((hlVCC_1_id1,hlVCC_2_id1,vcid_3))) in
-            {522}get L_lVCC(=H((hlVCC_1_id2,hlVCC_2_id2,vcid_4))) in
-            {521}get L_lVCC(=H((hlVCC_1_id3,hlVCC_2_id3,vcid_5))) in
+            {523}get L_lVCC(=H((hlVCC_1_1,hlVCC_1_2,vcid_3))) in
+            {522}get L_lVCC(=H((hlVCC_2_1,hlVCC_2_2,vcid_4))) in
+            {521}get L_lVCC(=H((hlVCC_3_1,hlVCC_3_2,vcid_5))) in
             {516}event CommitOnVCIDs(2,(vcid_3,vcid_4));
             (
                 {517}!
@@ -587,8 +587,8 @@ Biprocess 0 (that is, the initial process):
                 {520}out(c_priv, ok)
             )
         ) | (
-            {524}in(c, (vcid_6: bitstring,B_5: bitstring,(hlVCC_1_id1_1: bitstring,hlVCC_2_id1_1: bitstring)));
-            {525}in(c, (vcid_7: bitstring,B_6: bitstring,(hlVCC_1_id2_1: bitstring,hlVCC_2_id2_1: bitstring)));
+            {524}in(c, (vcid_6: bitstring,B_5: bitstring,(hlVCC_1: bitstring,hlVCC_1_3: bitstring)));
+            {525}in(c, (vcid_7: bitstring,B_6: bitstring,(hlVCC_2: bitstring,hlVCC_2_3: bitstring)));
             {526}let v_27: bitstring = B_5 in
             {527}let v_28: bool = success?(1-proj-5-tuple(v_27)) in
             {528}let P_11: bitstring = (if v_28 then 5-proj-5-tuple(v_27) else caught-fail) in
@@ -609,8 +609,8 @@ Biprocess 0 (that is, the initial process):
             {543}let Ok_9: bool = (if v_31 then catch-fail(VerifP(pk_EL,Pk_id_11,vcid_7,E1_22,E2_22,P_12)) else caught-fail) in
             {544}let v_32: bool = not-caught-fail(Ok_9) in
             {545}let Ok2_2: bool = (if v_31 then (if v_32 then true else fail-any_type) else fail-any_type) in
-            {552}get L_lVCC(=H((hlVCC_1_id1_1,hlVCC_2_id1_1,vcid_6))) in
-            {551}get L_lVCC(=H((hlVCC_1_id2_1,hlVCC_2_id2_1,vcid_7))) in
+            {552}get L_lVCC(=H((hlVCC_1,hlVCC_1_3,vcid_6))) in
+            {551}get L_lVCC(=H((hlVCC_2,hlVCC_2_3,vcid_7))) in
             {546}event CommitOnVCIDs(2,(vcid_6,vcid_7));
             (
                 {547}!
@@ -620,7 +620,7 @@ Biprocess 0 (that is, the initial process):
                 {550}out(c_priv, ok)
             )
         ) | (
-            {553}in(c, (vcid_8: bitstring,B_7: bitstring,(hlVCC_1_id1_2: bitstring,hlVCC_2_id1_2: bitstring)));
+            {553}in(c, (vcid_8: bitstring,B_7: bitstring,(hlVCC_1_4: bitstring,hlVCC_1_5: bitstring)));
             {554}let v_33: bitstring = B_7 in
             {555}let v_34: bool = success?(1-proj-5-tuple(v_33)) in
             {556}let P_13: bitstring = (if v_34 then 5-proj-5-tuple(v_33) else caught-fail) in
@@ -631,7 +631,7 @@ Biprocess 0 (that is, the initial process):
             {561}let Ok_10: bool = (if v_34 then catch-fail(VerifP(pk_EL,Pk_id_12,vcid_8,E1_23,E2_23,P_13)) else caught-fail) in
             {562}let v_35: bool = not-caught-fail(Ok_10) in
             {563}let Ok1_3: bool = (if v_34 then (if v_35 then true else fail-any_type) else fail-any_type) in
-            {569}get L_lVCC(=H((hlVCC_1_id1_2,hlVCC_2_id1_2,vcid_8))) in
+            {569}get L_lVCC(=H((hlVCC_1_4,hlVCC_1_5,vcid_8))) in
             {564}event CommitOnVCIDs(2,vcid_8);
             (
                 {565}!
@@ -656,11 +656,11 @@ Biprocess 0 (that is, the initial process):
         {7}if is_target_voter then
         {8}let (hpCCA1: num,hpCCB1: num) = (H(pCC(Sk_id,v(jA1))),H(pCC(Sk_id,v(jB1)))) in
         {9}let (lpCCA1: num,lpCCB1: num) = (H((hpCCA1,VC(id))),H((hpCCB1,VC(id)))) in
-        {16}let lVCC_2_id: num = tild(kCCR'(2,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
-        {18}let hlVCC_2_id: num = H((lVCC_2_id,VC(id))) in
-        {15}let lVCC_1_id: num = tild(kCCR'(1,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
-        {17}let hlVCC_1_id: num = H((lVCC_1_id,VC(id))) in
-        {19}let hhlVCC: num = H((hlVCC_1_id,hlVCC_2_id,VC(id))) in
+        {16}let lVCC_2: num = tild(kCCR'(2,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+        {18}let hlVCC_2: num = H((lVCC_2,VC(id))) in
+        {15}let lVCC_1: num = tild(kCCR'(1,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+        {17}let hlVCC_1: num = H((lVCC_1,VC(id))) in
+        {19}let hhlVCC: num = H((hlVCC_1,hlVCC_2,VC(id))) in
         {20}insert L_lVCC(hhlVCC);
         (
             {23}out(c, choice[lpCCA1,lpCCB1])
@@ -676,7 +676,7 @@ Biprocess 0 (that is, the initial process):
             ) | (
                 {26}out(c, choice[lCCB1,lCCA1])
             ) | (
-                {27}out(c, (hlVCC_2_id,hhlVCC));
+                {27}out(c, (hlVCC_2,hhlVCC));
                 {14}let kCCR_all: private_ekey = merge_keys(kCCR'(1,VC(id)),kCCR'(2,VC(id))) in
                 {21}let pVCC: num = tild(kCCR_all,H(tild(Sk_id,H(BCK(id))))) in
                 {22}let lVCC: num = H(H((VC(id),pVCC))) in
@@ -698,21 +698,21 @@ Biprocess 0 (that is, the initial process):
         {40}!
         {41}in(c, J: num);
         {42}if (not(is_target_voter) || ((J ≠ jA1) && (J ≠ jB1))) then
-        {49}let lVCC_2_id_1: num = tild(kCCR'(2,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
-        {51}let hlVCC_2_id_1: num = H((lVCC_2_id_1,VC(id))) in
-        {48}let lVCC_1_id_1: num = tild(kCCR'(1,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
-        {50}let hlVCC_1_id_1: num = H((lVCC_1_id_1,VC(id))) in
-        {52}let hhlVCC_1: num = H((hlVCC_1_id_1,hlVCC_2_id_1,VC(id))) in
+        {49}let lVCC_4: num = tild(kCCR'(2,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+        {51}let hlVCC_3: num = H((lVCC_4,VC(id))) in
+        {48}let lVCC_3: num = tild(kCCR'(1,VC(id)),H(tild(Sk_id,H(BCK(id))))) in
+        {50}let hlVCC: num = H((lVCC_3,VC(id))) in
+        {52}let hhlVCC_1: num = H((hlVCC,hlVCC_3,VC(id))) in
         {53}insert L_lVCC(hhlVCC_1);
         {47}let kCCR_all_1: private_ekey = merge_keys(kCCR'(1,VC(id)),kCCR'(2,VC(id))) in
         {54}let pVCC_1: num = tild(kCCR_all_1,H(tild(Sk_id,H(BCK(id))))) in
-        {55}let lVCC_1: num = H(H((VC(id),pVCC_1))) in
+        {55}let lVCC_5: num = H(H((VC(id),pVCC_1))) in
         {45}let pC: num = tild(kCCR(VC(id)),H(pCC(Sk_id,v(J)))) in
         {46}let lCC: num = H(H((VC(id),pC))) in
         {43}let hpCC: num = H(pCC(Sk_id,v(J))) in
         {44}let lpCC: num = H((hpCC,VC(id))) in
-        {56}out(c, (lpCC,lCC,lVCC_1));
-        {57}out(c, (hlVCC_2_id_1,hhlVCC_1));
+        {56}out(c, (lpCC,lCC,lVCC_5));
+        {57}out(c, (hlVCC_3,hhlVCC_1));
         {60}let EA_id_1: extended_auth = EA(id) in
         {59}let SVK_id_1: password = SVK(id) in
         {65}let k_1: bitstring = (EA_id_1,SVK_id_1) in
@@ -735,11 +735,11 @@ Biprocess 0 (that is, the initial process):
         {74}if is_target_voter_1 then
         {75}let (hpCCA1_1: num,hpCCB1_1: num) = (H(pCC(Sk_id_1,v(jA1))),H(pCC(Sk_id_1,v(jB1)))) in
         {76}let (lpCCA1_1: num,lpCCB1_1: num) = (H((hpCCA1_1,VC(id_1))),H((hpCCB1_1,VC(id_1)))) in
-        {83}let lVCC_2_id_2: num = tild(kCCR'(2,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
-        {85}let hlVCC_2_id_2: num = H((lVCC_2_id_2,VC(id_1))) in
-        {82}let lVCC_1_id_2: num = tild(kCCR'(1,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
-        {84}let hlVCC_1_id_2: num = H((lVCC_1_id_2,VC(id_1))) in
-        {86}let hhlVCC_2: num = H((hlVCC_1_id_2,hlVCC_2_id_2,VC(id_1))) in
+        {83}let lVCC_7: num = tild(kCCR'(2,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {85}let hlVCC_5: num = H((lVCC_7,VC(id_1))) in
+        {82}let lVCC_6: num = tild(kCCR'(1,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {84}let hlVCC_4: num = H((lVCC_6,VC(id_1))) in
+        {86}let hhlVCC_2: num = H((hlVCC_4,hlVCC_5,VC(id_1))) in
         {87}insert L_lVCC(hhlVCC_2);
         (
             {90}out(c, choice[lpCCA1_1,lpCCB1_1])
@@ -755,11 +755,11 @@ Biprocess 0 (that is, the initial process):
             ) | (
                 {93}out(c, choice[lCCB1_1,lCCA1_1])
             ) | (
-                {94}out(c, (hlVCC_2_id_2,hhlVCC_2));
+                {94}out(c, (hlVCC_5,hhlVCC_2));
                 {81}let kCCR_all_2: private_ekey = merge_keys(kCCR'(1,VC(id_1)),kCCR'(2,VC(id_1))) in
                 {88}let pVCC_2: num = tild(kCCR_all_2,H(tild(Sk_id_1,H(BCK(id_1))))) in
-                {89}let lVCC_2: num = H(H((VC(id_1),pVCC_2))) in
-                {95}out(c, lVCC_2);
+                {89}let lVCC_8: num = H(H((VC(id_1),pVCC_2))) in
+                {95}out(c, lVCC_8);
                 {98}let EA_id_2: extended_auth = EA(id_1) in
                 {97}let SVK_id_2: password = SVK(id_1) in
                 {103}let k_2: bitstring = (EA_id_2,SVK_id_2) in
@@ -777,21 +777,21 @@ Biprocess 0 (that is, the initial process):
         {107}!
         {108}in(c, J_1: num);
         {109}if (not(is_target_voter_1) || ((J_1 ≠ jA1) && (J_1 ≠ jB1))) then
-        {116}let lVCC_2_id_3: num = tild(kCCR'(2,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
-        {118}let hlVCC_2_id_3: num = H((lVCC_2_id_3,VC(id_1))) in
-        {115}let lVCC_1_id_3: num = tild(kCCR'(1,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
-        {117}let hlVCC_1_id_3: num = H((lVCC_1_id_3,VC(id_1))) in
-        {119}let hhlVCC_3: num = H((hlVCC_1_id_3,hlVCC_2_id_3,VC(id_1))) in
+        {116}let lVCC_10: num = tild(kCCR'(2,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {118}let hlVCC_7: num = H((lVCC_10,VC(id_1))) in
+        {115}let lVCC_9: num = tild(kCCR'(1,VC(id_1)),H(tild(Sk_id_1,H(BCK(id_1))))) in
+        {117}let hlVCC_6: num = H((lVCC_9,VC(id_1))) in
+        {119}let hhlVCC_3: num = H((hlVCC_6,hlVCC_7,VC(id_1))) in
         {120}insert L_lVCC(hhlVCC_3);
         {114}let kCCR_all_3: private_ekey = merge_keys(kCCR'(1,VC(id_1)),kCCR'(2,VC(id_1))) in
         {121}let pVCC_3: num = tild(kCCR_all_3,H(tild(Sk_id_1,H(BCK(id_1))))) in
-        {122}let lVCC_3: num = H(H((VC(id_1),pVCC_3))) in
+        {122}let lVCC_11: num = H(H((VC(id_1),pVCC_3))) in
         {112}let pC_1: num = tild(kCCR(VC(id_1)),H(pCC(Sk_id_1,v(J_1)))) in
         {113}let lCC_1: num = H(H((VC(id_1),pC_1))) in
         {110}let hpCC_1: num = H(pCC(Sk_id_1,v(J_1))) in
         {111}let lpCC_1: num = H((hpCC_1,VC(id_1))) in
-        {123}out(c, (lpCC_1,lCC_1,lVCC_3));
-        {124}out(c, (hlVCC_2_id_3,hhlVCC_3));
+        {123}out(c, (lpCC_1,lCC_1,lVCC_11));
+        {124}out(c, (hlVCC_7,hhlVCC_3));
         {127}let EA_id_3: extended_auth = EA(id_1) in
         {126}let SVK_id_3: password = SVK(id_1) in
         {132}let k_3: bitstring = (EA_id_3,SVK_id_3) in
@@ -963,11 +963,11 @@ Biprocess 0 (that is, the initial process):
             {287}if is_target_voter_2 then
             {288}let (hpCCA1_2: num,hpCCB1_2: num) = (H(pCC(Sk_id_6,v(jA1))),H(pCC(Sk_id_6,v(jB1)))) in
             {289}let (lpCCA1_2: num,lpCCB1_2: num) = (H((hpCCA1_2,VC(id_2))),H((hpCCB1_2,VC(id_2)))) in
-            {296}let lVCC_2_id_4: num = tild(kCCR'(2,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {298}let hlVCC_2_id_4: num = H((lVCC_2_id_4,VC(id_2))) in
-            {295}let lVCC_1_id_4: num = tild(kCCR'(1,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {297}let hlVCC_1_id_4: num = H((lVCC_1_id_4,VC(id_2))) in
-            {299}let hhlVCC_4: num = H((hlVCC_1_id_4,hlVCC_2_id_4,VC(id_2))) in
+            {296}let lVCC_13: num = tild(kCCR'(2,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {298}let hlVCC_9: num = H((lVCC_13,VC(id_2))) in
+            {295}let lVCC_12: num = tild(kCCR'(1,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {297}let hlVCC_8: num = H((lVCC_12,VC(id_2))) in
+            {299}let hhlVCC_4: num = H((hlVCC_8,hlVCC_9,VC(id_2))) in
             {300}insert L_lVCC(hhlVCC_4);
             (
                 {303}out(c, choice[lpCCA1_2,lpCCB1_2])
@@ -983,11 +983,11 @@ Biprocess 0 (that is, the initial process):
                 ) | (
                     {306}out(c, choice[lCCB1_2,lCCA1_2])
                 ) | (
-                    {307}out(c, (hlVCC_2_id_4,hhlVCC_4));
+                    {307}out(c, (hlVCC_9,hhlVCC_4));
                     {294}let kCCR_all_4: private_ekey = merge_keys(kCCR'(1,VC(id_2)),kCCR'(2,VC(id_2))) in
                     {301}let pVCC_4: num = tild(kCCR_all_4,H(tild(Sk_id_6,H(BCK(id_2))))) in
-                    {302}let lVCC_4: num = H(H((VC(id_2),pVCC_4))) in
-                    {308}out(c, lVCC_4);
+                    {302}let lVCC_14: num = H(H((VC(id_2),pVCC_4))) in
+                    {308}out(c, lVCC_14);
                     {311}let EA_id_6: extended_auth = EA(id_2) in
                     {310}let SVK_id_6: password = SVK(id_2) in
                     {316}let k_10: bitstring = (EA_id_6,SVK_id_6) in
@@ -1005,21 +1005,21 @@ Biprocess 0 (that is, the initial process):
             {320}!
             {321}in(c, J_2: num);
             {322}if (not(is_target_voter_2) || ((J_2 ≠ jA1) && (J_2 ≠ jB1))) then
-            {329}let lVCC_2_id_5: num = tild(kCCR'(2,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {331}let hlVCC_2_id_5: num = H((lVCC_2_id_5,VC(id_2))) in
-            {328}let lVCC_1_id_5: num = tild(kCCR'(1,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {330}let hlVCC_1_id_5: num = H((lVCC_1_id_5,VC(id_2))) in
-            {332}let hhlVCC_5: num = H((hlVCC_1_id_5,hlVCC_2_id_5,VC(id_2))) in
+            {329}let lVCC_16: num = tild(kCCR'(2,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {331}let hlVCC_11: num = H((lVCC_16,VC(id_2))) in
+            {328}let lVCC_15: num = tild(kCCR'(1,VC(id_2)),H(tild(Sk_id_6,H(BCK(id_2))))) in
+            {330}let hlVCC_10: num = H((lVCC_15,VC(id_2))) in
+            {332}let hhlVCC_5: num = H((hlVCC_10,hlVCC_11,VC(id_2))) in
             {333}insert L_lVCC(hhlVCC_5);
             {327}let kCCR_all_5: private_ekey = merge_keys(kCCR'(1,VC(id_2)),kCCR'(2,VC(id_2))) in
             {334}let pVCC_5: num = tild(kCCR_all_5,H(tild(Sk_id_6,H(BCK(id_2))))) in
-            {335}let lVCC_5: num = H(H((VC(id_2),pVCC_5))) in
+            {335}let lVCC_17: num = H(H((VC(id_2),pVCC_5))) in
             {325}let pC_2: num = tild(kCCR(VC(id_2)),H(pCC(Sk_id_6,v(J_2)))) in
             {326}let lCC_2: num = H(H((VC(id_2),pC_2))) in
             {323}let hpCC_2: num = H(pCC(Sk_id_6,v(J_2))) in
             {324}let lpCC_2: num = H((hpCC_2,VC(id_2))) in
-            {336}out(c, (lpCC_2,lCC_2,lVCC_5));
-            {337}out(c, (hlVCC_2_id_5,hhlVCC_5));
+            {336}out(c, (lpCC_2,lCC_2,lVCC_17));
+            {337}out(c, (hlVCC_11,hhlVCC_5));
             {340}let EA_id_7: extended_auth = EA(id_2) in
             {339}let SVK_id_7: password = SVK(id_2) in
             {345}let k_11: bitstring = (EA_id_7,SVK_id_7) in
@@ -1048,17 +1048,17 @@ Biprocess 0 (that is, the initial process):
         {362}if (if v_4 then (if v_5 then true else fail-any_type) else fail-any_type) then
         {363}in(c, (=CMTag,pCM: bitstring));
         {350}let i: nat = 1 in
-        {364}let lVCC_1_id_6: num = tild(kCCR'(i,vcid),H(pCM)) in
-        {365}let hlVCC_1_id_6: num = H((lVCC_1_id_6,vcid)) in
-        {366}out(c, hlVCC_1_id_6);
-        {367}in(c, hlVCC_2_id_6: bitstring);
-        {368}let hhlVCC_id: num = H((hlVCC_1_id_6,hlVCC_2_id_6,vcid)) in
+        {364}let lVCC_id_1: num = tild(kCCR'(i,vcid),H(pCM)) in
+        {365}let hlVCC_id_1: num = H((lVCC_id_1,vcid)) in
+        {366}out(c, hlVCC_id_1);
+        {367}in(c, hlVCC_id_2: bitstring);
+        {368}let hhlVCC_id: num = H((hlVCC_id_1,hlVCC_id_2,vcid)) in
         {371}get L_lVCC(=hhlVCC_id) in
         {369}insert ConfirmedVotes(i,vcid,B);
-        {370}out(c, lVCC_1_id_6)
+        {370}out(c, lVCC_id_1)
     ) | (
         {372}!
-        {374}in(c, (vcid_1: bitstring,B_1: bitstring,hlVCC_1_id_7: num,hlVCC_2_id_7: num));
+        {374}in(c, (vcid_1: bitstring,B_1: bitstring,hlVCC_id: num,hlVCC_id_3: num));
         {375}let v_6: bitstring = B_1 in
         {376}let v_7: bool = success?(1-proj-5-tuple(v_6)) in
         {377}let P_4: bitstring = (if v_7 then 5-proj-5-tuple(v_6) else caught-fail) in
@@ -1069,7 +1069,7 @@ Biprocess 0 (that is, the initial process):
         {382}let Ok_1: bool = (if v_7 then catch-fail(VerifP(pk_EL,Pk_id_3,vcid_1,E1_4,E2_4,P_4)) else caught-fail) in
         {383}let v_8: bool = not-caught-fail(Ok_1) in
         {384}if (if v_7 then (if v_8 then true else fail-any_type) else fail-any_type) then
-        {386}get L_lVCC(=H((hlVCC_1_id_7,hlVCC_2_id_7,vcid_1))) in
+        {386}get L_lVCC(=H((hlVCC_id,hlVCC_id_3,vcid_1))) in
         {373}let i_1: nat = 1 in
         {385}insert ConfirmedVotes(i_1,vcid_1,B_1)
     ) | (
@@ -1194,9 +1194,9 @@ Biprocess 0 (that is, the initial process):
     ) | (
         {482}!
         (
-            {483}in(c, (vcid_3: bitstring,B_2: bitstring,(hlVCC_1_id1: bitstring,hlVCC_2_id1: bitstring)));
-            {484}in(c, (vcid_4: bitstring,B_3: bitstring,(hlVCC_1_id2: bitstring,hlVCC_2_id2: bitstring)));
-            {485}in(c, (vcid_5: bitstring,B_4: bitstring,(hlVCC_1_id3: bitstring,hlVCC_2_id3: bitstring)));
+            {483}in(c, (vcid_3: bitstring,B_2: bitstring,(hlVCC_1_1: bitstring,hlVCC_1_2: bitstring)));
+            {484}in(c, (vcid_4: bitstring,B_3: bitstring,(hlVCC_2_1: bitstring,hlVCC_2_2: bitstring)));
+            {485}in(c, (vcid_5: bitstring,B_4: bitstring,(hlVCC_3_1: bitstring,hlVCC_3_2: bitstring)));
             {486}let v_18: bitstring = B_2 in
             {487}let v_19: bool = success?(1-proj-5-tuple(v_18)) in
             {488}let P_8: bitstring = (if v_19 then 5-proj-5-tuple(v_18) else caught-fail) in
@@ -1227,9 +1227,9 @@ Biprocess 0 (that is, the initial process):
             {513}let Ok_7: bool = (if v_25 then catch-fail(VerifP(pk_EL,Pk_id_9,vcid_5,E1_20,E2_20,P_10)) else caught-fail) in
             {514}let v_26: bool = not-caught-fail(Ok_7) in
             {515}let Ok3_1: bool = (if v_25 then (if v_26 then true else fail-any_type) else fail-any_type) in
-            {523}get L_lVCC(=H((hlVCC_1_id1,hlVCC_2_id1,vcid_3))) in
-            {522}get L_lVCC(=H((hlVCC_1_id2,hlVCC_2_id2,vcid_4))) in
-            {521}get L_lVCC(=H((hlVCC_1_id3,hlVCC_2_id3,vcid_5))) in
+            {523}get L_lVCC(=H((hlVCC_1_1,hlVCC_1_2,vcid_3))) in
+            {522}get L_lVCC(=H((hlVCC_2_1,hlVCC_2_2,vcid_4))) in
+            {521}get L_lVCC(=H((hlVCC_3_1,hlVCC_3_2,vcid_5))) in
             {516}event CommitOnVCIDs(2,(vcid_3,vcid_4));
             (
                 {517}!
@@ -1239,8 +1239,8 @@ Biprocess 0 (that is, the initial process):
                 {520}out(c_priv, ok)
             )
         ) | (
-            {524}in(c, (vcid_6: bitstring,B_5: bitstring,(hlVCC_1_id1_1: bitstring,hlVCC_2_id1_1: bitstring)));
-            {525}in(c, (vcid_7: bitstring,B_6: bitstring,(hlVCC_1_id2_1: bitstring,hlVCC_2_id2_1: bitstring)));
+            {524}in(c, (vcid_6: bitstring,B_5: bitstring,(hlVCC_1: bitstring,hlVCC_1_3: bitstring)));
+            {525}in(c, (vcid_7: bitstring,B_6: bitstring,(hlVCC_2: bitstring,hlVCC_2_3: bitstring)));
             {526}let v_27: bitstring = B_5 in
             {527}let v_28: bool = success?(1-proj-5-tuple(v_27)) in
             {528}let P_11: bitstring = (if v_28 then 5-proj-5-tuple(v_27) else caught-fail) in
@@ -1261,8 +1261,8 @@ Biprocess 0 (that is, the initial process):
             {543}let Ok_9: bool = (if v_31 then catch-fail(VerifP(pk_EL,Pk_id_11,vcid_7,E1_22,E2_22,P_12)) else caught-fail) in
             {544}let v_32: bool = not-caught-fail(Ok_9) in
             {545}let Ok2_2: bool = (if v_31 then (if v_32 then true else fail-any_type) else fail-any_type) in
-            {552}get L_lVCC(=H((hlVCC_1_id1_1,hlVCC_2_id1_1,vcid_6))) in
-            {551}get L_lVCC(=H((hlVCC_1_id2_1,hlVCC_2_id2_1,vcid_7))) in
+            {552}get L_lVCC(=H((hlVCC_1,hlVCC_1_3,vcid_6))) in
+            {551}get L_lVCC(=H((hlVCC_2,hlVCC_2_3,vcid_7))) in
             {546}event CommitOnVCIDs(2,(vcid_6,vcid_7));
             (
                 {547}!
@@ -1272,7 +1272,7 @@ Biprocess 0 (that is, the initial process):
                 {550}out(c_priv, ok)
             )
         ) | (
-            {553}in(c, (vcid_8: bitstring,B_7: bitstring,(hlVCC_1_id1_2: bitstring,hlVCC_2_id1_2: bitstring)));
+            {553}in(c, (vcid_8: bitstring,B_7: bitstring,(hlVCC_1_4: bitstring,hlVCC_1_5: bitstring)));
             {554}let v_33: bitstring = B_7 in
             {555}let v_34: bool = success?(1-proj-5-tuple(v_33)) in
             {556}let P_13: bitstring = (if v_34 then 5-proj-5-tuple(v_33) else caught-fail) in
@@ -1283,7 +1283,7 @@ Biprocess 0 (that is, the initial process):
             {561}let Ok_10: bool = (if v_34 then catch-fail(VerifP(pk_EL,Pk_id_12,vcid_8,E1_23,E2_23,P_13)) else caught-fail) in
             {562}let v_35: bool = not-caught-fail(Ok_10) in
             {563}let Ok1_3: bool = (if v_34 then (if v_35 then true else fail-any_type) else fail-any_type) in
-            {569}get L_lVCC(=H((hlVCC_1_id1_2,hlVCC_2_id1_2,vcid_8))) in
+            {569}get L_lVCC(=H((hlVCC_1_4,hlVCC_1_5,vcid_8))) in
             {564}event CommitOnVCIDs(2,vcid_8);
             (
                 {565}!

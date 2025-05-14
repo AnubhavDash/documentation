@@ -179,15 +179,15 @@ Process 0 (that is, the initial process):
     {165}out(c, (K'_id_1,c_expCK_1,x_zkpExp_8));
     {166}in(c, (=ExpoBCK,=CCRId2,(K'_id_2: bitstring,c_expCK_2: bitstring,x_zkpExp_9: bitstring)));
     {167}if (verifyZKPexp((G,c_CK),(K'_id_1,c_expCK_1),x_zkpExp_8,VCId) && verifyZKPexp((G,c_CK),(K'_id_2,c_expCK_2),x_zkpExp_9,VCId)) then
-    {168}let lVCC_1_id: bitstring = Dec_after_exp(setupSecretKey,c_expCK_1) in
-    {169}let hlVCC_1_id: bitstring = H1((VCId,lVCC_1_id)) in
-    {170}let lVCC_2_id: bitstring = Dec_after_exp(setupSecretKey,c_expCK_2) in
-    {171}let hlVCC_2_id: bitstring = H1((VCId,lVCC_2_id)) in
-    {172}let lvCC_id: bitstring = mergeExpo(lVCC_1_id,lVCC_2_id) in
-    {173}let hhlVCC_id: bitstring = H1((hlVCC_1_id,hlVCC_2_id)) in
+    {168}let lVCC_id_1: bitstring = Dec_after_exp(setupSecretKey,c_expCK_1) in
+    {169}let hlVCC_id_1: bitstring = H1((VCId,lVCC_id_1)) in
+    {170}let lVCC_id_2: bitstring = Dec_after_exp(setupSecretKey,c_expCK_2) in
+    {171}let hlVCC_id_2: bitstring = H1((VCId,lVCC_id_2)) in
+    {172}let lvCC_id: bitstring = mergeExpo(lVCC_id_1,lVCC_id_2) in
+    {173}let hhlVCC_id: bitstring = H1((hlVCC_id_1,hlVCC_id_2)) in
     {174}out(c, hhlVCC_id);
     {175}insert L_lVCC(hhlVCC_id);
-    {176}let CMId: bitstring = mergeExpo(lVCC_1_id,lVCC_2_id) in
+    {176}let CMId: bitstring = mergeExpo(lVCC_id_1,lVCC_id_2) in
     {177}let (lCCId1: symmetric_ekey,lCCId2: symmetric_ekey,lCCId3: symmetric_ekey,lCCId4: symmetric_ekey) = (delta(H1((VCId,pCId1))),delta(H1((VCId,pCId2))),delta(H1((VCId,pCId3))),delta(H1((VCId,pCId4)))) in
     {178}let CCMtable: bitstring = (CCM_table(Enc_s(lCCId1,CC(VCId,v(J1)),empty_data)),CCM_table(Enc_s(lCCId2,CC(VCId,v(J2)),empty_data)),CCM_table(Enc_s(lCCId3,CC(VCId,v(J3)),empty_data)),CCM_table(Enc_s(lCCId4,CC(VCId,v(J4)),empty_data))) in
     {179}let lvCCId: symmetric_ekey = delta(H1((VCId,CMId))) in
@@ -231,23 +231,23 @@ Process 0 (that is, the initial process):
     {217}event InsertBBCCR(vcid,B);
     {218}out(c, (E2ExpoTag,i,tild(kId,hpCC)));
     {219}in(c, (=CMTag,pCM: bitstring));
-    {220}let lVCC_1_id_1: bitstring = tild(kId',H1(pCM)) in
-    {221}let hlVCC_1_id_1: bitstring = H1((vcid,lVCC_1_id_1)) in
-    {222}event BallotPreConfirmationProcessed(vcid,B,hlVCC_1_id_1);
-    {223}out(c, hlVCC_1_id_1);
-    {224}in(c, hlVCC_2_id_1: bitstring);
-    {225}let hhlVCC_id_1: bitstring = H1((hlVCC_1_id_1,hlVCC_2_id_1)) in
+    {220}let lVCC_id: bitstring = tild(kId',H1(pCM)) in
+    {221}let hlVCC_id: bitstring = H1((vcid,lVCC_id)) in
+    {222}event BallotPreConfirmationProcessed(vcid,B,hlVCC_id);
+    {223}out(c, hlVCC_id);
+    {224}in(c, hlVCC_id_3: bitstring);
+    {225}let hhlVCC_id_1: bitstring = H1((hlVCC_id,hlVCC_id_3)) in
     {228}get L_lVCC(=hhlVCC_id_1) in
     {226}event BallotConfirmationProcessed(vcid,B,hhlVCC_id_1);
-    {227}out(c, lVCC_1_id_1)
+    {227}out(c, lVCC_id)
 ) | (
     {229}!
     {230}in(c, vcid_1: vc_id);
     {231}in(c, B_1: bitstring);
-    {232}in(c, hlVCC_1_id_2: bitstring);
-    {233}in(c, hlVCC_2_id_2: bitstring);
-    {235}get L_lVCC(=H1((hlVCC_1_id_2,hlVCC_2_id_2))) in
-    {234}event BallotConfirmationProcessed(vcid_1,B_1,H1((hlVCC_1_id_2,hlVCC_2_id_2)))
+    {232}in(c, hlVCC_id_4: bitstring);
+    {233}in(c, hlVCC_id_5: bitstring);
+    {235}get L_lVCC(=H1((hlVCC_id_4,hlVCC_id_5))) in
+    {234}event BallotConfirmationProcessed(vcid_1,B_1,H1((hlVCC_id_4,hlVCC_id_5)))
 )
 
 --  Process 1 (that is, process 0, with let moved downwards):
@@ -425,11 +425,11 @@ Process 0 (that is, the initial process):
     {165}out(c, (K'_id_1,c_expCK_1,x_zkpExp_8));
     {166}in(c, (=ExpoBCK,=CCRId2,(K'_id_2: bitstring,c_expCK_2: bitstring,x_zkpExp_9: bitstring)));
     {167}if (verifyZKPexp((G,c_CK),(K'_id_1,c_expCK_1),x_zkpExp_8,VCId) && verifyZKPexp((G,c_CK),(K'_id_2,c_expCK_2),x_zkpExp_9,VCId)) then
-    {168}let lVCC_1_id: bitstring = Dec_after_exp(setupSecretKey,c_expCK_1) in
-    {170}let lVCC_2_id: bitstring = Dec_after_exp(setupSecretKey,c_expCK_2) in
-    {171}let hlVCC_2_id: bitstring = H1((VCId,lVCC_2_id)) in
-    {169}let hlVCC_1_id: bitstring = H1((VCId,lVCC_1_id)) in
-    {173}let hhlVCC_id: bitstring = H1((hlVCC_1_id,hlVCC_2_id)) in
+    {168}let lVCC_id_1: bitstring = Dec_after_exp(setupSecretKey,c_expCK_1) in
+    {170}let lVCC_id_2: bitstring = Dec_after_exp(setupSecretKey,c_expCK_2) in
+    {171}let hlVCC_id_2: bitstring = H1((VCId,lVCC_id_2)) in
+    {169}let hlVCC_id_1: bitstring = H1((VCId,lVCC_id_1)) in
+    {173}let hhlVCC_id: bitstring = H1((hlVCC_id_1,hlVCC_id_2)) in
     {174}out(c, hhlVCC_id);
     {175}insert L_lVCC(hhlVCC_id);
     {161}let pCId4: bitstring = mergeExpo(c_expPCC_1_4_dec,c_expPCC_2_4_dec) in
@@ -437,7 +437,7 @@ Process 0 (that is, the initial process):
     {159}let pCId2: bitstring = mergeExpo(c_expPCC_1_2_dec,c_expPCC_2_2_dec) in
     {158}let pCId1: bitstring = mergeExpo(c_expPCC_1_1_dec,c_expPCC_2_1_dec) in
     {177}let (lCCId1: symmetric_ekey,lCCId2: symmetric_ekey,lCCId3: symmetric_ekey,lCCId4: symmetric_ekey) = (delta(H1((VCId,pCId1))),delta(H1((VCId,pCId2))),delta(H1((VCId,pCId3))),delta(H1((VCId,pCId4)))) in
-    {176}let CMId: bitstring = mergeExpo(lVCC_1_id,lVCC_2_id) in
+    {176}let CMId: bitstring = mergeExpo(lVCC_id_1,lVCC_id_2) in
     {183}let VCCkey: bitstring = H1(H1((VCId,CMId))) in
     {182}let CCkeys: bitstring = (H1(H1((VCId,pCId1))),H1(H1((VCId,pCId2))),H1(H1((VCId,pCId3))),H1(H1((VCId,pCId4)))) in
     {184}out(c, (KeyMapping,(CCkeys,VCCkey)));
@@ -480,23 +480,23 @@ Process 0 (that is, the initial process):
     {189}let i: num = CCRId1 in
     {218}out(c, (E2ExpoTag,i,tild(kId,hpCC)));
     {219}in(c, (=CMTag,pCM: bitstring));
-    {220}let lVCC_1_id_1: bitstring = tild(kId',H1(pCM)) in
-    {221}let hlVCC_1_id_1: bitstring = H1((vcid,lVCC_1_id_1)) in
-    {222}event BallotPreConfirmationProcessed(vcid,B,hlVCC_1_id_1);
-    {223}out(c, hlVCC_1_id_1);
-    {224}in(c, hlVCC_2_id_1: bitstring);
-    {225}let hhlVCC_id_1: bitstring = H1((hlVCC_1_id_1,hlVCC_2_id_1)) in
+    {220}let lVCC_id: bitstring = tild(kId',H1(pCM)) in
+    {221}let hlVCC_id: bitstring = H1((vcid,lVCC_id)) in
+    {222}event BallotPreConfirmationProcessed(vcid,B,hlVCC_id);
+    {223}out(c, hlVCC_id);
+    {224}in(c, hlVCC_id_3: bitstring);
+    {225}let hhlVCC_id_1: bitstring = H1((hlVCC_id,hlVCC_id_3)) in
     {228}get L_lVCC(=hhlVCC_id_1) in
     {226}event BallotConfirmationProcessed(vcid,B,hhlVCC_id_1);
-    {227}out(c, lVCC_1_id_1)
+    {227}out(c, lVCC_id)
 ) | (
     {229}!
     {230}in(c, vcid_1: vc_id);
     {231}in(c, B_1: bitstring);
-    {232}in(c, hlVCC_1_id_2: bitstring);
-    {233}in(c, hlVCC_2_id_2: bitstring);
-    {235}get L_lVCC(=H1((hlVCC_1_id_2,hlVCC_2_id_2))) in
-    {234}event BallotConfirmationProcessed(vcid_1,B_1,H1((hlVCC_1_id_2,hlVCC_2_id_2)))
+    {232}in(c, hlVCC_id_4: bitstring);
+    {233}in(c, hlVCC_id_5: bitstring);
+    {235}get L_lVCC(=H1((hlVCC_id_4,hlVCC_id_5))) in
+    {234}event BallotConfirmationProcessed(vcid_1,B_1,H1((hlVCC_id_4,hlVCC_id_5)))
 )
 
 -- Restriction event(InsertBBCCR(vcid_2,B1)) && event(InsertBBCCR(vcid_2,B2)) ==> B1 = B2 in process 1.
@@ -2567,7 +2567,7 @@ goal reachable: b-event(BallotConfirmationProcessed(deltaId(honest(idH_1)),((Enc
 Abbreviations:
 idH_1 = idH[!1 = @sid]
 RESULT event(HappyUser(AliceData(honest(Id)),J1_1)) ==> VCid_1 = deltaId(honest(Id)) && event(InsertBBCCR(VCid_1,((Enc_c1(R1),Enc_c2(ELpk_2,v(j1),R1)),E21,pube(ske(VCid_1)),P1))) && event(BallotConfirmationProcessed(VCid_1,((Enc_c1(R1),Enc_c2(ELpk_2,v(j1),R1)),E21,pube(ske(VCid_1)),P1),hhlVCC_id_2)) && j1 = J1_1 is true.
--- Query event(BallotConfirmationProcessed(deltaId(id_Alice'),B_2,hhlVCC_id_2)) ==> hhlVCC_id_2 = H1((hlVCC_1_id_3,hlVCC_2_id_3)) && hlVCC_1_id_3 = H1((deltaId(id_Alice_1),lVCC_1_id_2)) && hlVCC_2_id_3 = H1((deltaId(id_Alice_1),lVCC_2_id_1)) && (event(Corrupted(id_Alice_1)) || (event(BallotPreConfirmationProcessed(deltaId(id_Alice_1),((Enc_c1(R1),Enc_c2(ELpk_2,v(j1),R1)),E21,pube(ske(deltaId(id_Alice_1))),P1),hlVCC_1_id_3)) && event(PreConfirmedUser(id_Alice_1,j1)))) in process 1.
+-- Query event(BallotConfirmationProcessed(deltaId(id_Alice'),B_2,hhlVCC_id_2)) ==> hhlVCC_id_2 = H1((hlVCC_id_6,hlVCC_id_7)) && hlVCC_id_6 = H1((deltaId(id_Alice_1),lVCC_id_3)) && hlVCC_id_7 = H1((deltaId(id_Alice_1),lVCC_id_4)) && (event(Corrupted(id_Alice_1)) || (event(BallotPreConfirmationProcessed(deltaId(id_Alice_1),((Enc_c1(R1),Enc_c2(ELpk_2,v(j1),R1)),E21,pube(ske(deltaId(id_Alice_1))),P1),hlVCC_id_6)) && event(PreConfirmedUser(id_Alice_1,j1)))) in process 1.
 Translating the process into Horn clauses...
 Completing...
 200 rules inserted. Base: 194 rules (88 with conclusion selected). Queue: 69 rules.
@@ -2591,7 +2591,7 @@ Termination warning: Selecting an hypothesis matching the conclusion.
 In case of non-termination, try a noselect declaration implying the following one:
    noselect @sid:sid, kId1:private_ekey; attacker(tild(kId1,H1(tild(ske(deltaId(id[!1 = *@sid])),H1(bck(id[!1 = *@sid])))))).
 3000 rules inserted. Base: 943 rules (248 with conclusion selected). Queue: 33 rules.
-Starting query event(BallotConfirmationProcessed(deltaId(id_Alice'),B_2,hhlVCC_id_2)) ==> hhlVCC_id_2 = H1((hlVCC_1_id_3,hlVCC_2_id_3)) && hlVCC_1_id_3 = H1((deltaId(id_Alice_1),lVCC_1_id_2)) && hlVCC_2_id_3 = H1((deltaId(id_Alice_1),lVCC_2_id_1)) && (event(Corrupted(id_Alice_1)) || (event(BallotPreConfirmationProcessed(deltaId(id_Alice_1),((Enc_c1(R1),Enc_c2(ELpk_2,v(j1),R1)),E21,pube(ske(deltaId(id_Alice_1))),P1),hlVCC_1_id_3)) && event(PreConfirmedUser(id_Alice_1,j1))))
+Starting query event(BallotConfirmationProcessed(deltaId(id_Alice'),B_2,hhlVCC_id_2)) ==> hhlVCC_id_2 = H1((hlVCC_id_6,hlVCC_id_7)) && hlVCC_id_6 = H1((deltaId(id_Alice_1),lVCC_id_3)) && hlVCC_id_7 = H1((deltaId(id_Alice_1),lVCC_id_4)) && (event(Corrupted(id_Alice_1)) || (event(BallotPreConfirmationProcessed(deltaId(id_Alice_1),((Enc_c1(R1),Enc_c2(ELpk_2,v(j1),R1)),E21,pube(ske(deltaId(id_Alice_1))),P1),hlVCC_id_6)) && event(PreConfirmedUser(id_Alice_1,j1))))
 goal reachable: attacker(kId1) && b-event(BallotPreConfirmationProcessed(deltaId(id_1),((Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),v(ja1[]),R_1)),pCC(ske(deltaId(id_1)),v(ja1[])),pube(ske(deltaId(id_1))),ZKP(mergepk(pube(ELSk1[]),pube(ELSk2[])),pube(ske(deltaId(id_1))),(Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),v(ja1[]),R_1)),pCC(ske(deltaId(id_1)),v(ja1[])),R_1,ske(deltaId(id_1)))),H1((deltaId(id_1),tild(deltaKeyAgent(kCCR1'[],deltaId(id_1)),H1(tild(ske(deltaId(id_1)),H1(bck(id_1))))))))) && b-event(InsertBBCCR(deltaId(id_1),((Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),v(ja1[]),R_1)),pCC(ske(deltaId(id_1)),v(ja1[])),pube(ske(deltaId(id_1))),ZKP(mergepk(pube(ELSk1[]),pube(ELSk2[])),pube(ske(deltaId(id_1))),(Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),v(ja1[]),R_1)),pCC(ske(deltaId(id_1)),v(ja1[])),R_1,ske(deltaId(id_1)))))) && attacker(R_1) && b-event(Corrupted(id_1)) -> event(BallotConfirmationProcessed(deltaId(id_1),((Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),v(ja1[]),R_1)),pCC(ske(deltaId(id_1)),v(ja1[])),pube(ske(deltaId(id_1))),ZKP(mergepk(pube(ELSk1[]),pube(ELSk2[])),pube(ske(deltaId(id_1))),(Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),v(ja1[]),R_1)),pCC(ske(deltaId(id_1)),v(ja1[])),R_1,ske(deltaId(id_1)))),H1((H1((deltaId(id_1),tild(deltaKeyAgent(kCCR1'[],deltaId(id_1)),H1(tild(ske(deltaId(id_1)),H1(bck(id_1))))))),H1((deltaId(id_1),tild(kId1,H1(tild(ske(deltaId(id_1)),H1(bck(id_1)))))))))))
 Abbreviations:
 id_1 = id[!1 = @sid]
@@ -2688,7 +2688,7 @@ id_1 = id[!1 = @sid]
 goal reachable: b-event(BallotPreConfirmationProcessed(deltaId(id_1),((Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),v(ja4[]),R_1)),pCC(ske(deltaId(id_1)),v(ja4[])),pube(ske(deltaId(id_1))),ZKP(mergepk(pube(ELSk1[]),pube(ELSk2[])),pube(ske(deltaId(id_1))),(Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),v(ja4[]),R_1)),pCC(ske(deltaId(id_1)),v(ja4[])),R_1,ske(deltaId(id_1)))),H1((deltaId(id_1),tild(deltaKeyAgent(kCCR1'[],deltaId(id_1)),H1(tild(ske(deltaId(id_1)),H1(bck(id_1))))))))) && b-event(InsertBBCCR(deltaId(id_1),((Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),v(ja4[]),R_1)),pCC(ske(deltaId(id_1)),v(ja4[])),pube(ske(deltaId(id_1))),ZKP(mergepk(pube(ELSk1[]),pube(ELSk2[])),pube(ske(deltaId(id_1))),(Enc_c1(R_1),Enc_c2(mergepk(pube(ELSk1[]),pube(ELSk2[])),v(ja4[]),R_1)),pCC(ske(deltaId(id_1)),v(ja4[])),R_1,ske(deltaId(id_1)))))) && attacker(R_1) && b-event(Corrupted(id_1)) && attacker(B_2) && attacker(id_Alice') -> event(BallotConfirmationProcessed(deltaId(id_Alice'),B_2,H1((H1((deltaId(id_1),tild(deltaKeyAgent(kCCR1'[],deltaId(id_1)),H1(tild(ske(deltaId(id_1)),H1(bck(id_1))))))),H1((deltaId(id_1),tild(deltaKeyAgent(kCCR1'[],deltaId(id_1)),H1(tild(ske(deltaId(id_1)),H1(bck(id_1)))))))))))
 Abbreviations:
 id_1 = id[!1 = @sid]
-RESULT event(BallotConfirmationProcessed(deltaId(id_Alice'),B_2,hhlVCC_id_2)) ==> hhlVCC_id_2 = H1((hlVCC_1_id_3,hlVCC_2_id_3)) && hlVCC_1_id_3 = H1((deltaId(id_Alice_1),lVCC_1_id_2)) && hlVCC_2_id_3 = H1((deltaId(id_Alice_1),lVCC_2_id_1)) && (event(Corrupted(id_Alice_1)) || (event(BallotPreConfirmationProcessed(deltaId(id_Alice_1),((Enc_c1(R1),Enc_c2(ELpk_2,v(j1),R1)),E21,pube(ske(deltaId(id_Alice_1))),P1),hlVCC_1_id_3)) && event(PreConfirmedUser(id_Alice_1,j1)))) is true.
+RESULT event(BallotConfirmationProcessed(deltaId(id_Alice'),B_2,hhlVCC_id_2)) ==> hhlVCC_id_2 = H1((hlVCC_id_6,hlVCC_id_7)) && hlVCC_id_6 = H1((deltaId(id_Alice_1),lVCC_id_3)) && hlVCC_id_7 = H1((deltaId(id_Alice_1),lVCC_id_4)) && (event(Corrupted(id_Alice_1)) || (event(BallotPreConfirmationProcessed(deltaId(id_Alice_1),((Enc_c1(R1),Enc_c2(ELpk_2,v(j1),R1)),E21,pube(ske(deltaId(id_Alice_1))),P1),hlVCC_id_6)) && event(PreConfirmedUser(id_Alice_1,j1)))) is true.
 
 --------------------------------------------------------------
 Verification summary:
@@ -2698,7 +2698,7 @@ Query(ies):
  - Query not event(HappyUser(AliceData(id_alice),ja1[])) is false.
  - Query not event(BallotConfirmationProcessed(deltaId(id_Alice_1),B_2,hhlVCC_id_2)) is false.
  - Query event(HappyUser(AliceData(honest(Id)),J1_1)) ==> VCid_1 = deltaId(honest(Id)) && event(InsertBBCCR(VCid_1,((Enc_c1(R1),Enc_c2(ELpk_2,v(j1),R1)),E21,pube(ske(VCid_1)),P1))) && event(BallotConfirmationProcessed(VCid_1,((Enc_c1(R1),Enc_c2(ELpk_2,v(j1),R1)),E21,pube(ske(VCid_1)),P1),hhlVCC_id_2)) && j1 = J1_1 is true.
- - Query event(BallotConfirmationProcessed(deltaId(id_Alice'),B_2,hhlVCC_id_2)) ==> hhlVCC_id_2 = H1((hlVCC_1_id_3,hlVCC_2_id_3)) && hlVCC_1_id_3 = H1((deltaId(id_Alice_1),lVCC_1_id_2)) && hlVCC_2_id_3 = H1((deltaId(id_Alice_1),lVCC_2_id_1)) && (event(Corrupted(id_Alice_1)) || (event(BallotPreConfirmationProcessed(deltaId(id_Alice_1),((Enc_c1(R1),Enc_c2(ELpk_2,v(j1),R1)),E21,pube(ske(deltaId(id_Alice_1))),P1),hlVCC_1_id_3)) && event(PreConfirmedUser(id_Alice_1,j1)))) is true.
+ - Query event(BallotConfirmationProcessed(deltaId(id_Alice'),B_2,hhlVCC_id_2)) ==> hhlVCC_id_2 = H1((hlVCC_id_6,hlVCC_id_7)) && hlVCC_id_6 = H1((deltaId(id_Alice_1),lVCC_id_3)) && hlVCC_id_7 = H1((deltaId(id_Alice_1),lVCC_id_4)) && (event(Corrupted(id_Alice_1)) || (event(BallotPreConfirmationProcessed(deltaId(id_Alice_1),((Enc_c1(R1),Enc_c2(ELpk_2,v(j1),R1)),E21,pube(ske(deltaId(id_Alice_1))),P1),hlVCC_id_6)) && event(PreConfirmedUser(id_Alice_1,j1)))) is true.
 Associated restriction(s):
  - Restriction event(InsertBBCCR(vcid_2,B1)) && event(InsertBBCCR(vcid_2,B2)) ==> B1 = B2 in process 1.
 
