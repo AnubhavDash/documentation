@@ -1,4 +1,3 @@
-
 | Artefact     | Version    | Checksum    |
 | --------|---------|---------|
-| **VotingCardPrintService.exe**  |  3.2.0  |  0aa906c2718317a28956e7b6e6a88a0eede51460fb9f1dd3b6f430c8d495ab64 |
+| **VotingCardPrintService.exe**  |  3.2.0  |  c1c0ffdc7bcc37d65c1ff441d5770e640030fe68ec13d1d50bc0cb60650473f9 |

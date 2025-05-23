@@ -40,11 +40,11 @@ Unless a version update fixes a critical vulnerability, we update OS versions in
 |---------------------------|-------------|------------------------------|---------|
 | Cisco UCS C240 M6         | RedHat      | RHEL 8.10                    | No      |
 | Cisco UCS C240 M6         | Windows     | Server 2022 Standard         | No      |
-| ODA X8-2S                 | Proprietary | -                            | No      |
+| ODA X10-S                 | Proprietary | -                            | No      |
 
 | Software                           | Version                      | Dynamic |
 |------------------------------------|------------------------------|---------|
-| Oracle Enterprise                  | 19.24                        | Yes     |
+| Oracle Enterprise                  | 19.26                        | Yes     |
 
 ## Software and Hardware Components – Reverse Proxy Server
 
