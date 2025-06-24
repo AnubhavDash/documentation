@@ -1,8 +1,8 @@
 ---
 layout: article
 title: Infrastructure Whitepaper of the Swiss Post Voting System
-author: © 2024 Swiss Post Ltd.
-date: "2024-03-06"
+author: © 2025 Swiss Post Ltd.
+date: "2025-06-20"
 
 toc-own-page: true
 titlepage: true
@@ -14,223 +14,343 @@ titlepage-background: ".gitlab/media/swisspostbackground.png"
 
 # Infrastructure Whitepaper of the Swiss Post Voting System
 
-## Introduction
+## Introduction and Scope
 
-The infrastructure whitepaper describes the e-voting infrastructure with all implemented security aspects. This includes information on the data centres, the structure and use of the infrastructure and databases and the various security measures.
+This whitepaper provides an overview of the infrastructure components of the Swiss Post Voting System and describes the different layers and roles of these components within the overall system. It also details the security measures implemented at the infrastructure level to mitigate threats and ensure the integrity and availability of the system.
 
-The Swiss Post Voting System enables eligible voters to participate electronically in votes and elections. The vote is cast via the web browser on a computer, smartphone or tablet. The various software components and the system architecture are explained in the [system specification and system architecture documents](../System).
+While infrastructure security is a fundamental element of the Swiss Post Voting System’s overall security posture, it is only one of several key pillars. Other aspects, such as cryptographic security<sup>[[1](#references)], [[2](#references)]</sup>, secure software development practices<sup>[[4](#references)]</sup>, and rigorous testing processes<sup>[[11](#references)]</sup>, are equally crucial. These topics are addressed in the Security Whitepaper<sup>[[5](#references)]</sup>.
 
-## IT infrastructure
+The Swiss Post Voting System is composed of multiple components that work together across different layers, as outlined in the System Architecture Document<sup>[[3](#references)]</sup>. Some components run on the voters’ personal devices (such as the voting client), others on dedicated machines within the cantonal infrastructure (including both Swiss Post software and independent software like the verifier), and the critical control components are hosted within isolated network zones inside the Swiss Post infrastructure. This whitepaper will elaborate on these components, their interactions, and the specific security measures in place for the infrastructure layer.
 
-### Data centres and business continuity
+Out of scope for this document are the infrastructure and platforms used for publishing the source code (e.g., source code repositories such as GitLab), the infrastructure for hosting the public bug bounty program, the information websites operated by the cantons to provide general information about e-voting, and the development environments, continuous integration pipelines, and related tooling. This whitepaper focuses exclusively on the infrastructure that handles critical data within the Swiss Post Voting System.
 
-Swiss Post has two geographically separate data centres. All E-Voting Systems are redundantly located in both data centres. If the primary data centre DC1 fails, the secondary data centre DC2 takes over the services. The following graphic illustrates the site redundancy.
+Additionally, the infrastructure of the print office, which handles the voter code sheets and prints the voting cards, is out of scope for this document. It is important to note that the infrastructure and operational setup of the print office may vary from canton to canton. The Federal Chancellery's Ordinance<sup>[[6](#references)]</sup> imposes strict requirements for the physical and operational security of the print office.
 
-![Graphic of the data centres (DC)](../.gitlab/media/infrastructure_whitepaper/image2.png)
+## Overview of the Swiss Post Voting System Infrastructure
 
-The infrastructure is designed to be disaster-proof. The following features distinguish our data centres:
+The System Architecture Document<sup>[3]</sup> provides an overview of the Swiss Post Voting System’s main components, describing where they are deployed and how they interact both with their own sub-components and with other parts of the system.
 
-Features
+In a nutshell, the Swiss Post Voting System consists of the following components:
 
-- FINMA-compliant, TÜV "Dual Site Level 3"-certified
-
-- The operator is ISO 27001- and ISO 22301-certified
-
-- Complete redundancies of critical supply systems
-
-- No single point of failure
-
-- Strongly authenticated access control
-
-- Uninterruptible power supply
-
-
-In addition to the geo-redundancy, DC1 has a room redundancy with two completely independent installations, each with its servers, power supplies etc. and both fire protection separated from each other. It ensures business continuity at all times. The following graphic illustrates the room redundancy:
-
-![Graphic of the business continuity at the data centres](../.gitlab/media/infrastructure_whitepaper/image3.png)
-
-Key:
-
-- DC: data centre
-
-### E-voting infrastructure
-
-The e-voting infrastructure is set up for use within the cantons. Each canton has its own e-voting environment, which is logically completely separate from the environments of the other cantons. The following graphic shows the structure:
-
-![Graphic of the e-voting infrastructure](../.gitlab/media/infrastructure_whitepaper/image4.png)
-
-Key:
-
-- FEV: e-voting service front end
-
-- BEV: e-voting service back end
-
-- RP: reverse proxy
-
-- CCn: control component
-
-- DB: database
-
-- ODA: Oracle database application
-
-The following chapters explain the access layer and different system environments.
-
-### Access layer
-The access layer manages access to the e-voting infrastructure using a reverse proxy infrastructure. Swiss Post's reverse proxies run on physical hardware. There are two physical production servers per data centre.
-
-The reverse proxy functionality availability is ensured by dedicated server with several instances of the reverse proxy software. For each hardware server, there is one voter reverse proxy, one voter-SDM reverse proxy per canton. The instances are logically separated from each other. They run as different users with different certificates and separate IP addresses on specially hardened servers under a high-security operating system.
-
-An open-source security framework is used on the reverse proxies. The software related is operated with two different sets of rules. The voting reverse proxy must be accessible to worldwide clients. The access cannot be authenticated using a client certificate and therefore a custom set of proxy rules was developed, that allows only a short, predefined list of addresses to access to the server.
-
-The e-voting set-up per canton comprises of separate network zones, the public voter network and the administration network zone. The two zones are completely separate, cross-connections are not permitted and are made impossible by firewalls. The voter zone is used for the actual ballot for the citizens to vote. The administration network zone is used to create an election event with the Secure Data Manager, SDM.
-
-### Integration and production cluster
-
-The integration and production systems are set up within an Kubernetes cluster. The cluster is in turn deployed on virtualised servers. With the use of this technology, various factors can be ensured:
-
-- The [Kubernetes](https://kubernetes.io/de/docs/home/) Cluster is an open-source system for automating the deployment, scaling and management of container applications in highly available infrastructure.
-
-- By using container technology and deployment on the fly, high availability can be ensured and downtime reduced.
-
-- Continues Deployment is an essential part of scalability.
-
-- Resource distribution and resource utilisation can thus be optimally controlled for the various loads.
-
-- If a worker node fails, the load is automatically distributed to the remaining nodes, thus ensuring that the application remains available.
-
-- All Control Components are based on Baremetal Server and excluded from the cluster.
-
-The following diagram shows a schematic overview of the structure:
-
-![Graphic of the integration and production cluster](../.gitlab/media/infrastructure_whitepaper/image6.png)
-
-Key:
-
-- SNI = server name identification
-
-- Worker Node = virtual machine
-
-Security is an essential factor for the e-voting infrastructure. Firewall demarcations within the cluster, the worker nodes and the cantonal instances are ensured by automated IP-Tables configurations. Using special forensic software further increases security. Communication outside and inside the cluster uses exclusively encrypted connection paths via TLS.
-
-
-Several Pods on different Kubernetes worker nodes are provided for each canton. Each worker node is a virtualised server based on VMWare. The scaling of the individual instances takes place according to the load or through the set CPU / memory of the lower and upper limits. If the upper limits are reached, a new POD is automatically started to distribute the load as efficiently as possible. If the cluster management determines that the load is again within the specified values, Pods that are no longer required are shut down again, based on Elasticity concept. For each canton, two Pods on each Data Center of the voter front and back end and a message service cluster consisting of three Message-Broker Pods are created as a basic set-up.
-
-Further information on Kubernetes and Rancher:
-
-- [Kubernetes](https://kubernetes.io/de/docs/home/) homepage
-
-- [Rancher](https://rancher.com/docs/rancher/v2.x/en/overview/architecture/) architecture
-
-Each cantonal e-voting instance is managed as a Rancher project with its own unique Kubernetes namespace. Within the cluster, the individual projects are shielded from each other and from outside to inside by firewall rules. This ensures that all cantons are shielded from each other and that access is possible only within each canton's own Rancher cluster project.
-
-### Database infrastructure
-
-The e-voting database infrastructure employs dedicated systems. The data must always be consistent and no data may be lost at any time. Therefore, the systems have "triple mirroring" and "zero data loss" to ensure consistency and prevent loss of data.
-
-## E-voting security
-
-Swiss Post operates an e-voting system that guarantees individual and universal verifiability and voting secrecy in accordance with [the applicable VEleS (Ordinance of the Federal Chancellery on Electronic Voting, SR 161.116](https://www.fedlex.admin.ch/eli/cc/2022/336/en)). The infrastructure of the Swiss Post Voting System ensures the safe and reliable transport and storage of the encrypted votes by additional security measures. The following diagram clearly shows the security-relevant aspects that have been implemented for Swiss Post's e-voting solution:
-
-![Graphic of e-voting security](../.gitlab/media/infrastructure_whitepaper/image9.png)
-
-Key:
-
-- SSL= Secure Sockets Layer (SSL), network protocol
-
-- Voter front end = web-based interface, execution of the vote
-
-- Voter back end = Voting Server
-
-- SDM = Secure Data Manager (SDM) \
-    Locally installed program to set up an election event.
-
-## Safety measures
-
-The safety measures are described in the following chapters.
-
-### Individual and universal verifiability, effective authentication, and voting secrecy
-
-The Swiss Post Voting System employs a cryptographic protocol guaranteeing individual and universal verifiability, effective authentication, and voting secrecy. 
-More detailed information can be found in the [Protocol of the Swiss Post Voting System](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Protocol).
-
-### Control components
-
-
-The Swiss Post Voting System is designed to decentralize critical operations, notably the decryption of votes, across a group of "control components." 
-These components are diversified in terms of operating systems, hardware configurations, and operating teams. 
-This diversification makes it exceedingly challenging for potential adversaries to compromise the integrity of the entire group of control components.
-
-The control components are an essential part of the security measures of the e-voting service. There are 12 Blade Servers with four different operating systems, three for each control component with fourfold redundancy and, to further increase the security against attacks, they run on four different operating systems and are operated by four different operating teams.
-
-The control components are subject to separate security measures. In the trust model of universal verifiability, only the control components in their combination are trusted. In addition to the security elements of the e-voting platform that have already been mentioned, additional precautions have been taken to increase security. These support the trust model.
-
-The control components are operated independently so that a possible successful attack on one component cannot affect another. This ensures that the trustworthiness of a group of control components remains guaranteed.
-
-The operation and monitoring of the control components are the responsibility of different persons. Specific hardware components and the operating systems of the control components differ. The control components are connected to different networks. They are accessible only to persons who are responsible for the operation and monitoring of a specific control component. Access attempts are detected and reported to the person responsible for the corresponding control components.
-
-All control components are based on dedicated and disaster-proof hardware. Each control component group (also called CC group) has its own hardware. The use of the four control component groups aims to ensure that the cryptographic operations are checked by several systems that use different technology (e.g. different operating systems). The first operating part is performed in parallel and the results are valid only if all four results are identical. The second operations part such as mixing are performed sequentially, and the final result is valid only if all four partial results are correct.
+| Layer                   | Environment                        | Technologies                                                    | Communication Protocols                                         |
+|-------------------------|------------------------------------|----------------------------------------------------------------|-----------------------------------------------------------------|
+| Voter's Application     | Voter's personal device            | HTML, JavaScript, CSS executed on the voter's device            | One-Way SSL with Swiss Post's Access Layer                      |
+| Canton's Application    | Canton’s premises                  | Java-based fat clients, offline for critical operations         | Two-Way SSL with Swiss Post's Access Layer                      |
+| Swiss Post Access Layer | Swiss Post managed                 | High-availability server and load balancer                      | SSL                                                             |
+| Voting Server Layer     | Swiss Post managed                 | Virtualized cluster of voting server applications, databases, and message broker cluster | Various protocols, messaging protocol                           |
+| Control Component Layer | Swiss Post managed                 | Strictly separated bare-metal control components and databases for critical operations | Various protocols, messaging protocol                            |
 
 ![Graphic of the control components](../.gitlab/media/infrastructure_whitepaper/image11.png)
 
-The control components consist exclusively of physical servers (bare-metal approach). Further security measures are then taken in the course of configuring the servers. Furthermore, the control components differ physically from each other. This means that different server models with different processor architectures are in use.
+We now elaborate on each layer of the infrastructure and what specific security elements are in place to mitigate risks.
 
-Each control component has instances deployed in both data centers. The 12 servers are distributed in 2 units each to the data centres DC1 and DC2 and connected by redundant load balancers. These load balancers primarily serve to ensure high availability. If a control component instance (Server, Loadbalancer) in one data centre fails, the other control component instance, located in the other data centre, takes over the service. Even in the event of a total failure of a control component in a data centre, this concept ensures smooth operation. Furthermore, it is ensured that no control component server of the same group is physically installed in the same rack, and the racks within the high-security data centre are also locked.
+## Voter’s Application Layer
 
-For the e-voting control components, a separate network area was set up in a designated secure zone at Swiss Post. This area in turn contains four different zones (1-4), which are separated/protected from each other by means of a firewall. The e-voting area, in turn, is separated/protected from the other areas located in the superordinate zone by means of a firewall. Each additional zone is in turn separated by a firewall.
+### Overview
 
-Additional security measures are in place for the database servers. Each control component owns its own database that runs on their exclusive high availability, physically separated, bare metal servers. The same security measures apply to the database servers as to the control components application servers, such as different operating systems, segregation of duty and the 4 eyes principle and monitoring.
+The voter’s application layer consists of the voter portal and the voting client running on the voter’s personal device such as a computer, tablet, or smartphone. The voter portal provides the user interface, which is delivered as static web assets (HTML, JavaScript, CSS), while the voting client executes cryptographic operations, such as the client-side encryption of the vote and the generation of zero-knowledge proofs. The architecture document<sup>[[3](#references)]</sup> explains the design decision to run the voting client directly in the browser, avoiding the need for users to install a dedicated application on their devices.
 
-### Access layer / reverse proxies
+Importantly, each voter receives a printed voting card, which contains the authoritative voting instructions. The printed voting card also contains the official URL that voters are instructed to enter to start the voting process.
 
-A important part of the security measures focuses on the access layer with its reverse proxies. This is described in chapter [Access layer](#access-layer). Essentially, it is about enforcing mandatory access control at both operating systems and the application level.
+The voter’s application communicates with the Swiss Post Access Layer over the internet using standard Transport Layer Security (TLS) encryption.
 
-### Firewalls, zones and areas
+### Threat Model
 
-The zone and area concept separates the servers from each other in terms of network technology. This means that the access layer, e-voting frontend/backend and database are in different network zones and cannot see each other. Each zone and area is protected by firewalls. The connection is made by means of regulated and defined firewall rules. The firewall rules define which traffic is allowed and which is prohibited through a firewall. The access layer is physically separated from the rest of the e-voting infrastructure.
+The following threats from the Federal Chancellery's Ordinance<sup>[[6](#references)]</sup> apply to the voter's application layer:
 
-### SDM access
+| **Number** | **Description**                                                                                                                                                   | **Impact**                                                                |
+|:-----------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------|
+| **13.3**   | Malware changes the vote on the user device.                                                                                                                      | Accuracy of the result                                                    |
+| **13.4**   | An external attacker redirects the vote using domain name server spoofing (DNS spoofing).                                                                         | Accuracy of the result                                                    |
+| **13.5**   | An external attacker changes the vote using the man-in-the-middle (MITM) technique.                                                                               | Accuracy of the result                                                    |
+| **13.6**   | Using MITM, an external attacker sends maliciously altered data that are necessary to cast a vote and that originate in the online system (e.g., Javascript files). | Accuracy of the result                                                    |
+| **13.20**  | Malware on the user device sends the vote to a hostile organisation.                                                                                               | Preservation of voting secrecy and exclusion of premature partial results |
+| **13.21**  | The vote is redirected using DNS spoofing.                                                                                                                        | Preservation of voting secrecy and exclusion of premature partial results |
+| **13.29**  | Malware on the user device makes voting impossible.                                                                                                                | Availability and operability of the voting system                         |
 
-The SDM (Secure Data Manager), of which one instance is used to set up the election event and another to tally the election results, connects to the admin reverse proxy and the voter SDM reverse proxy. There is a mutual TLS certificate on the SDM. This is validated by the reverse proxies and used for authentication. This means that only this client can call up the various Voting Admin URLs. The SDM client is always used based on the multi-eye principle and is stored securely when not in use.
+### Individual Verifiability
 
-### High-security operating system
+The cryptographic protocol<sup>[[2](#references)]</sup> defines the concept of individual verifiability, which allows voters to verify, using return codes, that their encrypted vote has been correctly registered. Both the printed voting instructions and the voter portal actively encourage voters to check these return codes carefully to detect any potential manipulation.
 
-The infrastructure is built on an open-source high-security operating system that supports the access control mechanism. All servers, except those of the control components (see chapter [E-voting Infrastructure](#e-voting-infrastructure)), for the e-voting platform (reverse proxies and the e-voting servers), use this operating system.
+### Manual JavaScript and HTML verification
 
-This high-security operating system means that an e-voting server process runs in its own context and is completely encapsulated. This means that the process can access only the designated resources of the system. All other resources are not available to it (mandatory access control).
+The Swiss Post Voting System allows voters to manually verify that the static resources executed on their device, specifically the HTML and JavaScript, match the source code published and verified through the trusted build process <sup>[[7](#references)]</sup>. This mechanism ensures that the voter's application performs only the intended operations and uses the correct public keys when encrypting the vote. Swiss Post provides detailed instructions<sup>[[14](#references)]</sup> on how to verify the correctness of the HTML and JavaScript resources.
 
-### Firewall (Iptable)
+### URL Resolution
 
-In addition to Swiss Post's own physical network firewalls, firewall software is also used at the operating system level on the entire e-voting platform to provide additional access protection. Only access to the necessary system management ports and from defined web server IP addresses is permitted.
+DNS server resolve the website (xy.evoting.ch) that the voter enters when accessing the Swiss Post Voting System. These servers ensure that voters are directed to the correct and secure website for submitting their votes. Additionally, by utilizing DNSSEC (Domain Name System Security Extensions), we add a crucial layer of security that prevents man-in-the-middle attacks. In such attacks, an attacker could potentially redirect traffic to a malicious website by tampering with DNS responses. DNSSEC helps prevent this by using cryptographic signatures to verify that the responses from DNS servers are authentic and untampered. This ensures that voters are not misled into visiting fraudulent websites.
+Furthermore, we prevent the e-voting websites from being indexed by search engines, ensuring that voters access the sites directly rather than through potentially compromised search results.
 
-### Authentication at SSL/TLS level
+### Transport Layer Security
 
-The various servers communicate in encrypted form. They always authenticate each other by means of certificates. This ensures complete end-to-end encryption (from the recording to the counting of votes) for e-voting.
+The voter's application communicates with the Swiss Post access layer using SSL. SSL (Secure Sockets Layer) and its successor TLS (Transport Layer Security) are cryptographic protocols that ensure secure communication over computer networks, particularly the internet. They achieve this by encrypting the data exchanged between a client (such as a web browser) and a server, preventing malicious actors from easily intercepting or tampering with the information. This encryption helps protect against Man-in-the-Middle (MITM) attacks, where an attacker could secretly intercept and alter communication between two parties. This transport layer security provides an additional layer of protection on top of the cryptographic protocol, which already encrypts the vote within the voting client.
+In the Swiss Post Voting System, certificates used for communication with the voting client are issued by trusted certificate authorities and are limited to a one-year validity. We exchange the certificates during scheduled maintenance windows.
 
-### Integrity monitoring
+### HTTP Response Headers
 
-Swiss Post uses Grafana and Prometeus solution for e-voting for integrity monitoring of the operating system and as an IDS (intrusion detection system) on the entire platform.
+HTTP Response Headers are key-value pairs sent by a web server in response to a client's request. These headers provide essential information about the server's response and control how the browser and client should behave.
+Since the voter's application is a simple single-page web application, we can significantly restrict the browser's functionality, thereby reducing the attack surface for XSS attacks and preventing various threats to voting secrecy.
 
-### JS response check
+One especially important header is the HSTS header. The HTTP Strict Transport Security (HSTS) response header instructs browsers to only interact with a website over HTTPS, ensuring secure, encrypted connections and preventing protocol downgrade attacks. Preloading the HSTS header by submitting the evoting.ch to a browser's HSTS preload list ensures that even the first request to the e-voting site is made securely over HTTPS, providing an extra layer of security before any headers are exchanged.
 
-The reverse proxy validates the JavaScript files that are sent to a client (voter). In other words, the reverse proxy checks the hashes of the files in the HTTPS response body, which are delivered by the back-end systems. If there is a deviation from the configured hash value, it refuses to deliver a possibly manipulated file. This is a control measure that ensures the correct JavaScript-based encryption of the ballots on the client.
+We also enforce a strict Content Security Policy (CSP), which serves as a key defense mechanism against Cross-Site Scripting (XSS) attacks. CSP is a browser feature that restricts which resources (such as scripts, styles, or frames) can be loaded and executed by the application, thereby preventing the injection and execution of malicious code.
 
-### Air gap principle
+### Voter Instructions
 
-The canton operates several workstations (clients) with the SDM software. These are needed for the configuration and tally phase of an election event. A fundamental distinction is made here between online and offline devices. The offline device does not have access to a network at any time. Data is transmitted exclusively via encrypted data carriers.
+Both the printed voting card and the information websites operated by the cantons and Swiss Post<sup>[[14](#references)]</sup> provide security advice to encourage voters to follow good security practices, such as using a browser’s private mode, verifying the server’s certificate, and clearing the browser history. The goal is to foster awareness among voters of the security mechanisms in place and to explain how these measures contribute to the overall security of electronic voting.
 
-The recommended safety measures are described in the document "[Recommendation Safety Measures](../Operations)".
+### Availability Attacks on the Voter's Device
 
-### Four-eyes principle
+An attacker controlling the voter's device could potentially block the voting process. This threat is mitigated in two ways: the voter can attempt to vote using another device, such as a different smartphone or computer; and, if electronic voting remains unavailable, they can fall back on alternative voting channels, such as voting by mail or at the ballot box.
 
-The four-eyes principle controls administrative access to the complete e-voting infrastructure. If Swiss Post system administrators want to access an e-voting component, they need a token number or a group membership, which they receive from another person from another department after identity and justification checks. This token number is valid only once and expires as soon as the administrator logs off again. The group membership is removed directly after the work is completed and the access expires as soon as the administrator logs off.
+---
 
-### E-voting monitoring
+## Canton’s Application Layer
 
-The infrastructure components are monitored according to a standardised and ISO-certified process. Alarms are carried out according to defined threshold values via SMS and/or e-mail alerts.
+### Overview
 
-In addition to this monitoring, a so-called voter monitoring was set up for e-voting. The e-voting application generates specific logs with events that can be assigned to individual phases in the voting process. Thus, received and completely anonymised votes can be observed, searched, filtered, statistically analysed and graphically evaluated in real-time during a ballot. This monitoring primarily serves to control the orderly process of electronic voting. Critical conditions or anomalies during a ballot trigger an alert that is transmitted by SMS to the defined offices.
+The canton runs multiple components that play a role in preparing the election event, the printing of the voting card and the publication of the election result. Moreover, the final decryption of the takes place on the cantonal infrastructure.
+We refer the reader to the description of the cryptographic protocol<sup>[[2](#references)]</sup> and the architecture document<sup>[[3](#references)]</sup> for further details.
 
-### E-voting deployment process
+The canton’s application layer typically consists of dedicated, Java-based fat clients operated offline by the cantonal authorities. In cases where communication with the Swiss Post infrastructure is required, the canton’s application connects to a designated server within the Swiss Post Access Layer.
 
-The deployment process describes how a new release is installed on the e-voting platform. Please note that the integrity of the created release is checked by means of a checksum and that the deployment is possible only with the principle of dual control. Each deployment is recorded in Swiss Post\'s change management tool, tracked and approved after completion of the deployment. Each release is created and published via the trusted build. In the Trusted Build process, the sources from GitLab, which are publicly accessible, are used. In a further step, it is checked whether these sources correspond to those in Swiss Post IT source management. This serves to prove that the sources in GitLab have not been falsified. If this is not the case, the artifacts are created and then the Docker images are created in turn from them. All these processes are monitored by an independent commission. Further information on the Trusted Build can be found in the document "[Trusted Build of the Swiss Post Voting System](../Operations)".
+### Threat Model
 
+The following threats from the Federal Chancellery's Ordinance<sup>[[6](#references)]</sup> apply to the canton's application layer:
+
+| **Number** | **Description**                                                                                                                                                    | **Impact**                                                                |
+|:-----------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------|
+| **13.13**  | An external attacker infiltrates the canton’s infrastructure electronically, physically or by means of social engineering and manipulates the set-up components or steals security-relevant data. | Accuracy of the result                                                    |
+| **13.31**  | An internal attacker carries out an incorrect configuration; it does not get to the tallying.                                                                      | Availability and operability of the voting system                         |
+| **13.34**  | One of the auditors’ technical aids does not work at the time of tallying.                                                                                         | Availability and operability of the voting system                         |
+| **13.36**  | An internal attacker steals voters’ address data.                                                                                                                   | Protection of personal information relating to voters                     |
+
+### Hardening
+
+The cantonal applications operate on dedicated computers configured exclusively for their specific roles. These systems are rigorously hardened, meaning they are secured through the removal of unnecessary services, strict configuration of system settings, and application of security updates to minimize vulnerabilities. The purpose of hardening is to reduce the attack surface and protect the system against unauthorized access, malware, and misconfiguration, thereby strengthening the overall resilience of the cantonal infrastructure.
+Swiss Post provides recommendations for the hardening of the cantonal computers <sup>[[12](#references)]</sup>.
+
+By hardening the cantonal infrastructure, such as disabling unused functionalities and restricting network access,
+we significantly reduce potential vulnerabilities, minimizing the risk of unauthorized access or attacks.
+
+### Verification of Application Correctness
+
+Upon installation, cantonal administrators verify that the installed applications match the verified and published source code by relying on the trusted build process<sup>[[7](#references)]</sup>. This ensures the integrity and authenticity of the software before it is put into operation.
+
+### Organizational Measures
+
+The cantons also implement various organizational measures, such as the strict application of the four-eyes principle, to protect the canton’s application layer. For more information, refer to the corresponding recommendations <sup>[[6](#references)]</sup>.
+
+### Dedicated Access Zone and two-way SSL
+
+The canton’s application connects to a designated server within the Swiss Post Access Layer. Access to this server is highly restricted and secured using mutual TLS (2-way SSL), which requires both the client and the server to authenticate each other using digital certificates. This ensures that only authorized canton systems can establish a secure connection with the Swiss Post infrastructure.
+
+### Application Layer Channel Security
+
+In addition to transport layer security, the Swiss Post Voting System also implements application-level channel security to ensure that only the intended protocol participants can communicate with each other. For further details, refer to the "Channel Security" section in the system specification<sup>[[1](#references)]</sup>.
+
+### Application Layer File Encryption
+
+The recommendations<sup>[[12](#references)]</sup> specify that data transferred between systems within the cantonal infrastructure is transported using hardened USB keys. As an additional layer of protection, the Swiss Post Voting System applies authenticated encryption with associated data (AEAD). AEAD is a cryptographic technique that ensures both the confidentiality and integrity of the data by encrypting it while also generating a cryptographic tag to detect any unauthorized modifications. This provides strong guarantees that the data remains both unreadable to unauthorized parties and tamper-evident during transport. For further details, refer to the "Channel Security" section in the system specification<sup>[[1](#references)]</sup>.
+
+### Availability of Canton's Application Layer
+
+Availability attacks have a limited impact on the cantonal application layer, as most operations are performed days in advance of the ballot box opening and can be delayed by several hours or even days if necessary. During the tallying phase, however, the schedule is typically tighter, and any availability issues should be resolved within a few hours. As a fallback in the unlikely event of a prolonged availability disruption, the cantonal administrator can physically access the data center and retrieve the necessary data without relying on the potentially unavailable network infrastructure.
+
+---
+
+## Swiss Post Access Layer
+
+### Introduction
+
+The access layer of the Swiss Post infrastructure serves as the secure entry point for external clients, including voter applications and cantonal components. It handles SSL termination, ensuring that encrypted traffic is securely decrypted at the perimeter. Importantly, communication with internal services is then re-encrypted, maintaining end-to-end confidentiality within the infrastructure. Additionally, it provides load balancing, request routing, and filters incoming requests through a strict web application firewall (WAF), offering both scalability and protection against common threats such as distributed denial-of-service (DDoS) attacks.
+
+The technical specification of the main components<sup>[[15](#references)]</sup> outlines the access layer's configuration.
+
+### Threat Model
+
+The following threats from the Federal Chancellery's Ordinance<sup>[[6](#references)]</sup> apply to the Swiss Post Access layer:
+
+| **Number** | **Description**                                                                                                                                                    | **Impact**                                                                |
+|:-----------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------|
+| **13.6**   | Using MITM, an external attacker sends maliciously altered data that are necessary to cast a vote and that originate in the online system (e.g., JavaScript files). | Accuracy of the result                                                    |
+| **13.26**  | A hostile organisation infiltrates the system with the aim of breaching voting secrecy or obtaining premature partial results.                                     | Preservation of voting secrecy and exclusion of premature partial results |
+| **13.29**  | Malware on the user device makes voting impossible.                                                                                                                | Availability and operability of the voting system                         |
+| **13.30**  | A hostile organisation carries out a denial-of-service (DoS) attack.                                                                                                | Availability and operability of the voting system                         |
+
+### Availability
+
+The Swiss Post Access Layer provides a robust, multi-layered defense against distributed denial-of-service (DDoS) attacks. This protection includes traffic filtering, rate limiting, and early detection mechanisms to identify and mitigate malicious traffic before it can impact the underlying services. Combined with load balancing and redundant infrastructure, this setup ensures high availability and resilience of the system, even under adverse network conditions.
+
+### Web Application Firewall
+
+The Web Application Firewall (WAF) inspects HTTP traffic in real time using a powerful rule engine to detect and prevent a wide range of web application attacks. Based on the OWASP Core Rule Set<sup>[[16](#references)]</sup>, we deploy a strict, customized rule configuration tailored to the specific needs of the Swiss Post Voting System. This setup provides robust protection against common threats such as SQL injection, cross-site scripting (XSS), protocol violations, and other malicious patterns. By enforcing these rules at the access layer, the WAF acts as a critical security component, filtering potentially harmful requests before they reach sensitive application components.
+
+### JavaScript Hash Check
+
+The JavaScript Hash Check is a security measure that verifies the integrity of JavaScript files by checking their hash values before allowing them to be sent to clients.
+This ensures that only authorized and unmodified JavaScript files are served, protecting against modifications of the files on the voting server.
+
+### Organizational Measures
+
+Access to the Swiss Post Access Layer is strictly monitored and tightly controlled. Maintenance access is permitted only under carefully planned conditions and is granted with extreme caution, particularly during active voting periods. In addition, all access requires approval and execution under a strict four-eyes principle, ensuring that no individual can access the system alone. Any unauthorized access attempts are immediately detected and trigger security alerts.
+
+---
+
+## Voting Server Layer
+
+### Overview
+
+The voting server layer serves as the backend component that mediates between the Swiss Post Access Layer and the control components responsible for executing critical cryptographic operations. It manages the state of voting cards, performs the initial authentication of voters, and facilitates the secure relay of requests. Unlike the control components, which operate on dedicated physical hardware, the voting server runs within a virtualized cluster, providing scalability and operational flexibility. This layer also includes a message broker, which ensures robust and reliable communication with the control components by managing and routing messages asynchronously.
+
+The technical specification of the main components<sup>[[15](#references)]</sup> describes the voting server's configuration.
+
+### Threat Model
+
+The following threats from the Federal Chancellery's Ordinance<sup>[[6](#references)]</sup> apply to the Voting Server layer:
+
+| **Number** | **Description**                                                                                                                                                    | **Impact**                                                                                                                                                      |
+|:-----------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **13.10**  | A hostile organisation infiltrates the system with the aim of falsifying the result.                                                                               | Accuracy of the result                                                                                                                                          |
+| **13.19**  | A backdoor is introduced into the system via a software dependency and is exploited by an external attacker to access the system.                                  | Accuracy of the result, preservation of voting secrecy and exclusion of premature partial results, availability and operability of the voting system, protection of information intended for voters from manipulation, prevention of malicious exploitation of evidence of voting behaviour |
+| **13.26**  | A hostile organisation infiltrates the system with the aim of breaching voting secrecy or obtaining premature partial results.                                     | Preservation of voting secrecy and exclusion of premature partial results                                                                                       |
+| **13.30**  | A hostile organisation carries out a denial-of-service (DoS) attack.                                                                                                | Availability and operability of the voting system                                                                                                               |
+| **13.33**  | A technical error in the system causes the system to be unavailable at the time of the tallying.                                                                   | Availability and operability of the voting system                                                                                                               |
+
+### Monitoring and Logging of System Behavior
+
+The voting server continuously forwards logs to a Security Information and Event Management (SIEM) system, where they are used for real-time analysis, correlation, and detection of security-relevant events.
+Health metrics are sent to a centralized monitoring system for visualization and operational oversight.
+Anomalies, such as an unusually high number of failed login attempts, trigger alerts to enable timely investigation and response.
+
+### Cluster Hardening
+
+The security of the orchestrated infrastructure is strengthened by disabling unused management interfaces and APIs, thereby reducing the attack surface and limiting unnecessary exposure.
+Access to node-level control interfaces is tightly restricted to prevent misuse of their elevated capabilities.
+Both orchestration components and compute nodes operate with minimal privileges, following the principle of least privilege.
+Workloads are logically separated using isolated execution contexts, and resource quotas are enforced to ensure fair usage and to protect against resource exhaustion.
+
+### High Availability
+
+The voting server infrastructure is designed for high availability by supporting the dynamic scaling of services in response to workload demand.
+This ensures that services remain responsive and reliable even during periods of increased load.
+All service instances are deployed redundantly to tolerate individual instance failures without affecting overall functionality.
+By distributing requests across multiple instances and physical nodes, the system maintains both performance and resilience, ensuring continuous availability of critical services.
+
+---
+
+## Control Component Layer
+
+The control component layer performs the security-critical cryptographic operations within the Swiss Post infrastructure. The four control components are intentionally diverse, operated by separate teams and running on different hardware and operating systems, making it as difficult as possible for an attacker to compromise all of them simultaneously. In contrast to the voting server, the control components are instantiated as bare-metal machines.
+
+The Federal Chancellery's Ordinance<sup>[[6](#references)]</sup> defines very strict requirements regarding the control component's infrastructure:
+
+> **3.14**  
+> Logical or physical access to trustworthy components or data carriers containing critical data must be impossible without another person becoming aware of it, for example by having to assist in granting access (strict two person principle).
+
+> **3.15**  
+> Success in gaining unauthorised access to a control component should not as far as possible give any advantage in an attempt to access another control component unnoticed. In addition to the requirements set out in Number 3, the following requirements apply in this respect:  
+> – If a person has physical or logical access to a control component, that person may not have access to any other control component.  
+> – The hardware, the operating systems and the monitoring systems for the control components should be as distinct as possible from each other.  
+> – The control components should be connected to different local networks.  
+> – A control component must take the form of a physical device. Virtualisation across multiple physical devices is not permitted.
+
+> **3.16**  
+> Control components must be designed to recognise unpermitted instances of access and to alert the persons responsible. The persons responsible should arrange external monitoring measures, such as the monitoring and the manipulation-resistant logging of network traffic or physical monitoring with cameras that are under their control. The persons responsible must be considered to be particularly trustworthy and reliable.
+
+> **3.17**  
+> Trustworthy components may perform only the intended operations.
+
+The technical specification of the main components<sup>[[15](#references)]</sup> describes the control component's configuration.
+
+### Threat Model
+
+The following threats from the Federal Chancellery's Ordinance<sup>[[6](#references)]</sup> apply to the Control Component layer:
+
+| **Number** | **Description**                                                                                                                                                    | **Impact**                                                                                                                                                      |
+|:-----------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **13.7**   | An internal attacker manipulates the software, causing it not to store the votes.                                                                                  | Accuracy of the result                                                                                                                                          |
+| **13.8**   | An internal attacker changes, deletes or duplicates the votes.                                                                                                     | Accuracy of the result                                                                                                                                          |
+| **13.9**   | An internal attacker inserts votes.                                                                                                                                 | Accuracy of the result                                                                                                                                          |
+| **13.10**  | A hostile organisation infiltrates the system with the aim of falsifying the result.                                                                               | Accuracy of the result                                                                                                                                          |
+| **13.23**  | An internal attacker uses the key and decrypts non-anonymous votes.                                                                                                | Preservation of voting secrecy and exclusion of premature partial results                                                                                       |
+| **13.26**  | A hostile organisation infiltrates the system with the aim of breaching voting secrecy or obtaining premature partial results.                                     | Preservation of voting secrecy and exclusion of premature partial results                                                                                       |
+| **13.28**  | An internal attacker manipulates the software to reveal the votes.                                                                                                 | Preservation of voting secrecy and exclusion of premature partial results                                                                                       |
+| **13.31**  | An internal attacker carries out an incorrect configuration; it does not get to the tallying.                                                                      | Availability and operability of the voting system                                                                                                               |
+| **13.32**  | An internal attacker falsifies the cryptographic proofs of universal verifiability.                                                                                | Availability and operability of the voting system                                                                                                               |
+
+### Split Trust
+
+Split trust is a core principle in the design of the control component layer. Each of the four control components is operated independently by a separate team and configured to maximize diversity in hardware, operating systems, and software environments. This setup significantly increases the difficulty for any attacker attempting to compromise the overall system.
+
+In the context of the tally process, one control component is located within the cantonal infrastructure and is managed directly by the canton. The remaining components are operated under the responsibility of Swiss Post. The cryptographic protocol is constructed such that the compromise of a single control component does not endanger the system's security objectives. An internal attacker would need to gain control over all control components to breach voting secrecy or manipulate the tally.
+
+By distributing control and diversifying implementation, split trust provides strong protection against insider threats and coordinated attacks. It ensures that even a successful intrusion into one control component does not provide the attacker with sufficient access or information to compromise the others.
+
+### Bare-Metal Deployment
+
+Each control component is deployed as a dedicated physical machine (bare metal), without virtualization. This design choice complies with paragraph 3.15 of the Federal Chancellery’s Ordinance, which prohibits virtualization across multiple physical devices and mandates separation of control components to reduce the risk of unnoticed compromise.  Deploying on bare metal eliminates the attack surface of the virtualization layer, meaning that potential vulnerabilities in hypervisors or virtual machine monitors cannot be exploited.
+
+To further enhance isolation and prevent lateral movement in the event of a breach, each control component resides in a separate network segment. Network segregation ensures that components are isolated and can communicate only through explicitly allowed channels. A firewall, acting as a gatekeeper, filters network traffic according to predefined rules to block unauthorized access. In addition, host-level firewalls are configured on each control component to enforce strict traffic filtering at the operating system level. These firewalls define which inbound and outbound connections are allowed, ensuring that only essential communication is permitted and reducing the risk of intrusion.
+
+### Strict Access Control
+
+Access to control components is governed by strict security policies designed to prevent unauthorized actions and ensure accountability. Every access must comply with the four-eyes principle, requiring the presence and active participation of at least two authorized individuals. All access attempts are thoroughly logged and monitored in real time, with immediate alerts triggered in case of unauthorized activity or deviations from approved procedures.
+
+To further reinforce security, all access is routed through an intermediary component that enforces connection controls and provides continuous monitoring of all interactions with the control components.
+
+### Monitoring for Anomalies
+
+During the voting period, all activity related to the control components is continuously monitored to detect signs of abnormal behavior or potential security incidents. The monitoring focuses on identifying patterns that could indicate technical issues or malicious activity, including:
+
+- Unforeseen errors or exceptions occurring within the control components
+- Excessive utilization of system resources, such as CPU, memory, or disk I/O
+- Non-responsiveness or delayed responses from system components
+- High volumes of failed or suspicious requests, which may indicate probing or attack attempts
+- Unusually elevated activity levels that deviate from expected operational baselines
+
+Any detected anomaly is subject to immediate analysis and, if necessary, escalated to the responsible teams for investigation and response.
+
+### Trusted Deployment
+
+We deploy the control component according to the trusted build and deployment process, ensuring that deployed control component faithfully represent the published and examined source code.
+
+Further details are provided in the trusted build concept <sup>[[7](#references)]</sup> .
+
+### Data Center Physical Security
+
+The data centers hosting the control components are protected by multiple layers of physical security measures, including restricted access zones and access controls.
+Entry to the area where the control components reside is strictly limited to authorized personnel and accessing the control components is only permitted under the four-eyes principle, ensuring that no individual can access the systems alone.
+
+### Data Backup and Deletion
+
+The Federal Chancellery's Ordinance<sup>[[6](#references)]</sup> defines strict requirements for data backup.
+
+> **14.5**  
+> It must be guaranteed that in the event of a malfunction, the votes and the data that prove the smooth operation of the vote tallying are stored safely in the infrastructure.
+
+> **22.3**  
+> A detailed plan for data backup must be prepared and implemented. The data backup must be regularly reviewed to check that it is functioning correctly.
+
+In compliance with these provisions, the control components perform secure, encrypted backups of all critical data related to vote tallying. These backups are retained until the end of the dispute period, during which the election result may be challenged and further investigation might be required.
+
+Similar to the procedure in paper-based voting, once the result is final and no longer contestable, the encrypted data is securely deleted from all components.
+
+## References
+
+- [1] [System specification](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/System/System_Specification.pdf).
+- [2] [Protocol of the Swiss Post Voting System](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Protocol/Swiss_Post_Voting_Protocol_Computational_proof.pdf).
+- [3] [E-Voting Architecture](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/System/SwissPost_Voting_System_architecture_document.pdf).
+- [4] [Secure Software development process](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Product/Software%20development%20process%20of%20the%20Swiss%20Post%20voting%20system.md).
+- [5] [Security whitepaper](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Product/Security%20Whitepaper%20of%20the%20Swiss%20Post%20Voting%20System.md?ref_type=heads).
+- [6] [The Federal Chancellery’s Ordinance on Electronic Voting](https://www.fedlex.admin.ch/eli/cc/2022/336/en).
+- [7] [Trusted Build of the Swiss Post Voting System](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Trusted-Build/Trusted%20Build%20of%20the%20Swiss%20Post%20Voting%20System.md?ref_type=heads).
+- [8] [Explanatory report to the Federal Chancellery’s Ordinance on Electronic Voting](https://www.bk.admin.ch/dam/bk/en/dokumente/pore/E_Voting/Explanatory%20report%20PoRO%20and%20OEV%202022.pdf.download.pdf/Explanatory%20report%20PoRO%20and%20OEV%202022.pdf).
+- [9] [Audit Concept](https://www.bk.admin.ch/bk/en/home/politische-rechte/e-voting/ueberpruefung_systeme.html).
+- [10] [E-Voting Source Code](https://gitlab.com/swisspost-evoting/e-voting/e-voting).
+- [11] [Test Concept of the Swiss Post Voting System](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Testing/Test%20Concept%20of%20the%20Swiss%20Post%20Voting%20System.md?ref_type=heads).
+- [12] [Recommendation Safety Measures Cantonal Infrastructure](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Operations/Recommendation_Safety_Measures_Cantonal_Infrastructure.md?ref_type=heads).
+- [13] [Swiss Post Public Bug Bounty Programme](https://yeswehack.com/programs/swiss-post-evoting).
+- [14] [E-Voting Security Advices Website](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Security-advices/en).
+- [15] [Technical specifications of the main components of the e-voting system ](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Operations/Technical%20specifications%20of%20the%20main%20components%20of%20the%20e-voting%20system.md?ref_type=heads).
+- [16] [OWASP Core Rule Set](https://owasp.org/www-project-modsecurity-core-rule-set/).

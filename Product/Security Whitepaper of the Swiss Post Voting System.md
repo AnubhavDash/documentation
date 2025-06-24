@@ -2,7 +2,7 @@
 layout: article
 title: Security Whitepaper of the Swiss Post Voting System
 author: © 2025 Swiss Post Ltd.
-date: "2025-04-03"
+date: "2025-06-20"
 
 toc-own-page: true
 titlepage: true
@@ -158,7 +158,7 @@ The Federal Chancellery's Ordinance <sup>[[6](#references)]</sup> mandates to pe
 >     and the associated work products comply with the description of the processes, standards and procedures to be implemented. 
 >     Deviations are followed up until they are corrected.
 
-For quality assurance, we employ the OWASP Software Assurance Maturity Model.
+For quality assurance, we employ the OWASP Software Assurance Maturity Model version 2.0.
 The OWASP Software Assurance Maturity Model (SAMM) is a structured framework designed to help organizations formulate and implement a strategy for software security improvement.
 Developed by the Open Web Application Security Project (OWASP), SAMM provides practical, measurable guidance that assists in evaluating an organization’s existing security posture, identifying gaps, and prioritizing improvements.
 It breaks down software security into distinct practices grouped into five key business functions: Governance, Design, Implementation, Verification, and Operations. Concretely, the model looks like this:

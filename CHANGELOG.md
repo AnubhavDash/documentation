@@ -1,5 +1,42 @@
 # Changelog
 
+## Update 2025-06-20
+
+### Updated (19)
+- the [E-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository
+- the [Crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) repository
+- the [Crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts) repository
+- the [Verifier](https://gitlab.com/swisspost-evoting/verifier/verifier) repository
+- the [E-voting-libraries](https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries) repository
+- the [Data-integration-service](https://gitlab.com/swisspost-evoting/e-voting/data-integration-service) repository
+- the [evoting-e2e-dev](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev) repository
+- the [Voting Card Print Service](https://gitlab.com/swisspost-evoting/e-voting/voting-card-print-service) repository
+- the [Computational proof](Protocol)
+- the [Symbolic Analysis](Symbolic-models)
+- the [System specification](System)
+- the [Verifier specification](System/Verifier_Specification.pdf)
+- the [Crypto primitives specification](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives/-/blob/master/Crypto-Primitives-Specification.pdf)
+- the [Architecture document](System/SwissPost_Voting_System_architecture_document.pdf)
+- the [Infrastructure whitepaper of the Swiss Post voting system](Operations/Infrastructure%20whitepaper%20of%20the%20Swiss%20Post%20voting%20system.md)
+- the [Roadmap Swiss Post's e-voting system](Product/Product_Roadmap.md)
+- the [DIS script](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Scripts/DIS/DIS.ps1)
+- the [Technical Specifications of the Main Components](Operations/Technical%20specifications%20of%20the%20main%20components%20of%20the%20e-voting%20system.md)
+- the [Security Whitepaper of the Swiss Post Voting System](Product/Security%20Whitepaper%20of%20the%20Swiss%20Post%20Voting%20System.md)
+
+### Added (2)
+- the [testdata](https://gitlab.com/swisspost-evoting/e-voting/testdata) repository
+- the [Pdf Verification Service](https://gitlab.com/swisspost-evoting/e-voting/pdf-verification-service) repository
+
+### Removed (2)
+- the Operation whitepaper
+- ModSec & CRS Tuning process
+
+
+## Update 2025-06-12
+
+### Added (1)
+- the [Trusted Build protocols](Trusted-Build/E-Voting/Release-1.4.5.1/Protocols) for the latest productive versions of the DIS, E-Voting, Verifier and Voting Card Print Service.
+
 ## Update 2025-05-16
 
 ### Updated (11)
@@ -565,7 +602,7 @@
 - minor corrections [Recommendation safety measures (cantonal infrastructure)](/Operations/Recommendation_Safety_Measures_Cantonal_Infrastructure.md)
 - minor corrections [Operation whitepaper of the Swiss Post voting system](/Operations/Operation%20whitepaper%20of%20the%20Swiss%20Post%20voting%20system.md)
 - minor corrections [Software development process of the Swiss Post voting system](/Product/Software%20development%20process%20of%20the%20Swiss%20Post%20voting%20system.md)
-- minor corrections [ModSec & CRS Tuning process](Operations/ModSecurity-CRS-Tuning-Concept.md)
+- minor corrections ModSec & CRS Tuning process
 - minor corrections [Test concept of the swiss post voting system](Testing/Test%20Concept%20of%20the%20Swiss%20Post%20Voting%20System.md)
 
 ---
@@ -673,7 +710,7 @@
 ### Added (7)
 
 - [Symbolic proofs](Symbolic-models)
-- [ModSec & CRS Tuning process](Operations/ModSecurity-CRS-Tuning-Concept.md)
+- ModSec & CRS Tuning process
 - [Verifier specification](https://gitlab.com/swisspost-evoting/verifier)
 - [SDM Hardening guidlines](Operations/Recommendation_Safety_Measures_SDM.md)
 - [ABOUT](ABOUT.md)

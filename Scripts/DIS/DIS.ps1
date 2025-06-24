@@ -1,5 +1,10 @@
 # CHANGELOG
 #
+# Version Jan 2025
+#
+# Adapted the naming convention for the eCH-files
+# Adapt to variable name changes
+#
 # Version May 2024
 #
 # Update to release 1.4
@@ -12,12 +17,12 @@
 # Run the DIS script with the embedded JRE
 #
 # Version March 2024
-# 
+#
 # Changelog
 # Add mandatory directory.target property
 #
 # Version August 2023
-# 
+#
 # Changelog
 # Adding grace period setting
 # Improving handling of Yes / No
@@ -93,10 +98,10 @@ if ($Daten.Count -gt 1) {
 	foreach ($d in $Daten) {
 		$array += $d
 		$datum = $d.LastWriteTime
-		Write-Host "[$i] for $d - Change Date $datum" 
+		Write-Host "[$i] for $d - Change Date $datum"
 		$i++
 	}
-	
+
 	$version = Read-Host "Which Version do you want to start?"
     $ver = $array[$version]
 }
@@ -146,10 +151,10 @@ $DISInputFolder = Join-Path -Path (Get-Location) -ChildPath "DIS-Input"
 $DISOutputFolder = Join-Path -Path (Get-Location) -ChildPath "DIS-Output"
 
 #Check the input files
-$ech0045 = (Get-ChildItem DIS-input -Filter "eCH0045v?*.xml").Count
-$ech0157 = (Get-ChildItem DIS-input -Filter "eCH0157v?*.xml").Count
-$ech0159 = (Get-ChildItem DIS-input -Filter "eCH0159v?*.xml").Count
-$param = (Get-ChildItem DIS-input -Filter "*param*.xml").Count
+$ech0157 = (Get-ChildItem DIS-input | Where-Object { $_.Name -imatch "eCH[-_]?0157" }).Count
+$ech0159 = (Get-ChildItem DIS-input | Where-Object { $_.Name -imatch "eCH[-_]?0159" }).Count
+$ech0045 = (Get-ChildItem DIS-input | Where-Object { $_.Name -imatch "eCH[-_]?0045" }).Count
+$param   = (Get-ChildItem DIS-input | Where-Object { $_.Name -imatch ".*param.*\.xml$" }).Count
 $ech015x = $ech0157 + $ech0159
 $echtot = (Get-ChildItem DIS-input -Filter "*eCH*.xml").Count
 
@@ -176,12 +181,12 @@ if ($param -ne 1) {
 if ($param -eq 1) {
     $ea = (cat ((Get-ChildItem DIS-input -Filter "*param*.xml").FullName) | Select-String "AuthenticationKey")
     $hr = "-" * $Host.UI.RawUI.WindowSize.Width # Create a horizontal rule based on the console width
-    if ($ea -like "*Year*") { 
+    if ($ea -like "*Year*") {
         Write-Host $hr -ForegroundColor DarkGray
         Write-Host "Extended Authentication is set to`n" -NoNewline
         Write-Host "YEAR OF BIRTH" -ForegroundColor Red -NoNewline
         Write-Host "`n$hr" -ForegroundColor DarkGray
-    } elseif ($ea -like "*Date*") { 
+    } elseif ($ea -like "*Date*") {
         Write-Host $hr -ForegroundColor DarkGray
         Write-Host "Extended Authentication is set to`n" -NoNewline
         Write-Host "DATE OF BIRTH" -ForegroundColor Red -NoNewline
@@ -192,7 +197,7 @@ if ($param -eq 1) {
     }
     do {
         $continue = Read-Host "Enter [Y] if the extended authentication factor is correct. Otherwise stop the process by entering [N] and correct the param.xml file"
-    } until ($arrno.Contains($continue.ToLower()) -OR $arryes.Contains($continue.ToLower()))   
+    } until ($arrno.Contains($continue.ToLower()) -OR $arryes.Contains($continue.ToLower()))
 }
 
 if ($arrno.Contains($continue.ToLower())) { exit 1 }
@@ -260,8 +265,8 @@ Write-Host "Password Path: $passwordPath"
 $javaArguments = "-Dauthorization.gracePeriod=$graceperiod " +
                  "-Dbypass.checkConsistency.dates=$bypass " +
                  "-DcountingCircle.allTest=$bypass2 " +
-                 "-Ddirect.trust.keystore.location.canton=`"$keystorePath`" " +
-                 "-Ddirect.trust.keystore.password.location.canton=`"$passwordPath`" " +
+                 "-Ddirect-trust.keystore.location=`"$keystorePath`" " +
+                 "-Ddirect-trust.password.location=`"$passwordPath`" " +
                  "-Ddirectory.source=`"$DISInputFolder`" " +
                  "-Ddirectory.target=`"$DISOutputFolder`" -jar $ver"
 

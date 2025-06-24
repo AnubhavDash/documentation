@@ -1,15 +1,28 @@
 # Changelog of the *Protocol of the Swiss Post Voting System - Computational Proof of Complete Verifiability and Privacy*
 
-## Changes in version 1.3.0
 
-Version 1.3.0 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+## Changes in version 1.4.0
+
+Version 1.4.0 includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
 We want to thank the experts for their high-quality, constructive remarks:
 
 - Vanessa Teague (Thinking Cybersecurity), Olivier Pereira (Université catholique Louvain), Thomas Edmund Haines (Australian National University)
 - Aleksander Essex (Western University Canada)
 - Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
 
-Version 1.3.0 contains the following changes:
+Version 1.4.0 contains the following changes:
+
+- Aligned the computational proof to the protocol changes of the e-voting release 1.5.0; the Setup Component verifies the CCs Zero-Knowledge Proofs in the algorithm CombineEncLongCodeShares, instead of delegating this task to the Verifier. This change strengthens compliance with the Ordinance’s threat model, as individual verifiability and voting secrecy no longer depend on the successful execution of the Verifier during the configuration phase.
+- Fixed a minor misalignment of variable names: lVCC_j_id instead of lVCC_id_j and hlVCC_j_id instead of hlVCC_id_j.
+- Update figures 1 and 2, showing an example of voter material sent to voters per postal mail.
+- Include reasoning behind the authentication protocol (feedback from Rolf Haenni, Reto Koenig, Philipp Locher).
+
+---
+
+
+## Changes in version 1.3.0
+
+Version 1.3.0 includes some feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes:
 
 - Removed the redundant games after removal of the unnecessary proofs in the CreateLCCShare and CreateLVCCShare algorithms.
 - Provided explicit bounds for the electoral board password and discussed the implications when only one electoral board member (and the tally control component) is honest.

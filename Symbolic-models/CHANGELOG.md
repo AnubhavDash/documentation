@@ -1,5 +1,23 @@
 # Changelog for the Symbolic Models of the Swiss Post Voting System
 
+## Changes in version 1.4.0
+
+Version 1.4.0 aligns the symbolic model to small adaptions of the e-voting 1.5 release and incorporates feedback from the Federal Chancellery's mandated experts. We want to thank Saša Radomirović, Ioanna Boureanu, and Steve Schneider from the University of Surrey for their high-quality, constructive remarks.
+
+* [Verifiability] Added the encryption of the partial Choice Return Codes by adding pk_CCR to the symbolic models.
+* [Verifiability] Increased the faithfulness of the zero-knowledge proofs by adding r2, pk_CCR and vc_id.
+* [Verifiability] Removed equation for DecMerge when knowing the two secret keys at the same time. Replaced by PartialDec() equations that are more general.
+* [Verifiability] Removed mergepk for sake of consistency. Replaced by t_ekeypair(sk1,sk2) and mergePKSK(), and mergePKPK.
+* [Verifiability] Improved the modelling of the lists L_decPCC, L_sentVotes, L_confirmedVotes.
+* [Verifiability] Improved the faithful modelling of the computation of hhlVCC_id by adding vc_id.
+* [Verifiability] Aligned the `dishonest_CCR_log()` process with the agreement procedure. This process was only requiring to produce evidences for the confirmation of the ballot (`L_lVCC` check). But it was not requiring to produce evidences produced during the voting phase (`pi_decPCC` check). We fixed this misalignment. It strengthens the notion of individual verifiability considered.
+* [Verifiability] Fixed some minor misalignments.
+* [Universal Verifiability] Removed PDec1, PDec2 and use PartialDec, Dec, and t_ekeypair(.,.) to model the partial decryptions.
+* [Privacy, Verifiability] Fixed a minor misalignment of variable names: lVCC_j_id instead of lVCC_id_j and hlVCC_j_id instead of hlVCC_id_j.
+* [Privacy, Verifiability] No modification was necessary to incorporate the verification of the ZKP by the setup component (instead of the verifier). The symbolic models already checked the proofs in the setup component, hence the specification and the symbolic models are now better aligned.
+* [Privacy] Fixed bug in the process `CCR`. In `vote_privacy_CCM2-3-4.pv` the command `insert ConfirmedVotes(j,vcid,B);` was not executable because the condition in the preceding `get` was not satisfiable.
+* [Privacy] Fixed bug in `vote_privacy_CCM2-3-4.pv`, in the processes `CCM1` and `CCM2_3_4`. When CCM2-3-4 is honest small changes must be done to make the process executable.
+
 ## Changes in version 1.3.0
 
 Version 1.3.0 aligns the symbolic model to the improvements of the e-voting 1.4 release and models explicitly inconsistent view of control components when mixing and decrypting confirmed votes.
@@ -22,9 +40,7 @@ Version 1.2.1 contains two small fixes in the voter authentication protocol.
 
 ## Changes in version 1.2
 
-Version 1.2 of the symbolic models incorporates feedback from the Federal Chancellery's mandated experts.
-We want to thank Saša Radomirović, Ioanna Boureanu, and Steve Schneider
-from the University of Surrey for their high-quality, constructive remarks.
+Version 1.2 of the symbolic models incorporates feedback from the Federal Chancellery's mandated experts (see above).
 
 * Updated the symbolic models of verifiability and privacy to incorporate the new voter authentication protocol.
 * Improved the alignment between symbolic models and system specification.

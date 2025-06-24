@@ -79,7 +79,7 @@ Unless a version update fixes a critical vulnerability, we update OS versions in
 |------------------------------------|------------------------------|---------|
 | Adoptium Temurin OpenJDK JRE       | 21.0.7                       | Yes     |
 | Apache HTTPD                       | 2.4.63                       | Yes     |
-| Apache ActiveMQ Artemis            | 2.37.0                       | Yes     |
+| Apache ActiveMQ Artemis            | 2.41.0                       | Yes     |
 
 **Note: The libraries used (from Maven Central) to create the e-voting software components are part of the publication and are not listed separately here.**
  

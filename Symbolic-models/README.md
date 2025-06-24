@@ -12,7 +12,7 @@ We model the Swiss Post Voting System using ProVerif: a state-of-the-art tool fo
 
 ## Compatibility
 
-The symbolic models align to the [system specification](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/System) version 1.4.
+The symbolic models align to the [system specification](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/System) version 1.5.
 
 ## Security Objectives
 
@@ -89,9 +89,12 @@ The ProVerif model for privacy contains two files:
 
 We describe some of our modeling choices to delimit our symbolic analysis better. Moreover, we would like to highlight that the symbolic models are subject to the same limitations with regard to quantum computing, a trustworthy voting client for privacy, and a trustworthy setup component, see the [section limitations of the computational proof](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Protocol#Limitations).
 
-### Encryption of partial Choice Return Codes
+### Encryption of partial Choice Return Codes in Privacy Models
 
-In the Swiss Post Voting System, the voting client encrypts the partial choice return codes with the Choice Return Codes Encryption public key, and the control components jointly decrypt them. Our symbolic model omits the encryption of the partial Choice Return Codes and strengthens the adversary since the voting client sends the partial choice return codes in plaintext; we simplify the model without impacting the analyzed security properties.
+In the Swiss Post Voting System, the voting client encrypts the partial choice return codes with the Choice Return Codes Encryption public key, and the control components jointly decrypt them. 
+Our symbolic model of vote privacy omits the encryption of the partial Choice Return Codes and strengthens the adversary since the voting client sends the partial choice return codes in plaintext; 
+we simplify the model of vote privacy without impacting the analyzed security properties.
+In the symbolic models of individual and universal verifiability, we explicitly model the encryption of the partial Choice Return Codes.
 
 ### Tally control component
 
@@ -187,18 +190,14 @@ An overview of all major changes within the published releases is available [her
 The symbolic proofs implement the Swiss Post Voting System faithfully and according to best practices in symbolic modelling. Nevertheless, we plan the following improvements in future versions of the ProVerif models.
 
 * Unify the verifiabilty and privacy models. For instance, the symbols tild() and pCC() both model an exponentiation and should be merged, i.e. tild(k,x) = pCC(k,x) = x^k.
-* (Individual Verifiability) In addition to the individual verifiability property, one could consider a "recorded-as-intended" property, i.e. a property of the form CCRconfirmed() ==> VoterSentConfirm() || dishonestVoter()
 * (Universal Verifiability) Model the auditor's verification algorithms more faithfully. Currently, the symbolic models simplify these aspects by modelling the result of the verification algorithms instead of modelling the verification algorithms themselves.
 * (Privacy) Model the VerifyConfigPhase algorithm more faithfully. Currently, our model assumes that the CCR behave honestly during the configuration phase. The fact that the auditors verify the CCR's operations during the configuration phase justifies this modeling decision, but a more faithful representation would be desirable.
 * Make the models more general by increasing the number of possible voting options and by modelling multiple ballot boxes.
-* Prove additional properties (beyond those required by the Ordinance). 
-* (Verifiability) The protocol uses encryption keys built by the merge of several keys using the symbol 'mergepk(k1,k2)'. The model currently defines a full decryption rewriting rule DecMerge(sk1, sk2, (Enc_c1(R), Enc_c2(mergepk(pube(sk1), pube(sk2)), M, R))) = M but does not allow a step-by-step decryption. It might be improved considering the two rules:
-    * Dec(sk1, Enc(mergepk(pube(sk1),pube(sk2)), M, R)) = Enc(pube(sk2), M, R); and
-    * Dec(sk2, Enc(mergepk(pube(sk1),pube(sk2)), M, R)) = Enc(pube(sk1), M, R).
+* Prove additional properties (beyond those required by the Ordinance).
 
 ## Authorship and License
 
-(c) Copyright 2024 Swiss Post Ltd.
+(c) Copyright 2025 Swiss Post Ltd.
 
 Based on original work by Scytl Secure Electronic Voting S.A. (succeeded by Scytl Election Technologies S.L.U.), modified by Swiss Post. Scytl Election Technologies S.L.U. is not responsible for the information contained in this document.
 
@@ -219,6 +218,7 @@ E-Voting Community Program Material - please follow our [Code of Conduct](https:
 | 1.2     | Modeled voter authentication                  | OE | AH       | 2023-04-14 |
 | 1.2.1   | Small fix in the voter authentication         | OE | AH       | 2023-06-08 |
 | 1.3     | Aligned models to system specification 1.4    | OE | AH       | 2024-02-14 |
+| 1.4     | Aligned models to system specification 1.5    | OE | AH       | 2025-06-27 |
 
 ## References
 
