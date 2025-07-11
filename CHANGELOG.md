@@ -1,5 +1,13 @@
 # Changelog
 
+## Update 2025-07-11
+
+### Added (1)
+- the [checksums](Trusted-Build) for the version 1.5.0.1 of the DIS, E-Voting and PDF verification service and of version 1.6.0.1 of the Verifier.
+
+### Updated (1)
+- fixed some broken links in the [examinations overview](Reports/Examinations/README.md).
+
 ## Update 2025-06-25
 
 ### Added (1)
