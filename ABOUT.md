@@ -34,10 +34,7 @@ we have created a series of GitLab groups and projects. For you to quickly retri
 | [Crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts) | Source code in typescript of the cryptographic primitives library containing key cryptographic algorithms. Used in the e-voting system. | Disclosed |
 | [E-voting-libraries](https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries) | The e-voting libraries serve as a central repository for implementing the data objects, methods, and algorithms utilized by various components of the Swiss Post Voting System. | Disclosed |
 | [Data-integration-service](https://gitlab.com/swisspost-evoting/e-voting/data-integration-service) | The Data Integration Service is a tool designed to process XML files describing the electoral roll and the configuration of election events. | Disclosed |
-| [Voting Card Print Service](https://gitlab.com/swisspost-evoting/e-voting/data-integration-service) | The Voting Card Print Service is a tool designed for generating PDF files for printing. | not yet disclosed |
-
-  
-**Note:** The e-voting system is being disclosed in stages. We will subsequently publish further elements of the system as we move along.  
+| [Voting Card Print Service](https://gitlab.com/swisspost-evoting/e-voting/data-integration-service) | The Voting Card Print Service is a tool designed for generating PDF files for printing. | Disclosed |
 
 ## Contributing to the projects
 

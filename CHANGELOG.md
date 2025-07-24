@@ -1,5 +1,10 @@
 # Changelog
 
+## Update 2025-07-21
+
+### Added (1)
+- the [Trusted Build and Deployment Acceptance protocols](Trusted-Build/E-voting/Release-1.5.0.1/Protocols) for the versions used for the public intrusion test 2025.
+
 ## Update 2025-07-11
 
 ### Added (1)
@@ -48,7 +53,7 @@
 ## Update 2025-06-12
 
 ### Added (1)
-- the [Trusted Build protocols](Trusted-Build/E-Voting/Release-1.4.5.1/Protocols) for the latest productive versions of the DIS, E-Voting, Verifier and Voting Card Print Service.
+- the [Trusted Build protocols](Trusted-Build/E-voting/Release-1.4.5.1/Protocols) for the latest productive versions of the DIS, E-Voting, Verifier and Voting Card Print Service.
 
 ## Update 2025-05-16
 
@@ -85,7 +90,7 @@
 ## Update 2024-12-19
 
 ### Added (1)
-- the [Deployment Acceptance protocols](Trusted-Build/E-Voting/Release-1.4.4.4/Protocols) for the latest productive version of the E-Voting.
+- the [Deployment Acceptance protocols](Trusted-Build/E-voting/Release-1.4.4.4/Protocols) for the latest productive version of the E-Voting.
 
 ### Updated (1)
 - the Statement of applicability (SOA) of the [certification ISO/IEC 27001:2022 for Post CH](Product/ISO/README.md).
@@ -98,7 +103,7 @@
 ## Update 2024-11-25
 
 ### Added (1)
-- the [Trusted Build protocols](Trusted-Build/E-Voting/Release-1.4.4.4/Protocols) for the latest productive version of the DIS, E-Voting and Verifier.
+- the [Trusted Build protocols](Trusted-Build/E-voting/Release-1.4.4.4/Protocols) for the latest productive version of the DIS, E-Voting and Verifier.
 
 
 ## Update 2024-10-25
@@ -121,12 +126,12 @@
 ## Update 2024-10-02
 
 ### Added (1)
-- the [Deployment Acceptance protocols](Trusted-Build/E-Voting/Release-1.4.3.3/Protocols) for the latest productive version of the E-Voting.
+- the [Deployment Acceptance protocols](Trusted-Build/E-voting/Release-1.4.3.3/Protocols) for the latest productive version of the E-Voting.
 
 ## Update 2024-09-11
 
 ### Added (1)
-- the [Trusted Build and Deployment Acceptance protocols](Trusted-Build/E-Voting/Release-1.4.3.3/Protocols) for the latest productive version of the E-Voting.
+- the [Trusted Build and Deployment Acceptance protocols](Trusted-Build/E-voting/Release-1.4.3.3/Protocols) for the latest productive version of the E-Voting.
 
 ## Update 2024-08-28
 
@@ -138,7 +143,7 @@
 ### Added (3)
 - the final report of the [Public Intrusion Test 2024](Reports/PublicIntrusionTest)
 - the [Swiss Post’s response report to the expert's examination on Release 1.4 (Scope 1, 2, 4)](Reports/Examinations)
-- the [Trusted Build and Deployment Acceptance protocols](Trusted-Build/E-Voting/Release-1.4.3.2/Protocols) for the latest productive versions of the DIS, E-Voting and Verifier.
+- the [Trusted Build and Deployment Acceptance protocols](Trusted-Build/E-voting/Release-1.4.3.2/Protocols) for the latest productive versions of the DIS, E-Voting and Verifier.
 
 ## Update 2024-07-30
 
@@ -150,7 +155,7 @@
 ## Update 2024-07-09
 
 ### Added (1)
-- the [Trusted Build and Deployment Acceptance protocols](Trusted-Build/E-Voting/Release-1.4.3.1/Protocols) for the latest productive versions of the DIS, E-Voting and Verifier.
+- the [Trusted Build and Deployment Acceptance protocols](Trusted-Build/E-voting/Release-1.4.3.1/Protocols) for the latest productive versions of the DIS, E-Voting and Verifier.
 
 ## Update 2024-06-21
 
@@ -165,18 +170,18 @@
 - the [System specification](System)
 - the [Crypto primitives specification](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives/-/blob/master/Crypto-Primitives-Specification.pdf)
 - the [Verifier specification](System/Verifier_Specification.pdf)
-- the [Trusted Build protocols for E-Voting 1.4.3.0](Trusted-Build/E-Voting/Release-1.4.3.0/Protocols)
+- the [Trusted Build protocols for E-Voting 1.4.3.0](Trusted-Build/E-voting/Release-1.4.3.0/Protocols)
 - the [Technical Specifications of the Main Components](Operations/Technical%20specifications%20of%20the%20main%20components%20of%20the%20e-voting%20system.md)
 
 ## Update 2024-06-13
 
 ### Added (1)
-- the [Trusted Deployment Acceptance protocols](Trusted-Build/E-Voting/Release-1.4.2.1/Protocols) for the versions used for the public intrusion test 2024.
+- the [Trusted Deployment Acceptance protocols](Trusted-Build/E-voting/Release-1.4.2.1/Protocols) for the versions used for the public intrusion test 2024.
 
 ## Update 2024-06-06
 
 ### Added (1)
-- the [Trusted Build protocols](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Trusted-Build/E-Voting/Release-1.4.2.1/Protocols) for the versions of the DIS, E-Voting and Verifier used for the public intrusion test 2024
+- the [Trusted Build protocols](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Trusted-Build/E-voting/Release-1.4.2.1/Protocols) for the versions of the DIS, E-Voting and Verifier used for the public intrusion test 2024
 
 ## Update 2024-05-03
 
@@ -196,7 +201,7 @@
 ## Update 2024-03-28
 
 ### Added (1)
-- the [Trusted Build and Deployment Acceptance protocols](Trusted-Build/E-Voting/Release-1.3.4.0/Protocols) for the latest productive versions of the DIS, E-Voting and Verifier.
+- the [Trusted Build and Deployment Acceptance protocols](Trusted-Build/E-voting/Release-1.3.4.0/Protocols) for the latest productive versions of the DIS, E-Voting and Verifier.
 
 ### Updated (12)
 - the [E-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository
@@ -246,7 +251,7 @@
 ## Update 2023-12-21
 
 ### Added (1)
-- the [Trusted Build protocols](Trusted-Build/E-Voting/Release-1.3.3.2/Protocols) for the latest productive versions of the DIS, E-Voting and Verifier.
+- the [Trusted Build protocols](Trusted-Build/E-voting/Release-1.3.3.2/Protocols) for the latest productive versions of the DIS, E-Voting and Verifier.
 
 
 ## Update 2023-11-22
@@ -276,7 +281,7 @@
 - the [Security Advices](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Security-advices).
 - the [System specification](System)
 - the [technical specifications of the main components](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Operations/Technical%20specifications%20of%20the%20main%20components%20of%20the%20e-voting%20system.md)
-- the [Trusted Build protocols](Trusted-Build/E-Voting/Release-1.3.2/Protocols) used for the Federal elections 2023
+- the [Trusted Build protocols](Trusted-Build/E-voting/Release-1.3.2/Protocols) used for the Federal elections 2023
 
 ---
 
@@ -301,7 +306,7 @@
 ### Added (2)
 
 - the final report in english of the [Public Intrusion Test 2023](Reports/PublicIntrusionTest)
-- the [Trusted Build protocols](Trusted-Build/E-Voting/Release-1.3.2/Protocols) for the versions of the DIS, E-Voting and Verifier used for the Federal elections 2023
+- the [Trusted Build protocols](Trusted-Build/E-voting/Release-1.3.2/Protocols) for the versions of the DIS, E-Voting and Verifier used for the Federal elections 2023
 
 ### Fixed (2)
 
@@ -343,7 +348,7 @@
 
 ### Updated (1)
 
-- the [Trusted Build protocols](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Trusted-Build/E-Voting/Release-1.3.1.1/Protocols) for the versions of the DIS, E-Voting and Verifier used for the public intrusion test 2023
+- the [Trusted Build protocols](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Trusted-Build/E-voting/Release-1.3.1.1/Protocols) for the versions of the DIS, E-Voting and Verifier used for the public intrusion test 2023
 
 ---
 
@@ -378,7 +383,7 @@
 
 ### Added (2)
 
-- the [Trusted Build DIS directory](Trusted-Build/DIS) for the disclosure of the Swiss Post trusted build data-integration-service releases, their hash values and scripting procedures
+- the [Trusted Build DIS directory](Trusted-Build/Data%20Integration%20Service) for the disclosure of the Swiss Post trusted build data-integration-service releases, their hash values and scripting procedures
 - the [Accessibility report](Reports/Evoting-Accessibility_WCAG21_April-2023.pdf)
 
 ### Updated (1)
