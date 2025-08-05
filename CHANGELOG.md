@@ -1,5 +1,16 @@
 # Changelog
 
+## Update 2025-08-05
+
+### Added (2)
+- the [checksums](Trusted-Build) for the version 2.8.5.2 of the Data Integration Service and the version 1.4.5.2 the E-Voting software.
+- the [Trusted Build protocol](Trusted-Build/E-voting/Release-1.4.5.2/Protocols) for the versions 1.4.5.2 of the E-Voting and 2.8.5.2 of the Data Integration Service.
+
+## Update 2025-07-31
+
+### Added (1)
+- the [Trusted Build and Deployment Acceptance protocols](Trusted-Build/E-voting/Release-1.4.5.1/Protocols) for the versions 1.4.5.1 of the E-Voting and 3.2.0.1 of the Voting Card Print Service.
+
 ## Update 2025-07-21
 
 ### Added (1)
