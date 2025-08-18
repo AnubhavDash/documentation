@@ -40,7 +40,7 @@ In a nutshell, the Swiss Post Voting System consists of the following components
 | Voting Server Layer     | Swiss Post managed                 | Virtualized cluster of voting server applications, databases, and message broker cluster | Various protocols, messaging protocol                           |
 | Control Component Layer | Swiss Post managed                 | Strictly separated bare-metal control components and databases for critical operations | Various protocols, messaging protocol                            |
 
-![Graphic of the control components](../.gitlab/media/infrastructure_whitepaper/image11.png)
+![Graphic of the control components](../.gitlab/media/infrastructure_whitepaper/high_level_architecture.jpg)
 
 We now elaborate on each layer of the infrastructure and what specific security elements are in place to mitigate risks.
 
