@@ -2,7 +2,7 @@
 layout: article  
 title: Technical specifications of the main components of the e-voting system  
 author: © 2025 Swiss Post Ltd.  
-date: "2025-08-18"  
+date: "2025-08-20"  
 
 toc-own-page: true  
 titlepage: true  
@@ -29,22 +29,6 @@ Unless a version update fixes a critical vulnerability, we update OS versions in
 | ProLiant BL460c Gen10     | Debian     | 12.11                         | No      |
 | ProLiant BL460c Gen10     | Ubuntu     | 24.04                         | No      |
 | ProLiant DL385 Gen10      | Windows    | Server 2022 Standard          | No      |
-
-| Software                           | Version | Dynamic |
-|------------------------------------|---------|---------|
-| Adoptium Temurin OpenJDK JRE       | 21.0.8  | Yes     |
-
-## Software and Hardware Components – Database Server
-
-| Hardware                  | OS          | Version                      | Dynamic |
-|---------------------------|-------------|------------------------------|---------|
-| Cisco UCS C240 M6         | RedHat      | RHEL 8.10                    | No      |
-| Cisco UCS C240 M6         | Windows     | Server 2022 Standard         | No      |
-| ODA X10-S                 | Proprietary | -                            | No      |
-
-| Software                           | Version                      | Dynamic |
-|------------------------------------|------------------------------|---------|
-| Oracle Enterprise                  | 19.26                        | Yes     |
 
 ## Software and Hardware Components – Reverse Proxy Server
 
@@ -80,6 +64,7 @@ Unless a version update fixes a critical vulnerability, we update OS versions in
 | Adoptium Temurin OpenJDK JRE       | 21.0.8  | Yes     |
 | Apache HTTPD                       | 2.4.65  | Yes     |
 | Apache ActiveMQ Artemis            | 2.42.0  | Yes     |
+| PostgreSQL                         | 17.5    | Yes     |
 
 **Note: The libraries used (from Maven Central) to create the e-voting software components are part of the publication and are not listed separately here.**
  

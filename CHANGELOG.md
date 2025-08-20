@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 2025-08-20
+
+### Updated (1)
+
+- the [Technical Specifications of the Main Components](Operations/Technical%20specifications%20of%20the%20main%20components%20of%20the%20e-voting%20system.md)
+
 ## Update 2025-08-15
 
 ### Updated (13)
