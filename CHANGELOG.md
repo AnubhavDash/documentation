@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 2025-09-25
+
+### Added (1)
+- the [final report of the 2025 Public Intrusion Test](Reports/PublicIntrusionTest), in english and german
+
+
 ## Update 2025-08-25
 
 ### Added (1)

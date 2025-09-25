@@ -1,6 +1,10 @@
 # Public Intrusion Test (PIT)
 
-Swiss Post conducts periodical public intrusion tests, during which ethical hackers can attempt to attack on the system and attempts to infiltrate the Swiss Post e-voting infrastructure. This type of testing is also known as a penetration test or “pentest” for short in specialist circles.
+Swiss Post conducts periodical public intrusion tests, during which ethical hackers can attempt to attack on the system and attempts to infiltrate the Swiss Post e-voting infrastructure. This type of testing is also known as a penetration test or “pentest” for short in specialist circles. 
+
+The PIT takes place in addition to continuous testing (of unlimited duration), which includes a static review of documentation and source code as well as dynamic testing a self-deployed, running instance of our system, as described [here](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/ABOUT.md#contribute-under-the-bug-bounty-programme).
+
+The PIT report summarizes the public intrusion test of the Swiss Post e-voting system, providing an overview of the test setup, participation, and results. Particular attention is given to communication with participants, the findings and reports from the test, and the detailed statistics and security metrics, which illustrate system activity, access patterns, and security performance.
 
 |Year|Description|Download|
 |:--:|:----------|:-------:|
@@ -10,3 +14,5 @@ Swiss Post conducts periodical public intrusion tests, during which ethical hack
 |2023| E-Voting-System: Abschlussbericht öffentlicher Intrusionstest 08.07.-31.07.2023. Final report in German.|<a href="https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/raw/master/Reports/PublicIntrusionTest/PIT_FinalReport_SwissPost_2023_DE.pdf?inline=false"><img src="../../.gitlab/media/icons/button_download-pdf.png" alt="Download document as PDF" width="96" height="26"></a>|
 |2024| E-voting-system: Final report on public intrusion test 17.06.-03.07.2024. Final report in English.| <a href="https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/raw/master/Reports/PublicIntrusionTest/PIT_FinalReport_SwissPost_2024_EN.pdf?inline=false"><img src="../../.gitlab/media/icons/button_download-pdf.png" alt="Download document as PDF" width="96" height="26"></a>|
 |2024| E-Voting-System: Abschlussbericht öffentlicher Intrusionstest 17.06.-03.07.2024. Final report in German.|<a href="https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/raw/master/Reports/PublicIntrusionTest/PIT_FinalReport_SwissPost_2024_DE.pdf?inline=false"><img src="../../.gitlab/media/icons/button_download-pdf.png" alt="Download document as PDF" width="96" height="26"></a>|
+|2025| E-voting-system: Final report on public intrusion test 28.07.-24.08.2025. Final report in English.| <a href="https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/raw/master/Reports/PublicIntrusionTest/PIT_FinalReport_SwissPost_2025_EN.pdf?inline=false"><img src="../../.gitlab/media/icons/button_download-pdf.png" alt="Download document as PDF" width="96" height="26"></a>|
+|2025| E-Voting-System: Abschlussbericht öffentlicher Intrusionstest 28.07.-24.08.2025. Final report in German.|<a href="https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/raw/master/Reports/PublicIntrusionTest/PIT_FinalReport_SwissPost_2025_DE.pdf?inline=false"><img src="../../.gitlab/media/icons/button_download-pdf.png" alt="Download document as PDF" width="96" height="26"></a>|
