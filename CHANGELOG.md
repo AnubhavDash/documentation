@@ -1,8 +1,27 @@
 # Changelog
 
+## Update 2025-10-10
+
+### Updated (13)
+
+- the [E-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository
+- the [Crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) repository
+- the [Crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts) repository
+- the [Verifier](https://gitlab.com/swisspost-evoting/verifier/verifier) repository
+- the [E-voting-libraries](https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries) repository
+- the [Data-integration-service](https://gitlab.com/swisspost-evoting/e-voting/data-integration-service) repository
+- the [evoting-e2e-dev](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev) repository
+- the [testdata](https://gitlab.com/swisspost-evoting/e-voting/testdata) repository
+- the [Pdf Verification Service](https://gitlab.com/swisspost-evoting/e-voting/pdf-verification-service) repository
+- the [System specification](System)
+- the [Technical Specifications of the Main Components](Operations/Technical%20specifications%20of%20the%20main%20components%20of%20the%20e-voting%20system.md)
+- the [DIS script](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Scripts/DIS/DIS.ps1)
+- the [checksums](Trusted-Build) for E-Voting version 1.5.2.0, PDF Verification Service version 1.5.2.0, Verifier version 1.6.2.0 and Data Integration Service version 2.9.2.0.
+
 ## Update 2025-09-25
 
 ### Added (1)
+
 - the [final report of the 2025 Public Intrusion Test](Reports/PublicIntrusionTest), in english and german
 
 

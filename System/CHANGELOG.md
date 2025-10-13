@@ -247,16 +247,26 @@ Version 1.0.1 of the verifier specification contains the following changes and i
 <a name="changelog-system-spec"></a>
 ## Changelog for the System Specification of the Swiss Post Voting System
 
-### Changes in version 1.5.1
+### Changes in version 1.5.2
 
-Version 1.5.1 of the system specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
+Version 1.5.2 of the system specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.
 We want to thank the experts for their high-quality, constructive remarks:
 
 * Thomas Edmund Haines (Australian National University), Olivier Pereira (Université catholique Louvain), Vanessa Teague (Thinking Cybersecurity)
 * Aleksander Essex (Western University Canada)
 * Rolf Haenni, Reto Koenig, Philipp Locher, Eric Dubuis (Bern University of Applied Sciences)
 
-Version 1.5.1 of the system specification includes the following changes and improvements:
+Version 1.5.2 of the system specification includes the following changes and improvements:
+- Clarify that the one time usage of authentication attempts concerns successful authentication attempts (see [Gitlab issue #74](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/74)).
+- Clarify stateful AuthenticatedEncryption and AuthenticatedDecryption (feedback from Rolf Haenni, Reto Koenig, Philipp Locher).
+- Clarify variable naming of hashes of the electoral board passwords (feedback from Olivier Pereira).
+
+---
+
+### Changes in version 1.5.1
+
+Version 1.5.1 of the system specification includes some feedback from the Federal Chancellery's mandated experts (see above) and contains the following changes and improvements:
+
 - Refine wording in section 4.3 Finalize Configuration Phase regarding the CCs' agreement on the election event context (feedback from Olivier Pereira).
 - Add to the control components' tasks during the finalization of the configuration phase the precomputation of the hash of the extracted election event.
 - Declare eee as input (not context) to algorithm 6.4 CheckExtractedElectionEventConsistency and extend its description (feedback from Thomas Haines).

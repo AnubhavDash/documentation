@@ -1,5 +1,9 @@
 # CHANGELOG
 #
+# Version Jul 2025
+#
+# Set the Powershell Codepage to UTF-8
+#
 # Version Jan 2025
 #
 # Adapted the naming convention for the eCH-files
@@ -27,6 +31,10 @@
 # Adding grace period setting
 # Improving handling of Yes / No
 
+# Set the Powershell Codepage to UTF-8
+chcp 65001 > $null
+
+# Ask for user input
 Write-Host "Choose an Option by typing the desired character ([T] or [N]) and pressing ENTER."
 $userprofile = $Env:userprofile
 $arryes = @('ja', 'y', 'yes', 'j')
