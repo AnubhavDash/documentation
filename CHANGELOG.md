@@ -1,5 +1,8 @@
 # Changelog
 
+### Added (1)
+- the [Trusted Build protocol](Trusted-Build/E-voting/Release-1.5.2.0/Protocols) for the versions 1.5.2.0 of the E-Voting and 2.9.2.0 of the Data Integration Service.
+
 ## Update 2025-10-10
 
 ### Updated (13)
