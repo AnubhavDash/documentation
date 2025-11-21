@@ -8,11 +8,11 @@ Nachstehend sind die verschiedenen Massnahmen beschrieben.
 
 ## Überprüfung des Fingerabdruck des Zertifikats
 
-Wenn Sie überprüfen möchten, ob Sie auf dem korrekten, offiziellen E-Voting-Portal sind, können Sie den Fingerabdruck des Zertifikats überprüfen. Tun Sie dies vor der elektronischen Stimmabgabe, können Sie ausschliessen, dass Sie sich auf einer manipulierten oder gefälschten Seite befinden. **Bitte beachten Sie, dass iOS-Geräte dies derzeit nicht unterstützen**.
+Wenn Sie überprüfen möchten, ob Sie auf dem korrekten, offiziellen E-Voting-Portal sind, können Sie den Fingerabdruck des Zertifikats überprüfen. Tun Sie dies vor der elektronischen Stimmabgabe, können Sie ausschliessen, dass Sie sich auf einer manipulierten oder gefälschten Seite befinden. 
 
 | [![google-chrome](../icons/google-chrome.png)](zert_chrome.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](zert_edge.md) | [![firefox](../icons/firefox.png)](zert_firefox.md) | [![apple-safari](../icons/apple-safari.png)](zert_safari.md) |
 | ----------------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |-------------------------------------------------------------|
-| [Google Chrome](zert_chrome.md)           | [Edge](zert_edge.md)                                         | [Firefox](zert_firefox.md)               | [Safari](zert_safari.md)                                     |    [Safari Mobile](del_safarimobile.md)    |
+| [Google Chrome](zert_chrome.md)           | [Edge](zert_edge.md)                                         | [Firefox](zert_firefox.md)               | [Safari](zert_safari.md)    <br/> [Safari IOS](zert_safari_ios.md)                                 |    [Safari Mobile](del_safarimobile.md)    |
 
 ### Was mache ich, wenn mein Browser einen falschen Fingerabdruck anzeigt?
 

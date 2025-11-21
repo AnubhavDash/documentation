@@ -4,9 +4,9 @@
 
 
 
-1. Gehen Sie auf Ihrem iPhone in die **Einstellungen** und wählen Sie **Safari**
-2. Wählen Sie **"Verlauf" und "Website daten löschen"** aus.
-3. Bestätigen Sie die Meldung, in dem Sie auf **"Verlauf und Daten löschen klicken".**
+1. Gehen Sie auf Ihrem iPhone in die **Einstellungen** und wählen Sie **Apps** dann **Safari**
+Scrollen Sie bis zu **Verlauf und Websitedaten** dann wählen Sie **Verlauf und Websitedaten löschen"** aus.
+3. Bestätigen Sie, in dem Sie auf **Verlauf löschen** klicken.
 
 **Screenshot Schritt: 1**
 

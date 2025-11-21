@@ -8,11 +8,11 @@ Di seguito sono descritte le diverse misure.
 
 ## Verificare il fingerprint del certificato
 
-Per assicurarvi che il portale su cui vi trovate è quello corretto e ufficiale per il voto elettronico, potete verificare il fingerprint del certificato. In tal modo potrete escludere di trovarvi su un sito manipolato o contraffatto. I certificati vengono impiegati per garantire l’autenticità del server web interessato e codificare il collegamento con il server stesso. Questa procedura consente di distinguere i siti web autentici da quelli falsi anche nei casi i cui appaiano visivamente molto simili o del tutto identici. **Tieni presente che i dispositivi iOS al momento non supportano questa funzionalità.**
+Per assicurarvi che il portale su cui vi trovate è quello corretto e ufficiale per il voto elettronico, potete verificare il fingerprint del certificato. In tal modo potrete escludere di trovarvi su un sito manipolato o contraffatto. I certificati vengono impiegati per garantire l’autenticità del server web interessato e codificare il collegamento con il server stesso. Questa procedura consente di distinguere i siti web autentici da quelli falsi anche nei casi i cui appaiano visivamente molto simili o del tutto identici. 
 
 | [![google-chrome](../icons/google-chrome.png)](zert_chrome.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](zert_edge.md) | [![firefox](../icons/firefox.png)](zert_firefox.md) | [![apple-safari](../icons/apple-safari.png)](zert_safari.md) |
 | ----------------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |-------------------------------------------------------------|
-| [Google Chrome](zert_chrome.md)           | [Edge](zert_edge.md)                                         | [Firefox](zert_firefox.md)               | [Safari](zert_safari.md)                                     |       |
+| [Google Chrome](zert_chrome.md)           | [Edge](zert_edge.md)                                         | [Firefox](zert_firefox.md)               | [Safari](zert_safari.md)      <br/> [Safari IOS](zert_safari_ios.md)                               |       |
 
 ### Cosa devo fare se nel mio browser viene visualizzato un fingerprint errato?
 

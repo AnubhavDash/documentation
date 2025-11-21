@@ -3,12 +3,13 @@
 ## Supprimer le cache du navigateur sous iOS
 
 
-1. Cliquez sur les **"trois points"** ”Personnaliser et gérer Google Chrome », marqués ici par la flèche dans la capture d'écran.
-2. Cliquez sur le point de menu **Protection des données et sécurité**.
-3. Sélectionnez l'option de menu **Effacer les données de navigation**.
-4. Sélectionnez dans la liste déroulante au moins la période qui couvre le processus de votre vote électronique. Sélectionnez par exemple l'entrée **"Dernière heure"**.
-5) Cochez les cases « Cookies et autres données de site web » et « Images et fichiers mis en cache ».
-6. Cliquez sur le bouton de menu **Effacer les données**.
+1. Cliquez sur les **"trois points"**, marqués ici par la flèche dans la capture d'écran.
+2. Cliquez sur le point de menu **Supprimer les données de navigation**.
+3. Sélectionnez dans la liste déroulante au moins la période qui couvre le processus de votre vote électronique. Sélectionnez par exemple l'entrée **"Dernière heure"**. 
+4. Cliquez sur **"Données de navigation"**
+4. Cochez les cases **"Cookies et données des sites"**" et **"Images et fichiers en cache"**. 
+5. Cliquez sur **"Confirmer"**
+6. Cliquez sur le bouton **Supprimer les données**.
 
 **Screenshot Étape: 1**
 

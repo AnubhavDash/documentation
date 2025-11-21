@@ -2,7 +2,7 @@
 layout: article  
 title: Technical specifications of the main components of the e-voting system  
 author: © 2025 Swiss Post Ltd.  
-date: "2025-10-10"  
+date: "2025-11-21"  
 
 toc-own-page: true  
 titlepage: true  
@@ -26,7 +26,7 @@ Unless a version update fixes a critical vulnerability, we update OS versions in
 | Hardware                  | OS         | Version                       | Dynamic | 
 |---------------------------|------------|-------------------------------|---------|
 | ProLiant BL460c Gen10     | Redhat     | RHEL 9.6                      | No      |
-| ProLiant BL460c Gen10     | Debian     | 12.11                         | No      |
+| ProLiant BL460c Gen10     | Debian     | 12.12                         | No      |
 | ProLiant BL460c Gen10     | Ubuntu     | 24.04                         | No      |
 | ProLiant DL385 Gen10      | Windows    | Server 2022 Standard          | No      |
 
@@ -34,15 +34,15 @@ Unless a version update fixes a critical vulnerability, we update OS versions in
 
 | Hardware                  | OS          | Version                      | Dynamic |
 |---------------------------|-------------|------------------------------|---------|
-| UCS B200 M6               | RedHat      | RHEL 8.10                    | No      |
+| UCS B200 M6               | RedHat      | RHEL 9.6                     | No      |
 
 | Software                           | Version | Dynamic |
 |------------------------------------|---------|---------|
 | SE Linux                           | 2.9     | Yes     |
 | Apache                             | 2.4.65  | Yes     |
-| └ OpenSSL                          | 3.0.16  | Yes     |
+| └ OpenSSL                          | 3.0.18  | Yes     |
 | └ mod_qos                          | 11.76   | Yes     |
-| ModSecurity                        | 2.9.8   | Yes     |
+| ModSecurity                        | 2.9.12  | Yes     |
 
 ## Software and Hardware Components – Kubernetes Cluster
 
@@ -54,16 +54,16 @@ Unless a version update fixes a critical vulnerability, we update OS versions in
 |------------------------------------|------------------------------|---------|
 | Kubernetes                         | 1.32                         | Yes     |
 | Rancher                            | 2.11                         | Yes     |
-| Docker                             | 28.4                         | Yes     |
+| Docker Engine                      | 28.5                         | Yes     |
 | HAProxy-Ingress-Controller         | 1.44 (HAProxy 3.1)           | Yes     |
 
 ## Software Components of the E-Voting Software
 
 | Software                           | Version | Dynamic |
 |------------------------------------|---------|---------|
-| Adoptium Temurin OpenJDK JRE       | 21.0.8  | Yes     |
+| Adoptium Temurin OpenJDK JRE       | 21.0.9  | Yes     |
 | Apache HTTPD                       | 2.4.65  | Yes     |
-| Apache ActiveMQ Artemis            | 2.42.0  | Yes     |
+| Apache ActiveMQ Artemis            | 2.44.0  | Yes     |
 | PostgreSQL                         | 17.6    | Yes     |
 
 **Note: The libraries used (from Maven Central) to create the e-voting software components are part of the publication and are not listed separately here.**

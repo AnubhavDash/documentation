@@ -2,7 +2,7 @@
 
 ## Deleting the browser cache in iOS
 
-1. In your iPhone, go to **Settings** and select **Safari**
+1. In your iPhone, go to **Settings** and select **Apps** then **Safari**
 2. Select **Clear history and website data**.
 3. Confirm your selection and click on **"Clear History and Data".**
 

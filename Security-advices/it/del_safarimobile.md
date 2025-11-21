@@ -3,9 +3,9 @@
 ## Cancellare la cache del browser su iOS
 
 
-1. Accedere a **Impostazioni** sull'iPhone e selezionare **Safari**.
-2. Selezionare **“Cronologia” e “Cancella dati sito web ”**.
-3. Confermare il messaggio cliccando su **"Cancella dati e cronologia”**.
+1. Accedere a **Impostazioni** sull'iPhone e selezionare **App** e dopo **Safari**.
+2. Selezionare **“Cancella dati siti web e cronologia”**.
+3. Confermare il messaggio cliccando su **"Cancella cronologia”**.
 
 **Screenshot Passo: 1**
 

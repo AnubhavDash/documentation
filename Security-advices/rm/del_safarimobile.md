@@ -3,7 +3,7 @@
 ## Stizzar il cache dal navigatur sut iOS
 
 
-1. Avri sin Voss iPhone las **configuraziuns** e cliccai sin **Safari**
+1. Avri sin Voss iPhone las **configuraziuns** e cliccai sin **Apps** e lura sin **Safari**
 2. Cliccai sin **"Verlauf" e "Websitedaten löschen"**.
 3. Confermai l'annunzia.
 

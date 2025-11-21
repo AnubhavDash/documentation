@@ -2,7 +2,7 @@
 
 ## Browserverlauf löschen in Microsoft Edge
 
-1. Klicken Sie auf die **"drei horizontalen Linien"** ganz unten rechts, hier im Screenshot mit einem Pfeil markiert.
+1. Klicken Sie auf die **"drei Striche"** ganz unten rechts, hier im Screenshot mit einem Pfeil markiert.
 2. Wählen Sie den Menüpunkt **Einstellungen.**
 3. Klicken Sie nun in dieser Maske unter **"Datenschutz, Sicherheit und Dienste"** auf **"Browserdaten löschen"**.
 4. Wählen Sie in der Dropdown-Liste mindestens den Zeitraum, der den Vorgang Ihrer elektronischen Stimmabgabe umfasst. Wählen Sie zum Beispiel den Eintrag **"Letzte Stunde"**.

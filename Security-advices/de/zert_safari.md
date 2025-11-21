@@ -11,6 +11,4 @@
 **Screenshot Schritt: 1**
 
 ![Screenshot Schritt: 1](../img/rules/edge/de/edge_zert1.PNG)
-
-
 **Hinweis:** Die Webadresse setzt sich stets wie folgt zusammen: ct.evoting.ch, wobei «ct» für das Kürzel des jeweiligen Kantons steht.

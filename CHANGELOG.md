@@ -1,5 +1,27 @@
 # Changelog
 
+## Update 2025-11-21
+
+### Added (1)
+
+- the [checksums](Trusted-Build) for E-Voting version 1.5.2.1, PDF Verification Service version 1.5.2.1, Verifier version 1.6.2.1, Data Integration Service version 2.9.2.1 and Voting Card Print Service version 3.3.2.1.
+
+### Updated (11)
+
+- the [E-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository
+- the [Crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) repository
+- the [Crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts) repository
+- the [Verifier](https://gitlab.com/swisspost-evoting/verifier/verifier) repository
+- the [E-voting-libraries](https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries) repository
+- the [Data-integration-service](https://gitlab.com/swisspost-evoting/e-voting/data-integration-service) repository
+- the [evoting-e2e-dev](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev) repository
+- the [Pdf Verification Service](https://gitlab.com/swisspost-evoting/e-voting/pdf-verification-service) repository
+- the [Voting Card Print Service](https://gitlab.com/swisspost-evoting/e-voting/voting-card-print-service) repository
+- the [Technical Specifications of the Main Components](Operations/Technical%20specifications%20of%20the%20main%20components%20of%20the%20e-voting%20system.md)
+- the [Security Advices](Security-advices).
+
+## Update 2025-10-21
+
 ### Added (1)
 - the [Trusted Build protocol](Trusted-Build/E-Voting/Release-1.5.2.0/Protocols) for the versions 1.5.2.0 of the E-Voting and 2.9.2.0 of the Data Integration Service.
 

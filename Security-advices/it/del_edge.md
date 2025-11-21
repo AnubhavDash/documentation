@@ -1,13 +1,12 @@
 # Microsoft Edge
 
-## Cencellare la cronlogia di navigazione in Microsoft Edge
+## Cancellare la cronlogia di navigazione in Microsoft Edge
 
 
-1. Fare un clic sui **“tre puntini"** "Impostazioni e altro”, contrassegnati da una freccia nella schermata.
-2. Selezionare la voce di menu **Impostazioni**.
-3. Ora fare un clic su **"Elimina dati del browser"** in questa schermata sotto **"Privacy, ricerca e servizi"**, oppure su **"Seleziona elementi da eliminare”**.
-5. Nell'elenco a discesa, selezionate almeno il periodo di tempo che copre il vostro processo di voto elettronico. Ad esempio, selezionare la voce **"Ultima ora”**.
-6. Selezionate le caselle di controllo “Cookie e altri dati del sito web” e “Immagini e file memorizzati nella cache” e fate clic sulla voce di menu **Elimina ora**.
+1. Fare un clic sui **“tre puntini"** "Impostazioni e altro ancora”, contrassegnati da una freccia nella schermata.
+2. Selezionare la voce di menu **Elimina dati di esplorazione**.
+3. Nell'elenco a discesa, selezionare almeno il periodo di tempo che copre il vostro processo di voto elettronico. Ad esempio, selezionare la voce **"Ultima ora”**.
+4. Selezionare le caselle di controllo “Cookie e altri dati del sito” e “Immagini e file memorizzati nella cache” e fate clic sulla voce di menu **Cancella ora**.
 
 **Screenshot Passo: 1**
 

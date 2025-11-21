@@ -8,11 +8,11 @@ Ces différentes mesures sont décrites ci-après.
 
 ## Vérification de l´empreinte numérique du certificat
 
-Si vous souhaitez vous assurer que vous vous trouvez sur le portail de vote électronique correct et officiel, vous pouvez vérifier l´empreinte numérique du certificat. De cette manière, vous pouvez exclure que vous vous trouvez sur un site manipulé ou falsifié. Les certificats sont utilisés afin de garantir l’authenticité du serveur web contacté et de chiffrer la liaison de communication avec le serveur web. Ils permettent ainsi de distinguer les sites véritables des sites falsifiés même s’ils se ressemblent ou sont identiques au premier abord. **Veuillez noter que, pour le moment, les appareils iOS ne prennent pas en charge cette fonctionnalité.**
+Si vous souhaitez vous assurer que vous vous trouvez sur le portail de vote électronique correct et officiel, vous pouvez vérifier l´empreinte numérique du certificat. De cette manière, vous pouvez exclure que vous vous trouvez sur un site manipulé ou falsifié. Les certificats sont utilisés afin de garantir l’authenticité du serveur web contacté et de chiffrer la liaison de communication avec le serveur web. Ils permettent ainsi de distinguer les sites véritables des sites falsifiés même s’ils se ressemblent ou sont identiques au premier abord. 
 
-| [![google-chrome](../icons/google-chrome.png)](zert_chrome.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](zert_edge.md) | [![firefox](../icons/firefox.png)](zert_firefox.md) | [![apple-safari](../icons/apple-safari.png)](zert_safari.md) |
-| ----------------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |-------------------------------------------------------------|
-| [Google Chrome](zert_chrome.md)           | [Edge](zert_edge.md)                                         | [Firefox](zert_firefox.md)               | [Safari](zert_safari.md)                                     |       |
+| [![google-chrome](../icons/google-chrome.png)](zert_chrome.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](zert_edge.md) | [![firefox](../icons/firefox.png)](zert_firefox.md) | [![apple-safari](../icons/apple-safari.png)](zert_safari.md)     |
+| ----------------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |------------------------------------------------------------------|
+| [Google Chrome](zert_chrome.md)           | [Edge](zert_edge.md)                                         | [Firefox](zert_firefox.md)               | [Safari](zert_safari.md)  <br/> [Safari IOS](zert_safari_ios.md) |       |
 
 ### Que fais-je si mon navigateur Internet affiche une empreinte numérique erronée?
 
