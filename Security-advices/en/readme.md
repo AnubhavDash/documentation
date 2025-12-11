@@ -6,9 +6,9 @@ Additionally, voters can carry out various checks on the device used for voting 
 
 The various measures are laid out below.
 
-## Checking the certificate’s fingerprint
+## Verification of the voter portal certificate
 
-If you want to check that you are on the correct official E-voting portal, you can check the certificate’s fingerprint. That way you can make sure that you are not on a manipulated or fake website. Certificates are used to guarantee the authenticity of the web server that you are using and to encrypt the communication connection with the server. This enables you to distinguish between genuine and fake websites, even if they may superficially look similar or the same. 
+To ensure that you are on the official voter portal, you may check the certificate fingerprint. This guarantees that the page is authentic and has not been tampered with. 
 
 | [![google-chrome](../icons/google-chrome.png)](zert_chrome.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](zert_edge.md) | [![firefox](../icons/firefox.png)](zert_firefox.md) | [![apple-safari](../icons/apple-safari.png)](zert_safari.md) |
 | ----------------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |--------------------------------------------------------------|
@@ -19,7 +19,7 @@ If you want to check that you are on the correct official E-voting portal, you c
 
 You should stop the voting process and inform the canton (support team).
 
-An incorrectly displayed web page certificate fingerprint means that there is no direct connection between the web browser and the voting platform. In most cases, the interruption is actually the result of a protective measure rather than being linked to an attempt at fraud. For example, certain companies disrupt the connection between employees' computers and the Internet platforms in their networks to filter data traffic for harmful data. Virus protection programs can also be used in this way and configured accordingly.
+An incorrect fingerprint of the website certificate means that there is no direct connection between your browser and the voter portal. In most cases, this does not indicate an attempt at misuse but rather a security measure. For example, some companies interrupt direct connections to Internet platforms within their networks to inspect traffic for harmful content. Antivirus software may also operate in this way and be configured accordingly.
 
 ## Deleting browsing history
 
@@ -42,7 +42,7 @@ Please note that the integrity of the HTML code can only be manually verified.
 
 ## Use browser mode without add-ons (Incognito or Private Mode)
 
-As an additional precaution, we recommend that you use a browser mode which prevents browser add-ons by default. In Chrome and Microsoft Edge, this is known as incognito mode, in Internet Explorer as InPrivate Browsing and in Safari as Private Browsing. You can also check and deactivate add-ons and browser extensions yourself if necessary.
+As an additional security measure, we recommend using a browser mode that automatically blocks add-ons. In Chrome and Microsoft Edge, this is the Incognito mode; in Firefox, the Private Window; and in Safari, the Private Browsing mode. You may also manually check whether add-ons or extensions are active and disable them if necessary. Corresponding instructions can be found below.
 
 **Please disable the automatic translation function of your browser to ensure that the contents of the e-voting portal are displayed correctly.**
 

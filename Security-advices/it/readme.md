@@ -6,9 +6,9 @@ Oltretutto gli elettori possono eseguire diversi tipi di modifiche sul dispositi
 
 Di seguito sono descritte le diverse misure.
 
-## Verificare il fingerprint del certificato
+## Verifica del certificato del portale di voto 
 
-Per assicurarvi che il portale su cui vi trovate è quello corretto e ufficiale per il voto elettronico, potete verificare il fingerprint del certificato. In tal modo potrete escludere di trovarvi su un sito manipolato o contraffatto. I certificati vengono impiegati per garantire l’autenticità del server web interessato e codificare il collegamento con il server stesso. Questa procedura consente di distinguere i siti web autentici da quelli falsi anche nei casi i cui appaiano visivamente molto simili o del tutto identici. 
+Per assicurarsi di trovarsi sul ufficiale portale di voto, può controllare l’impronta digitale (fingerprint) del certificato. In questo modo si garantisce che la pagina sia autentica e non sia stata manomessa.
 
 | [![google-chrome](../icons/google-chrome.png)](zert_chrome.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](zert_edge.md) | [![firefox](../icons/firefox.png)](zert_firefox.md) | [![apple-safari](../icons/apple-safari.png)](zert_safari.md) |
 | ----------------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |-------------------------------------------------------------|
@@ -16,9 +16,9 @@ Per assicurarvi che il portale su cui vi trovate è quello corretto e ufficiale 
 
 ### Cosa devo fare se nel mio browser viene visualizzato un fingerprint errato?
 
-È opportuno interrompere la procedura di votazione e informare l’istanza preposta presso il Cantone (team di assistenza).
+È opportuno interrompere il processo di voto e informare l’istanza preposta presso il Cantone (team di assistenza).
 
-Se un fingerprint del certificato della pagina web viene visualizzato in modo errato significa che non è presente un collegamento diretto tra il web browser e la piattaforma di voto elettronico. Nella maggior dei casi questa interruzione non deve essere intesa come un tentativo di abuso, bensì, al contrario, come una misura di protezione. Alcune aziende, infatti, interrompono all’interno delle proprie reti il collegamento tra i computer dei collaboratori e le piattaforme internet in modo da bloccare dati potenzialmente dannosi. Anche i programmi antivirus possono essere utilizzati in questo modo e configurati di conseguenza.
+Un fingerprint (impronta digitale) errato del certificato del sito web indica che non esiste una connessione diretta tra il Suo browser e il portale di voto. Nella maggior parte dei casi, ciò non segnala un tentativo di abuso, bensì una misura di protezione. Ad esempio, alcune aziende interrompono la connessione diretta alle piattaforme Internet all’interno delle proprie reti per controllare il traffico e rilevare contenuti dannosi. Anche i programmi antivirus possono operare in questo modo e essere configurati di conseguenza.
 
 ## Cancellare la cronologia delle esplorazioni
 
@@ -40,7 +40,7 @@ Per assicurarsi che il codice HTML e JavaScript sul dispositivo dell’elettore 
 
 ## Impiego della modalità browser senza add-on (Modalità Incognito o Privata)
 
-Quale altra misura di sicurezza consigliamo di utilizzare una modalità browser che blocca gli add-on per default. In Chrome o Microsoft Edge si tratta della modalità Inkognito, in Internet Explorer della modalità InPrivate e in Safari della modalità di navigazione privata. Potete anche verificare e se necessario disattivare gli add-on e le estensioni del browser anche manualmente.
+Come misura di sicurezza aggiuntiva, Le consigliamo di utilizzare una modalità del browser che blocchi automaticamente i componenti aggiuntivi. In Chrome e Microsoft Edge si tratta della modalità Incognito, in Firefox della finestra privata e in Safari della modalità di navigazione privata. Può inoltre verificare manualmente se sono attivi componenti aggiuntivi o estensioni e disattivarli se necessario. Le istruzioni corrispondenti sono riportate di seguito.
 
 **Si prega di disattivare la funzione di traduzione automatica del browser per garantire che i contenuti del portale di voto elettronico vengano visualizzati correttamente.**
 

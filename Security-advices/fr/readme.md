@@ -6,9 +6,9 @@ Les électeurs peuvent en outre procéder à différents contrôles sur l’appa
 
 Ces différentes mesures sont décrites ci-après.
 
-## Vérification de l´empreinte numérique du certificat
+## Vérification du certificat du portail de vote 
 
-Si vous souhaitez vous assurer que vous vous trouvez sur le portail de vote électronique correct et officiel, vous pouvez vérifier l´empreinte numérique du certificat. De cette manière, vous pouvez exclure que vous vous trouvez sur un site manipulé ou falsifié. Les certificats sont utilisés afin de garantir l’authenticité du serveur web contacté et de chiffrer la liaison de communication avec le serveur web. Ils permettent ainsi de distinguer les sites véritables des sites falsifiés même s’ils se ressemblent ou sont identiques au premier abord. 
+Pour vous assurer que vous vous trouvez sur le portail de vote officiel, vous pouvez vérifier l’empreinte numérique (fingerprint) du certificat. Cela garantit que la page est authentique et n’a pas été manipulée.
 
 | [![google-chrome](../icons/google-chrome.png)](zert_chrome.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](zert_edge.md) | [![firefox](../icons/firefox.png)](zert_firefox.md) | [![apple-safari](../icons/apple-safari.png)](zert_safari.md)     |
 | ----------------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |------------------------------------------------------------------|
@@ -18,7 +18,7 @@ Si vous souhaitez vous assurer que vous vous trouvez sur le portail de vote éle
 
 Vous devriez interrompre le processus de vote et en informer le canton (équipe d’assistance).
 
-Le fait qu’un navigateur affiche une empreinte numérique erronée signifie que le navigateur et la plate-forme de vote ne sont pas directement connectés. L’interruption de connexion n’est dans la plupart des cas pas liée à une tentative d’abus et est au contraire le résultat d’une mesure de protection. En effet, certaines entreprises procèdent par exemple à une telle interruption sur leur réseau entre les ordinateurs de leurs collaborateurs et les sites Internet afin d’éviter la transmission de données potentiellement dangereuses. Les antivirus peuvent également être configurés de cette manière.
+Un fingerprint (empreinte numérique) incorrect du certificat du site web signifie qu’il n’existe pas de connexion directe entre votre navigateur et le portail de vote. Dans la plupart des cas, cela n’indique pas une tentative d’abus, mais une mesure de protection. Par exemple, certaines entreprises interrompent la connexion directe aux plateformes Internet dans leurs réseaux afin de vérifier le trafic pour détecter des contenus nuisibles. Les programmes antivirus peuvent également fonctionner de cette manière et être configurés en conséquence.
 
 ## Effacer l’historique de votre navigateur
 
@@ -40,7 +40,7 @@ Pour s’assurer que le code HTML et JavaScript sur l’appareil de l’électeu
 
 ## Utiliser un mode de navigation sans add-on (mode incognito ou privé)
 
-Par mesure de précaution supplémentaire, nous vous recommandons d’utiliser un mode de navigation bloquant par défaut les add-on du navigateur. Sur Chrome ou Microsoft Edge, il s’agit du mode Incognito, sur Internet Explorer du mode InPrivate, et sur Safari du mode Navigation privée. Vous pouvez également contrôler manuellement les add-on et les extensions du navigateur, et les désactiver le cas échéant.
+Par mesure de sécurité supplémentaire, nous vous recommandons d’utiliser un mode de navigation qui bloque automatiquement les modules complémentaires. Dans Chrome et Microsoft Edge, il s’agit du mode Incognito, dans Firefox de la fenêtre privée et dans Safari du mode de navigation privée. Vous pouvez également vérifier manuellement si des modules complémentaires ou extensions sont actifs et les désactiver si nécessaire. Vous trouverez les instructions correspondantes ci-dessous.
 
 **Veuillez désactiver la fonction de traduction automatique de votre navigateur afin de garantir que les contenus du portail de vote électronique soient affichés correctement.**
 

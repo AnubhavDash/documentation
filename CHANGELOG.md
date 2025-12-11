@@ -1,5 +1,18 @@
 # Changelog
 
+## Update 2025-12-10
+
+### Added (1)
+
+- the [checksums](Trusted-Build) for E-Voting version 1.5.2.2 and Data Integration Service version 2.9.2.2.
+
+### Updated (4)
+
+- the [E-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository
+- the [Data-integration-service](https://gitlab.com/swisspost-evoting/e-voting/data-integration-service) repository
+- the [evoting-e2e-dev](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev) repository
+- the [Security Advices](Security-advices).
+
 ## Update 2025-11-21
 
 ### Added (1)

@@ -7,7 +7,5 @@
 2. Cliccar sin ils trais puncts. 
 3. Eleger **"Detagls da la segirezza da la connexiun"** cun il simbol dal clav. 
 4. Cliccar sin **"Detagls"**. 
-5. Cliccar sin il certificat cun il num da l’URL (p.ex. ct.evoting.ch – ct è l’abreviaziun dal chantun). 
-6. Scrollar fin a la fin da la fanestra fin che Vus vesais „IMPRONTAS“ e cumparegliais quest "SHA-256" code cun quel sin Voss attest da votar. El sto esser identic, cun excepziun da la visualisaziun che dependa dal navigatur.
-   
-**Indicaziun:** L’adressa-web sa cumpona adina uschia: ct.evoting.ch, «ct» stat per l’abreviaziun dal chantun correspundent. 
+5. Clicchez sin il certificat cun il num da l’URL (per exempel ct.evoting.ch, nua che ct è l’abreviaziun da Voss chantun).
+6. Scrollescha giu en la fanestra fin la secziun **"IMPRONTAS"** e cumparegliez il code SHA-256 mussà cun quel sin Voss attest da dretg da votar. Omadus codes ston esser identics, cun excepziun da eventualas differenzas da furmaziun tenor il navigatur.

@@ -6,9 +6,9 @@ Zusätzlich können Stimmberechtigte verschiedene Prüfungen an dem für die Sti
 
 Nachstehend sind die verschiedenen Massnahmen beschrieben.
 
-## Überprüfung des Fingerabdruck des Zertifikats
+## Überprüfung des Zertifikats des Wahl- und Abstimmungsportals
 
-Wenn Sie überprüfen möchten, ob Sie auf dem korrekten, offiziellen E-Voting-Portal sind, können Sie den Fingerabdruck des Zertifikats überprüfen. Tun Sie dies vor der elektronischen Stimmabgabe, können Sie ausschliessen, dass Sie sich auf einer manipulierten oder gefälschten Seite befinden. 
+Um sicherzugehen, dass Sie sich auf dem offiziellen Wahl- und Abstimmungsportal befinden, können Sie den sogenannten Fingerprint (Fingerabdruck) des Zertifikats prüfen. Damit stellen Sie sicher, dass die Seite echt ist und nicht manipuliert wurde.
 
 | [![google-chrome](../icons/google-chrome.png)](zert_chrome.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](zert_edge.md) | [![firefox](../icons/firefox.png)](zert_firefox.md) | [![apple-safari](../icons/apple-safari.png)](zert_safari.md) |
 | ----------------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |-------------------------------------------------------------|
@@ -16,9 +16,9 @@ Wenn Sie überprüfen möchten, ob Sie auf dem korrekten, offiziellen E-Voting-P
 
 ### Was mache ich, wenn mein Browser einen falschen Fingerabdruck anzeigt?
 
-Sie sollten den Stimmprozess abbrechen und die zuständige Stelle beim Kanton (Supportteam) informieren.
+Sie sollten den Stimmabgabeprozess abbrechen und die zuständige Stelle beim Kanton (Supportteam) informieren.
 
-Ein falsch angezeigter Fingerabdruck des Webseitenzertifikats bedeutet, dass keine direkte Verbindung zwischen dem Webbrowser und der Stimmplattform besteht. Die Unterbrechung wird in den meisten Fällen nicht mit einem Missbrauchsversuch sondern im Gegenteil mit einer Schutzmassnahme in Verbindung stehen. Beispielsweise unterbrechen bestimmte Unternehmen in ihren Netzwerken die Verbindung zwischen den Computern der Mitarbeitenden und den Internetplattformen, um den Datenverkehr auf schädliche Daten hin zu filtern. Auch Virenschutzprogramme können auf diese Weise eingesetzt werden und dementsprechend konfiguriert sein.
+Ein falsch angezeigter Fingerprint (Fingerabdruck) des Webseitenzertifikats bedeutet, dass keine direkte Verbindung zwischen dem Webbrowser und dem Wahl- und Abstimmungsportal besteht. In den meisten Fällen weist dies nicht auf einen Missbrauchsversuch hin, sondern auf eine Schutzmassnahme. Beispielsweise unterbrechen einige Unternehmen in ihren Netzwerken die direkte Verbindung zu Internetplattformen, um den Datenverkehr auf schädliche Inhalte zu prüfen. Auch Virenschutzprogramme können so arbeiten und entsprechend konfiguriert sein.
 
 ## Browserverlauf löschen
 
@@ -40,7 +40,7 @@ Um sicherzustellen, dass der HTML und Javascript-Code auf dem Gerät des/der Sti
 
 ## Browsermodus ohne Add-ons nutzen (Inkognito oder Private Modus)
 
-Als weitere Vorsichtsmassnahme empfehlen wir Ihnen die Nutzung eines Browsermodus, der Browser-Add-ons standardmässig unterbindet. Bei Chrome oder Microsoft Edge ist dies der Inkognito-Modus, beim Internet Explorer der InPrivate-Modus und im Safari der private Surfmodus. Sie können auch manuell die Add-ons und Browser-Erweiterungen prüfen und gegebenenfalls deaktivieren.
+Als zusätzliche Sicherheitsmassnahme empfehlen wir, einen Browsermodus zu verwenden, der Add-ons automatisch blockiert. In Chrome und Microsoft Edge ist dies der Inkognito-Modus, in Firefox das private Fenster und in Safari der private Surfmodus. Sie können zudem manuell prüfen, ob Add-ons oder Erweiterungen aktiv sind, und diese bei Bedarf deaktivieren. Entsprechende Anleitungen finden Sie unten.
 
 **Bitte schalten Sie die automatische Übersetzungsfunktion Ihres Browsers aus, um sicherzustellen, dass die Inhalte im Wahl- und Abstimmungsportal korrekt dargestellt werden.**
 

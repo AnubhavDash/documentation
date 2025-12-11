@@ -6,9 +6,9 @@ Plinavant han las votantas ed ils votants differentas pussaivladads da controlla
 
 Sutvart èn descrittas las differentas mesiras.
 
-## Examinar l'impronta dal certificat
+## Verificaziun dal certificat dal portal dals votants
 
-Sche Vus vulais controllar che Vus sajas sin il portal dad e-voting correct ed uffizial, pudais Vus examinar l'impronta dal certificat. Uschia pudais Vus excluder dad esser sin ina pagina manipulada u falsifitgada. Ils certificats vegnan utilisads per garantir l'autenticitad dal webserver adressà e per codar la colliaziun da communicaziun cun il server. Uschia pon ins differenziar paginas-web vardaivlas da falsifitgadas, era sch'ellas vesan or a prima vista sumegliant u tuttina.
+Per esser segir che Vus As chattais sin il uffizial portal dals votants, pudais Vus controllar l’impronta digitala (fingerprint) dal certificat. Uschia As assicurais Vus che la pagina è autentica e che ella n’è betg manipulada.
 
 | [![google-chrome](../icons/google-chrome.png)](zert_chrome.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](zert_edge.md) | [![firefox](../icons/firefox.png)](zert_firefox.md) | [![apple-safari](../icons/apple-safari.png)](zert_safari.md) |
 | ----------------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |-------------------------------------------------------------|
@@ -18,7 +18,7 @@ Sche Vus vulais controllar che Vus sajas sin il portal dad e-voting correct ed u
 
 Vus duessas interrumper il process da votar ed infurmar. il post responsabel dal Chantun (team da support).
 
-Sch'il navigatur inditgescha in'impronta dal certificat fallada, n'èn il navigatur e la plattafurma per vuschar betg colliads directamain. Per il solit na stat l'interrupziun betg en connex cun in abus, mabain è ina mesira da protecziun. Tschertas interpresas interrumpan per exempel en lur raits la colliaziun tranter ils computers da lur collavuraturs e las plattafurmas d'internet per filtrar datas nuschaivlas en il traffic da datas. Era programs per la protecziun cunter virus pon vegnir utilisads en questa moda ed esser configurads correspundentamain. Sche votants suspectan che lur vusch pudess vegnir legida a moda abusiva, èsi il meglier d'interrumper il process da vuschar e vuschar cun in auter computer u per correspundenza.
+In fingerprint (impronta digitala) sbaglià dal certificat dal sit web signifitga che na dat betg ina connexiun directa tranter Voss navigatur e il portal dals votants. En la gronda part dals cas inditgescha quai betg in emprova d’abus, mabain ina mesira da protecziun. Per exempel interrumpan tschertas interpresas la connexiun directa cun plattafurmas d’internet en lur raits per controllar il traffic da datas e chattar cuntegns privlus. Era programs d’antivirus pon lavurar uschia ed esser configurads correspundentamain.
 
 ## Stizzar la cronologia dal navigatur
 
@@ -40,7 +40,7 @@ Per verifitgar ch'il code da HTML e Javascript sin l'apparat da la votanta u dal
 
 ## Utilisar in modus dal navigatur senza add-ons (Incognito u il modus privat)
 
-Sco ulteriura mesira da segirezza recumandain nus a Vus d'utilisar in modus dal navigatur che supprima sco standard add-ons. Tar Chrome e Microsoft Edge è quai il modus "Inkognito", tar l'Internet Explorer "InPrivate" e tar Safari il modus da navigar privat. Vus pudais era verifitgar ed eventualmain deactivar manualmain ils add-ons e las extensiuns dal navigatur.
+Sco mesira da segirezza supplementara recumandain nus da duvrar in modus dal navigatur che blochescha automaticamain ils supplements. En Chrome ed en Microsoft Edge è quai il modus incognit, en Firefox la fanestra privata ed en Safari il modus da navigaziun privata. Vus pudais er controllar manualmain sche supplements u extensiuns èn activs ed deactivar quels sche necessari. Las instrucziuns correspundentas chattais Vus sutvart.
 
 **Per plaschair deactivai la funcziun da translaziun automatica da Voss navigatur per garantir che il cuntegn dal portal per la votaziun electronica vegnia mussà correctamain.**
 
