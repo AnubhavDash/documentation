@@ -1,5 +1,10 @@
 # Changelog
 
+## Update 2025-12-15
+
+### Added (1)
+- the [Trusted Build protocols](Trusted-Build/E-Voting/Release-1.5.2.2/Protocols) for E-Voting version 1.5.2.2.
+
 ## Update 2025-12-10
 
 ### Added (1)
