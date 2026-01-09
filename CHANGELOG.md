@@ -1,5 +1,15 @@
 # Changelog
 
+## Update 2026-01-09
+
+### Updated (5)
+
+- the [E-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository.
+- the [checksums](Trusted-Build) for E-Voting version 1.5.2.3.
+- the [evoting-e2e-dev](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev) repository.
+- the [Code of Conduct](CONTRIBUTING.md) containing minor formulation improvements and corrected hyperlinks.
+- Various minor corrections and adaptions of hyperlinks.
+
 ## Update 2025-12-15
 
 ### Added (1)

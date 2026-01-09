@@ -6,13 +6,13 @@ By accessing the programme material, you agree to comply with the Code of Conduc
 
 ## Introduction
 
-The developers, cryptographic experts and other specialists from Swiss Post are continuously improving the future e-voting system with universal verifiability. Swiss Post wants to be as transparent as possible about the functioning and security of the system and fosters collaboration with the community and the continuous improvement of the system.
+The developers, cryptographic experts and other specialists from Swiss Post are continuously improving the e-voting system with universal verifiability. Swiss Post wants to be as transparent as possible about the functioning and security of the system and fosters collaboration with the community and the continuous improvement of the system.
 
 For this purpose, Swiss Post has implemented the **e-voting community programme**. It governs public access and usage of the source code and other materials of Swiss Post's e-voting system. In addition, it includes a public bug bounty programme. Swiss Post provides a single point of contact (SPOC) for all matters related to the e-voting community programme.
 
 Swiss Post retains all rights to the source code and other materials, including copyright, patent rights and/or usage rights.
 
-The CoC will be updated to reflect changes in the e-voting regulations and will be continuously improved as the community's experience grows, as well as to cover new e-voting community programme features. More information about coming changes and the timeline can be found in our [FAQ](https://evoting-community.post.ch/en/help-and-contact/faq).
+The CoC will be updated to reflect changes in the e-voting regulations and will be continuously improved as the community's experience grows, as well as to cover new e-voting community programme features. More information about coming changes and the timeline can be found in our [Roadmap](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Product/Product_Roadmap.md?ref_type=heads).
 
 ## What you can expect from us
 
@@ -35,29 +35,29 @@ The e-voting community programme started on 19.01.2021. It is a continuous progr
 
 No registration is necessary for participating in the e-voting community programme. Your participation in the e-voting community programme is anonymous. It is your choice to provide us with contact information.
 
-The public e-voting community bug bounty programme started on 02.09.2021. Please note that participation in the bug bounty requires registration and proper identification on the Yes We Hack platform.
+The public e-voting community bug bounty programme started on 02.09.2021. Please note that participation in the bug bounty programme requires registration and proper identification on the Yes We Hack platform.
 
-We defined a single point of contact for all concerns of the participants. The [SPOC](https://evoting-community.post.ch/en/help-and-contact/support#contact) is responsible for any issues related to our voting solution you would like to discuss.
+We defined a single point of contact for all concerns of the participants. The [SPOC](https://swisspost-digital.ch/en/evoting-community/help-and-contact/support) is responsible for handling any questions or issues related to our voting solution you would like to discuss.
 
 ## Scope
 
 In the scope of the e-voting community programme are the source code, specifications, documentation and other materials that are available in the repositories under <https://gitlab.com/swisspost-evoting>.
 
-From 2022 onwards, Swiss Post conducts periodical public intrusion tests dedicated to the e-voting system of Swiss Post with a duration of 4 weeks each as part of the e-voting community programme bug bounty.
+From 2022 onwards, Swiss Post conducts periodic public intrusion tests dedicated to the Swiss Post e-voting system, each with a duration of about 4 weeks, as part of the e-voting community bug bounty programme.
 
-Everything that is not defined as in-scope, is out-of-scope. In case of doubt, please check with the [SPOC](https://evoting-community.post.ch/en/help-and-contact/support#contact) beforehand.
+Everything that is not defined as in-scope, is out-of-scope. In case of doubt, please check with the [SPOC](https://swisspost-digital.ch/en/evoting-community/help-and-contact/support) beforehand.
 
 ## Reporting
 
-Reports on any findings should be filed using the provided [channels](https://evoting-community.post.ch/en/contributions): via a GitLab Issue, an online form or a bug bounty report.
+Reports on any findings should be filed using the provided [channels](https://swisspost-digital.ch/en/evoting-community/contributions): via a GitLab Issue, an online form or a bug bounty report.
 
 A report should include:
 
-- a basic description of the issue in question
-- a list of affected components (e.g. CCM) and their precise location in the e-voting community programme repository
-- a step-by-step reproduction guide of the findings
-- if possible: accompanying evidence, e.g. screenshots, videos, proof of concept code, dumps, etc
-- contact information (recommended)
+- a basic description of the issue in question,
+- a list of affected components (e.g. CCM) and their precise location in the e-voting community programme repository,
+- a step-by-step reproduction guide of the findings,
+- if possible: accompanying evidence, e.g. screenshots, videos, proof of concept code, dumps, etc,
+- contact information (recommended).
 
 If using GitLab and you consider the severity of the finding to be high or critical, then we ask you to check the “confidential”-checkbox in the template. Issues reported via GitLab are public by default.
 
@@ -67,7 +67,7 @@ Findings are published on [GitLab](https://gitlab.com/swisspost-evoting) for pur
 
 The reporter of the findings will be credited if the reporter agrees to its publication. The reporter may remain anonymous or use an alias.
 
-You are free to publish your findings, but please give us a maximum of 90 days to analyse your report. As soon as we have analysed your report, we will give you a thumb up for publication. This allows us and the cantons to address the finding and to minimise risks.
+You are free to publish your findings, but please give us a maximum of 90 days to analyse your report. As soon as we have analysed your report, we will give you a thumbs-up for publication. This allows us and the cantons to address the finding and to minimise risks.
 
 ## Permitted use
 
@@ -77,7 +77,7 @@ You are allowed to make a copy. The license terms, copyright notices and attribu
 
 If you publish modifications, please respect the coordinated vulnerability disclosure policy. Modifications must be highlighted.
 
-The e-voting community programme does not allow you to use any information gained for commercial purposes and productive use, in particular, to use any part of code in any other software and services. In case of doubt, please check with the [SPOC](https://evoting-community.post.ch/en/help-and-contact/support#contact) beforehand.
+The e-voting community programme does not allow you to use any information gained for commercial purposes and productive use, in particular, to use any part of code in any other software and services. In case of doubt, please check with the [SPOC](https://swisspost-digital.ch/en/evoting-community/help-and-contact/support) beforehand.
 
 ## Legal safe harbour: consequences of complying with the Code of Conduct
 

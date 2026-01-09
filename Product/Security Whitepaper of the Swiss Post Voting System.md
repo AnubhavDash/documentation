@@ -475,7 +475,7 @@ The Infrastructure Whitepaper <sup>[[5](#references)]</sup> describes the measur
 - [5] [Infrastructure whitepaper](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Operations/Infrastructure%20whitepaper%20of%20the%20Swiss%20Post%20voting%20system.md).
 - [6] [The Federal Chancellery’s Ordinance on Electronic Voting](https://www.fedlex.admin.ch/eli/cc/2022/336/en).
 - [7] [E-Voting Documentation Landing Page](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/ABOUT.md).
-- [8] [E-Voting Swiss Post Community Website](https://evoting-community.post.ch).
+- [8] [E-Voting Swiss Post Community Website](https://swisspost-digital.ch/en/evoting-community).
 - [9] [E-Voting Security Advices Website](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Security-advices/en).
 - [10] [Trusted Build of the Swiss Post Voting System](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Trusted-Build/Trusted%20Build%20of%20the%20Swiss%20Post%20Voting%20System.md?ref_type=heads).
 - [11] [Symbolic models](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/tree/master/Symbolic-models).

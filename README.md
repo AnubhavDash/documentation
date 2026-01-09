@@ -2,7 +2,7 @@
 
 >**General information**
 >
->As part of the [**e-voting community programme**](https://evoting-community.post.ch/en), Swiss Post is disclosing the beta-version of its future e-voting system.
+>As part of the [**e-voting community programme**](https://swisspost-digital.ch/en/evoting-community), Swiss Post is disclosing its e-voting system.
 >
 >Get an overview [**about**](ABOUT.md) Swiss Post's e-voting system disclosure and all the related projects. Before you contribute please read [**how to submit**](REPORTING.md) and acknowledge our [**code of conduct**](CONTRIBUTING.md).  
 >
@@ -36,7 +36,7 @@ If you are looking for a specific document, we shortly describe what you can fin
 | [Product](Product)                   | Documentation related to the product e-voting and the secure software development process.                                                                                                                               | Information                    |
 | [Protocol](Protocol)                 | Contains the cryptographic protocol of the Swiss Post e-voting system in mathematical form. It demonstrates that the cryptographic elements protect voting secrecy and guarantee individual and universal verifiability. | Specifications                 |
 | [Reports](Reports)                   | Contains reports and articles about the e-voting system.                                                                                                                                                                 | Information                    |
-| [Security advices](Security-advices) | Tips and instructions that voters can carry out on the device used for voting to ensure their vote has not been manipulated.                                                                                             | Information for voters         |
+| [Security advice](Security-advices) | Tips and instructions that voters can carry out on the device used for voting to ensure their vote has not been manipulated.                                                                                             | Information for voters         |
 | [Symbolic-models](Symbolic-models)   | We provide a symbolic model of the Swiss Post Voting System and use the cryptographic protocol verifier ProVerif to prove verifiability (both individual and universal) and vote privacy.                                | Specifications, ProVerif files |
 | [System](System)                     | The specifications of the system, the verifier, and the architecture.                                                                                                                                                    | Specifications                 |
 | [Testing](Testing)                   | Disclosure of our testing policies and procedures.                                                                                                                                                                       | Processes                      |
@@ -44,13 +44,17 @@ If you are looking for a specific document, we shortly describe what you can fin
 
 ## FAQ
 
-Answers to frequently asked questions on the community programme and definition of terms can be found in the [FAQ](https://evoting-community.post.ch/en/help-and-contact/faq) section of the community website.
+Answers to frequently asked questions on the community programme and definition of terms can be found in the [FAQ](https://swisspost-digital.ch/en/evoting-community/help-and-contact/faq) section of the community website.
 
 ## Changelog
 
 Please consult our [changelog](CHANGELOG.md) for a summary of all notable changes made to the project.
 
+## Roadmap
+  
+More information about coming changes and the timeline can be found in our [Roadmap](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Product/Product_Roadmap.md?ref_type=heads).
+
 ## Support & contact
 
-If you have any questions or require help, please do not hesitate to [contact](https://evoting-community.post.ch/en/help-and-contact/support#contact) us.
+If you have any questions or require help, please do not hesitate to [contact](https://swisspost-digital.ch/en/evoting-community/help-and-contact/support) us.
 Our specialists will be pleased to answer your questions regarding cryptography, security, documentation, the Code of Conduct or any other subject relating to Swiss Post’s e-voting system.

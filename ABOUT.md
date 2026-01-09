@@ -9,7 +9,7 @@ This is why we initiated a community programme to provide access to the system f
 It will enable us to gradually improve the system, by considering findings.
 Disclosure at the end of the day strengthens the security of the e-voting system and the digitalization of democracy.  
 
-Please find additional information around the disclosure, announcements and blog posts dedicated [Community website.](https://evoting-community.post.ch/en)
+Please find additional information around the disclosure, announcements and blog posts dedicated [Community website.](https://swisspost-digital.ch/en/evoting-community)
 
 ## Overview e-voting disclosure on GitLab
 
@@ -49,11 +49,11 @@ You can contribute on the GitLab projects directly, find out how [here.](REPORTI
 
 ### Contribute via Online form
 
-Alternatively, you can enter your report via an [online form.](https://evoting-community.post.ch/en/contributions/submitting-findings)
+Alternatively, you can enter your report via an [online form.](https://swisspost-digital.ch/en/evoting-community/contributions/submitting-findings)
 
 ### Contribute via encrypted E-Mail
 
-Report your findings to us via encrypted e-mail. [Use the Incamail service for this purpose.](https://evoting-community.post.ch/en/contributions/submitting-findings)
+Report your findings to us via encrypted e-mail. [Use the Incamail service for this purpose.](https://swisspost-digital.ch/en/evoting-community/contributions/submitting-findings)
 
 ### Contribute under the Bug Bounty programme
 
@@ -71,13 +71,17 @@ _To submit findings under the Bug Bounty programme identification and registrati
   
 ## FAQ  
   
-Answers to frequently asked questions on the community programme and definition of terms can be found in the [FAQ](https://evoting-community.post.ch/en/help-and-contact/faq) section of the community website.
+Answers to frequently asked questions on the community programme and definition of terms can be found in the [FAQ](https://swisspost-digital.ch/en/evoting-community/help-and-contact/faq) section of the community website.
   
 ## Changelog  
   
 Please consult our [changelog](CHANGELOG.md) for a summary of all notable changes made to the project.  
+
+## Roadmap
   
+More information about coming changes and the timeline can be found in our [Roadmap](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Product/Product_Roadmap.md?ref_type=heads).
+
 ## Support & contact  
   
-If you have any questions or require help, please do not hesitate to [contact](https://evoting-community.post.ch/en/help-and-contact/support#contact) us.
+If you have any questions or require help, please do not hesitate to [contact](https://swisspost-digital.ch/en/evoting-community/help-and-contact/support) us.
 Our specialists will be pleased to answer your questions regarding cryptography, security, documentation, the Code of Conduct or any other subject relating to Swiss Post’s e-voting system.

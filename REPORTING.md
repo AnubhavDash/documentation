@@ -2,9 +2,9 @@
 
 You can hand in your contribution on three distinct channels:  
 
-- It is preferable that you report your findings to us via [GitLab](https://gitlab.com/swisspost-evoting), where you will find an overview of the various reports and can participate in discussions with our e-voting team and the community.  
+- It is preferable that you report your findings to us via [GitLab](https://gitlab.com/groups/swisspost-evoting/-/issues), where you will find an overview of the various reports and can participate in discussions with our e-voting team and the community.  
 
-- Alternatively, you can enter your report via [encrypted e-mail or an online form.](https://evoting-community.post.ch/en/contributions/submitting-findings)
+- Alternatively, you can enter your report via [encrypted e-mail or an online form.](https://swisspost-digital.ch/en/evoting-community/contributions/submitting-findings)
 
 - As part of its [bug bounty programme](https://yeswehack.com/programs/swiss-post-evoting), Swiss Post rewards anyone who reports a confirmed vulnerability. You can apply retroactively for a reward for confirmed reports submitted via GitLab or the online form by entering them additionally on the bug bounty platform or submitting them directly on Yes We Hack.  
 
@@ -41,11 +41,11 @@ Please use this scheme to assess the severity of your findings, when you report 
 
 **Critical**  
 The exploitation of the finding compromises the application, the system or the voting process severely.  
-The exploitation is straightforward to set up. [Important note](#Important-note)
+The exploitation is straightforward to set up. Please see the [Important note](#Important-note) below.
 
 **High**  
 The exploitation of the finding could potentially compromise the application, the system or the voting process.  
-The exploitation is hard to set up. [Important note](#Important-note)
+The exploitation is hard to set up. Please see the [Important note](#Important-note) below.
   
 **Medium**
 The exploitation of the finding provides limited non-critical access.  
@@ -86,6 +86,6 @@ If you have any other unanswered questions or just want to find out more about h
 [GitLab Docs](https://docs.gitlab.com/ee/user/project/issues/)
 
 Find answers to frequently asked questions about the community programme, definition of terms and more on our
-[community website](https://evoting-community.post.ch/en/).
+[community website](https://swisspost-digital.ch/en/evoting-community).
 
-If you have additional questions or require help, please do not hesitate to [contact us](https://evoting-community.post.ch/en/help-and-contact/support#contact). Our specialists will be pleased to answer your questions regarding cryptography, security, documentation, the Code of Conduct or any other subject relating to Swiss Post’s e-voting system.
+If you have additional questions or require help, please do not hesitate to [contact us](https://swisspost-digital.ch/en/evoting-community/help-and-contact/support). Our specialists will be pleased to answer your questions regarding cryptography, security, documentation, the Code of Conduct or any other subject relating to Swiss Post’s e-voting system.
