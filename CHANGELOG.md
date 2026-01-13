@@ -1,5 +1,12 @@
 # Changelog
 
+## Update 2026-01-13
+
+### Added (2)
+- the [Swiss Post’s response report to the expert's examination on Release 1.5 (Scope 1,2,3)](Reports/Examinations)
+- the [Trusted Build and Deployment Acceptance protocols](Trusted-Build/E-Voting/Release-1.5.2.3/Protocols) for the latest productive version of the E-Voting.
+
+
 ## Update 2026-01-09
 
 ### Updated (5)
