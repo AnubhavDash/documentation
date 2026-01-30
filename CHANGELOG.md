@@ -1,5 +1,14 @@
 # Changelog
 
+## Update 2026-01-30
+
+### Added (1)
+- the [Swiss Post’s response report to the expert's examination on Release 1.5 (Scope 4)](Reports/Examinations)
+
+### Updated (2)
+- the [Security Advices](Security-advices).
+- the [Technical Specifications of the Main Components](Operations/Technical%20specifications%20of%20the%20main%20components%20of%20the%20e-voting%20system.md)
+
 ## Update 2026-01-13
 
 ### Added (2)

@@ -1,8 +1,8 @@
 ---
 layout: article  
 title: Technical specifications of the main components of the e-voting system  
-author: © 2025 Swiss Post Ltd.  
-date: "2025-11-21"  
+author: © 2026 Swiss Post Ltd.  
+date: "2026-01-27"  
 
 toc-own-page: true  
 titlepage: true  
@@ -39,8 +39,8 @@ Unless a version update fixes a critical vulnerability, we update OS versions in
 | Software                           | Version | Dynamic |
 |------------------------------------|---------|---------|
 | SE Linux                           | 2.9     | Yes     |
-| Apache                             | 2.4.65  | Yes     |
-| └ OpenSSL                          | 3.0.18  | Yes     |
+| Apache                             | 2.4.66  | Yes     |
+| └ OpenSSL                          | 3.5.4   | Yes     |
 | └ mod_qos                          | 11.76   | Yes     |
 | ModSecurity                        | 2.9.12  | Yes     |
 
@@ -62,7 +62,7 @@ Unless a version update fixes a critical vulnerability, we update OS versions in
 | Software                           | Version | Dynamic |
 |------------------------------------|---------|---------|
 | Adoptium Temurin OpenJDK JRE       | 21.0.9  | Yes     |
-| Apache HTTPD                       | 2.4.65  | Yes     |
+| Apache HTTPD                       | 2.4.66  | Yes     |
 | Apache ActiveMQ Artemis            | 2.44.0  | Yes     |
 | PostgreSQL                         | 17.6    | Yes     |
 

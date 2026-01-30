@@ -7,7 +7,7 @@
 2. Fare un clic su **"Connessione sicura”**.
 2. Fare un clic su **"Ulteriori informazioni”**.
 3. Nel menu **Sicurezza**, fare clic su **"Mostra certificato”**.
-4. Nella sezione **Impronte digitali**, confrontare il valore SHA-256 con quello della tessera elettorale. Deve **essere identico**.
+4. Nella sezione **Impronte digitali**, confrontare il valore SHA-256 con quello della carta di legittimazione. Deve **essere identico**.
 
 **Screenshot Passo: 1**
 

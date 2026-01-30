@@ -1,8 +1,8 @@
 ---
 layout: article
 title: Security Whitepaper of the Swiss Post Voting System
-author: © 2025 Swiss Post Ltd.
-date: "2025-06-20"
+author: © 2026 Swiss Post Ltd.
+date: "2026-01-26"
 
 toc-own-page: true
 titlepage: true
@@ -20,10 +20,10 @@ The Security Whitepaper outlines the core high-level mechanisms that collectivel
 Recognizing the critical importance of trust in democratic processes, the document highlights several fundamental security pillars:
 
 - the cryptographic protocol,
-- threat modelling,
+- threat modeling,
 - compliance with the ordinance,
 - data protection,
-- organization measures,
+- organizational measures,
 - public scrutiny,
 - development security,
 - deployment security,
@@ -37,7 +37,7 @@ The cryptographic protocol details essential building blocks such as encryption,
 Ensuring the correctness of both the cryptographic protocol and its implementation is paramount to maintaining the overall security of the Swiss Post Voting System
 
 We publish multiple documents explaining the Swiss Post Voting system's cryptographic protocol,
-demonstrating that we fulfil the legal requirements for electronic voting in Switzerland (Federal Chancellery Ordinance on Electronic Voting - OEV <sup>[[6](#references)]</sup>):
+demonstrating that we fulfill the legal requirements for electronic voting in Switzerland (Federal Chancellery Ordinance on Electronic Voting - OEV <sup>[[6](#references)]</sup>):
 
 - Computational proof <sup>[[2](#references)]</sup>
 - Symbolic proof <sup>[[11](#references)]</sup>
@@ -45,7 +45,7 @@ demonstrating that we fulfil the legal requirements for electronic voting in Swi
 - Verifier specification <sup>[[12](#references)]</sup>
 - Crypto primitives specification <sup>[[13](#references)]</sup>
 
-## Threat Modelling
+## Threat Modeling
 
 Threat modeling is a structured process used to identify, analyze, and mitigate potential security threats within a system.
 It involves understanding the system's architecture, identifying potential attack vectors, and assessing the impact of various threats.
@@ -207,7 +207,7 @@ This scope focuses on evaluating the cryptographic protocol to ensure it meets t
 - **Protocol Participants and Communication Channels:** The protocol must define the abstract protocol participants (e.g., voter's device, control components) and their communication channels.
 - **Security Goals:** The protocol must fulfill security objectives such as verifiability, voting secrecy, and effective authentication.
 - **Trust Assumptions:** Each security goal must outline the strongest permissible assumptions about the trustworthiness of system participants and communication channels.
-- **Proof of Security:** The protocol must include both cryptographic and symbolic proofs demonstrating compliance with security goals. These cryptographic proof should rely on well-established assumptions and models such as:
+- **Proof of Security:** The protocol must include both cryptographic and symbolic proofs demonstrating compliance with security goals. The cryptographic proof should rely on well-established assumptions and models such as:
   - **Random Oracle Model**
   - **Decisional Diffie-Hellman assumption**
   - **Fiat-Shamir heuristic**
@@ -321,7 +321,7 @@ These organizational practices collectively ensure adherence to legal obligation
 
 ## Public Scrutiny
 
-The Federal Chancellery's Ordinance <sup>[[6](#references)]</sup> sets specific requirements regarding transparency, bug bounty programs and public intrusion tesets. Relevant excerpts include:
+The Federal Chancellery's Ordinance <sup>[[6](#references)]</sup> sets specific requirements regarding transparency, bug bounty programs and public intrusion tests. Relevant excerpts include:
 
 **Art. 11 – Disclosure of the source code and documentation:**
 
@@ -411,7 +411,7 @@ Alongside the source code, comprehensive documentation for the system—includin
 
 **End-2-End Test**
 
-Researchers and interested parties are provided with resources to independently deploy and operate the complete e-voting system on their own infrastructure. This allows for simulation of realistic  scenarios, including running election events with authentic data and conducting security tests, as well as making modifications to the source code for research purposes. The possibility of running end-to-end tests provides researchers with a better understanding of the cryptographic protocol and facilitates public scrutiny. Swiss Post publishes tools for performing end-2-end tests as well as instructions in a dedicated repository <sup>[[20](#references)]</sup>.
+Researchers and interested parties are provided with resources to independently deploy and operate the complete e-voting system on their own infrastructure. This allows for simulation of realistic scenarios, including running election events with authentic data and conducting security tests, as well as making modifications to the source code for research purposes. The possibility of running end-to-end tests provides researchers with a better understanding of the cryptographic protocol and facilitates public scrutiny. Swiss Post publishes tools for performing end-2-end tests as well as instructions in a dedicated repository <sup>[[20](#references)]</sup>.
 
 ### Bug Bounty Programme
 
@@ -446,12 +446,12 @@ The  architecture document <sup>[[3](#references)]</sup> outlines the Swiss Post
 Swiss Post implements multiple practices and measures to ensure the integrity and security of applications upon deployment to production environments.
 
 First, Swiss Post employs a trusted build and deployment process, ensuring that deployed artifacts faithfully represent the published and examined source code.
-Further details are provided in the trusted build concept <sup>[[10](#references)]</sup> .
+Further details are provided in the trusted build concept <sup>[[10](#references)]</sup>.
 
 Moreover, Swiss Post implements operational and procedural safeguards during election events.
-For example, after deploying the productive infrastructure, Swiss Post initiates a so-called "red phase,"
+For example, after deploying the productive infrastructure, Swiss Post initiates a so-called "red phase",
 during which system modifications are prohibited and infrastructure access is strictly controlled.
-his red phase continues until the election event concludes.
+This red phase continues until the election event concludes.
 
 Additionally, special attention is dedicated to components deployed on cantonal premises.
 Although these systems remain under cantonal control, Swiss Post defines recommendations <sup>[[19](#references)]</sup>  to harden the cantonal infrastructure.

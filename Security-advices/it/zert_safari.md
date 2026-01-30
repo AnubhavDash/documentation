@@ -5,7 +5,7 @@
 
 1. Fare un clic sul **simbolo del lucchetto** del browser nella barra degli indirizzi, contrassegnato da una freccia nella schermata.
 2. Selezionare **"Mostra certificato”**.
-3. Scorrere in fondo alla finestra fino a visualizzare **Impronte digitali** e confrontare questo codice con quello riportato sulla tessera elettorale. Deve essere identico.
+3. Scorrere in fondo alla finestra fino a visualizzare **Impronte digitali** e confrontare questo codice con quello riportato sulla carta di legittimazione. Deve essere identico.
 
 **Screenshot Passo: 1**
 
