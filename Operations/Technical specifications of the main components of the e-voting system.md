@@ -40,7 +40,7 @@ Unless a version update fixes a critical vulnerability, we update OS versions in
 |------------------------------------|---------|---------|
 | SE Linux                           | 2.9     | Yes     |
 | Apache                             | 2.4.66  | Yes     |
-| └ OpenSSL                          | 3.5.4   | Yes     |
+| └ OpenSSL                          | 3.5.5   | Yes     |
 | └ mod_qos                          | 11.76   | Yes     |
 | ModSecurity                        | 2.9.12  | Yes     |
 
