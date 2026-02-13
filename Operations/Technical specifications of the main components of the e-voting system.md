@@ -2,7 +2,7 @@
 layout: article  
 title: Technical specifications of the main components of the e-voting system  
 author: © 2026 Swiss Post Ltd.  
-date: "2026-01-27"  
+date: "2026-02-10"  
 
 toc-own-page: true  
 titlepage: true  
@@ -23,18 +23,18 @@ Unless a version update fixes a critical vulnerability, we update OS versions in
 
 ## Software and Hardware Components – Control Components Server
 
-| Hardware                  | OS         | Version                       | Dynamic | 
-|---------------------------|------------|-------------------------------|---------|
-| ProLiant BL460c Gen10     | Redhat     | RHEL 9.6                      | No      |
-| ProLiant BL460c Gen10     | Debian     | 12.12                         | No      |
-| ProLiant BL460c Gen10     | Ubuntu     | 24.04                         | No      |
-| ProLiant DL385 Gen10      | Windows    | Server 2022 Standard          | No      |
+| Hardware (Processor)      | OS      | Version              | Dynamic |
+| ------------------------- | ------- | -------------------- | ------- |
+| Cisco UCS C240 M7 (Intel) | Redhat  | RHEL 9.7             | No      |
+| Cisco UCS C245 M8 (AMD)   | Debian  | 13.3                 | No      |
+| Cisco UCS C245 M8 (AMD)   | Ubuntu  | 24.04                | No      |
+| Cisco UCS C240 M7 (Intel) | Windows | Server 2022 Standard | No      |
 
 ## Software and Hardware Components – Reverse Proxy Server
 
-| Hardware                  | OS          | Version                      | Dynamic |
+| Hardware (Processor)      | OS          | Version                      | Dynamic |
 |---------------------------|-------------|------------------------------|---------|
-| UCS B200 M6               | RedHat      | RHEL 9.6                     | No      |
+| Cisco UCS B200 M6 (Intel) | RedHat      | RHEL 9.7                     | No      |
 
 | Software                           | Version | Dynamic |
 |------------------------------------|---------|---------|
@@ -48,7 +48,7 @@ Unless a version update fixes a critical vulnerability, we update OS versions in
 
 | Hardware                  | OS          | Version                      | Dynamic |
 |---------------------------|-------------|------------------------------|---------|
-| Virtual Machine           | RedHat      | RHEL 9.6                     | No      |
+| Virtual Machine           | RedHat      | RHEL 9.7                     | No      |
 
 | Software                           | Version                      | Dynamic |
 |------------------------------------|------------------------------|---------|
