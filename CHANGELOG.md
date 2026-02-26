@@ -1,5 +1,13 @@
 # Changelog
 
+## Update 2026-02-26
+
+### Added (1)
+- the [checksums](Trusted-Build) for E-Voting version 1.5.3.2
+
+### Updated (1)
+- the [E-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository.
+
 ## Update 2026-02-13
 
 ### Added (1)

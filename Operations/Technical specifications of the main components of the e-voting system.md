@@ -2,7 +2,7 @@
 layout: article  
 title: Technical specifications of the main components of the e-voting system  
 author: © 2026 Swiss Post Ltd.  
-date: "2026-02-10"  
+date: "2026-02-26"  
 
 toc-own-page: true  
 titlepage: true  
@@ -64,7 +64,7 @@ Unless a version update fixes a critical vulnerability, we update OS versions in
 | Adoptium Temurin OpenJDK JRE       | 21.0.9  | Yes     |
 | Apache HTTPD                       | 2.4.66  | Yes     |
 | Apache ActiveMQ Artemis            | 2.44.0  | Yes     |
-| PostgreSQL                         | 17.6    | Yes     |
+| PostgreSQL                         | 17.9    | Yes     |
 
 **Note: The libraries used (from Maven Central) to create the e-voting software components are part of the publication and are not listed separately here.**
  
