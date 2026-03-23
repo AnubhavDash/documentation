@@ -2,6 +2,7 @@
 
 ## Browserverlauf löschen in Microsoft Edge
 
+ℹ️ Im Inkognito‑ bzw. Privatmodus wird kein Browserverlauf gespeichert. Die nachfolgenden Schritte sind daher nur für den normalen Modus relevant.
 1. Klicken Sie auf die **"drei Striche"** ganz unten rechts, hier im Screenshot mit einem Pfeil markiert.
 2. Wählen Sie den Menüpunkt **Einstellungen.**
 3. Klicken Sie nun in dieser Maske unter **"Datenschutz, Sicherheit und Dienste"** auf **"Browserdaten löschen"**.

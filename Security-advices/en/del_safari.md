@@ -2,6 +2,7 @@
 
 ## Deleting browsing history in Safari
 
+ℹ️ In incognito or private mode, no browsing history is saved. The following steps therefore only apply to normal mode.
 1. Click on the **Safari** menu item.
 2. Click on the **Delete history...** menu item.
 3. Select in the dropdown list at least the period that includes the process of your electronic voting. For instance, select the **Last hour** entry.

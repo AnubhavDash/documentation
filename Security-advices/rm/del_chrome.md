@@ -3,6 +3,7 @@
 ## Stizzar la cronologia dal navigatur en Google Chrome
 
 
+ℹ️ En il modus d’incognito resp. en il modus privat na vegn betg arcunà in decurs dal navigatur. Ils suandants pass èn pia mo relevants per il modus normal.
 1. Cliccar sin la **"trais puncts"** "Adattar ed administrar la crome" qua segna il monitur cun la pitga.
 2. Tscherni il punct da menu **"Stizzar datas da navigatur"**.
 3. Tscherni en la glista da drropdown almain quella perioda che cumpiglia il proceder da Vossa votaziun electronica. Tscherni per exempel l'inscripziun **"L'ultima ura"**.

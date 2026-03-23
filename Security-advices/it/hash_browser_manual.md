@@ -11,20 +11,20 @@
 
 1. Cercate l’**hash SHA256** dei file JavaScript **main.js** nei protocolli dei Cantoni e degli esperti che sono stati pubblicati. Il link ai protocolli si trova sul portale di voto sotto la voce **Trusted Build**.
 
-2. Avviare il processo di votazione e aprire in seguito gli **Strumenti di sviluppo** del browser in uno dei seguenti modi:
+2. Avviate il processo di votazione e aprite in seguito gli **Strumenti di sviluppo** del browser in uno dei seguenti modi:
    - Premete **F12** sulla tastiera o
    - Premete **Ctrl+Shift+I** sulla tastiera o
    - Cliccate sui **puntini di sospensione**, poi su **Altri strumenti** e in seguito su **Strumenti di sviluppo**
 
-3. Cliccate sulla scheda **Sources** e selezionare il file **main.js**
+3. Cliccate sulla scheda **Sources** e selezionate il file **main.js**.
 
-4. Disattivare la funzione di stampa corretta (se l'icona è blu, allora è attiva).
+4. Disattivate la funzione di **pretty print** (se l'icona è blu, allora è attiva).
 
 ![img](../img/rules/general/prettyprint.png)
 
-5. Copiare il contenuto del file in una qualsiasi pagina di conversione dell'hash SHA256 e lasciare che calcoli l'hash **SHA256**.
+5. Copiate il contenuto del file in una qualsiasi pagina di calcolo dell'hash SHA256 e lasciate che calcoli l'hash **SHA256**.
 
-6. Confrontate il **valore hash** visualizzato con il valore hash indicato nei protocolli pubblicati. Tenete presente che l’SHA-256 calcolato manualmente viene normalmente visualizzato in [formato Base16](https://www.rfc-editor.org/rfc/rfc4648#section-8), mentre il tag `Integrity` indica, conformemente alla [raccomandazione W3C](https://www.w3.org/TR/SRI/), il valore hash SHA-384 in [formato Base64](https://www.rfc-editor.org/rfc/rfc4648#section-4). Inoltre potete verificare anche i valori hash visualizzati sul portale di voto.
+6. Confrontate il **valore hash** visualizzato con il valore hash indicato nei protocolli pubblicati. Tenete presente che l’SHA-256 calcolato manualmente viene normalmente visualizzato in [formato Base16](https://www.rfc-editor.org/rfc/rfc4648#section-8), mentre il tag `integrity` indica, conformemente alla [raccomandazione W3C](https://www.w3.org/TR/SRI/), il valore hash SHA-384 in [formato Base64](https://www.rfc-editor.org/rfc/rfc4648#section-4). Inoltre potete verificare anche i valori hash visualizzati sul portale di voto.
 
 **Se le due sequenze di caratteri sono identiche, il file HTML o JavaScript non è stato modificato.**
 

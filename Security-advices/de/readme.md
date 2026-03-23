@@ -12,7 +12,7 @@ Um sicherzugehen, dass Sie sich auf dem offiziellen Wahl- und Abstimmungsportal 
 
 | [![google-chrome](../icons/google-chrome.png)](zert_chrome.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](zert_edge.md) | [![firefox](../icons/firefox.png)](zert_firefox.md) | [![apple-safari](../icons/apple-safari.png)](zert_safari.md) |
 | ----------------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |-------------------------------------------------------------|
-| [Google Chrome](zert_chrome.md)           | [Edge](zert_edge.md)                                         | [Firefox](zert_firefox.md)               | [Safari](zert_safari.md)    <br/> [Safari IOS](zert_safari_ios.md)                                 |    [Safari Mobile](del_safarimobile.md)    |
+| [Google Chrome](zert_chrome.md)           | [Edge](zert_edge.md)                                         | [Firefox](zert_firefox.md)               | [Safari](zert_safari.md)    <br/> [Safari iOS](zert_safari_ios.md)                                 |
 
 ### Was mache ich, wenn mein Browser einen falschen Fingerabdruck anzeigt?
 
@@ -34,9 +34,9 @@ Wenn Sie sicher sein wollen, dass auf Ihrem Gerät (Computer, Tablet, Smartphone
 Um sicherzustellen, dass der HTML und Javascript-Code auf dem Gerät des/der Stimmberechtigten die vorhergesehenen Operationen durchführt und die Stimme korrekt verschlüsselt, kann der/die Stimmberechtigte die Integrität des HTML und Javascript Codes prüfen. Dafür kann der/die Stimmberechtigte die Hashwerte der betroffenen HTML und Javascript-Dateien mit den Werten vergleichen, die in den publizierten Protokollen der Kantone und der externen Experten sowie auf dem Portal zur elektronischen Stimmabgabe publiziert sind. Bitte beachten Sie, dass die Integrität des HTML Codes nur manuell geprüft werden kann.
 
 | [![Microsoft-Edge](../icons/microsoft-edge.png)](hash_browser_automatic.md) |
-| ------------------------------------------------------------ 
-| [automatische Prüfung (SHA384-Hash)](hash_browser_automatic.md)
-| [manuelle Prüfung (SHA256-Hash)](hash_browser_manual.md)                                       
+| ------------------------------------------------------------ |
+| [automatische Prüfung (SHA384-Hash)](hash_browser_automatic.md) |
+| [manuelle Prüfung (SHA256-Hash)](hash_browser_manual.md) |
 
 ## Browsermodus ohne Add-ons nutzen (Inkognito oder Private Modus)
 
@@ -55,5 +55,5 @@ Als zusätzliche Sicherheitsmassnahme empfehlen wir, einen Browsermodus zu verwe
 Um die Stimmabgabe zu ermöglichen, empfehlen wir die Aktivierung der Zeitsynchronisierung auf Ihrem Gerät.
 
 | [![Microsoft-Edge](../icons/time.png)](timecheck.md) |
-| ------------------------------------------------------------ 
-| [Anleitung zur Anzeige und Synchronisierung der Systemzeit](timecheck.md)
+| ------------------------------------------------------------ |
+| [Anleitung zur Anzeige und Synchronisierung der Systemzeit](timecheck.md) |

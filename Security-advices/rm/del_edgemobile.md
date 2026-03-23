@@ -3,6 +3,7 @@
 ## Stizzar la cronologia dal navigatur en Microsoft Edge
 
 
+ℹ️ En il modus d’incognito resp. en il modus privat na vegn betg arcunà in decurs dal navigatur. Ils suandants pass èn pia mo relevants per il modus normal.
 1. Cliccar sin la **"trais lingias orizontalas"** dal tuttafatg sut a dretga, qua cun ina pitga en il monitur.
 2. Tscherni il punct da menu **Pretaziuns.**
 3. Cliccai ussa en questa mascra sut **"Protecziun da datas, segirezza e servetschs"** sin **"Stizzar datas da navigatur"**.

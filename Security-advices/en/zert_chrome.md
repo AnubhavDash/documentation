@@ -11,4 +11,4 @@
 
 ![Screenshot Step: 1](../img/rules/chrome/de/z1.png)
 
-**Hinweis:** The web address is always composed as follows: ct.evoting.ch, where ‘ct’ stands for the abbreviation of the respective canton.
+**Note:** The web address is always composed as follows: ct.evoting.ch, where 'ct' stands for the abbreviation of the respective canton.

@@ -2,6 +2,7 @@
 
 ## Deleting the browser cache in iOS
 
+ℹ️ In incognito or private mode, no browsing history is saved. The following steps therefore only apply to normal mode.
 1. In your iPhone, go to **Settings** and select **Apps** then **Safari**
 2. Select **Clear history and website data**.
 3. Confirm your selection and click on **"Clear History and Data".**

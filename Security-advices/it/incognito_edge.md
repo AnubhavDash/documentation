@@ -3,8 +3,8 @@
 ## Abilitare la modalità InPrivate in Microsoft Edge
 
 
-1. Fare un clic sui **“tre puntini"** ’Impostazioni e altro”, contrassegnati da una freccia nella schermata.
-2. Fare un clic su **"Nuova finestra InPrivate”**.
+1. Fare clic sui **"tre puntini"** (**"Impostazioni e altro"**), contrassegnati da una freccia nella schermata.
+2. Fare clic su **"Nuova finestra InPrivate"**.
 3. Continuare a lavorare nella nuova **finestra privata**, riconoscibile dallo **sfondo scuro**.
 
 **Screenshot Passo: 1**

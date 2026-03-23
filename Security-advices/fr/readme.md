@@ -12,7 +12,7 @@ Pour vous assurer que vous vous trouvez sur le portail de vote officiel, vous po
 
 | [![google-chrome](../icons/google-chrome.png)](zert_chrome.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](zert_edge.md) | [![firefox](../icons/firefox.png)](zert_firefox.md) | [![apple-safari](../icons/apple-safari.png)](zert_safari.md)     |
 | ----------------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |------------------------------------------------------------------|
-| [Google Chrome](zert_chrome.md)           | [Edge](zert_edge.md)                                         | [Firefox](zert_firefox.md)               | [Safari](zert_safari.md)  <br/> [Safari IOS](zert_safari_ios.md) |       |
+| [Google Chrome](zert_chrome.md)           | [Edge](zert_edge.md)                                         | [Firefox](zert_firefox.md)               | [Safari](zert_safari.md)  <br/> [Safari iOS](zert_safari_ios.md) |
 
 ### Que fais-je si mon navigateur Internet affiche une empreinte numérique erronée?
 
@@ -35,8 +35,8 @@ Pour s’assurer que le code HTML et JavaScript sur l’appareil de l’électeu
 
 | [![Microsoft-Edge](../icons/microsoft-edge.png)](hash_browser_automatic.md) |
 | ------------------------------------------------------------ |
-| [Contrôle automatique (SHA384-Hash)](hash_browser_automatic.md)
-| [Contrôle manuel (SHA256-Hash)](hash_browser_manual.md)   
+| [Contrôle automatique (SHA384-Hash)](hash_browser_automatic.md) |
+| [Contrôle manuel (SHA256-Hash)](hash_browser_manual.md) |
 
 ## Utiliser un mode de navigation sans add-on (mode incognito ou privé)
 
@@ -55,4 +55,4 @@ Pour permettre le vote, nous vous recommandons d'activer la synchronisation de l
 
 | [![Microsoft-Edge](../icons/time.png)](timecheck.md) |
 | ------------------------------------------------------------ |
-| [Guide d'affichage et de synchronisation de l'heure système](timecheck.md)
+| [Guide d'affichage et de synchronisation de l'heure système](timecheck.md) |

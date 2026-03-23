@@ -2,10 +2,10 @@
 
 ## Cancellare la cache del browser su iOS
 
-
+ℹ️ In modalità di navigazione in incognito o privata, la cronologia di navigazione non viene salvata. I passaggi seguenti sono quindi rilevanti solo per la modalità normale.
 1. Accedere a **Impostazioni** sull'iPhone e selezionare **App** e dopo **Safari**.
-2. Selezionare **“Cancella dati siti web e cronologia”**.
-3. Confermare il messaggio cliccando su **"Cancella cronologia”**.
+2. Selezionare **"Cancella dati siti web e cronologia"**.
+3. Confermare il messaggio cliccando su **"Cancella cronologia"**.
 
 **Screenshot Passo: 1**
 

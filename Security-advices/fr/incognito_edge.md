@@ -3,7 +3,7 @@
 ## Activer le mode InPrivate dans Microsoft Edge
 
 
-1. Cliquez sur les **"trois points“** ”Paramètres et plus", marqués d'une flèche sur la capture d'écran.
+1. Cliquez sur les **"trois points"** (**"Paramètres et plus"**), marqués d'une flèche sur la capture d'écran.
 2. Cliquez sur **"Nouvelle fenêtre InPrivate"**.
 3. Continuez à travailler dans la nouvelle **fenêtre InPrivate**, que vous reconnaissez à son **fond sombre**.
 

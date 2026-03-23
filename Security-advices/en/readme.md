@@ -12,7 +12,7 @@ To ensure that you are on the official voter portal, you may check the certifica
 
 | [![google-chrome](../icons/google-chrome.png)](zert_chrome.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](zert_edge.md) | [![firefox](../icons/firefox.png)](zert_firefox.md) | [![apple-safari](../icons/apple-safari.png)](zert_safari.md) |
 | ----------------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |--------------------------------------------------------------|
-| [Google Chrome](zert_chrome.md)           | [Edge](zert_edge.md)                                         | [Firefox](zert_firefox.md)               | [Safari](zert_safari.md)    <br/> [Safari IOS](zert_safari_ios.md)            |       |
+| [Google Chrome](zert_chrome.md)           | [Edge](zert_edge.md)                                         | [Firefox](zert_firefox.md)               | [Safari](zert_safari.md)    <br/> [Safari iOS](zert_safari_ios.md)            |
 
 
 ### What do I do if my browser displays an incorrect fingerprint?
@@ -37,8 +37,8 @@ Please note that the integrity of the HTML code can only be manually verified.
 
 | [![Microsoft-Edge](../icons/microsoft-edge.png)](hash_browser_automatic.md) |
 | ------------------------------------------------------------ |
-| [automatic verification (SHA384-Hash)](hash_browser_automatic.md)
-| [manual verification (SHA256-Hash)](hash_browser_manual.md)   
+| [automatic verification (SHA384-Hash)](hash_browser_automatic.md) |
+| [manual verification (SHA256-Hash)](hash_browser_manual.md) |
 
 ## Use browser mode without add-ons (Incognito or Private Mode)
 
@@ -57,4 +57,4 @@ To enable voting, we recommend activating time synchronization on your device.
 
 | [![Microsoft-Edge](../icons/time.png)](timecheck.md) |
 | ------------------------------------------------------------ |
-| [Guide to Displaying and Synchronizing System Time](timecheck.md)
+| [Guide to Displaying and Synchronizing System Time](timecheck.md) |

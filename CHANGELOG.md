@@ -1,5 +1,10 @@
 # Changelog
 
+## Update 2026-03-20
+
+### Added (1)
+- the [Trusted Deployment Acceptance protocols](Trusted-Build/E-Voting/Release-1.5.3.2/Protocols) for the latest productive version of the E-Voting.
+
 ## Update 2026-03-10
 
 ### Added (1)

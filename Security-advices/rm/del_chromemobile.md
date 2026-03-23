@@ -3,6 +3,7 @@
 ## Stizzar la cronologia dal navigatur en Google Chrome Mobile iOS
 
 
+ℹ️ En il modus d’incognito resp. en il modus privat na vegn betg arcunà in decurs dal navigatur. Ils suandants pass èn pia mo relevants per il modus normal.
 1. Cliccar sin la **"trais puncts"* "Adattar ed administrar la crome" qua segna il monitur cun la pitga.
 2. Cliccar sin il punct da menu **Protecziun da datas e segirezza**.
 3. Tscherni il punct da menu **Extender las datas dal navigatur**.

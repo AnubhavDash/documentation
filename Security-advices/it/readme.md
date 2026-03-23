@@ -1,18 +1,18 @@
 # Consigli di sicurezza
 
-Gli elettori possono verificare autonomamente il corretto svolgimento del voto elettronico eseguendo il processo esplicato nelle istruzioni. In particolare, i codici di verifica generati prima di aver espresso il voto devono essere comparati con il codice di verifica ricevuto mediante i documenti fisici di voto.Per trasmettere il voto è necessario trascrivere sul dispositivo utilizzato il codice di conferma presente nella documentazione elettorale fisica.Anche il codice di finalizzazione che viene mostrato in seguito alla trasmissione del voto deve essere comparato con il codice di finalizzazione presente nei documenti fisici. Questa procedura prende il nome di verificabilità individuale. In questo modo gli elettori possono verificare se il loro voto è stato trasmesso senza variazioni e se è stato registrato correttamente all’interno dell’urna elettronica.
+Gli elettori possono verificare autonomamente il corretto svolgimento del voto elettronico seguendo il processo descritto nelle istruzioni. In particolare, i codici di verifica generati prima di aver espresso il voto devono essere confrontati con i codici di verifica ricevuti nei documenti fisici di voto. Per trasmettere il voto è necessario trascrivere sul dispositivo utilizzato il codice di conferma presente nella documentazione elettorale fisica. Anche il codice di finalizzazione visualizzato dopo la trasmissione del voto deve essere confrontato con il codice di finalizzazione presente nei documenti fisici. Questa procedura prende il nome di verificabilità individuale. In questo modo gli elettori possono verificare se il loro voto è stato trasmesso senza variazioni e se è stato registrato correttamente nell’urna elettronica.
 
-Oltretutto gli elettori possono eseguire diversi tipi di modifiche sul dispositivo utilizzato al fine di accertarsi che il proprio voto non sia stato manipolato.
+Inoltre, gli elettori possono eseguire diversi controlli sul dispositivo utilizzato al fine di accertarsi che il proprio voto non sia stato manipolato.
 
 Di seguito sono descritte le diverse misure.
 
 ## Verifica del certificato del portale di voto 
 
-Per assicurarsi di trovarsi sul ufficiale portale di voto, può controllare l’impronta digitale (fingerprint) del certificato. In questo modo si garantisce che la pagina sia autentica e non sia stata manomessa.
+Per assicurarsi di trovarsi sul portale di voto ufficiale, può controllare l’impronta digitale (fingerprint) del certificato. In questo modo si garantisce che la pagina sia autentica e non sia stata manomessa.
 
 | [![google-chrome](../icons/google-chrome.png)](zert_chrome.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](zert_edge.md) | [![firefox](../icons/firefox.png)](zert_firefox.md) | [![apple-safari](../icons/apple-safari.png)](zert_safari.md) |
 | ----------------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |-------------------------------------------------------------|
-| [Google Chrome](zert_chrome.md)           | [Edge](zert_edge.md)                                         | [Firefox](zert_firefox.md)               | [Safari](zert_safari.md)      <br/> [Safari IOS](zert_safari_ios.md)                               |       |
+| [Google Chrome](zert_chrome.md)           | [Edge](zert_edge.md)                                         | [Firefox](zert_firefox.md)               | [Safari](zert_safari.md)      <br/> [Safari iOS](zert_safari_ios.md)                               |
 
 ### Cosa devo fare se nel mio browser viene visualizzato un fingerprint errato?
 
@@ -31,12 +31,12 @@ Per essere sicuri che dal vostro dispositivo (computer, tablet, smartphone) non 
 
 ## Verificare i valori hash (verifica avanzata)
 
-Per assicurarsi che il codice HTML e JavaScript sul dispositivo dell’elettore / dell’elettrice esegua le operazioni previste e che il voto venga codificato correttamente, l’elettore / l’elettrice può verificare l’integrità del codice JavaScript utilizzato. A tal fine, l’elettore / l’elettrice confronta i valori hash dei file HTML e JavaScript coinvolti con i valori pubblicati nei protocolli dei Cantoni e degli esperti esterni, nonché sul portale di voto elettronico. Si prega di notare che l'integrità del codice HTML può essere verificata solo manualmente.
+Per assicurarsi che il codice HTML e JavaScript sul dispositivo dell’elettore o dell’elettrice esegua le operazioni previste e che il voto venga codificato correttamente, l’elettore o l’elettrice può verificare l’integrità del codice HTML e JavaScript utilizzato. A tal fine, l’elettore o l’elettrice confronta i valori hash dei file HTML e JavaScript coinvolti con i valori pubblicati nei protocolli dei Cantoni e degli esperti esterni, nonché sul portale di voto elettronico. Si prega di notare che l'integrità del codice HTML può essere verificata solo manualmente.
 
 | [![Microsoft-Edge](../icons/microsoft-edge.png)](hash_browser_automatic.md) |
 | ------------------------------------------------------------ |
-| [Verificare automatico (SHA384-Hash)](hash_browser_automatic.md)
-| [Verificare manuale (SHA256-Hash)](hash_browser_manual.md)   
+| [Verifica automatica (SHA384-Hash)](hash_browser_automatic.md) |
+| [Verifica manuale (SHA256-Hash)](hash_browser_manual.md) |
 
 ## Impiego della modalità browser senza add-on (Modalità Incognito o Privata)
 
@@ -54,4 +54,4 @@ Per consentire il voto, ti raccomandiamo di attivare la sincronizzazione dell'or
 
 | [![Microsoft-Edge](../icons/time.png)](timecheck.md) |
 | ------------------------------------------------------------ |
-| [Guida per visualizzare e sincronizzare l'orario di sistema](timecheck.md)
+| [Guida per visualizzare e sincronizzare l'orario di sistema](timecheck.md) |

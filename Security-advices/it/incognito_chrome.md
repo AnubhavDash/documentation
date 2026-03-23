@@ -3,8 +3,8 @@
 ## Attivare la modalità navigazione privata in Google Chrome
 
 
-1. Fare un clic sui **“tre punti"** "Personalizza e gestisci Google Chrome”, contrassegnati dalla freccia nell'immagine.
-2. Selezionare la voce di menu **"Nuova finestra in incognito”**.
+1. Fare clic sui **"tre punti"** (**"Personalizza e gestisci Google Chrome"**), contrassegnati dalla freccia nell'immagine.
+2. Selezionare la voce di menu **"Nuova finestra in incognito"**.
 3. Continuare a lavorare nella nuova **finestra in incognito**, riconoscibile dallo **sfondo scuro**.
 
 

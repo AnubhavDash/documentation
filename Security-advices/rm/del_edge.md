@@ -3,6 +3,7 @@
 ## Stizzar la cronologia dal navigatur en Microsoft Edge
 
 
+ℹ️ En il modus d’incognito resp. en il modus privat na vegn betg arcunà in decurs dal navigatur. Ils suandants pass èn pia mo relevants per il modus normal.
 1. Cliccar sin las **"trais puncts"** "Pretaisas e dapli", qua vegn marcà cun la pitga en il monitur.
 2. Tscherni il punct da menu **Stizza las datas d'exploraziun.**
 3. Tscherni en la glista da drropdown almain quella perioda che cumpiglia il proceder da Vossa votaziun electronica. Tscherni per exempel l'inscripziun **"L'ultima ura"**. 

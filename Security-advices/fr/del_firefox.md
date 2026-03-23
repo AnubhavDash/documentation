@@ -3,7 +3,7 @@
 ## Supprimer l’historique du navigateur dans Firefox
 
 
-
+ℹ️ En mode incognito ou privé, l'historique de navigation n'est pas enregistré. Les étapes suivantes ne s'appliquent donc qu'au mode normal.
 1. Cliquez sur les **"trois lignes horizontales"** en haut à droite, marquées d'une flèche dans la capture d'écran.
 2. Choisissez l'option de menu **Historique**.
 3. Cliquez sur l'option de menu **"Supprimer l'historique récent"**. (Combinaison de touches : Ctrl + Maj + Suppr)

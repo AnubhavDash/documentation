@@ -1,4 +1,4 @@
-# Apple Safari IOS
+# Apple Safari iOS
 
 ## Verifitgar il certificat
 

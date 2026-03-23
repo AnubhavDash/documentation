@@ -8,15 +8,15 @@ Sutvart èn descrittas las differentas mesiras.
 
 ## Verificaziun dal certificat dal portal dals votants
 
-Per esser segir che Vus As chattais sin il uffizial portal dals votants, pudais Vus controllar l’impronta digitala (fingerprint) dal certificat. Uschia As assicurais Vus che la pagina è autentica e che ella n’è betg manipulada.
+Per esser segir che Vus As chattais sin il portal uffizial dals votants, pudais Vus controllar l’impronta digitala (fingerprint) dal certificat. Uschia As assicurais Vus che la pagina è autentica e che ella n’è betg manipulada.
 
 | [![google-chrome](../icons/google-chrome.png)](zert_chrome.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](zert_edge.md) | [![firefox](../icons/firefox.png)](zert_firefox.md) | [![apple-safari](../icons/apple-safari.png)](zert_safari.md) |
 | ----------------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |-------------------------------------------------------------|
-| [Google Chrome](zert_chrome.md)           | [Edge](zert_edge.md)                                         | [Firefox](zert_firefox.md)               | [Safari](zert_safari.md)       <br/> [Safari IOS](zert_safari_ios.md)                              |       |
+| [Google Chrome](zert_chrome.md)           | [Edge](zert_edge.md)                                         | [Firefox](zert_firefox.md)               | [Safari](zert_safari.md)       <br/> [Safari iOS](zert_safari_ios.md)                              |
 
 ### Tge fatsch jau, sche mes navigatur inditgescha in'impronta dal certificat fallada?
 
-Vus duessas interrumper il process da votar ed infurmar. il post responsabel dal Chantun (team da support).
+Vus duessas interrumper il process da votar ed infurmar il post responsabel dal chantun (team da support).
 
 In fingerprint (impronta digitala) sbaglià dal certificat dal sit web signifitga che na dat betg ina connexiun directa tranter Voss navigatur e il portal dals votants. En la gronda part dals cas inditgescha quai betg in emprova d’abus, mabain ina mesira da protecziun. Per exempel interrumpan tschertas interpresas la connexiun directa cun plattafurmas d’internet en lur raits per controllar il traffic da datas e chattar cuntegns privlus. Era programs d’antivirus pon lavurar uschia ed esser configurads correspundentamain.
 
@@ -35,8 +35,8 @@ Per verifitgar ch'il code da HTML e Javascript sin l'apparat da la votanta u dal
 
 | [![Microsoft-Edge](../icons/microsoft-edge.png)](hash_browser_automatic.md) |
 | ------------------------------------------------------------ |
-| [Controllar automatica (SHA384-Hash)](hash_browser_automatic.md)
-| [Controllar manuala (SHA256-Hash)](hash_browser_manual.md)   
+| [Controllar automatica (SHA384-Hash)](hash_browser_automatic.md) |
+| [Controllar manuala (SHA256-Hash)](hash_browser_manual.md) |
 
 ## Utilisar in modus dal navigatur senza add-ons (Incognito u il modus privat)
 
@@ -50,8 +50,8 @@ Sco mesira da segirezza supplementara recumandain nus da duvrar in modus dal nav
 
 ## Gida per mussar e sincronisar l'ura dal system
 
-Per pussibilitar il vot, nus recommendain d'activar la sincronisaziun da l'ura en tia apparecchiatura.
+Per pussibilitar il vot, nus recumandain d'activar la sincronisaziun da l'ura sin Voss apparat.
 
 | [![Microsoft-Edge](../icons/time.png)](timecheck.md) |
 | ------------------------------------------------------------ |
-| [Gida per mussar e sincronisar l'ura dal system](timecheck.md)
+| [Gida per mussar e sincronisar l'ura dal system](timecheck.md) |

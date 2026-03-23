@@ -3,6 +3,7 @@
 ## Supprimer l’historique du navigateur dans Safari
 
 
+ℹ️ En mode incognito ou privé, l'historique de navigation n'est pas enregistré. Les étapes suivantes ne s'appliquent donc qu'au mode normal.
 1. Cliquez sur **Safari**.
 2. Cliquez sur l’option **Effacer l’historique...**.
 3. Dans la liste déroulante, sélectionnez au moins la période qui englobe votre procédure de vote électronique. Par exemple, sélectionnez l’entrée **«la dernière heure»**.

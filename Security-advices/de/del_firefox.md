@@ -2,6 +2,7 @@
 
 ## Browserverlauf löschen in Firefox
 
+ℹ️ Im Inkognito‑ bzw. Privatmodus wird kein Browserverlauf gespeichert. Die nachfolgenden Schritte sind daher nur für den normalen Modus relevant.
 1. Klicken Sie auf die **"drei horizontalen Linien"** oben rechts, im Screenshot mit einem Pfeil markiert.
 2. Wählen Sie den Menüpunkt **Chronik**.
 3. Klicken Sie auf den Menüpunkt **"Neuste Chronik löschen"**. (Tastenkombination: Strg + Umschalt + Entf)
