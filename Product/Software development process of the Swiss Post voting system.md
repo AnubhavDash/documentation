@@ -1,8 +1,8 @@
 ---
 layout: article
 title: Secure Software Development Process of the Swiss Post Voting System
-author: © 2025 Swiss Post Ltd.
-date: "2025-04-03"
+author: © 2026 Swiss Post Ltd.
+date: "2026-03-26"
 
 toc-own-page: true
 titlepage: true
@@ -79,24 +79,31 @@ following graphic gives an overview of Scrum.
 
 This section provides an overview of the Transparent Software Development approach for the Swiss Post Voting System.
 As detailed in the Security Whitepaper of the Swiss Post Voting System <sup>[[6](#references)]</sup>,
-Swiss Post publicly discloses the source code, system documentation, and an end-to-end test as part of its E-Voting Community Programme. 
-Researchers and interested parties can freely inspect the source code without the need for registration or acceptance of specific terms.
+Swiss Post publicly discloses the source code, system documentation, and an end-to-end test as part of its E-Voting
+Community Programme.
+Researchers and interested parties can freely inspect the source code without the need for registration or acceptance of
+specific terms.
 
 ### Source Code Publication Process
 
-To allow public scrutiny, Swiss Post publishes the code to a dedicated publication source code repository <sup>[[3](#references)]</sup>.
+To allow public scrutiny, Swiss Post publishes the code to a dedicated publication source code
+repository <sup>[[3](#references)]</sup>.
 
-Additionally, the system undergoes extensive review by mandated experts from various fields before being deployed for productive use.
-The experts conduct their work mainly based on the publicly available information, thereby enhancing transparency and encouraging public scrutiny.
-Whenever a version of the source code or the documentation undergoes an examination, Swiss Post pushes the source code from the internal source code
-repository to the publication source code repository. The same process applies to the system documentation and the end-2-end test.
+Additionally, the system undergoes extensive review by mandated experts from various fields before being deployed for
+productive use.
+The experts conduct their work mainly based on the publicly available information, thereby enhancing transparency and
+encouraging public scrutiny.
+Whenever a version of the source code or the documentation undergoes an examination, Swiss Post pushes the source code
+from the internal source code
+repository to the publication source code repository. The same process applies to the system documentation and the
+end-2-end test.
 
 The following diagram highlights the process:
 
 ![Overview of source code publication](../.gitlab/media/trusted_build/image3.png)
 
-
-The publication source code repository plays a pivotal role in ensuring the trustworthiness of the e-voting system. Therefore, we implement the following security measures:
+The publication source code repository plays a pivotal role in ensuring the trustworthiness of the e-voting system.
+Therefore, we implement the following security measures:
 
 - **Commit Anonymization:**  
   All commits are anonymized to prevent external organizations from easily identifying e-voting developers,
@@ -113,15 +120,18 @@ The publication source code repository plays a pivotal role in ensuring the trus
   minimizes the risk of denial-of-service attacks.
 
 - **Independent Repository Monitoring:**  
-  Independent experts maintain local copies of the publication repository, enabling them to detect any unauthorized modifications made after the start of the independent examination.
+  Independent experts maintain local copies of the publication repository, enabling them to detect any unauthorized
+  modifications made after the start of the independent examination.
 
 - **Internal Quality Process:**  
-  Swiss Post’s internal quality processes ensure the reproducibility of the compilation process at various stages of the release process.
+  Swiss Post’s internal quality processes ensure the reproducibility of the compilation process at various stages of the
+  release process.
 
 ### Publication Source Code Repository
 
-The source code repository is structured with multiple branches: 
-the develop branch reflects the current development status, while the master branch contains the latest stable versions and releases.
+The source code repository is structured with multiple branches:
+the develop branch reflects the current development status, while the master branch contains the latest stable versions
+and releases.
 
 The following graphic illustrates the publication source code repository.
 
@@ -172,7 +182,6 @@ The Transparent Software Development approach supports the following points.
 - Regular contributions from the community are welcomed for enhancing the Swiss Post Voting System.
 
 - Analyzing community contributions helps us understand how it can improve our development process and tools.
-
 
 ## Quality and security aspects in software development
 
@@ -379,6 +388,33 @@ with the architectural decisions.
     - Add comments in the pull request to explain the content if necessary.
 
     - The same person should create the pull request and perform the merge.
+
+    - Follow the "Draft-Ready" cycle pull request workflow.
+        - Draft pull request creation.
+            - Open every pull request initially as a Draft.
+            - Do not add reviewers at this stage.
+        - Mandatory self-review.
+            - Perform a complete self-review before requesting any external review.
+            - Fix all obvious issues, formatting inconsistencies and missing tests.
+            - Ensure that the changes are correct, achieve the intended goal, are fully understood, and are consistent
+              with internal conventions. 
+            - Check the results of the static analysis tools and fix any issues before requesting a review.
+            - Add a pull request description and any explanatory comment, if necessary to facilitate the review.
+        - Mark as ready.
+            - Once the self-review is complete, mark it as ready.
+            - Add the required reviewers.
+        - Review cycle.
+            - Reviewers examine the pull request and may request changes. See below for more information about the code
+              review process.
+        - Return to draft when changes are required.
+            - If reviewers request modifications:
+                - Set the pull request back to "Draft".
+                - Reviewers must be removed to prevent unnecessary notifications while work is in progress.
+            - Apply all required modifications before resubmission.
+        - Resubmission.
+            - After completing the changes, mark the pull request as "ready" again.
+            - Re-add the required reviewers.
+            - Repeat the cycle until approval.
 
 - **Code Review Process**
     - Review pull requests in two phases: first with a developer and once passed, with an architect. Ensure rotation as

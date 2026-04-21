@@ -1,5 +1,14 @@
 # Changelog
 
+## Update 2026-04-21
+
+### Added (1)
+- the [checksum](Trusted-Build) for Data Integration Service version 2.9.3.1.
+
+### Updated (2)
+- the [Security Advice](Security-advices).
+- the [Software Development Process](Product/Software%20development%20process%20of%20the%20Swiss%20Post%20voting%20system.md).
+
 ## Update 2026-03-20
 
 ### Added (1)
