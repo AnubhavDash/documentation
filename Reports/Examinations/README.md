@@ -25,6 +25,7 @@ Swiss Post conducts thorough analyses of each report and provides a written feed
 |22.08.2025|[SwissPost_Response_August2025_Scope_4.pdf](SwissPost_Response_August2025_Scope_4.pdf)|
 |12.01.2026|[SwissPost_Response_January2026_Scope_1_2&3.pdf](SwissPost_Response_January2026_Scope_1_2&3.pdf)|
 |19.01.2026|[SwissPost_Response_January2026_Scope_4.pdf](SwissPost_Response_January2026_Scope_4.pdf)|
+|04.05.2026|[SwissPost_Response_May2026_Scope_4.pdf](SwissPost_Response_May2026_Scope_4.pdf)|
 
 
 
@@ -61,4 +62,6 @@ Swiss Post conducts thorough analyses of each report and provides a written feed
 |Release 1.5.2| 06.01.2026 |Scope 1 and 2|Johannes Müller|[Review of Version 1.5 of the Swiss Post Voting System](https://www.bk.admin.ch/dam/bk/en/dokumente/pore/E_Voting/Examination_reports_January_2026/Scope%201%20and%202%20Final%20Report%20Johannes%20M%C3%BCller%2006.01.2026.pdf.download.pdf/Scope%201%20and%202%20Final%20Report%20Johannes%20M%C3%BCller%2006.01.2026.pdf)|
 |Release 1.5.2| 16.12.2025 |Scope 3|Orange Cyberdefense Switzerland SA|[Examination of the Swiss Internet voting system Version: 1.0 / Audit scope: Infrastructure and operations (3) – Measures of the system provider](https://www.bk.admin.ch/dam/bk/en/dokumente/pore/E_Voting/Examination_reports_January_2026/Scope%203%20(Post)%20Final%20Report%20Orange%20Cyberdefense%2016.12.2025.pdf.download.pdf/Scope%203%20(Post)%20Final%20Report%20Orange%20Cyberdefense%2016.12.2025.pdf)|
 |Release 1.5.2| 27.01.2026 |Scope 4|Orange Cyberdefense Switzerland SA|[E-voting 1.5.2.2, Security Audit Report, December 2025](https://www.bk.admin.ch/dam/bk/en/dokumente/pore/E_Voting/Examination_reports_January_2026/Scope%204%20Final%20Report%20Orange%20Cyberdefense%2027.01.2026.pdf.download.pdf/Scope%204%20Final%20Report%20Orange%20Cyberdefense%2027.01.2026.pdf)|
+|Release 1.5.3| 04.05.2026 |Scope 4|Orange Cyberdefense Switzerland SA|[E-voting 1.5.3.2, Security Audit Report, March 2026](https://www.bk.admin.ch/dam/bk/de/dokumente/pore/Vote--lectronique/Scope%204%20Final%20Report%20Orange%20Cyberdefense%2030.04.2026.pdf.download.pdf/Scope%204%20Final%20Report%20Orange%20Cyberdefense%2030.04.2026.pdf)|
+
 

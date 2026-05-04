@@ -6,9 +6,9 @@ Plinavant han las votantas ed ils votants differentas pussaivladads da controlla
 
 Sutvart èn descrittas las differentas mesiras.
 
-## Verificaziun dal certificat dal portal dals votants
+## Verificaziun dal certificat dal portal dad e-voting
 
-Per esser segir che Vus As chattais sin il portal uffizial dals votants, pudais Vus controllar l’impronta digitala (fingerprint) dal certificat. Uschia As assicurais Vus che la pagina è autentica e che ella n’è betg manipulada.
+Per esser segir che Vus As chattais sin il portal uffizial dad e-voting, pudais Vus controllar l’impronta digitala (fingerprint) dal certificat. Uschia As assicurais Vus che la pagina è autentica e che ella n’è betg manipulada.
 
 | [![google-chrome](../icons/google-chrome.png)](zert_chrome.md) | [![Microsoft-Edge](../icons/microsoft-edge.png)](zert_edge.md) | [![firefox](../icons/firefox.png)](zert_firefox.md) | [![apple-safari](../icons/apple-safari.png)](zert_safari.md) |
 | ----------------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |-------------------------------------------------------------|
@@ -18,7 +18,7 @@ Per esser segir che Vus As chattais sin il portal uffizial dals votants, pudais 
 
 Vus duessas interrumper il process da votar ed infurmar il post responsabel dal chantun (team da support).
 
-In fingerprint (impronta digitala) sbaglià dal certificat dal sit web signifitga che na dat betg ina connexiun directa tranter Voss navigatur e il portal dals votants. En la gronda part dals cas inditgescha quai betg in emprova d’abus, mabain ina mesira da protecziun. Per exempel interrumpan tschertas interpresas la connexiun directa cun plattafurmas d’internet en lur raits per controllar il traffic da datas e chattar cuntegns privlus. Era programs d’antivirus pon lavurar uschia ed esser configurads correspundentamain.
+In fingerprint (impronta digitala) sbaglià dal certificat dal sit web signifitga che na dat betg ina connexiun directa tranter Voss navigatur e il portal dad e-voting. En la gronda part dals cas inditgescha quai betg in emprova d’abus, mabain ina mesira da protecziun. Per exempel interrumpan tschertas interpresas la connexiun directa cun plattafurmas d’internet en lur raits per controllar il traffic da datas e chattar cuntegns privlus. Era programs d’antivirus pon lavurar uschia ed esser configurads correspundentamain.
 
 ## Stizzar la cronologia dal navigatur
 

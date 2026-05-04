@@ -407,9 +407,8 @@ with the architectural decisions.
             - Reviewers examine the pull request and may request changes. See below for more information about the code
               review process.
         - Return to draft when changes are required.
-            - If reviewers request modifications:
-                - Set the pull request back to "Draft".
-                - Reviewers must be removed to prevent unnecessary notifications while work is in progress.
+            - If reviewers request modifications, set the pull request back to "Draft".
+              Reviewers must be removed to prevent unnecessary notifications while work is in progress.
             - Apply all required modifications before resubmission.
         - Resubmission.
             - After completing the changes, mark the pull request as "ready" again.
