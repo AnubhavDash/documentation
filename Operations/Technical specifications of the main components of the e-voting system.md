@@ -2,7 +2,7 @@
 layout: article  
 title: Technical specifications of the main components of the e-voting system  
 author: © 2026 Swiss Post Ltd.  
-date: "2026-02-26"  
+date: "2026-05-15"  
 
 toc-own-page: true  
 titlepage: true  
@@ -24,10 +24,10 @@ Unless a version update fixes a critical vulnerability, we update OS versions in
 ## Software and Hardware Components – Control Components Server
 
 | Hardware (Processor)      | OS      | Version              | Dynamic |
-| ------------------------- | ------- | -------------------- | ------- |
+| ------------------------- | ------- |----------------------| ------- |
 | Cisco UCS C240 M7 (Intel) | Redhat  | RHEL 9.7             | No      |
-| Cisco UCS C245 M8 (AMD)   | Debian  | 13.3                 | No      |
-| Cisco UCS C245 M8 (AMD)   | Ubuntu  | 24.04                | No      |
+| Cisco UCS C245 M8 (AMD)   | Debian  | 13.4                 | No      |
+| Cisco UCS C245 M8 (AMD)   | Ubuntu  | 26.04                | No      |
 | Cisco UCS C240 M7 (Intel) | Windows | Server 2022 Standard | No      |
 
 ## Software and Hardware Components – Reverse Proxy Server
@@ -38,10 +38,10 @@ Unless a version update fixes a critical vulnerability, we update OS versions in
 
 | Software                           | Version | Dynamic |
 |------------------------------------|---------|---------|
-| SE Linux                           | 2.9     | Yes     |
+| SE Linux                           | 3.6     | Yes     |
 | Apache                             | 2.4.66  | Yes     |
 | └ OpenSSL                          | 3.5.5   | Yes     |
-| └ mod_qos                          | 11.76   | Yes     |
+| └ mod_qos                          | 11.78   | Yes     |
 | ModSecurity                        | 2.9.12  | Yes     |
 
 ## Software and Hardware Components – Kubernetes Cluster
@@ -61,9 +61,9 @@ Unless a version update fixes a critical vulnerability, we update OS versions in
 
 | Software                           | Version | Dynamic |
 |------------------------------------|---------|---------|
-| Adoptium Temurin OpenJDK JRE       | 21.0.9  | Yes     |
+| Adoptium Temurin OpenJDK JRE       | 25.0.3  | Yes     |
 | Apache HTTPD                       | 2.4.66  | Yes     |
-| Apache ActiveMQ Artemis            | 2.44.0  | Yes     |
+| Apache ActiveMQ Artemis            | 2.52.0  | Yes     |
 | PostgreSQL                         | 17.9    | Yes     |
 
 **Note: The libraries used (from Maven Central) to create the e-voting software components are part of the publication and are not listed separately here.**

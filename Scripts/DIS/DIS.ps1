@@ -1,5 +1,15 @@
 # CHANGELOG
 #
+# Version May 2026
+#
+# Invoke file-cryptor to decrypt eCH-0045 files if they are encrypted (instead of passing password to DIS)
+#
+# Version Apr 2026
+#
+# Support for eGov Token as Extended Authentication factor
+# Support for encrypted eCH-0045 files with encryption password handling
+# Add validation for password files and detection of mixed encrypted/unencrypted eCH-0045 files
+#
 # Version Jul 2025
 #
 # Set the Powershell Codepage to UTF-8
@@ -161,10 +171,12 @@ $DISOutputFolder = Join-Path -Path (Get-Location) -ChildPath "DIS-Output"
 #Check the input files
 $ech0157 = (Get-ChildItem DIS-input | Where-Object { $_.Name -imatch "eCH[-_]?0157" }).Count
 $ech0159 = (Get-ChildItem DIS-input | Where-Object { $_.Name -imatch "eCH[-_]?0159" }).Count
-$ech0045 = (Get-ChildItem DIS-input | Where-Object { $_.Name -imatch "eCH[-_]?0045" }).Count
+$ech0045PlainFiles = Get-ChildItem DIS-input | Where-Object { $_.Name -imatch "^eCH[-_]?0045.*\.xml$" }
+$ech0045EncryptedFiles = Get-ChildItem DIS-input | Where-Object { $_.Name -imatch "^eCH[-_]?0045.*\.xml\.aes$" }
+$ech0045 = $ech0045PlainFiles.Count + $ech0045EncryptedFiles.Count
 $param   = (Get-ChildItem DIS-input | Where-Object { $_.Name -imatch ".*param.*\.xml$" }).Count
 $ech015x = $ech0157 + $ech0159
-$echtot = (Get-ChildItem DIS-input -Filter "*eCH*.xml").Count
+$echtot = (Get-ChildItem DIS-input | Where-Object { $_.Name -imatch "eCH.*\.xml(\.aes)?$" }).Count
 
 if ($echtot -gt ($ech0045 + $ech015x)) {
 	Read-Host "There is a eCH file that is not named correctly or not recognized. Stopping the script. To exit please press Enter"
@@ -199,6 +211,11 @@ if ($param -eq 1) {
         Write-Host "Extended Authentication is set to`n" -NoNewline
         Write-Host "DATE OF BIRTH" -ForegroundColor Red -NoNewline
         Write-Host "`n$hr" -ForegroundColor DarkGray
+    } elseif ($ea -like "*eGovTokenAuthenticationKey*") {
+        Write-Host $hr -ForegroundColor DarkGray
+        Write-Host "Extended Authentication is set to`n" -NoNewline
+        Write-Host "EGOV TOKEN" -ForegroundColor Red -NoNewline
+        Write-Host "`n$hr" -ForegroundColor DarkGray
     } else {
         Read-Host "No Extended Authentication found. Fix the param.xml and restart the process. Press Enter to Exit"
         exit 1
@@ -209,6 +226,65 @@ if ($param -eq 1) {
 }
 
 if ($arrno.Contains($continue.ToLower())) { exit 1 }
+
+if ($ech0045EncryptedFiles.Count -gt 0) {
+    # Validate password file
+    $inputEncryptionPasswordFiles = Get-ChildItem -Path $DISInputFolder -File | Where-Object { $_.Name -like "*password.txt" }
+
+    if ($inputEncryptionPasswordFiles.Count -ne 1) {
+        Read-Host "There is no or multiple *password.txt file in the DIS-Input folder. Please check the DIS-Input folder. Stopping the script. To exit please press Enter"
+        exit 1
+    }
+
+    $passwordFilePath = $inputEncryptionPasswordFiles[0].FullName
+    $inputEncryptionPassword = Get-Content -Path $passwordFilePath -Raw
+
+    if ([string]::IsNullOrWhiteSpace($inputEncryptionPassword)) {
+        Read-Host "The *password.txt file in the DIS-Input folder is empty. Please check the DIS-Input folder. Stopping the script. To exit please press Enter"
+        exit 1
+    }
+
+    if ($inputEncryptionPassword -match "[\r\n]") {
+        Read-Host "The *password.txt file in the DIS-Input folder must not contain a line break. Please check the DIS-Input folder. Stopping the script. To exit please press Enter"
+        exit 1
+    }
+
+    # Locate file-cryptor jar
+    $fileCryptorJar = Get-ChildItem -Path $PSScriptRoot -Filter "file-cryptor*-runnable.jar" -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $fileCryptorJar) {
+        Read-Host "No file-cryptor*-runnable.jar found in script directory. Stopping the script. To exit please press Enter"
+        exit 1
+    }
+
+    # Decrypt each encrypted eCH-0045 file
+    Write-Host "Decrypting encrypted eCH-0045 files using file-cryptor..."
+    foreach ($encryptedFile in $ech0045EncryptedFiles) {
+        $sourcePath = $encryptedFile.FullName
+        # Remove .aes extension to get the target file name
+        $targetPath = $sourcePath -replace '\.aes$', ''
+
+        $decryptArgs = "-Dmode=DECRYPT " +
+                       "-Dpassword-file-path=`"$passwordFilePath`" " +
+                       "-Dsource.file-path=`"$sourcePath`" " +
+                       "-Dtarget.file-path=`"$targetPath`" " +
+                       "-jar `"$($fileCryptorJar.FullName)`""
+
+        Write-Host "Decrypting: $($encryptedFile.Name)..."
+        $process = Start-Process "$PSScriptRoot\embedded-jre\bin\java.exe" -ArgumentList $decryptArgs -NoNewWindow -Wait -PassThru
+
+        if ($process.ExitCode -ne 0 -or -not (Test-Path $targetPath)) {
+            # Remove potentially corrupt partial output file
+            if (Test-Path $targetPath) { Remove-Item -LiteralPath $targetPath -Force }
+            Read-Host "Decryption failed for $($encryptedFile.Name). Please check the password and files. To exit please press Enter"
+            exit 1
+        }
+
+        # Remove the encrypted .aes file after successful decryption
+        Remove-Item -LiteralPath $sourcePath -Force
+        Write-Host "Decrypted: $($encryptedFile.Name) -> $([System.IO.Path]::GetFileName($targetPath))"
+    }
+    Write-Host "All encrypted eCH-0045 files decrypted successfully."
+}
 
 # Navigate to the parent directory of the current script
 Set-Location $parentDir

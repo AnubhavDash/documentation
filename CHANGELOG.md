@@ -1,5 +1,24 @@
 # Changelog
 
+## Update 2026-05-15
+
+### Added (1)
+- the [checksums](Trusted-Build) for E-Voting version 1.5.4.0, PDF Verification Service version 1.5.3.0 and Verifier version 1.6.3.0.
+
+### Updated (12)
+- the [E-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository.
+- the [Crypto-primitives](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives) repository.
+- the [Crypto-primitives-ts](https://gitlab.com/swisspost-evoting/crypto-primitives/crypto-primitives-ts) repository.
+- the [Verifier](https://gitlab.com/swisspost-evoting/verifier/verifier) repository.
+- the [E-voting-libraries](https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries) repository.
+- the [Data-integration-service](https://gitlab.com/swisspost-evoting/e-voting/data-integration-service) repository.
+- the [evoting-e2e-dev](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev) repository.
+- the [Pdf Verification Service](https://gitlab.com/swisspost-evoting/e-voting/pdf-verification-service) repository.
+- the [Voting Card Print Service](https://gitlab.com/swisspost-evoting/e-voting/voting-card-print-service) repository.
+- the [Technical Specifications of the Main Components](Operations/Technical%20specifications%20of%20the%20main%20components%20of%20the%20e-voting%20system.md).
+- the [DIS Script](Scripts/DIS).
+- the [System Specification](System).
+
 ## Update 2026-05-04
 
 ### Added (1)

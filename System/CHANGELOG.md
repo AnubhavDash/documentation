@@ -247,6 +247,14 @@ Version 1.0.1 of the verifier specification contains the following changes and i
 <a name="changelog-system-spec"></a>
 ## Changelog for the System Specification of the Swiss Post Voting System
 
+### Changes in version 1.5.3
+
+Version 1.5.3 of the system specification contains the following changes and improvements:
+
+- Added support for the eGovernment token extended authentication factor.
+
+---
+
 ### Changes in version 1.5.2
 
 Version 1.5.2 of the system specification includes some feedback from the Federal Chancellery's mandated experts and other experts of the community.

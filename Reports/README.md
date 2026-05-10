@@ -18,6 +18,3 @@
 | [Examination 2023](Examination2023) | Swiss Post's response to the report of the third audit of the [examination launched by the federal government](https://www.admin.ch/gov/en/start/documentation/media-releases.msg-id-84337.html). The scrutiny reports produced served as a valuable basis for Swiss Post to improve its new e-voting system.|
 | [Examinations](Examinations) | Swiss Post's responses to reports of audit of the [examination launched by the federal government](https://www.admin.ch/gov/en/start/documentation/media-releases.msg-id-84337.html) starting from october 2023. The scrutiny reports produced served as a valuable basis for Swiss Post to improve its new e-voting system.|
 | [Public Intrusion Test](PublicIntrusionTest) | Swiss Post conducts periodical public intrusion tests dedicated to the e-voting system of Swiss Post with a duration of about 4 weeks each as part of the e-voting community programme bug bounty. The final reports are available in this folder. |
-
-## Future Work
-We explain in [GitLab issue #39](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/issues/39) how we want to tackle in future versions of the e-voting system the remaining issues mentioned in the **auditability** report.
