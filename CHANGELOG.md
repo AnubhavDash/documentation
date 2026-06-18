@@ -1,5 +1,19 @@
 # Changelog
 
+## Update 2026-06-16
+
+### Added (1)
+- the [checksums](Trusted-Build) for E-Voting version 1.5.4.2, PDF Verification Service version 1.5.3.1 and Verifier version 1.6.3.1, Voting Card Print Service 3.3.4.1
+
+### Updated (7)
+- the [E-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) repository.
+- the [Verifier](https://gitlab.com/swisspost-evoting/verifier/verifier) repository.
+- the [E-voting-libraries](https://gitlab.com/swisspost-evoting/e-voting/e-voting-libraries) repository.
+- the [Data-integration-service](https://gitlab.com/swisspost-evoting/e-voting/data-integration-service) repository.
+- the [evoting-e2e-dev](https://gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev) repository.
+- the [Pdf Verification Service](https://gitlab.com/swisspost-evoting/e-voting/pdf-verification-service) repository.
+- the [Voting Card Print Service](https://gitlab.com/swisspost-evoting/e-voting/voting-card-print-service) repository.
+
 ## Update 2026-05-20
 
 ### Added (1)
