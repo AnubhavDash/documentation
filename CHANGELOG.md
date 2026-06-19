@@ -1,6 +1,6 @@
 # Changelog
 
-## Update 2026-06-16
+## Update 2026-06-18
 
 ### Added (1)
 - the [checksums](Trusted-Build) for E-Voting version 1.5.4.2, PDF Verification Service version 1.5.3.1 and Verifier version 1.6.3.1, Voting Card Print Service 3.3.4.1
